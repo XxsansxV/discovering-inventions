@@ -1,0 +1,228 @@
+{
+  "id": "kit-demo",
+  "title": "Foundation demo (not a real video)",
+  "year": 1968,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "music": { "track": "curious-03", "mood": "curious" },
+  "facts": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 5000,
+      "narration": "A failed glue made millions of lives easier.",
+      "background": "workshop",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.5,
+          "scale": 1,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "wheel", "x": 0.78, "y": 0.58, "enter": "popIn", "size": 210 },
+        { "name": "questionMark", "x": 0.22, "y": 0.42, "enter": "drawIn", "size": 170 }
+      ],
+      "text": ["A FAILED GLUE"],
+      "camera": "pushIn",
+      "fx": ["impactBurst"],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 5000,
+      "endMs": 10000,
+      "narration": "The adhesive was weak, but it stuck to paper.",
+      "background": "lab",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "surprised",
+          "face": "thinking",
+          "x": 0.46,
+          "scale": 1,
+          "accessories": ["glasses", "labCoat"]
+        }
+      ],
+      "props": [
+        { "name": "stickyNote", "x": 0.76, "y": 0.55, "enter": "popIn", "size": 190 }
+      ],
+      "callouts": [
+        {
+          "text": "WEAK GLUE",
+          "targetX": 0.76,
+          "targetY": 0.55,
+          "labelX": 0.33,
+          "labelY": 0.36,
+          "color": "coral"
+        }
+      ],
+      "text": ["WEAK, BUT STICKY"],
+      "yearStamp": 1968,
+      "camera": "pan",
+      "transitionOut": "whipWipe",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 10000,
+      "endMs": 15000,
+      "narration": "One small idea changed how we work.",
+      "background": "field",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "happy",
+          "x": 0.45,
+          "scale": 1,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "lightbulb", "x": 0.78, "y": 0.44, "enter": "popIn", "size": 190 }
+      ],
+      "text": ["ONE SMALL IDEA"],
+      "camera": "pullOut",
+      "fx": ["sparkle"],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 15000,
+      "endMs": 20000,
+      "narration": "Then the idea spread from desk to desk.",
+      "background": "street",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "fromPose": "point",
+          "face": "neutral",
+          "x": 0.52,
+          "scale": 1,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [{ "name": "gear", "x": 0.22, "y": 0.55, "enter": "slideUp", "size": 190 }],
+      "text": ["IT SPREAD"],
+      "camera": "pan",
+      "transitionOut": "iris",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 20000,
+      "endMs": 25000,
+      "narration": "A tiny invention became part of the day.",
+      "background": "sea",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "walk",
+          "face": "happy",
+          "x": 0.48,
+          "scale": 1,
+          "accessories": ["glasses", "scarf"]
+        }
+      ],
+      "props": [{ "name": "book", "x": 0.77, "y": 0.55, "enter": "popIn", "size": 180 }],
+      "text": ["PART OF THE DAY"],
+      "camera": "pushIn",
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 25000,
+      "endMs": 30000,
+      "narration": "Now it sits quietly in every home.",
+      "background": "home",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "idle",
+          "fromPose": "look-up",
+          "face": "happy",
+          "x": 0.52,
+          "scale": 1,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "speechBubble", "x": 0.74, "y": 0.44, "enter": "popIn", "size": 180 }
+      ],
+      "text": ["EVERYDAY LIFE"],
+      "camera": "pushIn",
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 30000,
+      "endMs": 35000,
+      "narration": "That is a very large impact for a mistake.",
+      "background": "space",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "eureka",
+          "x": 0.5,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "lightbulb", "x": 0.5, "y": 0.36, "enter": "popIn", "size": 170 }
+      ],
+      "text": ["BIG IMPACT"],
+      "camera": "pullOut",
+      "fx": ["eureka", "sparkle"],
+      "transitionOut": "whipWipe",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 35000,
+      "endMs": 40000,
+      "narration": "And it started with one failed batch.",
+      "background": "workshop",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "celebrate",
+          "face": "smug",
+          "x": 0.5,
+          "scale": 1,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [{ "name": "wheel", "x": 0.24, "y": 0.58, "enter": "popIn", "size": 200 }],
+      "text": ["ONE FAILED BATCH"],
+      "camera": "pullOut",
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

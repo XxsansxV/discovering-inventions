@@ -1,9 +1,94 @@
-import { MyComposition } from "./Composition";
+import { Composition } from "remotion";
+import { calculateVideoMetadata, VideoComposition } from "./VideoComposition";
+import { AccessoriesSheet } from "./kit/AccessoriesSheet";
+import { BackgroundsSheet } from "./kit/BackgroundsSheet";
+import { CalloutSheet, CaptionSheet, YearStampSheet } from "./kit/ComponentsSheets";
+import { FlatPersonSheet } from "./kit/FlatPersonSheet";
+import { FXSheet } from "./kit/FXSheet";
+import { StickmanSheet } from "./kit/StickmanSheet";
+import { TransitionsSheet } from "./kit/TransitionsSheet";
+import type { Script } from "./script";
+import { LAYOUT } from "./theme";
+import demoScriptJson from "./videos/kit-demo/script.json";
+import wheelScriptJson from "./videos/d01-v01-wheel/script.json";
+
+const demoScript = demoScriptJson as unknown as Script;
+const wheelScript = wheelScriptJson as unknown as Script;
+
+const SHEET = {
+  fps: LAYOUT.fps,
+  width: LAYOUT.width,
+  height: LAYOUT.height,
+} as const;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <MyComposition />
+      <Composition
+        id="Kit-Stickman"
+        component={StickmanSheet}
+        durationInFrames={1}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-Accessories"
+        component={AccessoriesSheet}
+        durationInFrames={1}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-Backgrounds"
+        component={BackgroundsSheet}
+        durationInFrames={1}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-Transitions"
+        component={TransitionsSheet}
+        durationInFrames={1}
+        {...SHEET}
+      />
+      <Composition id="Kit-FX" component={FXSheet} durationInFrames={1} {...SHEET} />
+      <Composition
+        id="Kit-FlatPerson"
+        component={FlatPersonSheet}
+        durationInFrames={1}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-Caption"
+        component={CaptionSheet}
+        durationInFrames={90}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-YearStamp"
+        component={YearStampSheet}
+        durationInFrames={60}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-Callout"
+        component={CalloutSheet}
+        durationInFrames={60}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-DemoVideo"
+        component={VideoComposition}
+        durationInFrames={1200}
+        {...SHEET}
+        defaultProps={{ script: demoScript }}
+        calculateMetadata={calculateVideoMetadata}
+      />
+      <Composition
+        id="d01-v01-wheel"
+        component={VideoComposition}
+        durationInFrames={1404}
+        {...SHEET}
+        defaultProps={{ script: wheelScript }}
+        calculateMetadata={calculateVideoMetadata}
+      />
     </>
   );
 };

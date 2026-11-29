@@ -1,0 +1,765 @@
+[
+  {
+    "text": "What",
+    "startMs": 160,
+    "endMs": 270,
+    "timestampMs": 540,
+    "confidence": 0.803907
+  },
+  {
+    "text": "if",
+    "startMs": 270,
+    "endMs": 420,
+    "timestampMs": 660,
+    "confidence": 0.97896
+  },
+  {
+    "text": "the",
+    "startMs": 420,
+    "endMs": 590,
+    "timestampMs": 780,
+    "confidence": 0.902352
+  },
+  {
+    "text": "wheel",
+    "startMs": 590,
+    "endMs": 920,
+    "timestampMs": 980,
+    "confidence": 0.758678
+  },
+  {
+    "text": "wasn't",
+    "startMs": 920,
+    "endMs": 1310,
+    "timestampMs": 1300,
+    "confidence": 0.954731
+  },
+  {
+    "text": "invented",
+    "startMs": 1310,
+    "endMs": 1840,
+    "timestampMs": 1740,
+    "confidence": 0.994987
+  },
+  {
+    "text": "for",
+    "startMs": 1840,
+    "endMs": 2060,
+    "timestampMs": 2100,
+    "confidence": 0.992604
+  },
+  {
+    "text": "transportation?",
+    "startMs": 2060,
+    "endMs": 3460,
+    "timestampMs": 2720,
+    "confidence": 0.98861
+  },
+  {
+    "text": "Thousands",
+    "startMs": 3460,
+    "endMs": 4140,
+    "timestampMs": 3760,
+    "confidence": 0.950023
+  },
+  {
+    "text": "of",
+    "startMs": 4140,
+    "endMs": 4190,
+    "timestampMs": 4040,
+    "confidence": 0.994793
+  },
+  {
+    "text": "years",
+    "startMs": 4190,
+    "endMs": 4520,
+    "timestampMs": 4260,
+    "confidence": 0.999397
+  },
+  {
+    "text": "ago,",
+    "startMs": 4520,
+    "endMs": 5030,
+    "timestampMs": 4580,
+    "confidence": 0.996671
+  },
+  {
+    "text": "people",
+    "startMs": 5030,
+    "endMs": 5340,
+    "timestampMs": 5060,
+    "confidence": 0.955452
+  },
+  {
+    "text": "needed",
+    "startMs": 5340,
+    "endMs": 5800,
+    "timestampMs": 5340,
+    "confidence": 0.964299
+  },
+  {
+    "text": "better",
+    "startMs": 5800,
+    "endMs": 6260,
+    "timestampMs": 5680,
+    "confidence": 0.979976
+  },
+  {
+    "text": "ways",
+    "startMs": 6260,
+    "endMs": 6600,
+    "timestampMs": 5980,
+    "confidence": 0.9959
+  },
+  {
+    "text": "to",
+    "startMs": 6600,
+    "endMs": 6710,
+    "timestampMs": 6180,
+    "confidence": 0.992199
+  },
+  {
+    "text": "shape",
+    "startMs": 6710,
+    "endMs": 7010,
+    "timestampMs": 6400,
+    "confidence": 0.870756
+  },
+  {
+    "text": "clay.",
+    "startMs": 7010,
+    "endMs": 7500,
+    "timestampMs": 6700,
+    "confidence": 0.957938
+  },
+  {
+    "text": "In",
+    "startMs": 7500,
+    "endMs": 7700,
+    "timestampMs": 7600,
+    "confidence": 0.887077
+  },
+  {
+    "text": "ancient",
+    "startMs": 7700,
+    "endMs": 8220,
+    "timestampMs": 7940,
+    "confidence": 0.814153
+  },
+  {
+    "text": "Mesopotamia,",
+    "startMs": 8220,
+    "endMs": 9560,
+    "timestampMs": 8500,
+    "confidence": 0.957907
+  },
+  {
+    "text": "rotating",
+    "startMs": 9560,
+    "endMs": 9900,
+    "timestampMs": 9780,
+    "confidence": 0.989992
+  },
+  {
+    "text": "platforms",
+    "startMs": 9900,
+    "endMs": 10650,
+    "timestampMs": 10280,
+    "confidence": 0.997417
+  },
+  {
+    "text": "helped",
+    "startMs": 10650,
+    "endMs": 11110,
+    "timestampMs": 10700,
+    "confidence": 0.503304
+  },
+  {
+    "text": "potters",
+    "startMs": 11110,
+    "endMs": 11730,
+    "timestampMs": 10980,
+    "confidence": 0.0695198
+  },
+  {
+    "text": "form",
+    "startMs": 11730,
+    "endMs": 11990,
+    "timestampMs": 11380,
+    "confidence": 0.927417
+  },
+  {
+    "text": "smoother",
+    "startMs": 11990,
+    "endMs": 12620,
+    "timestampMs": 11880,
+    "confidence": 0.982433
+  },
+  {
+    "text": "pots.",
+    "startMs": 12620,
+    "endMs": 13160,
+    "timestampMs": 12200,
+    "confidence": 0.851179
+  },
+  {
+    "text": "But",
+    "startMs": 13160,
+    "endMs": 13250,
+    "timestampMs": 13240,
+    "confidence": 0.572409
+  },
+  {
+    "text": "spinning",
+    "startMs": 13250,
+    "endMs": 13520,
+    "timestampMs": 13480,
+    "confidence": 0.928769
+  },
+  {
+    "text": "clay",
+    "startMs": 13520,
+    "endMs": 13830,
+    "timestampMs": 13780,
+    "confidence": 0.99867
+  },
+  {
+    "text": "wasn't",
+    "startMs": 13830,
+    "endMs": 14290,
+    "timestampMs": 14020,
+    "confidence": 0.996261
+  },
+  {
+    "text": "the",
+    "startMs": 14290,
+    "endMs": 14520,
+    "timestampMs": 14260,
+    "confidence": 0.966532
+  },
+  {
+    "text": "same",
+    "startMs": 14520,
+    "endMs": 14830,
+    "timestampMs": 14460,
+    "confidence": 0.999523
+  },
+  {
+    "text": "as",
+    "startMs": 14830,
+    "endMs": 14980,
+    "timestampMs": 14680,
+    "confidence": 0.996898
+  },
+  {
+    "text": "moving",
+    "startMs": 14980,
+    "endMs": 15450,
+    "timestampMs": 14980,
+    "confidence": 0.99375
+  },
+  {
+    "text": "heavy",
+    "startMs": 15450,
+    "endMs": 15840,
+    "timestampMs": 15220,
+    "confidence": 0.996122
+  },
+  {
+    "text": "loads.",
+    "startMs": 15840,
+    "endMs": 16380,
+    "timestampMs": 15520,
+    "confidence": 0.946676
+  },
+  {
+    "text": "Dragging",
+    "startMs": 16380,
+    "endMs": 17010,
+    "timestampMs": 16460,
+    "confidence": 0.993359
+  },
+  {
+    "text": "goods",
+    "startMs": 17010,
+    "endMs": 17400,
+    "timestampMs": 16760,
+    "confidence": 0.990554
+  },
+  {
+    "text": "remained",
+    "startMs": 17400,
+    "endMs": 17840,
+    "timestampMs": 17000,
+    "confidence": 0.522379
+  },
+  {
+    "text": "exhausting.",
+    "startMs": 17840,
+    "endMs": 19360,
+    "timestampMs": 17680,
+    "confidence": 0.966476
+  },
+  {
+    "text": "Somewhere",
+    "startMs": 19360,
+    "endMs": 19850,
+    "timestampMs": 19340,
+    "confidence": 0.996042
+  },
+  {
+    "text": "along",
+    "startMs": 19850,
+    "endMs": 20110,
+    "timestampMs": 19700,
+    "confidence": 0.998746
+  },
+  {
+    "text": "the",
+    "startMs": 20110,
+    "endMs": 20370,
+    "timestampMs": 19880,
+    "confidence": 0.998635
+  },
+  {
+    "text": "way,",
+    "startMs": 20370,
+    "endMs": 20540,
+    "timestampMs": 20060,
+    "confidence": 0.999584
+  },
+  {
+    "text": "people",
+    "startMs": 20540,
+    "endMs": 20930,
+    "timestampMs": 20420,
+    "confidence": 0.998616
+  },
+  {
+    "text": "connected",
+    "startMs": 20930,
+    "endMs": 21350,
+    "timestampMs": 20800,
+    "confidence": 0.986256
+  },
+  {
+    "text": "rotating",
+    "startMs": 21350,
+    "endMs": 21780,
+    "timestampMs": 21220,
+    "confidence": 0.750551
+  },
+  {
+    "text": "wheels",
+    "startMs": 21780,
+    "endMs": 22100,
+    "timestampMs": 21560,
+    "confidence": 0.994427
+  },
+  {
+    "text": "to",
+    "startMs": 22100,
+    "endMs": 22200,
+    "timestampMs": 21820,
+    "confidence": 0.994469
+  },
+  {
+    "text": "axles,",
+    "startMs": 22200,
+    "endMs": 22720,
+    "timestampMs": 22020,
+    "confidence": 0.955614
+  },
+  {
+    "text": "creating",
+    "startMs": 22720,
+    "endMs": 22990,
+    "timestampMs": 22920,
+    "confidence": 0.993413
+  },
+  {
+    "text": "carts",
+    "startMs": 22990,
+    "endMs": 23340,
+    "timestampMs": 23220,
+    "confidence": 0.56219
+  },
+  {
+    "text": "that",
+    "startMs": 23340,
+    "endMs": 23560,
+    "timestampMs": 23520,
+    "confidence": 0.889105
+  },
+  {
+    "text": "could",
+    "startMs": 23560,
+    "endMs": 24040,
+    "timestampMs": 23660,
+    "confidence": 0.915727
+  },
+  {
+    "text": "carry",
+    "startMs": 24040,
+    "endMs": 24520,
+    "timestampMs": 23980,
+    "confidence": 0.996077
+  },
+  {
+    "text": "far",
+    "startMs": 24520,
+    "endMs": 24790,
+    "timestampMs": 24400,
+    "confidence": 0.966553
+  },
+  {
+    "text": "more",
+    "startMs": 24790,
+    "endMs": 25180,
+    "timestampMs": 24700,
+    "confidence": 0.995235
+  },
+  {
+    "text": "with",
+    "startMs": 25180,
+    "endMs": 25560,
+    "timestampMs": 24840,
+    "confidence": 0.869107
+  },
+  {
+    "text": "less",
+    "startMs": 25560,
+    "endMs": 25940,
+    "timestampMs": 25020,
+    "confidence": 0.994402
+  },
+  {
+    "text": "effort.",
+    "startMs": 25940,
+    "endMs": 26920,
+    "timestampMs": 25380,
+    "confidence": 0.571901
+  },
+  {
+    "text": "Early",
+    "startMs": 26920,
+    "endMs": 27230,
+    "timestampMs": 26980,
+    "confidence": 0.364134
+  },
+  {
+    "text": "wheels",
+    "startMs": 27230,
+    "endMs": 27690,
+    "timestampMs": 27160,
+    "confidence": 0.981843
+  },
+  {
+    "text": "were",
+    "startMs": 27690,
+    "endMs": 28000,
+    "timestampMs": 27680,
+    "confidence": 0.988363
+  },
+  {
+    "text": "solid",
+    "startMs": 28000,
+    "endMs": 28590,
+    "timestampMs": 28020,
+    "confidence": 0.987484
+  },
+  {
+    "text": "wood,",
+    "startMs": 28590,
+    "endMs": 28700,
+    "timestampMs": 28260,
+    "confidence": 0.600733
+  },
+  {
+    "text": "heavy",
+    "startMs": 28700,
+    "endMs": 29090,
+    "timestampMs": 28780,
+    "confidence": 0.992595
+  },
+  {
+    "text": "and",
+    "startMs": 29090,
+    "endMs": 29320,
+    "timestampMs": 29120,
+    "confidence": 0.985346
+  },
+  {
+    "text": "clumsy.",
+    "startMs": 29320,
+    "endMs": 30040,
+    "timestampMs": 29360,
+    "confidence": 0.998811
+  },
+  {
+    "text": "Later,",
+    "startMs": 30040,
+    "endMs": 30550,
+    "timestampMs": 30160,
+    "confidence": 0.98096
+  },
+  {
+    "text": "lighter",
+    "startMs": 30550,
+    "endMs": 31090,
+    "timestampMs": 30500,
+    "confidence": 0.15128
+  },
+  {
+    "text": "spoked",
+    "startMs": 31090,
+    "endMs": 31330,
+    "timestampMs": 31160,
+    "confidence": 0.0549879
+  },
+  {
+    "text": "wheels",
+    "startMs": 31330,
+    "endMs": 31770,
+    "timestampMs": 31420,
+    "confidence": 0.868916
+  },
+  {
+    "text": "made",
+    "startMs": 31770,
+    "endMs": 32060,
+    "timestampMs": 31820,
+    "confidence": 0.937637
+  },
+  {
+    "text": "vehicles",
+    "startMs": 32060,
+    "endMs": 32650,
+    "timestampMs": 32140,
+    "confidence": 0.997172
+  },
+  {
+    "text": "faster",
+    "startMs": 32650,
+    "endMs": 33090,
+    "timestampMs": 32520,
+    "confidence": 0.989617
+  },
+  {
+    "text": "and",
+    "startMs": 33090,
+    "endMs": 33310,
+    "timestampMs": 32980,
+    "confidence": 0.99221
+  },
+  {
+    "text": "more",
+    "startMs": 33310,
+    "endMs": 33590,
+    "timestampMs": 33120,
+    "confidence": 0.999455
+  },
+  {
+    "text": "practical.",
+    "startMs": 33590,
+    "endMs": 34600,
+    "timestampMs": 33440,
+    "confidence": 0.997284
+  },
+  {
+    "text": "No",
+    "startMs": 34600,
+    "endMs": 34730,
+    "timestampMs": 34600,
+    "confidence": 0.994474
+  },
+  {
+    "text": "single",
+    "startMs": 34730,
+    "endMs": 35130,
+    "timestampMs": 34820,
+    "confidence": 0.999167
+  },
+  {
+    "text": "inventor",
+    "startMs": 35130,
+    "endMs": 35660,
+    "timestampMs": 35260,
+    "confidence": 0.998201
+  },
+  {
+    "text": "gets",
+    "startMs": 35660,
+    "endMs": 35930,
+    "timestampMs": 35620,
+    "confidence": 0.964299
+  },
+  {
+    "text": "the",
+    "startMs": 35930,
+    "endMs": 36120,
+    "timestampMs": 35800,
+    "confidence": 0.962179
+  },
+  {
+    "text": "credit.",
+    "startMs": 36120,
+    "endMs": 36760,
+    "timestampMs": 36040,
+    "confidence": 0.999274
+  },
+  {
+    "text": "The",
+    "startMs": 36760,
+    "endMs": 36970,
+    "timestampMs": 36760,
+    "confidence": 0.915007
+  },
+  {
+    "text": "wheel",
+    "startMs": 36970,
+    "endMs": 37330,
+    "timestampMs": 36920,
+    "confidence": 0.948162
+  },
+  {
+    "text": "evolved",
+    "startMs": 37330,
+    "endMs": 37840,
+    "timestampMs": 37220,
+    "confidence": 0.937534
+  },
+  {
+    "text": "across",
+    "startMs": 37840,
+    "endMs": 38260,
+    "timestampMs": 37620,
+    "confidence": 0.99422
+  },
+  {
+    "text": "ancient",
+    "startMs": 38260,
+    "endMs": 38760,
+    "timestampMs": 38000,
+    "confidence": 0.967949
+  },
+  {
+    "text": "societies,",
+    "startMs": 38760,
+    "endMs": 39460,
+    "timestampMs": 38740,
+    "confidence": 0.990849
+  },
+  {
+    "text": "transforming",
+    "startMs": 39460,
+    "endMs": 40330,
+    "timestampMs": 39540,
+    "confidence": 0.23257
+  },
+  {
+    "text": "trade,",
+    "startMs": 40330,
+    "endMs": 40770,
+    "timestampMs": 39860,
+    "confidence": 0.820517
+  },
+  {
+    "text": "travel,",
+    "startMs": 40770,
+    "endMs": 41230,
+    "timestampMs": 40600,
+    "confidence": 0.996288
+  },
+  {
+    "text": "and",
+    "startMs": 41230,
+    "endMs": 41410,
+    "timestampMs": 40960,
+    "confidence": 0.591904
+  },
+  {
+    "text": "machinery.",
+    "startMs": 41410,
+    "endMs": 42280,
+    "timestampMs": 41200,
+    "confidence": 0.998995
+  },
+  {
+    "text": "And",
+    "startMs": 42280,
+    "endMs": 42470,
+    "timestampMs": 42220,
+    "confidence": 0.93775
+  },
+  {
+    "text": "that",
+    "startMs": 42470,
+    "endMs": 42890,
+    "timestampMs": 42400,
+    "confidence": 0.991885
+  },
+  {
+    "text": "spinning",
+    "startMs": 42890,
+    "endMs": 43180,
+    "timestampMs": 42640,
+    "confidence": 0.688965
+  },
+  {
+    "text": "platform?",
+    "startMs": 43180,
+    "endMs": 43790,
+    "timestampMs": 42940,
+    "confidence": 0.606406
+  },
+  {
+    "text": "It",
+    "startMs": 43790,
+    "endMs": 43910,
+    "timestampMs": 44120,
+    "confidence": 0.872167
+  },
+  {
+    "text": "may",
+    "startMs": 43910,
+    "endMs": 44090,
+    "timestampMs": 44320,
+    "confidence": 0.981096
+  },
+  {
+    "text": "have",
+    "startMs": 44090,
+    "endMs": 44330,
+    "timestampMs": 44500,
+    "confidence": 0.962359
+  },
+  {
+    "text": "started",
+    "startMs": 44330,
+    "endMs": 44760,
+    "timestampMs": 44760,
+    "confidence": 0.965716
+  },
+  {
+    "text": "the",
+    "startMs": 44760,
+    "endMs": 44950,
+    "timestampMs": 45120,
+    "confidence": 0.98578
+  },
+  {
+    "text": "whole",
+    "startMs": 44950,
+    "endMs": 45250,
+    "timestampMs": 45280,
+    "confidence": 0.995892
+  },
+  {
+    "text": "thing.",
+    "startMs": 45250,
+    "endMs": 45720,
+    "timestampMs": 45560,
+    "confidence": 0.957269
+  }
+]
