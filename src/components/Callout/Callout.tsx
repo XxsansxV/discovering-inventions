@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { evolvePath } from "@remotion/paths";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, FONTS, SHADOW, SPRINGS, type ColorName } from "../../theme";
+import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { CARD_SHADOW, COLORS, FONTS, SPRINGS, TONES, type ColorName } from "../../theme";
 
 export type CalloutProps = {
   text: string;
@@ -16,7 +16,7 @@ export type CalloutProps = {
   fontSize?: number;
 };
 
-/** A label plus a hand-drawn arrow that draws itself toward a target. */
+/** A tactile editorial label + hand-drawn arrow that draws itself toward a target via evolvePath. */
 export const Callout: React.FC<CalloutProps> = ({
   text,
   targetX,
@@ -25,7 +25,7 @@ export const Callout: React.FC<CalloutProps> = ({
   labelY,
   color = "coral",
   delay = 3,
-  fontSize = 42,
+  fontSize = 40,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -38,14 +38,20 @@ export const Callout: React.FC<CalloutProps> = ({
   const endX = targetX * width;
   const endY = targetY * height;
 
-  const { path, controlX, controlY } = useMemo(() => {
-    const bend = 0.14;
+  const { path, headPath } = useMemo(() => {
+    const bend = 0.16;
     const cx = (startX + endX) / 2 + (endY - startY) * bend;
     const cy = (startY + endY) / 2 - (endX - startX) * bend;
+    const tangent = Math.atan2(endY - cy, endX - cx);
+    const headLen = 28;
+    const spread = 0.5;
+    const ax = endX - Math.cos(tangent - spread) * headLen;
+    const ay = endY - Math.sin(tangent - spread) * headLen;
+    const bx = endX - Math.cos(tangent + spread) * headLen;
+    const by = endY - Math.sin(tangent + spread) * headLen;
     return {
       path: `M ${startX} ${startY} Q ${cx} ${cy} ${endX} ${endY}`,
-      controlX: cx,
-      controlY: cy,
+      headPath: `M ${ax} ${ay} L ${endX} ${endY} L ${bx} ${by}`,
     };
   }, [startX, startY, endX, endY]);
 
@@ -57,29 +63,23 @@ export const Callout: React.FC<CalloutProps> = ({
   });
   const progress = Math.max(0, Math.min(1, raw));
   const drawn = evolvePath(progress, path);
+
+  const headRaw = spring({
+    frame: frame - delay - 8,
+    fps,
+    config: SPRINGS.snappy,
+    durationInFrames: 8,
+  });
+  const headProg = Math.max(0, Math.min(1, headRaw));
+  const drawnHead = evolvePath(headProg, headPath);
+
   const labelPop = spring({
-    frame: frame - delay - 5,
+    frame: frame - delay - 2,
     fps,
     config: SPRINGS.bouncy,
     durationInFrames: 10,
   });
-
-  const tangent = Math.atan2(endY - controlY, endX - controlX);
-  const headLength = 26;
-  const headSpread = 0.48;
-  const headA = {
-    x: endX - Math.cos(tangent - headSpread) * headLength,
-    y: endY - Math.sin(tangent - headSpread) * headLength,
-  };
-  const headB = {
-    x: endX - Math.cos(tangent + headSpread) * headLength,
-    y: endY - Math.sin(tangent + headSpread) * headLength,
-  };
-  const headOpacity = interpolate(progress, [0.72, 1], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
+  const labelClamped = Math.min(1.08, Math.max(0, labelPop));
   const accent = COLORS[color];
 
   return (
@@ -89,47 +89,77 @@ export const Callout: React.FC<CalloutProps> = ({
         height={height}
         style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
       >
-        {progress > 0 && (
+        {progress > 0.01 && (
           <>
+            {/* Crisp paper halo stroke so arrow always reads cleanly over props/backgrounds */}
+            <path
+              d={path}
+              {...drawn}
+              fill="none"
+              stroke={COLORS.paper}
+              strokeWidth={11}
+              strokeLinecap="round"
+            />
             <path
               d={path}
               {...drawn}
               fill="none"
               stroke={accent}
-              strokeWidth={5}
+              strokeWidth={6}
               strokeLinecap="round"
             />
-            <g opacity={headOpacity} stroke={accent} strokeWidth={5} strokeLinecap="round">
-              <line x1={endX} y1={endY} x2={headA.x} y2={headA.y} />
-              <line x1={endX} y1={endY} x2={headB.x} y2={headB.y} />
-            </g>
+          </>
+        )}
+        {headProg > 0.01 && (
+          <>
+            <path
+              d={headPath}
+              {...drawnHead}
+              fill="none"
+              stroke={COLORS.paper}
+              strokeWidth={11}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={headPath}
+              {...drawnHead}
+              fill="none"
+              stroke={accent}
+              strokeWidth={6}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </>
         )}
       </svg>
 
-      <div
-        style={{
-          position: "absolute",
-          left: lx * width,
-          top: ly * height,
-          transform: `translate(-50%, -50%) scale(${0.85 + 0.15 * Math.min(1.05, Math.max(0, labelPop))})`,
-          backgroundColor: COLORS.paper,
-          border: `4px solid ${COLORS.ink}`,
-          borderLeft: `12px solid ${accent}`,
-          borderRadius: 16,
-          padding: "10px 18px 12px",
-          boxShadow: SHADOW,
-          fontFamily: FONTS.display,
-          fontWeight: 800,
-          fontSize,
-          lineHeight: 1,
-          color: COLORS.ink,
-          whiteSpace: "nowrap",
-          pointerEvents: "none",
-        }}
-      >
-        {text}
-      </div>
+      {labelClamped > 0.01 && (
+        <div
+          style={{
+            position: "absolute",
+            left: lx * width,
+            top: ly * height,
+            transform: `translate(-50%, -50%) scale(${0.7 + 0.3 * labelClamped}) rotate(-1.5deg)`,
+            opacity: Math.min(1, labelClamped * 2),
+            backgroundColor: TONES.paperLight,
+            border: `4px solid ${COLORS.ink}`,
+            borderLeft: `14px solid ${accent}`,
+            borderRadius: 16,
+            padding: "10px 20px 11px",
+            boxShadow: CARD_SHADOW,
+            fontFamily: FONTS.display,
+            fontWeight: 800,
+            fontSize,
+            lineHeight: 1.05,
+            color: COLORS.ink,
+            whiteSpace: "nowrap",
+            pointerEvents: "none",
+          }}
+        >
+          {text}
+        </div>
+      )}
     </>
   );
 };

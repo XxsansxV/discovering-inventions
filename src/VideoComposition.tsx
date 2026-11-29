@@ -14,13 +14,18 @@ import {
   useVideoConfig,
 } from "remotion";
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
+import { evolvePath } from "@remotion/paths";
 import { Caption, type CaptionToken } from "./components/Caption/Caption";
 import { Background } from "./components/Backgrounds";
 import { Callout } from "./components/Callout/Callout";
 import { FlatPerson, type FlatFaceName, type FlatPoseName } from "./components/FlatPerson";
 import { FXLayer, PaperGrain } from "./components/FX";
 import { ImageFrame } from "./components/ImageFrame/ImageFrame";
-import { SceneTransition, transitionDuration } from "./components/SceneTransition/SceneTransition";
+import {
+  SceneTransition,
+  transitionDuration,
+  type TransitionName,
+} from "./components/SceneTransition/SceneTransition";
 import { Stickman } from "./components/Stickman";
 import { YearStamp } from "./components/YearStamp/YearStamp";
 import { Prop } from "./props";
@@ -32,7 +37,7 @@ import {
   type ScriptScene,
   type VideoProps,
 } from "./script";
-import { COLORS, FONTS, LAYOUT, SHADOW, SPRINGS } from "./theme";
+import { CARD_SHADOW, COLORS, FONTS, LAYOUT, SPRINGS, TONES, type ColorName } from "./theme";
 
 const useCaptions = (script: Script): CaptionToken[] | null => {
   const [captions, setCaptions] = useState<CaptionToken[] | null>(null);
@@ -70,35 +75,77 @@ const useCaptions = (script: Script): CaptionToken[] | null => {
   return captions;
 };
 
-const KeyLine: React.FC<{ line: string; index: number; onNight: boolean }> = ({
-  line,
-  index,
-  onNight,
-}) => {
+/** Hand-drawn SVG marker underline drawn via evolvePath (channel signature). */
+const HandUnderline: React.FC<{ progress: number; color: string }> = ({ progress, color }) => {
+  const path = "M 6 10 Q 110 4 210 9 T 394 8";
+  const drawn = evolvePath(Math.max(0, Math.min(1, progress)), path);
+  return (
+    <svg
+      viewBox="0 0 400 16"
+      width="100%"
+      height={12}
+      preserveAspectRatio="none"
+      style={{ display: "block", marginTop: 6, overflow: "visible" }}
+    >
+      <path
+        d={path}
+        {...drawn}
+        fill="none"
+        stroke={color}
+        strokeWidth={7}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
+
+const KeyLine: React.FC<{
+  line: string;
+  index: number;
+  onNight: boolean;
+  isHook: boolean;
+  accent: ColorName;
+  steady: boolean;
+}> = ({ line, index, onNight, isHook, accent, steady }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const p = spring({
-    frame: frame - 2 - index * 4,
-    fps,
-    config: SPRINGS.bouncy,
-    durationInFrames: 10,
-  });
-  const clamped = Math.min(1.1, Math.max(0, p));
-  const fontSize = Math.min(80, Math.max(46, 1300 / Math.max(8, line.length)));
+
+  const p = steady
+    ? 1
+    : spring({
+        frame: frame - 1 - index * 4,
+        fps,
+        config: SPRINGS.bouncy,
+        durationInFrames: 11,
+      });
+  const clamped = Math.min(1.08, Math.max(0, p));
+
+  const underlineProg = steady
+    ? 1
+    : spring({
+        frame: frame - 5 - index * 4,
+        fps,
+        config: SPRINGS.snappy,
+        durationInFrames: 14,
+      });
+
+  const maxFont = isHook ? 66 : 62;
+  const fontSize = Math.min(maxFont, Math.max(40, (isHook ? 1280 : 1220) / Math.max(9, line.length)));
+  const words = line.trim().split(/\s+/);
+  const accentHex = COLORS[accent] ?? COLORS.amber;
 
   return (
     <div
       style={{
-        transform: `scale(${0.9 + 0.1 * clamped})`,
+        transform: `scale(${0.86 + 0.14 * clamped}) rotate(${isHook ? -1.1 : index % 2 === 0 ? -0.5 : 0.5}deg)`,
+        opacity: steady ? 1 : Math.min(1, clamped * 3),
         textAlign: "center",
         maxWidth: "100%",
-        backgroundColor: onNight ? "rgba(31, 42, 68, 0.88)" : "rgba(246, 239, 227, 0.94)",
-        borderRadius: 18,
-        padding: "10px 26px 14px",
-        boxShadow: SHADOW,
-        border: onNight
-          ? "3px solid rgba(246, 239, 227, 0.16)"
-          : "3px solid rgba(43, 43, 51, 0.1)",
+        backgroundColor: onNight ? COLORS.night : TONES.paperLight,
+        borderRadius: 20,
+        padding: isHook ? "14px 26px 12px" : "10px 24px 10px",
+        boxShadow: onNight ? `5px 5px 0px ${COLORS.amber}` : CARD_SHADOW,
+        border: `4px solid ${onNight ? COLORS.paper : COLORS.ink}`,
       }}
     >
       <div
@@ -106,34 +153,57 @@ const KeyLine: React.FC<{ line: string; index: number; onNight: boolean }> = ({
           fontFamily: FONTS.display,
           fontWeight: 800,
           fontSize,
-          lineHeight: 1.04,
-          letterSpacing: -1.2,
+          lineHeight: 1.06,
+          letterSpacing: -1.1,
           color: onNight ? COLORS.paper : COLORS.ink,
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          columnGap: 12,
+          rowGap: 2,
         }}
       >
-        {line}
+        {isHook && !steady
+          ? words.map((word, wi) => {
+              const wp = spring({
+                frame: frame - 1 - wi * 2,
+                fps,
+                config: SPRINGS.bouncy,
+                durationInFrames: 9,
+              });
+              const wc = Math.min(1.06, Math.max(0, wp));
+              const isLast = wi === words.length - 1;
+              return (
+                <span
+                  key={`${word}-${wi}`}
+                  style={{
+                    display: "inline-block",
+                    transform: `translateY(${(1 - Math.min(1, wc)) * 14}px) scale(${0.88 + 0.12 * wc})`,
+                    opacity: Math.min(1, wc * 2.5),
+                    color: isLast ? COLORS.coral : onNight ? COLORS.paper : COLORS.ink,
+                  }}
+                >
+                  {word}
+                </span>
+              );
+            })
+          : line}
       </div>
-      <div
-        style={{
-          height: 8,
-          marginTop: 6,
-          backgroundColor: COLORS.amber,
-          borderRadius: 4,
-          transform: `scaleX(${Math.min(1, clamped)})`,
-          transformOrigin: "left center",
-        }}
-      />
+      <HandUnderline progress={underlineProg} color={isHook ? COLORS.amber : accentHex} />
     </div>
   );
 };
 
-const KeyText: React.FC<{ lines: string[]; onNight: boolean; hasYearStamp: boolean }> = ({
-  lines,
-  onNight,
-  hasYearStamp,
-}) => {
+const KeyText: React.FC<{
+  lines: string[];
+  onNight: boolean;
+  hasYearStamp: boolean;
+  isHook: boolean;
+  accent: ColorName;
+  steady: boolean;
+}> = ({ lines, onNight, hasYearStamp, isHook, accent, steady }) => {
   const { width, height } = useVideoConfig();
-  const padLeft = Math.round(width * LAYOUT.safe.left) + 20;
+  const padLeft = Math.round(width * LAYOUT.safe.left) + 18;
   const padRight = Math.round(width * LAYOUT.safe.right) + 16;
 
   return (
@@ -141,7 +211,7 @@ const KeyText: React.FC<{ lines: string[]; onNight: boolean; hasYearStamp: boole
       <div
         style={{
           position: "absolute",
-          top: height * (hasYearStamp ? 0.24 : 0.135),
+          top: height * (hasYearStamp ? 0.215 : 0.118),
           left: 0,
           width: "100%",
           boxSizing: "border-box",
@@ -154,7 +224,15 @@ const KeyText: React.FC<{ lines: string[]; onNight: boolean; hasYearStamp: boole
         }}
       >
         {lines.map((line, index) => (
-          <KeyLine key={`${line}-${index}`} line={line} index={index} onNight={onNight} />
+          <KeyLine
+            key={`${line}-${index}`}
+            line={line}
+            index={index}
+            onNight={onNight}
+            isHook={isHook}
+            accent={accent}
+            steady={steady}
+          />
         ))}
       </div>
     </AbsoluteFill>
@@ -178,14 +256,31 @@ const mapFlatFace = (face?: string): FlatFaceName => {
 const SceneRenderer: React.FC<{
   scene: ScriptScene;
   script: Script;
-  enterTransition: "cut" | "slide" | "whipWipe" | "paperTear" | "iris";
+  sceneIndex: number;
+  enterTransition: TransitionName;
   sceneFrames: number;
   previousYear?: number;
-}> = ({ scene, script, enterTransition, sceneFrames, previousYear }) => {
+  sameHeadlineAsPrev: boolean;
+  captions: CaptionToken[] | null;
+  sceneStartMs: number;
+}> = ({
+  scene,
+  script,
+  sceneIndex,
+  enterTransition,
+  sceneFrames,
+  previousYear,
+  sameHeadlineAsPrev,
+  captions,
+  sceneStartMs,
+}) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const onNight = scene.background === "space";
   const camera = scene.camera ?? "pushIn";
   const hasYearStamp = scene.yearStamp !== null && scene.yearStamp !== undefined;
+  const isHook = sceneIndex === 0;
+  const accent: ColorName = scene.accent ?? "amber";
 
   const cameraProgress = interpolate(frame, [0, Math.max(1, sceneFrames)], [0, 1], {
     easing: Easing.inOut(Easing.quad),
@@ -193,18 +288,61 @@ const SceneRenderer: React.FC<{
     extrapolateRight: "clamp",
   });
 
+  // Smooth world-space camera move (HUD typography stays rock-solid inside safe zones!)
   const cameraTransform =
     camera === "pushIn"
-      ? `scale(${1 + 0.08 * cameraProgress})`
+      ? `scale(${1 + 0.065 * cameraProgress})`
       : camera === "pullOut"
-        ? `scale(${1.08 - 0.08 * cameraProgress})`
+        ? `scale(${1.065 - 0.065 * cameraProgress})`
         : camera === "pan"
-          ? `translateX(${-2 + 4 * cameraProgress}%) scale(1.05)`
+          ? `translateX(${-1.6 + 3.2 * cameraProgress}%) scale(1.04)`
           : "scale(1)";
 
+  // Parallax driver (-1..1) fed to 3-plane backgrounds
+  const parallax =
+    camera === "pan"
+      ? -1 + 2 * cameraProgress
+      : camera === "pushIn"
+        ? -0.35 + 0.7 * cameraProgress
+        : camera === "pullOut"
+          ? 0.35 - 0.7 * cameraProgress
+          : 0;
+
+  // Voice activity at this exact frame for subtle speaking cadence on lead character
+  const globalTimeMs = sceneStartMs + (frame / fps) * 1000;
+  const isSpeaking =
+    captions?.some(
+      (token) => globalTimeMs >= token.startMs - 40 && globalTimeMs <= token.endMs + 40,
+    ) ?? false;
+
+  // Smart focal anchors for FX so bursts, sparkles, eureka & dust hit real scene targets
+  const leadChar =
+    scene.characters?.find((c) => c.id === "host") ??
+    scene.characters?.find((c) => !c.faceless) ??
+    scene.characters?.[0];
+  const bulbProp = scene.props?.find((p) => p.name === "lightbulb");
+  const primaryProp = bulbProp ?? scene.props?.[0];
+
+  const focalX = bulbProp
+    ? bulbProp.x
+    : primaryProp
+      ? primaryProp.x
+      : leadChar
+        ? leadChar.x
+        : 0.5;
+  const focalY = bulbProp
+    ? bulbProp.y
+    : primaryProp
+      ? primaryProp.y
+      : leadChar
+        ? Math.max(0.32, (leadChar.y ?? LAYOUT.groundY) - 0.26)
+        : 0.44;
+  const characterX = leadChar?.x ?? 0.5;
+  const characterY = leadChar?.y ?? LAYOUT.groundY;
+
   const hasEureka = scene.fx?.includes("eureka") ?? false;
-  const eurekaBackdropOpacity = hasEureka
-    ? interpolate(frame, [0, 4, 22], [0, 0.52, 0], {
+  const eurekaMaskP = hasEureka
+    ? interpolate(frame, [0, 5, 26], [0, 1, 0], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       })
@@ -216,22 +354,49 @@ const SceneRenderer: React.FC<{
         type={enterTransition}
         durationInFrames={transitionDuration(enterTransition)}
       >
+        {/* WORLD SPACE: parallax backgrounds, archival photos, props, characters, world FX */}
         <AbsoluteFill
           style={{
             transform: cameraTransform,
-            transformOrigin: "50% 50%",
+            transformOrigin: "50% 56%",
             overflow: "hidden",
           }}
         >
-          <Background name={scene.background} accent={scene.accent} />
-          {hasEureka && !onNight && (
-            <AbsoluteFill
-              style={{
-                backgroundColor: COLORS.night,
-                opacity: eurekaBackdropOpacity,
-                pointerEvents: "none",
-              }}
-            />
+          <Background name={scene.background} accent={accent} parallax={parallax} />
+
+          {/* Pure flat-vector Night spotlight cutout behind characters/props on Eureka beats */}
+          {hasEureka && !onNight && eurekaMaskP > 0.01 && (
+            <svg
+              width={LAYOUT.width}
+              height={LAYOUT.height}
+              style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+            >
+              <defs>
+                <mask id={`eureka-scene-mask-${scene.id}`}>
+                  <rect width={LAYOUT.width} height={LAYOUT.height} fill="white" />
+                  <circle
+                    cx={focalX * LAYOUT.width}
+                    cy={focalY * LAYOUT.height}
+                    r={240 + (1 - eurekaMaskP) * 200}
+                    fill="black"
+                  />
+                </mask>
+              </defs>
+              <rect
+                width={LAYOUT.width}
+                height={LAYOUT.height}
+                fill={COLORS.night}
+                opacity={0.76 * eurekaMaskP}
+                mask={`url(#eureka-scene-mask-${scene.id})`}
+              />
+              <circle
+                cx={focalX * LAYOUT.width}
+                cy={focalY * LAYOUT.height}
+                r={240 + (1 - eurekaMaskP) * 200}
+                fill={COLORS.amber}
+                opacity={0.14 * eurekaMaskP}
+              />
+            </svg>
           )}
 
           {scene.images?.map((image, index) => (
@@ -244,6 +409,7 @@ const SceneRenderer: React.FC<{
               rotation={image.rotation}
               durationInFrames={sceneFrames}
               caption={image.caption}
+              delay={2 + index * 3}
             />
           ))}
 
@@ -258,11 +424,13 @@ const SceneRenderer: React.FC<{
               enter={prop.enter}
               delay={prop.delay}
               color={prop.color}
+              shudder={Boolean(scene.gag) && (prop.name === "crate" || prop.name === "sack")}
             />
           ))}
 
-          {scene.characters?.map((character, index) =>
-            character.type === "flatPerson" ? (
+          {scene.characters?.map((character, index) => {
+            const isLead = character.id === leadChar?.id && !character.faceless;
+            return character.type === "flatPerson" ? (
               <FlatPerson
                 key={character.id ?? index}
                 x={character.x}
@@ -286,7 +454,7 @@ const SceneRenderer: React.FC<{
                       ? COLORS.paper
                       : COLORS.ink
                 }
-                delay={character.delay ?? 2}
+                delay={character.delay ?? 1}
                 seed={character.id ?? `character-${index}`}
               />
             ) : (
@@ -307,20 +475,13 @@ const SceneRenderer: React.FC<{
                       ? COLORS.paper
                       : COLORS.ink
                 }
-                delay={character.delay ?? 2}
+                delay={character.delay ?? 1}
                 seed={character.id ?? `character-${index}`}
                 faceless={character.faceless}
+                speaking={isLead && isSpeaking}
               />
-            ),
-          )}
-
-          {scene.text && scene.text.length > 0 && (
-            <KeyText lines={scene.text} onNight={onNight} hasYearStamp={hasYearStamp} />
-          )}
-
-          {hasYearStamp && (
-            <YearStamp year={scene.yearStamp!} from={previousYear} />
-          )}
+            );
+          })}
 
           {scene.callouts?.map((callout, index) => (
             <Callout
@@ -334,8 +495,29 @@ const SceneRenderer: React.FC<{
             />
           ))}
 
-          <FXLayer items={scene.fx ?? []} eurekaBackdrop={false} />
+          <FXLayer
+            items={scene.fx ?? []}
+            eurekaBackdrop={false}
+            focalX={focalX}
+            focalY={focalY}
+            characterX={characterX}
+            characterY={characterY}
+          />
         </AbsoluteFill>
+
+        {/* HUD SPACE: locked safely inside top/left/right UI margins (immune to camera zoom) */}
+        {hasYearStamp && <YearStamp year={scene.yearStamp!} from={previousYear} />}
+
+        {scene.text && scene.text.length > 0 && (
+          <KeyText
+            lines={scene.text}
+            onNight={onNight}
+            hasYearStamp={hasYearStamp}
+            isHook={isHook}
+            accent={accent}
+            steady={sameHeadlineAsPrev}
+          />
+        )}
       </SceneTransition>
     </AbsoluteFill>
   );
@@ -440,8 +622,23 @@ export const VideoComposition: React.FC<VideoProps> = ({ script }) => {
         const seqDuration = isLast
           ? Math.max(sceneFrames + hold, durationInFrames - startFrame)
           : sceneFrames + hold;
-        const enterTransition =
+        const enterTransition: TransitionName =
           index === 0 ? "cut" : script.scenes[index - 1].transitionOut ?? "cut";
+
+        const prevTextKey =
+          index > 0 ? (script.scenes[index - 1].text ?? []).join("|") : "";
+        const currTextKey = (scene.text ?? []).join("|");
+        const prevHasYear =
+          index > 0 &&
+          script.scenes[index - 1].yearStamp !== null &&
+          script.scenes[index - 1].yearStamp !== undefined;
+        const currHasYear = scene.yearStamp !== null && scene.yearStamp !== undefined;
+        const sameHeadlineAsPrev =
+          index > 0 &&
+          currTextKey.length > 0 &&
+          currTextKey === prevTextKey &&
+          prevHasYear === currHasYear &&
+          enterTransition === "cut";
 
         return (
           <Sequence
@@ -453,9 +650,13 @@ export const VideoComposition: React.FC<VideoProps> = ({ script }) => {
             <SceneRenderer
               scene={scene}
               script={script}
+              sceneIndex={index}
               enterTransition={enterTransition}
               sceneFrames={isLast ? seqDuration : sceneFrames}
               previousYear={previousYears[index]}
+              sameHeadlineAsPrev={sameHeadlineAsPrev}
+              captions={captions}
+              sceneStartMs={scene.startMs}
             />
           </Sequence>
         );

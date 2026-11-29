@@ -15,6 +15,7 @@ const PANEL_LABELS: Record<Exclude<TransitionName, "cut">, string> = {
   whipWipe: "Whip wipe",
   paperTear: "Paper tear",
   iris: "Iris",
+  inkSwipe: "Ink swipe",
 };
 
 const PREVIEWS: Array<{

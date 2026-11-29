@@ -3,6 +3,7 @@ import { calculateVideoMetadata, VideoComposition } from "./VideoComposition";
 import { AccessoriesSheet } from "./kit/AccessoriesSheet";
 import { BackgroundsSheet } from "./kit/BackgroundsSheet";
 import { CalloutSheet, CaptionSheet, YearStampSheet } from "./kit/ComponentsSheets";
+import { ContactSheet } from "./kit/ContactSheet";
 import { FlatPersonSheet } from "./kit/FlatPersonSheet";
 import { FXSheet } from "./kit/FXSheet";
 import { StickmanSheet } from "./kit/StickmanSheet";
@@ -24,6 +25,14 @@ const SHEET = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Kit-ContactSheet"
+        component={ContactSheet}
+        durationInFrames={1}
+        fps={LAYOUT.fps}
+        width={1470}
+        height={1880}
+      />
       <Composition
         id="Kit-Stickman"
         component={StickmanSheet}

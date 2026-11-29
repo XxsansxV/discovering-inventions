@@ -6,7 +6,7 @@ import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 
 const poppins = loadPoppins("normal", {
-  weights: ["800"],
+  weights: ["700", "800"],
   subsets: ["latin"],
 });
 
@@ -27,6 +27,25 @@ export const COLORS = {
 
 export type ColorName = keyof typeof COLORS;
 
+/**
+ * Derived warm tonal surfaces & muted background inks.
+ * Keeps background sets rich and atmospheric while guaranteeing foreground
+ * characters, props and typography pop effortlessly at phone size.
+ */
+export const TONES = {
+  paperLight: "#FAF5EC",
+  paperWarm: "#ECE1CD",
+  paperDeep: "#DFD0B5",
+  inkSoft: "#595968",
+  inkMuted: "#87848C",
+  inkFaint: "#BEB5A6",
+  amberSoft: "#FAE4B7",
+  tealSoft: "#C7E4DD",
+  coralSoft: "#F6CFC2",
+  nightMid: "#2B3A5C",
+  nightLight: "#3F5178",
+} as const;
+
 /** Flat-vector skin tones (only used by FlatPerson, never by Stickman). */
 export const SKIN_TONES = [
   "#F2C9A8",
@@ -37,7 +56,7 @@ export const SKIN_TONES = [
 ] as const;
 
 export const FONTS = {
-  /** Heavy rounded geometric sans for emphasis text, labels, years. */
+  /** Heavy rounded geometric sans for emphasis text, labels, years, captions. */
   display: poppins.fontFamily,
   /** Clean sans for secondary text and small labels. */
   body: inter.fontFamily,
@@ -49,13 +68,14 @@ export const STROKES = {
   prop: 5,
   detail: 3,
   outline: 4,
+  background: 3.5,
 } as const;
 
 /** Only these three springs may be used anywhere in the project. */
 export const SPRINGS = {
   soft: { damping: 20, stiffness: 90, mass: 1 },
-  snappy: { damping: 16, stiffness: 140, mass: 0.9 },
-  bouncy: { damping: 12, stiffness: 120, mass: 0.8 },
+  snappy: { damping: 16, stiffness: 150, mass: 0.85 },
+  bouncy: { damping: 12, stiffness: 130, mass: 0.8 },
 } as const;
 
 export type SpringName = keyof typeof SPRINGS;
@@ -64,10 +84,14 @@ export const LAYOUT = {
   width: 1080,
   height: 1920,
   fps: 30,
-  /** Feet / ground line, as a fraction of frame height. Keeps feet out of the bottom UI zone. */
-  groundY: 0.8,
-  /** Caption block top, as a fraction of frame height (62-70% band). */
-  captionY: 0.64,
+  /**
+   * Feet / ground line, as a fraction of frame height.
+   * Raised slightly above the caption band so characters interact naturally with
+   * props and captions never slice across character torsos.
+   */
+  groundY: 0.735,
+  /** Caption block anchor (top fallback; Caption anchors cleanly above bottom 20%). */
+  captionY: 0.725,
   /** Platform UI safe zones, as fractions of the frame. */
   safe: {
     top: 0.1,
@@ -76,14 +100,17 @@ export const LAYOUT = {
     left: 0.03,
   },
   /** Horizontal content margin used by text, cards and callouts. */
-  marginX: 72,
+  marginX: 64,
 } as const;
 
-/** The one soft drop-shadow level allowed in the channel. */
+/** Soft drop shadow (used lightly on archival photo frames). */
 export const SHADOW = "0px 8px 12px rgba(43, 43, 51, 0.15)";
 
+/** Crisp flat-editorial offset shadow for cards, captions, stamps and callouts. */
+export const CARD_SHADOW = "5px 5px 0px rgba(43, 43, 51, 0.92)";
+
 export const GRAIN = {
-  opacity: 0.06,
+  opacity: 0.065,
 } as const;
 
 export const MOTION = {
@@ -96,17 +123,19 @@ export const MOTION = {
   /** Text / prop pop-in. */
   popFrames: 8,
   /** Character pose changes. */
-  poseFrames: 18,
+  poseFrames: 16,
 } as const;
 
 export const theme = {
   colors: COLORS,
+  tones: TONES,
   skinTones: SKIN_TONES,
   fonts: FONTS,
   strokes: STROKES,
   springs: SPRINGS,
   layout: LAYOUT,
   shadow: SHADOW,
+  cardShadow: CARD_SHADOW,
   grain: GRAIN,
   motion: MOTION,
 } as const;

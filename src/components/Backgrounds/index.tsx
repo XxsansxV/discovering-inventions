@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, type ColorName } from "../../theme";
+import { COLORS, TONES, type ColorName } from "../../theme";
 
 export type BackgroundName =
   | "workshop"
@@ -23,6 +23,14 @@ export const BACKGROUND_NAMES: BackgroundName[] = [
 
 export type BackgroundProps = {
   accent?: ColorName;
+  /** -1..1 horizontal/depth parallax factor driven by scene camera move. */
+  parallax?: number;
+};
+
+const softAccent = (accent: ColorName): string => {
+  if (accent === "teal") return TONES.tealSoft;
+  if (accent === "coral") return TONES.coralSoft;
+  return TONES.amberSoft;
 };
 
 const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -41,192 +49,208 @@ const Cloud: React.FC<{ x: number; y: number; scale?: number; opacity?: number }
   x,
   y,
   scale = 1,
-  opacity = 0.5,
+  opacity = 0.75,
 }) => (
   <g transform={`translate(${x} ${y}) scale(${scale})`} opacity={opacity}>
     <path
-      d="M -60 10 Q -64 -18 -38 -22 Q -32 -50 -2 -44 Q 16 -60 40 -42 Q 68 -44 66 -16 Q 84 -2 62 10 Z"
-      fill={COLORS.paper}
-      stroke={COLORS.ink}
-      strokeWidth={4}
+      d="M -66 12 Q -70 -16 -42 -20 Q -34 -50 -4 -44 Q 16 -62 42 -42 Q 72 -44 70 -14 Q 88 2 66 12 Z"
+      fill={TONES.paperLight}
+      stroke={TONES.inkFaint}
+      strokeWidth={3}
       strokeLinejoin="round"
     />
   </g>
 );
 
-const ground = (
+/** Calm, grounded interior floor aligned with groundY = 0.735 (y = 1411). */
+const InteriorStage: React.FC<{
+  parallax: number;
+  wallTint?: string;
+}> = ({ parallax, wallTint = TONES.paperWarm }) => (
   <>
-    <path d="M 0 1450 L 1080 1450" stroke={COLORS.ink} strokeWidth={6} opacity={0.55} />
-    <path d="M 0 1536 L 1080 1536" stroke={COLORS.ink} strokeWidth={4} opacity={0.2} />
-    {Array.from({ length: 7 }, (_, i) => (
-      <path
-        key={i}
-        d={`M ${i * 170 - 40} 1452 L ${i * 170 - 100} 1920`}
-        stroke={COLORS.ink}
-        strokeWidth={3}
-        opacity={0.12}
-      />
-    ))}
+    {/* Subtle lower wall wainscot */}
+    <rect x={-60} y={1090} width={1200} height={268} fill={wallTint} opacity={0.55} />
+    <line x1={-60} y1={1090} x2={1140} y2={1090} stroke={TONES.inkFaint} strokeWidth={3} />
+    {/* Floor plane */}
+    <g transform={`translate(${parallax * 26} 0)`}>
+      <rect x={-120} y={1358} width={1320} height={600} fill={TONES.paperDeep} opacity={0.58} />
+      <line x1={-120} y1={1358} x2={1200} y2={1358} stroke={TONES.inkSoft} strokeWidth={4} opacity={0.65} />
+      <line x1={-120} y1={1445} x2={1200} y2={1445} stroke={TONES.inkFaint} strokeWidth={2.5} opacity={0.55} />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path
+          key={i}
+          d={`M ${i * 165 - 120} 1358 L ${i * 165 - 210} 1940`}
+          stroke={TONES.inkFaint}
+          strokeWidth={2.5}
+          opacity={0.45}
+        />
+      ))}
+    </g>
   </>
 );
 
-const Workshop: React.FC<BackgroundProps> = ({ accent = "amber" }) => {
+const Workshop: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
       <Svg>
-        {ground}
+        {/* Far wall subtle vertical paneling */}
+        <g transform={`translate(${parallax * 8} 0)`}>
+          {Array.from({ length: 8 }, (_, i) => (
+            <line
+              key={i}
+              x1={90 + i * 145}
+              y1={0}
+              x2={90 + i * 145}
+              y2={1358}
+              stroke={TONES.paperWarm}
+              strokeWidth={3}
+            />
+          ))}
+        </g>
 
-        {/* Hanging work lamp */}
-        <g transform={`rotate(${Math.sin(t * 0.9) * 1.6} 540 0)`}>
-          <line x1={540} y1={0} x2={540} y2={104} stroke={COLORS.ink} strokeWidth={4} />
+        <InteriorStage parallax={parallax} />
+
+        {/* Soft sunlit window + diagonal light shaft (far/mid) */}
+        <g transform={`translate(${parallax * 14} 0)`}>
+          {/* Diagonal flat sunbeam */}
+          <polygon
+            points="710,270 995,270 610,1358 250,1358"
+            fill={tint}
+            opacity={0.34}
+          />
+          {/* Floating gentle dust motes inside the sunbeam */}
+          {[
+            { bx: 680, by: 560, r: 4.5, ph: 0 },
+            { bx: 560, by: 760, r: 3.5, ph: 1.7 },
+            { bx: 750, by: 680, r: 3, ph: 3.1 },
+            { bx: 480, by: 940, r: 4, ph: 4.4 },
+          ].map((m, i) => (
+            <circle
+              key={i}
+              cx={m.bx + Math.sin(t * 0.6 + m.ph) * 14}
+              cy={m.by + Math.cos(t * 0.45 + m.ph) * 18}
+              r={m.r}
+              fill={TONES.paperLight}
+              opacity={0.75}
+            />
+          ))}
+
+          {/* Window frame */}
+          <rect
+            x={710}
+            y={270}
+            width={285}
+            height={310}
+            rx={10}
+            fill={TONES.paperLight}
+            stroke={TONES.inkSoft}
+            strokeWidth={4}
+          />
+          <circle cx={878} cy={365} r={46} fill={accentColor} opacity={0.85} />
+          <line x1={710} y1={425} x2={995} y2={425} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.45} />
+          <line x1={852} y1={270} x2={852} y2={580} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.45} />
+          <rect x={696} y={580} width={313} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+        </g>
+
+        {/* Midground pegboard & shelf (soft ink so foreground characters pop) */}
+        <g transform={`translate(${parallax * 18} 0)`}>
+          <rect
+            x={64}
+            y={310}
+            width={365}
+            height={420}
+            rx={12}
+            fill={TONES.paperWarm}
+            stroke={TONES.inkSoft}
+            strokeWidth={3.5}
+          />
+          {Array.from({ length: 7 }, (_, row) =>
+            Array.from({ length: 7 }, (_, col) => (
+              <circle
+                key={`${row}-${col}`}
+                cx={102 + col * 48}
+                cy={346 + row * 54}
+                r={2.8}
+                fill={TONES.inkFaint}
+                opacity={0.75}
+              />
+            )),
+          )}
+
+          {/* Muted hanging tools */}
+          <g stroke={TONES.inkSoft} strokeWidth={3.8} strokeLinecap="round" fill={TONES.paperLight} opacity={0.78}>
+            <path d="M 134 388 L 154 472" fill="none" />
+            <rect x={112} y={376} width={52} height={18} rx={4} />
+            <path d="M 226 376 Q 210 398 226 416 L 240 402 L 234 384 Z" />
+            <path d="M 226 416 L 250 472" fill="none" />
+            <path d="M 320 368 L 320 472" fill="none" />
+            <path d="M 320 368 L 352 380 L 352 400 L 320 388 Z" />
+          </g>
+
+          {/* Wall shelf & craft jars */}
+          <rect x={668} y={726} width={332} height={14} rx={6} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={704} y={668} width={50} height={58} rx={6} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={708} y={692} width={42} height={30} rx={3} fill={accentColor} opacity={0.55} />
+          <rect x={782} y={644} width={44} height={82} rx={7} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={786} y={684} width={36} height={38} rx={4} fill={COLORS.teal} opacity={0.45} />
+          <circle cx={886} cy={692} r={30} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
+          <path d="M 886 672 L 886 692 L 900 698" fill="none" stroke={TONES.inkSoft} strokeWidth={3} strokeLinecap="round" />
+
+          {/* Recessed side worktable on far left (never cuts across center stage!) */}
+          <rect x={44} y={1204} width={250} height={22} rx={6} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <rect x={68} y={1226} width={202} height={132} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3} />
+          <line x1={68} y1={1286} x2={270} y2={1286} stroke={TONES.inkFaint} strokeWidth={2.5} />
+          {/* Small table lantern/vise */}
+          <rect x={110} y={1172} width={54} height={32} rx={4} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
+          <circle cx={137} cy={1156} r={9} fill={accentColor} opacity={0.8} />
+        </g>
+
+        {/* Hanging work lamp at top edge */}
+        <g transform={`translate(${parallax * 22} 0) rotate(${Math.sin(t * 0.9) * 1.8} 540 0)`}>
+          <line x1={540} y1={-10} x2={540} y2={82} stroke={TONES.inkSoft} strokeWidth={3.5} />
           <path
-            d="M 486 104 L 594 104 L 574 168 L 506 168 Z"
-            fill={COLORS.paper}
-            stroke={COLORS.ink}
-            strokeWidth={5}
+            d="M 492 82 L 588 82 L 570 138 L 510 138 Z"
+            fill={TONES.paperWarm}
+            stroke={TONES.inkSoft}
+            strokeWidth={3.8}
             strokeLinejoin="round"
           />
-          <circle cx={540} cy={166} r={17} fill={accentColor} stroke={COLORS.ink} strokeWidth={4} />
-        </g>
-
-        {/* Pegboard */}
-        <rect
-          x={70}
-          y={300}
-          width={420}
-          height={500}
-          rx={10}
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={6}
-        />
-        {Array.from({ length: 9 }, (_, row) =>
-          Array.from({ length: 8 }, (_, col) => (
-            <circle
-              key={`${row}-${col}`}
-              cx={104 + col * 48}
-              cy={332 + row * 52}
-              r={3}
-              fill={COLORS.ink}
-              opacity={0.22}
-            />
-          )),
-        )}
-
-        {/* Tools on the pegboard */}
-        <g stroke={COLORS.ink} strokeWidth={5} strokeLinecap="round" fill="none">
-          <path d="M 128 372 L 158 470" />
-          <path d="M 112 372 L 174 372 L 174 392 L 112 392 Z" fill={COLORS.paper} />
-          <path d="M 250 360 Q 232 388 250 408 L 266 392 L 258 372 Z" fill={COLORS.paper} />
-          <path d="M 250 408 L 282 472" />
-          <path d="M 352 352 L 352 470" />
-          <path d="M 352 352 L 388 366 L 388 390 L 352 376 Z" fill={COLORS.paper} />
-          <path d="M 420 380 L 420 470" />
-          <path d="M 404 470 L 436 470 L 428 438 L 412 438 Z" fill={COLORS.paper} />
-        </g>
-
-        {/* Window */}
-        <rect
-          x={720}
-          y={286}
-          width={292}
-          height={330}
-          rx={8}
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={6}
-        />
-        <circle cx={878} cy={382} r={48} fill={accentColor} />
-        <path d="M 720 470 L 1012 470" stroke={COLORS.ink} strokeWidth={4} opacity={0.4} />
-        <path d="M 866 286 L 866 616" stroke={COLORS.ink} strokeWidth={4} opacity={0.4} />
-        <path d="M 720 470 L 1012 470" stroke={COLORS.ink} strokeWidth={4} opacity={0.4} />
-
-        {/* Shelf and jars */}
-        <path d="M 650 780 L 1030 780" stroke={COLORS.ink} strokeWidth={7} strokeLinecap="round" />
-        <rect
-          x={690}
-          y={716}
-          width={58}
-          height={64}
-          rx={6}
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={4}
-        />
-        <rect x={694} y={742} width={50} height={34} rx={4} fill={accentColor} opacity={0.75} />
-        <rect
-          x={784}
-          y={690}
-          width={48}
-          height={90}
-          rx={8}
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={4}
-        />
-        <rect x={788} y={736} width={40} height={40} rx={5} fill={COLORS.teal} opacity={0.6} />
-        <circle cx={906} cy={744} r={32} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={4} />
-        <path d="M 906 712 L 906 738" stroke={COLORS.ink} strokeWidth={4} strokeLinecap="round" />
-
-        {/* Workbench */}
-        <rect
-          x={60}
-          y={1258}
-          width={960}
-          height={28}
-          rx={6}
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={6}
-        />
-        <rect
-          x={88}
-          y={1286}
-          width={904}
-          height={150}
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={5}
-        />
-        <path d="M 88 1356 L 992 1356" stroke={COLORS.ink} strokeWidth={3} opacity={0.25} />
-        <path d="M 150 1436 L 150 1450" stroke={COLORS.ink} strokeWidth={6} />
-        <path d="M 930 1436 L 930 1450" stroke={COLORS.ink} strokeWidth={6} />
-        <g stroke={COLORS.ink} strokeWidth={5} fill={COLORS.paper} strokeLinejoin="round">
-          <rect x={140} y={1218} width={76} height={40} rx={4} />
-          <path d="M 176 1218 L 176 1180 L 190 1180 L 190 1218" />
-          <circle cx={176} cy={1172} r={10} fill={accentColor} />
+          <circle cx={540} cy={138} r={14} fill={accentColor} />
         </g>
       </Svg>
     </AbsoluteFill>
   );
 };
 
-const Street: React.FC<BackgroundProps> = ({ accent = "teal" }) => {
+const Street: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
 
-  const windows = (x: number, y: number, cols: number, rows: number) =>
+  const softWindows = (x: number, y: number, cols: number, rows: number, seedOffset: number) =>
     Array.from({ length: cols * rows }, (_, index) => {
       const col = index % cols;
       const row = Math.floor(index / cols);
+      const lit = (index + seedOffset) % 6 === 0;
       return (
         <rect
           key={`${x}-${y}-${index}`}
-          x={x + col * 62}
-          y={y + row * 78}
-          width={38}
-          height={48}
-          rx={3}
-          fill={index % 5 === 0 ? accentColor : COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={3}
+          x={x + col * 58}
+          y={y + row * 72}
+          width={34}
+          height={44}
+          rx={5}
+          fill={lit ? tint : TONES.paperLight}
+          stroke={TONES.inkFaint}
+          strokeWidth={2.5}
         />
       );
     });
@@ -234,228 +258,179 @@ const Street: React.FC<BackgroundProps> = ({ accent = "teal" }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
       <Svg>
-        <Cloud x={210 + Math.sin(t * 0.18) * 12} y={300} scale={1.05} opacity={0.45} />
-        <Cloud x={700 + Math.sin(t * 0.14 + 2) * 16} y={210} scale={0.8} opacity={0.35} />
+        {/* Warm sky tint */}
+        <rect x={0} y={0} width={1080} height={1358} fill={TONES.paperLight} opacity={0.5} />
 
-        {/* Buildings */}
-        <g>
-          <rect
-            x={30}
-            y={800}
-            width={250}
-            height={650}
-            fill={COLORS.paper}
-            stroke={COLORS.ink}
-            strokeWidth={6}
-          />
-          {windows(58, 840, 3, 5)}
-          <rect
-            x={330}
-            y={680}
-            width={286}
-            height={770}
-            fill={COLORS.paper}
-            stroke={COLORS.ink}
-            strokeWidth={6}
-          />
-          {windows(360, 720, 3, 6)}
-          <rect
-            x={650}
-            y={860}
-            width={300}
-            height={590}
-            fill={COLORS.paper}
-            stroke={COLORS.ink}
-            strokeWidth={6}
-          />
-          {windows(682, 900, 3, 4)}
-          <rect
-            x={980}
-            y={760}
-            width={130}
-            height={690}
-            fill={COLORS.paper}
-            stroke={COLORS.ink}
-            strokeWidth={6}
-          />
-          {windows(998, 800, 1, 5)}
+        {/* Far clouds + distant pale silhouette skyline */}
+        <g transform={`translate(${parallax * 10} 0)`}>
+          <circle cx={855} cy={270} r={74} fill={TONES.amberSoft} />
+          <Cloud x={215 + Math.sin(t * 0.18) * 14} y={295} scale={1.0} opacity={0.85} />
+          <Cloud x={685 + Math.sin(t * 0.14 + 2) * 16} y={210} scale={0.78} opacity={0.7} />
+
+          {/* Far silhouette buildings (no strokes, pure depth!) */}
+          <rect x={-40} y={640} width={220} height={720} rx={8} fill={TONES.paperWarm} opacity={0.6} />
+          <rect x={240} y={560} width={250} height={800} rx={8} fill={TONES.paperWarm} opacity={0.5} />
+          <rect x={570} y={620} width={280} height={740} rx={8} fill={TONES.paperWarm} opacity={0.55} />
+          <rect x={890} y={590} width={230} height={770} rx={8} fill={TONES.paperWarm} opacity={0.6} />
         </g>
 
-        {/* Awning */}
-        <path
-          d="M 330 760 L 616 760 L 596 806 L 350 806 Z"
-          fill={accentColor}
-          stroke={COLORS.ink}
-          strokeWidth={5}
-          strokeLinejoin="round"
-        />
-        <path d="M 366 760 L 366 806 M 436 760 L 436 806 M 506 760 L 506 806" stroke={COLORS.ink} strokeWidth={3} />
+        {/* Midground muted townhouses — low-contrast strokes so stickman pops 100%! */}
+        <g transform={`translate(${parallax * 20} 0)`}>
+          <rect x={16} y={820} width={236} height={540} rx={6} fill={TONES.paperWarm} stroke={TONES.inkFaint} strokeWidth={3.5} />
+          {softWindows(48, 860, 3, 4, 1)}
 
-        {/* Road and sidewalk */}
-        <rect x={0} y={1450} width={1080} height={470} fill={COLORS.paper} />
-        <path d="M 0 1450 L 1080 1450" stroke={COLORS.ink} strokeWidth={7} />
-        <path d="M 0 1512 L 1080 1512" stroke={COLORS.ink} strokeWidth={4} opacity={0.35} />
-        {Array.from({ length: 6 }, (_, i) => (
-          <rect
-            key={i}
-            x={40 + i * 190}
-            y={1660}
-            width={90}
-            height={12}
-            rx={6}
-            fill={COLORS.paper}
-            stroke={COLORS.ink}
-            strokeWidth={3}
-            opacity={0.5}
-          />
-        ))}
-
-        {/* Street lamp */}
-        <path d="M 900 1450 L 900 900" stroke={COLORS.ink} strokeWidth={9} strokeLinecap="round" />
-        <path d="M 900 900 Q 900 862 938 862" stroke={COLORS.ink} strokeWidth={7} fill="none" strokeLinecap="round" />
-        <path
-          d="M 908 862 L 968 862 L 954 900 L 922 900 Z"
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={5}
-          strokeLinejoin="round"
-        />
-        <circle cx={938} cy={898} r={12} fill={accentColor} />
-        <ellipse cx={900} cy={1450} rx={26} ry={8} fill={COLORS.ink} opacity={0.12} />
-      </Svg>
-    </AbsoluteFill>
-  );
-};
-
-const Field: React.FC<BackgroundProps> = ({ accent = "amber" }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
-  const accentColor = COLORS[accent];
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
-      <Svg>
-        <circle cx={830} cy={310} r={88} fill={accentColor} />
-        <Cloud x={210 + Math.sin(t * 0.16) * 14} y={270} scale={0.95} opacity={0.4} />
-        <Cloud x={640 + Math.sin(t * 0.12 + 1) * 10} y={430} scale={0.62} opacity={0.3} />
-
-        {/* Birds */}
-        <g stroke={COLORS.ink} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.55}>
-          <path d="M 300 560 Q 314 546 328 560 Q 342 546 356 560" />
-          <path d="M 380 512 Q 390 502 400 512 Q 410 502 420 512" />
-        </g>
-
-        {/* Hills */}
-        <path
-          d="M 0 1220 Q 220 1080 470 1200 Q 760 1330 1080 1160 L 1080 1536 L 0 1536 Z"
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={6}
-          strokeLinejoin="round"
-        />
-        <path
-          d="M 0 1350 Q 300 1240 620 1330 Q 860 1390 1080 1300 L 1080 1536 L 0 1536 Z"
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={5}
-          strokeLinejoin="round"
-        />
-
-        {/* Tree */}
-        <g>
-          <path d="M 168 1320 L 176 1130 L 196 1130 L 204 1320 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-          <circle cx={186} cy={1078} r={78} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-          <circle cx={128} cy={1122} r={46} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-          <circle cx={246} cy={1122} r={44} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-        </g>
-
-        {/* Fence */}
-        <g stroke={COLORS.ink} strokeWidth={6} strokeLinecap="round">
-          {Array.from({ length: 8 }, (_, i) => (
-            <line key={i} x1={650 + i * 56} y1={1370} x2={650 + i * 56} y2={1440} />
-          ))}
-          <line x1={640} y1={1390} x2={1060} y2={1390} />
-          <line x1={640} y1={1420} x2={1060} y2={1420} />
-        </g>
-
-        {/* Grass */}
-        <g stroke={COLORS.ink} strokeWidth={3} strokeLinecap="round" opacity={0.5}>
-          {Array.from({ length: 14 }, (_, i) => (
-            <path key={i} d={`M ${40 + i * 76} 1500 q 6 -16 12 -22`} fill="none" />
-          ))}
-        </g>
-        <path d="M 0 1536 L 1080 1536" stroke={COLORS.ink} strokeWidth={4} opacity={0.3} />
-      </Svg>
-    </AbsoluteFill>
-  );
-};
-
-const Sea: React.FC<BackgroundProps> = ({ accent = "teal" }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
-  const accentColor = COLORS[accent];
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
-      <Svg>
-        <circle cx={820} cy={280} r={78} fill={COLORS.amber} />
-        <Cloud x={230 + Math.sin(t * 0.15) * 14} y={260} scale={0.9} opacity={0.4} />
-        <Cloud x={640 + Math.sin(t * 0.11 + 1) * 10} y={400} scale={0.6} opacity={0.3} />
-
-        {/* Sea */}
-        <rect x={0} y={1110} width={1080} height={426} fill={accentColor} opacity={0.16} />
-        <path d="M 0 1110 L 1080 1110" stroke={COLORS.ink} strokeWidth={6} />
-        <g stroke={COLORS.ink} strokeWidth={4} fill="none" opacity={0.5}>
-          {Array.from({ length: 6 }, (_, i) => {
-            const y = 1170 + i * 56;
-            const shift = Math.sin(t * 0.8 + i) * 16;
-            return (
-              <path
-                key={i}
-                d={`M ${60 + shift} ${y} q 24 -14 48 0 q 24 14 48 0 q 24 -14 48 0`}
-              />
-            );
-          })}
-        </g>
-
-        {/* Lighthouse */}
-        <g>
+          <rect x={286} y={710} width={280} height={650} rx={6} fill={COLORS.paper} stroke={TONES.inkFaint} strokeWidth={3.5} />
+          {softWindows(322, 825, 3, 4, 2)}
+          {/* Charming awning */}
           <path
-            d="M 150 1450 L 176 830 L 236 830 L 262 1450 Z"
-            fill={COLORS.paper}
-            stroke={COLORS.ink}
-            strokeWidth={6}
+            d="M 282 746 L 570 746 L 552 790 L 300 790 Z"
+            fill={accentColor}
+            opacity={0.72}
+            stroke={TONES.inkSoft}
+            strokeWidth={3}
             strokeLinejoin="round"
           />
-          <path d="M 168 1080 L 248 1080 L 252 1150 L 164 1150 Z" fill={COLORS.ink} opacity={0.85} />
-          <path d="M 158 1240 L 254 1240 L 258 1310 L 154 1310 Z" fill={COLORS.ink} opacity={0.85} />
-          <rect x={162} y={796} width={88} height={38} rx={4} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-          <circle cx={206} cy={814} r={12} fill={COLORS.amber} />
-          <path d="M 162 796 L 132 760 M 250 796 L 280 760" stroke={COLORS.amber} strokeWidth={6} strokeLinecap="round" opacity={0.7} />
-          <path d="M 120 1450 L 292 1450" stroke={COLORS.ink} strokeWidth={7} strokeLinecap="round" />
+
+          <rect x={604} y={850} width={286} height={510} rx={6} fill={TONES.paperWarm} stroke={TONES.inkFaint} strokeWidth={3.5} />
+          {softWindows(642, 892, 3, 4, 3)}
+
+          <rect x={922} y={760} width={190} height={600} rx={6} fill={COLORS.paper} stroke={TONES.inkFaint} strokeWidth={3.5} />
+          {softWindows(952, 804, 2, 5, 4)}
+
+          {/* Classic street lamp on far right */}
+          <path d="M 888 1358 L 888 890 Q 888 852 926 852" stroke={TONES.inkSoft} strokeWidth={6} fill="none" strokeLinecap="round" />
+          <path
+            d="M 900 852 L 952 852 L 940 886 L 912 886 Z"
+            fill={TONES.paperLight}
+            stroke={TONES.inkSoft}
+            strokeWidth={3.5}
+            strokeLinejoin="round"
+          />
+          <circle cx={926} cy={884} r={11} fill={accentColor} opacity={0.85} />
         </g>
 
-        {/* Dock */}
-        <g>
-          <rect x={330} y={1470} width={620} height={22} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-          <path d="M 380 1492 L 380 1560 M 470 1492 L 470 1560 M 560 1492 L 560 1560 M 650 1492 L 650 1560 M 740 1492 L 740 1560 M 830 1492 L 830 1560 M 920 1492 L 920 1560" stroke={COLORS.ink} strokeWidth={6} />
-          <path d="M 330 1470 L 950 1470" stroke={COLORS.ink} strokeWidth={4} opacity={0.4} />
-        </g>
-
-        {/* Boat */}
-        <g transform={`translate(${720 + Math.sin(t * 0.7) * 6} ${1260 + Math.sin(t * 1.1) * 4})`}>
-          <path d="M -70 0 L 70 0 L 44 34 L -44 34 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} strokeLinejoin="round" />
-          <path d="M 0 0 L 0 -90 L 58 -18 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} strokeLinejoin="round" />
-          <path d="M -6 0 L -6 -74" stroke={COLORS.ink} strokeWidth={5} />
+        {/* Near sidewalk & road aligned cleanly with groundY = 0.735 */}
+        <g transform={`translate(${parallax * 32} 0)`}>
+          <rect x={-120} y={1358} width={1320} height={96} fill={TONES.paperWarm} />
+          <rect x={-120} y={1454} width={1320} height={500} fill={TONES.paperDeep} opacity={0.78} />
+          <line x1={-120} y1={1358} x2={1200} y2={1358} stroke={TONES.inkSoft} strokeWidth={4} opacity={0.65} />
+          <line x1={-120} y1={1454} x2={1200} y2={1454} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.4} />
+          {Array.from({ length: 7 }, (_, i) => (
+            <rect
+              key={i}
+              x={-40 + i * 185}
+              y={1625}
+              width={86}
+              height={12}
+              rx={6}
+              fill={TONES.paperLight}
+              opacity={0.7}
+            />
+          ))}
         </g>
       </Svg>
     </AbsoluteFill>
   );
 };
 
-const Lab: React.FC<BackgroundProps> = ({ accent = "teal" }) => {
+const Field: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
+      <Svg>
+        {/* Far sky, warm sun with flat halo, drifting clouds & gliding birds */}
+        <g transform={`translate(${parallax * 10} 0)`}>
+          <circle cx={845} cy={295} r={116} fill={tint} opacity={0.55} />
+          <circle cx={845} cy={295} r={76} fill={accentColor} opacity={0.9} />
+          <Cloud x={210 + Math.sin(t * 0.16) * 16} y={275} scale={0.95} opacity={0.85} />
+          <Cloud x={630 + Math.sin(t * 0.12 + 1.2) * 12} y={425} scale={0.64} opacity={0.68} />
+
+          {/* Gliding birds */}
+          <g
+            transform={`translate(${Math.sin(t * 0.4) * 18} ${Math.cos(t * 0.9) * 6})`}
+            stroke={TONES.inkMuted}
+            strokeWidth={3.5}
+            fill="none"
+            strokeLinecap="round"
+          >
+            <path d="M 290 540 Q 304 526 318 540 Q 332 526 346 540" />
+            <path d="M 372 496 Q 382 486 392 496 Q 402 486 412 496" />
+          </g>
+
+          {/* Distant rolling hill (pure tonal wash) */}
+          <path
+            d="M -100 1165 Q 240 1030 520 1135 Q 820 1240 1180 1090 L 1180 1560 L -100 1560 Z"
+            fill={TONES.paperWarm}
+          />
+        </g>
+
+        {/* Midground hill, stylized sculpted tree, warm fence */}
+        <g transform={`translate(${parallax * 20} 0)`}>
+          <path
+            d="M -100 1245 Q 260 1140 600 1235 Q 870 1300 1180 1190 L 1180 1600 L -100 1600 Z"
+            fill={TONES.paperDeep}
+            opacity={0.55}
+            stroke={TONES.inkFaint}
+            strokeWidth={3.5}
+          />
+
+          {/* Sculpted stylized tree tucked to far-left */}
+          <g transform={`rotate(${Math.sin(t * 1.1) * 1.1} 152 1260)`}>
+            <path d="M 142 1275 L 146 1110 L 160 1110 L 166 1275 Z" fill={TONES.inkSoft} opacity={0.65} />
+            <path
+              d="M 153 980 C 102 980 76 1026 84 1076 C 72 1106 102 1138 153 1132 C 204 1138 234 1106 222 1076 C 230 1026 204 980 153 980 Z"
+              fill={TONES.tealSoft}
+              stroke={TONES.inkSoft}
+              strokeWidth={3.5}
+            />
+            <path d="M 153 1025 L 153 1126 M 153 1068 L 128 1046 M 153 1084 L 178 1062" stroke={TONES.inkSoft} strokeWidth={3} strokeLinecap="round" opacity={0.45} />
+          </g>
+
+          {/* Soft fence on right */}
+          <g stroke={TONES.inkMuted} strokeWidth={4.5} strokeLinecap="round" opacity={0.7}>
+            {Array.from({ length: 7 }, (_, i) => (
+              <line key={i} x1={690 + i * 56} y1={1282} x2={690 + i * 56} y2={1354} />
+            ))}
+            <line x1={676} y1={1302} x2={1060} y2={1302} />
+            <line x1={676} y1={1330} x2={1060} y2={1330} />
+          </g>
+        </g>
+
+        {/* Near meadow ground aligned with groundY = 0.735 */}
+        <g transform={`translate(${parallax * 32} 0)`}>
+          <path
+            d="M -120 1358 Q 360 1344 740 1356 Q 980 1364 1200 1352 L 1200 1960 L -120 1960 Z"
+            fill={TONES.paperWarm}
+            stroke={TONES.inkSoft}
+            strokeWidth={4}
+            opacity={0.95}
+          />
+          <g stroke={TONES.inkMuted} strokeWidth={3} strokeLinecap="round" opacity={0.5}>
+            {Array.from({ length: 13 }, (_, i) => {
+              const gx = 30 + i * 86;
+              const gy = 1435 + (i % 3) * 28;
+              const sway = Math.sin(t * 1.8 + i) * 3;
+              return (
+                <path
+                  key={i}
+                  d={`M ${gx} ${gy} q ${4 + sway} -14 10 -20 M ${gx + 8} ${gy} q ${-2 + sway} -12 -6 -16`}
+                  fill="none"
+                />
+              );
+            })}
+          </g>
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const Sea: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -464,73 +439,149 @@ const Lab: React.FC<BackgroundProps> = ({ accent = "teal" }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
       <Svg>
-        {ground}
-
-        {/* Chalkboard */}
-        <rect x={70} y={280} width={570} height={380} rx={8} fill={COLORS.ink} />
-        <rect x={70} y={280} width={570} height={380} rx={8} fill="none" stroke={COLORS.ink} strokeWidth={10} />
-        <g stroke={COLORS.paper} strokeWidth={3} fill="none" opacity={0.85} strokeLinecap="round">
-          <path d="M 108 340 L 230 340" />
-          <path d="M 108 380 L 196 380" />
-          <path d="M 108 420 L 250 420" />
-          <path d="M 108 470 Q 148 430 188 470 T 268 470" />
-          <path d="M 330 340 L 380 340 M 355 315 L 355 365" />
-          <circle cx={480} cy={380} r={34} />
-          <path d="M 446 380 L 514 380" />
-          <path d="M 108 530 L 300 530" strokeWidth={2} />
+        {/* Far sky & sun */}
+        <g transform={`translate(${parallax * 10} 0)`}>
+          <circle cx={825} cy={275} r={104} fill={TONES.amberSoft} opacity={0.6} />
+          <circle cx={825} cy={275} r={70} fill={COLORS.amber} opacity={0.9} />
+          <Cloud x={225 + Math.sin(t * 0.15) * 14} y={260} scale={0.92} opacity={0.85} />
+          <Cloud x={640 + Math.sin(t * 0.11 + 1) * 12} y={395} scale={0.62} opacity={0.68} />
         </g>
-        <path d="M 70 660 L 640 660" stroke={COLORS.ink} strokeWidth={8} />
-        <rect x={96} y={660} width={70} height={10} rx={5} fill={COLORS.paper} />
 
-        {/* Shelf */}
-        <path d="M 680 760 L 1030 760" stroke={COLORS.ink} strokeWidth={7} strokeLinecap="round" />
-        <g stroke={COLORS.ink} strokeWidth={4} fill={COLORS.paper} strokeLinejoin="round">
-          <path d="M 720 760 L 720 704 L 742 704 L 756 672 L 770 704 L 792 704 L 792 760 Z" />
-          <rect x={812} y={690} width={54} height={70} rx={6} />
-          <path d="M 880 760 L 880 706 L 926 706 L 926 760 Z" />
+        {/* Layered sea */}
+        <g transform={`translate(${parallax * 18} 0)`}>
+          <rect x={-100} y={1080} width={1280} height={860} fill={TONES.tealSoft} opacity={0.62} />
+          <rect x={-100} y={1210} width={1280} height={730} fill={accentColor} opacity={0.14} />
+          <line x1={-100} y1={1080} x2={1180} y2={1080} stroke={TONES.inkSoft} strokeWidth={4} opacity={0.65} />
+
+          {/* Undulating wave crests */}
+          <g stroke={TONES.inkSoft} strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.42}>
+            {Array.from({ length: 6 }, (_, i) => {
+              const y = 1135 + i * 52;
+              const shift = Math.sin(t * 1.1 + i * 1.1) * 20;
+              return (
+                <path
+                  key={i}
+                  d={`M ${80 + i * 95 + shift} ${y} q 24 -12 48 0 q 24 12 48 0 q 24 -12 48 0`}
+                />
+              );
+            })}
+          </g>
+
+          {/* Lighthouse with gentle sweeping light beam */}
+          <g>
+            <polygon
+              points="204,798 940,610 940,740 204,820"
+              fill={TONES.amberSoft}
+              opacity={0.34 + 0.14 * Math.sin(t * 1.5)}
+            />
+            <path
+              d="M 148 1380 L 174 820 L 234 820 L 260 1380 Z"
+              fill={TONES.paperLight}
+              stroke={TONES.inkSoft}
+              strokeWidth={4}
+              strokeLinejoin="round"
+            />
+            <path d="M 164 1030 L 244 1030 L 248 1094 L 160 1094 Z" fill={COLORS.coral} opacity={0.7} />
+            <path d="M 155 1190 L 252 1190 L 256 1254 L 151 1254 Z" fill={COLORS.coral} opacity={0.7} />
+            <rect x={162} y={786} width={84} height={36} rx={5} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <circle cx={204} cy={804} r={12} fill={COLORS.amber} />
+          </g>
+
+          {/* Bobbing sailboat */}
+          <g transform={`translate(${730 + Math.sin(t * 0.7) * 8} ${1215 + Math.sin(t * 1.3) * 5}) rotate(${Math.sin(t * 1.1) * 2.5})`}>
+            <path d="M -68 0 L 68 0 L 42 32 L -42 32 Z" fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3.8} strokeLinejoin="round" />
+            <path d="M 0 -4 L 0 -92 L 56 -16 Z" fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3.5} strokeLinejoin="round" />
+            <path d="M -8 -4 L -8 -74 L -46 -14 Z" fill={TONES.amberSoft} stroke={TONES.inkSoft} strokeWidth={3} strokeLinejoin="round" />
+          </g>
         </g>
-        <rect x={724} y={730} width={64} height={30} fill={accentColor} opacity={0.7} />
-        <rect x={816} y={716} width={46} height={44} rx={4} fill={COLORS.amber} opacity={0.6} />
 
-        {/* Bench */}
-        <rect x={60} y={1310} width={960} height={30} rx={6} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={6} />
-        <rect x={90} y={1340} width={900} height={110} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-        <path d="M 90 1392 L 990 1392" stroke={COLORS.ink} strokeWidth={3} opacity={0.25} />
-
-        {/* Bench equipment */}
-        <g stroke={COLORS.ink} strokeWidth={5} fill={COLORS.paper} strokeLinejoin="round">
-          <path d="M 700 1310 L 700 1262 L 736 1262 L 744 1230 L 752 1262 L 788 1262 L 788 1310 Z" />
-          <rect x={826} y={1256} width={62} height={54} rx={8} />
-          <path d="M 846 1256 L 846 1220 M 868 1256 L 868 1220" />
+        {/* Near wooden dock stage aligned with groundY = 0.735 */}
+        <g transform={`translate(${parallax * 32} 0)`}>
+          <rect x={-100} y={1365} width={1280} height={34} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={4} />
+          <rect x={-100} y={1399} width={1280} height={540} fill={TONES.paperDeep} opacity={0.7} />
+          {Array.from({ length: 8 }, (_, i) => (
+            <rect
+              key={i}
+              x={60 + i * 140}
+              y={1399}
+              width={22}
+              height={110}
+              rx={4}
+              fill={TONES.paperWarm}
+              stroke={TONES.inkSoft}
+              strokeWidth={3}
+            />
+          ))}
         </g>
-        <rect x={704} y={1284} width={80} height={26} fill={accentColor} opacity={0.65} />
-        <circle cx={857} cy={1284} r={16} fill={COLORS.amber} opacity={0.8} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};
 
-        {/* Stool */}
-        <g stroke={COLORS.ink} strokeWidth={6} fill={COLORS.paper}>
-          <ellipse cx={320} cy={1380} rx={62} ry={16} />
-          <path d="M 274 1390 L 258 1460 M 366 1390 L 382 1460 M 300 1394 L 294 1460 M 340 1394 L 346 1460" fill="none" />
+const Lab: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const accentColor = COLORS[accent];
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
+      <Svg>
+        <InteriorStage parallax={parallax} wallTint={TONES.tealSoft} />
+
+        {/* Soft muted chalkboard + bubbling glassware shelf */}
+        <g transform={`translate(${parallax * 16} 0)`}>
+          <rect x={68} y={295} width={540} height={350} rx={12} fill={TONES.nightMid} stroke={TONES.inkSoft} strokeWidth={5} />
+          <g stroke={COLORS.paper} strokeWidth={3} fill="none" opacity={0.62} strokeLinecap="round">
+            <path d="M 106 355 L 222 355" />
+            <path d="M 106 392 L 188 392" />
+            <path d="M 106 430 L 236 430" />
+            <path d="M 106 485 Q 146 445 186 485 T 266 485" />
+            <path d="M 326 356 L 372 356 M 349 333 L 349 379" />
+            <circle cx={466} cy={395} r={34} />
+            <ellipse cx={466} cy={395} rx={52} ry={16} transform="rotate(-24 466 395)" />
+          </g>
+          <rect x={64} y={642} width={548} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+
+          {/* Shelf & flasks with rising bubbles */}
+          <rect x={672} y={736} width={332} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          <g stroke={TONES.inkSoft} strokeWidth={3.5} fill={TONES.paperLight} strokeLinejoin="round">
+            <path d="M 716 736 L 716 686 L 736 686 L 748 654 L 760 686 L 780 686 L 780 736 Z" />
+            <rect x={806} y={670} width={52} height={66} rx={7} />
+            <path d="M 880 736 L 880 686 L 926 686 L 926 736 Z" />
+          </g>
+          <rect x={720} y={708} width={56} height={24} rx={3} fill={accentColor} opacity={0.6} />
+          <rect x={810} y={696} width={44} height={36} rx={4} fill={COLORS.amber} opacity={0.55} />
+          {/* Gentle animated bubbles above flask */}
+          <circle cx={748 + Math.sin(t * 2) * 3} cy={642 - ((t * 24) % 34)} r={4} fill={accentColor} opacity={0.55} />
+          <circle cx={756} cy={630 - ((t * 18 + 14) % 34)} r={3} fill={accentColor} opacity={0.45} />
+
+          {/* Recessed side lab cabinet (far right, clear of stage center) */}
+          <rect x={765} y={1208} width={250} height={22} rx={6} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <rect x={785} y={1230} width={210} height={128} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={845} y={1156} width={54} height={52} rx={8} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
+          <circle cx={872} cy={1182} r={14} fill={COLORS.amber} opacity={0.7} />
         </g>
 
         {/* Ceiling light */}
-        <g transform={`rotate(${Math.sin(t * 0.8 + 1) * 1.2} 820 0)`}>
-          <line x1={820} y1={0} x2={820} y2={96} stroke={COLORS.ink} strokeWidth={4} />
-          <path d="M 772 96 L 868 96 L 850 150 L 790 150 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} strokeLinejoin="round" />
-          <circle cx={820} cy={148} r={14} fill={accentColor} />
+        <g transform={`translate(${parallax * 20} 0) rotate(${Math.sin(t * 0.8 + 1) * 1.4} 810 0)`}>
+          <line x1={810} y1={-10} x2={810} y2={84} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <path d="M 766 84 L 854 84 L 838 134 L 782 134 Z" fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} strokeLinejoin="round" />
+          <circle cx={810} cy={134} r={13} fill={accentColor} />
         </g>
       </Svg>
     </AbsoluteFill>
   );
 };
 
-const STARS = Array.from({ length: 44 }, (_, i) => {
-  const x = ((i * 137 + 61) % 1000) + 40;
-  const y = ((i * 263 + 113) % 1320) + 80;
+const STARS = Array.from({ length: 48 }, (_, i) => {
+  const x = ((i * 137 + 61) % 1020) + 30;
+  const y = ((i * 263 + 113) % 1280) + 60;
   const r = 1.6 + ((i * 7) % 5) * 0.7;
-  return { x, y, r, phase: (i * 1.7) % 6.28 };
+  return { x, y, r, phase: (i * 1.7) % 6.28, near: i % 3 === 0 };
 });
 
-const Space: React.FC<BackgroundProps> = ({ accent = "amber" }) => {
+const Space: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -539,123 +590,152 @@ const Space: React.FC<BackgroundProps> = ({ accent = "amber" }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.night }}>
       <Svg>
-        {STARS.map((star, index) => (
-          <circle
-            key={index}
-            cx={star.x}
-            cy={star.y}
-            r={star.r}
+        {/* Subtle flat cosmic backdrop rings */}
+        <g transform={`translate(${parallax * 8} 0)`}>
+          <circle cx={540} cy={780} r={540} fill={TONES.nightMid} opacity={0.35} />
+          {STARS.filter((s) => !s.near).map((star, index) => (
+            <circle
+              key={index}
+              cx={star.x}
+              cy={star.y}
+              r={star.r}
+              fill={COLORS.paper}
+              opacity={0.3 + 0.5 * Math.abs(Math.sin(t * 0.9 + star.phase))}
+            />
+          ))}
+        </g>
+
+        {/* Mid stars + ringed planet + retro rocket */}
+        <g transform={`translate(${parallax * 18} 0)`}>
+          {STARS.filter((s) => s.near).map((star, index) => (
+            <circle
+              key={index}
+              cx={star.x}
+              cy={star.y}
+              r={star.r * 1.15}
+              fill={COLORS.paper}
+              opacity={0.45 + 0.45 * Math.abs(Math.sin(t * 1.2 + star.phase))}
+            />
+          ))}
+
+          {/* Ringed planet */}
+          <g transform={`translate(820 ${460 + Math.sin(t * 0.45) * 6})`}>
+            <circle r={126} fill={accentColor} />
+            <circle cx={-38} cy={-26} r={18} fill={COLORS.night} opacity={0.16} />
+            <circle cx={28} cy={42} r={24} fill={COLORS.night} opacity={0.14} />
+            <ellipse
+              rx={192}
+              ry={40}
+              fill="none"
+              stroke={COLORS.paper}
+              strokeWidth={7}
+              opacity={0.82}
+              transform="rotate(-18)"
+            />
+          </g>
+
+          {/* Drifting rocket with subtle flame */}
+          <g transform={`translate(${220 + Math.sin(t * 0.6) * 8} ${900 + Math.cos(t * 0.8) * 6}) rotate(18)`}>
+            <path
+              d={`M -10 34 Q 0 ${58 + Math.sin(t * 18) * 8} 10 34 Z`}
+              fill={COLORS.amber}
+              opacity={0.9}
+            />
+            <path d="M 0 -54 Q 26 -18 22 30 L -22 30 Q -26 -18 0 -54 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={4} />
+            <path d="M -22 30 L -42 54 L -14 44 Z" fill={COLORS.coral} stroke={COLORS.ink} strokeWidth={3.5} />
+            <path d="M 22 30 L 42 54 L 14 44 Z" fill={COLORS.coral} stroke={COLORS.ink} strokeWidth={3.5} />
+            <circle cx={0} cy={-10} r={11} fill={COLORS.night} stroke={COLORS.ink} strokeWidth={3.5} />
+          </g>
+        </g>
+
+        {/* Near lunar surface aligned cleanly with groundY = 0.735 */}
+        <g transform={`translate(${parallax * 32} 0)`}>
+          <path
+            d="M -100 1375 Q 240 1325 540 1352 Q 860 1380 1180 1335 L 1180 1980 L -100 1980 Z"
             fill={COLORS.paper}
-            opacity={0.35 + 0.45 * Math.abs(Math.sin(t * 0.7 + star.phase))}
+            stroke={TONES.inkSoft}
+            strokeWidth={4}
           />
-        ))}
-
-        {/* Planet */}
-        <g transform={`translate(820 ${470 + Math.sin(t * 0.4) * 4})`}>
-          <circle r={132} fill={accentColor} />
-          <ellipse
-            rx={196}
-            ry={44}
-            fill="none"
-            stroke={COLORS.paper}
-            strokeWidth={7}
-            opacity={0.8}
-            transform="rotate(-18)"
-          />
-          <circle cx={-42} cy={-30} r={18} fill={COLORS.night} opacity={0.18} />
-          <circle cx={30} cy={44} r={26} fill={COLORS.night} opacity={0.14} />
-          <circle cx={62} cy={-52} r={12} fill={COLORS.night} opacity={0.16} />
-        </g>
-
-        {/* Moon surface */}
-        <path
-          d="M -60 1560 Q 220 1480 540 1520 Q 860 1560 1140 1500 L 1140 1980 L -60 1980 Z"
-          fill={COLORS.paper}
-          stroke={COLORS.ink}
-          strokeWidth={6}
-        />
-        <g fill={COLORS.ink} opacity={0.12}>
-          <ellipse cx={240} cy={1640} rx={58} ry={18} />
-          <ellipse cx={620} cy={1680} rx={40} ry={13} />
-          <ellipse cx={840} cy={1600} rx={30} ry={10} />
-          <ellipse cx={450} cy={1580} rx={22} ry={8} />
-        </g>
-
-        {/* Little rocket in the distance */}
-        <g transform={`translate(${230 + Math.sin(t * 0.5) * 6} 980) rotate(18)`} opacity={0.9}>
-          <path d="M 0 -54 Q 26 -18 22 30 L -22 30 Q -26 -18 0 -54 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-          <path d="M -22 30 L -44 58 L -14 48 Z" fill={COLORS.coral} stroke={COLORS.ink} strokeWidth={4} />
-          <path d="M 22 30 L 44 58 L 14 48 Z" fill={COLORS.coral} stroke={COLORS.ink} strokeWidth={4} />
-          <circle cx={0} cy={-10} r={11} fill={COLORS.night} stroke={COLORS.ink} strokeWidth={4} />
+          <g fill={TONES.paperDeep}>
+            <ellipse cx={220} cy={1465} rx={62} ry={18} />
+            <ellipse cx={640} cy={1510} rx={44} ry={14} />
+            <ellipse cx={860} cy={1430} rx={32} ry={10} />
+            <ellipse cx={440} cy={1415} rx={24} ry={8} />
+          </g>
         </g>
       </Svg>
     </AbsoluteFill>
   );
 };
 
-const Home: React.FC<BackgroundProps> = ({ accent = "coral" }) => {
+const Home: React.FC<BackgroundProps> = ({ accent = "coral", parallax = 0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
       <Svg>
-        {ground}
+        <InteriorStage parallax={parallax} wallTint={TONES.paperWarm} />
 
-        {/* Window with curtains */}
-        <rect x={690} y={280} width={300} height={330} rx={6} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={6} />
-        <circle cx={840} cy={370} r={44} fill={COLORS.amber} />
-        <path d="M 690 450 L 990 450" stroke={COLORS.ink} strokeWidth={4} opacity={0.4} />
-        <path d="M 840 280 L 840 610" stroke={COLORS.ink} strokeWidth={4} opacity={0.4} />
-        <path
-          d={`M 668 268 Q 704 ${330 + Math.sin(t * 0.7) * 6} 686 470 L 712 470 Q 700 340 700 268 Z`}
-          fill={accentColor}
-          stroke={COLORS.ink}
-          strokeWidth={4}
-        />
-        <path
-          d={`M 1012 268 Q 976 ${330 + Math.sin(t * 0.7 + 1) * 6} 994 470 L 968 470 Q 980 340 980 268 Z`}
-          fill={accentColor}
-          stroke={COLORS.ink}
-          strokeWidth={4}
-        />
-        <path d="M 666 266 L 1014 266" stroke={COLORS.ink} strokeWidth={7} strokeLinecap="round" />
+        {/* Midground window, curtains, framed art, cozy sofa & floor lamp */}
+        <g transform={`translate(${parallax * 16} 0)`}>
+          {/* Window with soft curtains */}
+          <rect x={694} y={272} width={290} height={310} rx={8} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={4} />
+          <circle cx={840} cy={360} r={42} fill={COLORS.amber} opacity={0.85} />
+          <line x1={694} y1={430} x2={984} y2={430} stroke={TONES.inkFaint} strokeWidth={3} />
+          <line x1={839} y1={272} x2={839} y2={582} stroke={TONES.inkFaint} strokeWidth={3} />
+          <path
+            d={`M 672 262 Q 708 ${325 + Math.sin(t * 0.7) * 6} 690 475 L 716 475 Q 704 335 704 262 Z`}
+            fill={accentColor}
+            opacity={0.78}
+            stroke={TONES.inkSoft}
+            strokeWidth={3}
+          />
+          <path
+            d={`M 1006 262 Q 970 ${325 + Math.sin(t * 0.7 + 1) * 6} 988 475 L 962 475 Q 974 335 974 262 Z`}
+            fill={accentColor}
+            opacity={0.78}
+            stroke={TONES.inkSoft}
+            strokeWidth={3}
+          />
+          <line x1={666} y1={260} x2={1012} y2={260} stroke={TONES.inkSoft} strokeWidth={6} strokeLinecap="round" />
 
-        {/* Wall picture */}
-        <rect x={150} y={330} width={250} height={190} rx={4} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={7} />
-        <path d="M 166 500 L 230 420 L 280 470 L 330 410 L 384 500 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={4} />
-        <circle cx={210} cy={390} r={18} fill={COLORS.amber} />
+          {/* Framed picture */}
+          <rect x={140} y={320} width={230} height={175} rx={6} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={5} />
+          <path d="M 156 476 L 216 404 L 260 448 L 306 394 L 354 476 Z" fill={TONES.paperWarm} stroke={TONES.inkFaint} strokeWidth={3} />
+          <circle cx={198} cy={374} r={16} fill={COLORS.amber} opacity={0.8} />
 
-        {/* Sofa */}
-        <g>
-          <rect x={110} y={1190} width={540} height={150} rx={18} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={6} />
-          <rect x={92} y={1090} width={576} height={140} rx={20} fill={accentColor} stroke={COLORS.ink} strokeWidth={6} />
-          <rect x={110} y={1190} width={260} height={92} rx={14} fill={accentColor} stroke={COLORS.ink} strokeWidth={5} />
-          <rect x={390} y={1190} width={260} height={92} rx={14} fill={accentColor} stroke={COLORS.ink} strokeWidth={5} />
-          <path d="M 370 1196 L 370 1340" stroke={COLORS.ink} strokeWidth={4} />
-          <path d="M 132 1340 L 132 1380 M 628 1340 L 628 1380" stroke={COLORS.ink} strokeWidth={8} strokeLinecap="round" />
+          {/* Cozy sofa tucked lower-left behind stage */}
+          <g opacity={0.88}>
+            <rect x={80} y={1145} width={450} height={110} rx={20} fill={tint} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <rect x={96} y={1210} width={206} height={82} rx={14} fill={accentColor} opacity={0.55} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <rect x={308} y={1210} width={206} height={82} rx={14} fill={accentColor} opacity={0.55} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <path d="M 118 1292 L 118 1358 M 492 1292 L 492 1358" stroke={TONES.inkSoft} strokeWidth={6} strokeLinecap="round" />
+          </g>
+
+          {/* Floor lamp with warm flat glow */}
+          <g>
+            <polygon points="870,1010 966,1010 1030,1358 806,1358" fill={TONES.amberSoft} opacity={0.34} />
+            <path d="M 918 1358 L 918 1010" stroke={TONES.inkSoft} strokeWidth={5.5} />
+            <ellipse cx={918} cy={1358} rx={38} ry={10} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <path d="M 866 1010 L 970 1010 L 950 924 L 886 924 Z" fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={4} strokeLinejoin="round" />
+          </g>
+
+          {/* Potted plant */}
+          <g>
+            <path d="M 754 1358 L 800 1358 L 792 1298 L 762 1298 Z" fill={accentColor} opacity={0.75} stroke={TONES.inkSoft} strokeWidth={3.5} strokeLinejoin="round" />
+            <path d="M 777 1298 Q 752 1244 768 1204 Q 792 1252 781 1298" fill={TONES.tealSoft} stroke={TONES.inkSoft} strokeWidth={3} />
+            <path d="M 782 1298 Q 818 1250 814 1212 Q 782 1242 777 1298" fill={TONES.tealSoft} stroke={TONES.inkSoft} strokeWidth={3} />
+          </g>
         </g>
 
-        {/* Rug */}
-        <ellipse cx={540} cy={1580} rx={400} ry={96} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} opacity={0.9} />
-        <ellipse cx={540} cy={1580} rx={330} ry={70} fill="none" stroke={COLORS.ink} strokeWidth={3} opacity={0.25} />
-
-        {/* Floor lamp */}
-        <g>
-          <path d="M 930 1450 L 930 1040" stroke={COLORS.ink} strokeWidth={7} />
-          <ellipse cx={930} cy={1450} rx={44} ry={12} fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={5} />
-          <path d="M 872 1040 L 988 1040 L 966 944 L 894 944 Z" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={6} strokeLinejoin="round" />
-          <path d="M 900 1000 L 960 1000" stroke={COLORS.ink} strokeWidth={3} opacity={0.3} />
-        </g>
-
-        {/* Plant */}
-        <g>
-          <path d="M 760 1450 L 812 1450 L 802 1382 L 770 1382 Z" fill={accentColor} stroke={COLORS.ink} strokeWidth={5} strokeLinejoin="round" />
-          <path d="M 786 1382 Q 758 1320 776 1278 Q 802 1330 790 1382" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={4} />
-          <path d="M 792 1382 Q 832 1330 828 1286 Q 792 1320 786 1382" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={4} />
-          <path d="M 780 1382 Q 744 1346 730 1310 Q 770 1332 782 1382" fill={COLORS.paper} stroke={COLORS.ink} strokeWidth={4} />
+        {/* Near woven oval rug on the floor */}
+        <g transform={`translate(${parallax * 28} 0)`}>
+          <ellipse cx={540} cy={1470} rx={385} ry={76} fill={TONES.paperWarm} stroke={TONES.inkFaint} strokeWidth={4} />
+          <ellipse cx={540} cy={1470} rx={315} ry={56} fill="none" stroke={accentColor} strokeWidth={3} opacity={0.35} />
         </g>
       </Svg>
     </AbsoluteFill>
@@ -672,9 +752,13 @@ const REGISTRY: Record<BackgroundName, React.FC<BackgroundProps>> = {
   home: Home,
 };
 
-export const Background: React.FC<BackgroundProps & { name: string }> = ({ name, accent }) => {
+export const Background: React.FC<BackgroundProps & { name: string }> = ({
+  name,
+  accent,
+  parallax = 0,
+}) => {
   const Component = REGISTRY[name as BackgroundName] ?? Workshop;
-  return <Component accent={accent} />;
+  return <Component accent={accent} parallax={parallax} />;
 };
 
 export const BACKGROUND_COMPONENTS = REGISTRY;

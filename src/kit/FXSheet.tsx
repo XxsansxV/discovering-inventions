@@ -133,7 +133,7 @@ export const FXSheet: React.FC = () => {
               delay={-60}
               seed="fx-dust"
             />
-            <DustPuff progress={0.45} x={0.5} y={0.8} size={100} />
+            <DustPuff progress={0.45} x={0.5} y={0.735} size={100} />
           </MiniScene>
         </Panel>
       </div>
@@ -168,7 +168,7 @@ export const FXSheet: React.FC = () => {
               delay={-60}
               seed="fx-eureka"
             />
-            <EurekaFlash progress={0.3} />
+            <EurekaFlash progress={0.85} />
           </MiniScene>
         </Panel>
       </div>

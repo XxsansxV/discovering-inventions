@@ -1,13 +1,13 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, FONTS, SHADOW, SPRINGS } from "../../theme";
+import { CARD_SHADOW, COLORS, FONTS, SPRINGS, TONES } from "../../theme";
 
 const formatYear = (year: number) => {
   const digits = String(Math.abs(year)).split("");
   return { digits, suffix: year < 0 ? "BCE" : "" };
 };
 
-const FlipDigit: React.FC<{
+const FlipTile: React.FC<{
   oldChar: string;
   newChar: string;
   delay: number;
@@ -22,8 +22,8 @@ const FlipDigit: React.FC<{
     durationInFrames: 14,
   });
   const progress = Math.max(0, Math.min(1, raw));
-  const width = size * 0.64;
-  const height = size * 1.14;
+  const width = Math.round(size * 0.68);
+  const height = Math.round(size * 1.14);
   const changed = oldChar !== newChar;
 
   return (
@@ -32,7 +32,10 @@ const FlipDigit: React.FC<{
         position: "relative",
         width,
         height,
+        backgroundColor: COLORS.ink,
+        borderRadius: Math.round(size * 0.14),
         overflow: "hidden",
+        boxShadow: `inset 0 -3px 0 rgba(0,0,0,0.18)`,
       }}
     >
       {changed ? (
@@ -45,7 +48,7 @@ const FlipDigit: React.FC<{
               alignItems: "center",
               justifyContent: "center",
               transform: `translateY(${-progress * 100}%)`,
-              color: COLORS.ink,
+              color: COLORS.paper,
             }}
           >
             {oldChar}
@@ -58,7 +61,7 @@ const FlipDigit: React.FC<{
               alignItems: "center",
               justifyContent: "center",
               transform: `translateY(${(1 - progress) * 100}%)`,
-              color: COLORS.ink,
+              color: COLORS.paper,
             }}
           >
             {newChar}
@@ -72,12 +75,25 @@ const FlipDigit: React.FC<{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: COLORS.ink,
+            color: COLORS.paper,
           }}
         >
           {newChar}
         </div>
       )}
+      {/* Tactile mechanical split-flap center hinge line */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: "50%",
+          height: 3,
+          marginTop: -1.5,
+          backgroundColor: COLORS.paper,
+          opacity: 0.22,
+        }}
+      />
     </div>
   );
 };
@@ -91,13 +107,13 @@ export type YearStampProps = {
   fontSize?: number;
 };
 
-/** A flip-clock style year counter that ticks into place. */
+/** A tactile split-flap year stamp that ticks into place in the top-safe area. */
 export const YearStamp: React.FC<YearStampProps> = ({
   year,
   from,
   x = 0.44,
-  y = 0.16,
-  fontSize = 112,
+  y = 0.145,
+  fontSize = 86,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -108,8 +124,9 @@ export const YearStamp: React.FC<YearStampProps> = ({
     frame,
     fps,
     config: SPRINGS.bouncy,
-    durationInFrames: 12,
+    durationInFrames: 11,
   });
+  const clamped = Math.min(1.06, Math.max(0, pop));
 
   const oldDigits = start.digits
     .join("")
@@ -122,60 +139,36 @@ export const YearStamp: React.FC<YearStampProps> = ({
         position: "absolute",
         left: x * width,
         top: y * height,
-        transform: `translate(-50%, -50%) scale(${0.88 + 0.12 * Math.min(1, pop)})`,
+        transform: `translate(-50%, -50%) scale(${0.86 + 0.14 * clamped}) rotate(${-1.2 * Math.min(1, clamped)}deg)`,
         pointerEvents: "none",
       }}
     >
       <div
         style={{
           position: "relative",
-          backgroundColor: COLORS.paper,
+          backgroundColor: TONES.paperLight,
           border: `4px solid ${COLORS.ink}`,
-          borderRadius: 22,
-          padding: "12px 24px 16px",
-          boxShadow: SHADOW,
+          borderRadius: 20,
+          padding: "10px 14px 12px",
+          boxShadow: CARD_SHADOW,
           display: "flex",
-          alignItems: "baseline",
+          alignItems: "center",
           gap: 10,
         }}
       >
         <div
           style={{
-            position: "absolute",
-            left: 14,
-            right: 14,
-            top: 0,
-            height: 8,
-            backgroundColor: COLORS.amber,
-            borderBottomLeftRadius: 4,
-            borderBottomRightRadius: 4,
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            left: 18,
-            right: 18,
-            top: "54%",
-            height: 2,
-            backgroundColor: COLORS.ink,
-            opacity: 0.14,
-          }}
-        />
-        <div
-          style={{
             display: "flex",
+            gap: 6,
             fontFamily: FONTS.display,
             fontWeight: 800,
             fontSize,
             lineHeight: 1,
-            letterSpacing: -3,
             fontVariantNumeric: "tabular-nums",
-            marginTop: 8,
           }}
         >
           {target.digits.map((char, index) => (
-            <FlipDigit
+            <FlipTile
               key={index}
               oldChar={oldDigits[index] ?? " "}
               newChar={char}
@@ -187,12 +180,16 @@ export const YearStamp: React.FC<YearStampProps> = ({
         {target.suffix && (
           <div
             style={{
+              backgroundColor: COLORS.amber,
+              border: `3px solid ${COLORS.ink}`,
+              borderRadius: 10,
+              padding: "6px 10px 5px",
               fontFamily: FONTS.display,
               fontWeight: 800,
-              fontSize: fontSize * 0.28,
-              letterSpacing: 1,
+              fontSize: Math.max(20, Math.round(fontSize * 0.3)),
+              letterSpacing: 0.8,
+              lineHeight: 1,
               color: COLORS.ink,
-              paddingBottom: 8,
             }}
           >
             {target.suffix}

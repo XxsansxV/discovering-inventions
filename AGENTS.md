@@ -7,7 +7,7 @@ Read this whole file before doing anything. Do not change the visual identity, t
 ## 1. Goal and vibe
 
 - **Tone:** serious and fact-driven, but playful. Think "smart, curious friend explaining something astonishing," with an occasional dry joke. The narration carries the facts; the visuals carry the humor.
-- **Look:** warm, flat, hand-made feeling. Paper-colored backgrounds, charcoal ink lines, a few punchy accent colors. Clean and uncluttered. Not corporate, not childish.
+- **Look:** warm, tactile editorial sketchbook. Warm paper backgrounds with soft muted tonal depth, crisp charcoal ink foreground characters, punchy flat accent colors, and hard-edge offset editorial cards. Clean and uncluttered. Not corporate, not childish.
 - **Energy:** quick and clear. A new visual change at least every 3 seconds. Never a static frame for more than 3 seconds.
 - **Humor rule:** at most **one** visual gag per video, delivered through a character reaction or a prop, never by changing the facts. Never make jokes at the expense of real people or groups.
 - **No object-only videos.** A character (stickman or flat vector person) must be on screen in at least 80% of the runtime. Objects, images and text support the characters; they never replace them.
@@ -16,7 +16,10 @@ Read this whole file before doing anything. Do not change the visual identity, t
 
 - Resolution **1080x1920** (9:16), **30 fps**, H.264 MP4, `yuv420p`.
 - Length 35-50 s, determined by the voiceover file. Use `calculateMetadata` to set duration from the audio length plus 0.5 s tail. Never hardcode durations.
-- Safe zones for platform UI: keep all essential content and captions **out of the bottom 20%, right 15% and top 10%** of the frame. Captions live around 62-70% down the frame (above the bottom zone).
+- Safe zones for platform UI: keep all essential content and captions **out of the bottom 20%, right 15% and top 10%** of the frame.
+  - Default stage ground line sits at `LAYOUT.groundY = 0.735` so characters stand cleanly in center-lower stage and connect naturally with props (`y ≈ 0.44–0.58`).
+  - Captions anchor cleanly above the bottom 20% UI zone (`bottom: 21.2%`, occupying roughly `71–79%` down the frame) so they NEVER slice across character torsos, faces, or gestures.
+  - HUD elements (`YearStamp`, `KeyText`, `Caption`) render outside the camera transform wrapper so typography never drifts into safe zones.
 - Useful Remotion packages: `@remotion/transitions`, `@remotion/paths` (`evolvePath`, `getLength`), `@remotion/captions`, `@remotion/media-utils`, `@remotion/shapes`, `@remotion/noise`, `@remotion/install-whisper-cpp` (transcription). Install what you need; keep versions aligned.
 - Use `spring()` and `interpolate()` for all motion. No CSS transitions or CSS animations (they don't render deterministically).
 
@@ -24,17 +27,19 @@ Read this whole file before doing anything. Do not change the visual identity, t
 
 ```
 src/
-  theme.ts                 <- single source of truth: colors, fonts, sizes, spring configs
+  theme.ts                 <- single source of truth: COLORS, TONES, fonts, strokes, layout, springs
   components/
-    Stickman/              <- rig, poses, faces, accessories
-    FlatPerson/            <- modular flat vector person (section 5)
-    Caption/               <- word-by-word captions
-    YearStamp/             <- big animated year counter
-    Callout/               <- label + arrow
-    SceneTransition/
-    Backgrounds/           <- reusable scene sets (workshop, street, field, sea, lab, space, home)
-    FX/                    <- paper grain, sparkle, dust, speed lines, impact burst
-  props/                   <- one SVG component per invention/object, built once, reused
+    Stickman/              <- curved-spine SVG rig, 13 poses, 8 faces, 11 accessories, Host
+    FlatPerson/            <- modular flat vector person for named historical figures (section 5)
+    Caption/               <- word-by-word editorial captions with amber highlight badge
+    YearStamp/             <- tactile split-flap year counter
+    Callout/               <- editorial label + evolvePath draw-on arrow
+    SceneTransition/       <- cut, slide, whipWipe, paperTear, iris, inkSwipe
+    Backgrounds/           <- 7 reusable 3-plane parallax sets (workshop, street, field, sea, lab, space, home)
+    ImageFrame/            <- SVG ink-to-paper duotone + deckle-edge torn archival photo frame
+    FX/                    <- tiled paper grain, transient impactBurst, sparkle, dust, speedLines, eureka spotlight
+  props/                   <- reusable animated SVG components per invention/object
+  kit/                     <- visual QA contact sheets (including master Kit-ContactSheet)
   videos/<video-id>/
     script.json            <- scene data (section 8)
     voice.wav              <- human voiceover
@@ -50,77 +55,86 @@ out/<YYYY-MM-DD>/<NN>-<slug>.mp4
 
 ## 4. Visual identity (put these in `theme.ts`)
 
-**Colors**
+**Core Colors (`COLORS`)**
 - Paper (default background): `#F6EFE3`
-- Ink (lines, text, characters): `#2B2B33`
-- Amber (main accent, highlights, "idea" moments): `#F2A93B`
+- Ink (foreground lines, text, characters): `#2B2B33`
+- Amber (main accent, highlights, spoken caption badge, "idea" moments): `#F2A93B`
 - Teal (secondary accent, tech/science): `#2A9D8F`
-- Coral (warnings, surprise, comic emphasis): `#E76F51`
-- Night (dark scenes only: space, night, "eureka" flashes): `#1F2A44`
-- Never use pure black or pure white. Use at most **three** colors in a single scene (paper + ink + one or two accents).
+- Coral (warnings, surprise, hook/comic emphasis): `#E76F51`
+- Night (dark scenes only: space, night, "eureka" spotlight): `#1F2A44`
+- Never use pure black or pure white. Use at most **three** core colors in a single scene (paper + ink + one or two accents).
 
-**Typography:** one heavy, rounded geometric sans for emphasis text (e.g., Poppins ExtraBold or Baloo 2), one clean sans for secondary text (e.g., Inter). Load via `@remotion/google-fonts`. Caption text: ink on a paper-colored rounded pill, or paper text with an ink outline, whichever tests more readable on the scene.
+**Derived Tonal Surfaces (`TONES`)**
+- To guarantee instant figure-ground readability on mobile screens, background sets use muted warm surface fills (`paperLight: #FAF5EC`, `paperWarm: #ECE1CD`, `paperDeep: #DFD0B5`, pastel washes `amberSoft`, `tealSoft`, `coralSoft`) and softened background strokes (`inkSoft: #595968`, `inkMuted: #87848C`, `inkFaint: #BEB5A6` at `3.5px`). Full-contrast `#2B2B33` ink is reserved for foreground characters, props, and editorial cards.
+
+**Typography:** Poppins (`700`, `800`) for display headlines, captions, stamps, and callouts; Inter (`400`, `600`, `700`) for secondary text. Loaded via `@remotion/google-fonts`.
+- **Captions:** `#2B2B33` ink text on a `#FAF5EC` editorial card (`4px solid #2B2B33`, flat offset shadow `CARD_SHADOW: 5px 5px 0px rgba(43,43,51,0.92)`). The active spoken word pops inside a spring-animated `#F2A93B` amber badge with `#2B2B33` ink text (AAA contrast on phones).
 
 **Rendering style**
 - Flat 2D vectors, **no gradients, no glossy effects, no 3D**.
-- Lines have round caps and round joins. Stroke weights come from the theme: characters 8px, props 5px, fine details 3px.
-- One soft drop shadow level for depth (offset 0/8px, blur 12px, ink at 15% opacity). Nothing heavier.
-- A subtle paper-grain overlay (about 6% opacity, static or very slowly drifting) over every scene for warmth.
-- Slight imperfection is a feature: very light wobble on hand-drawn strokes (a few px of noise via `@remotion/noise`) is welcome, but keep it consistent.
+- Lines have round caps and round joins. Stroke weights come from `theme.ts`: characters `8px`, props `5px` (normalized by prop size), background scenery `3.5px`, flat-person outlines `4px`, fine details `3px`.
+- Editorial UI cards (`KeyText`, `Caption`, `YearStamp`, `Callout`) use crisp flat offset shadows (`CARD_SHADOW`). Archival photo frames use one soft drop shadow (`SHADOW: 0px 8px 12px rgba(43,43,51,0.15)`). Characters and grounded props use fast vector ground contact shadow ellipses instead of CSS blur filters.
+- A lightweight tiled SVG paper-grain overlay (`160×160` cotton speckle & fiber pattern, zero `<feTurbulence>` filter) runs over every scene for warmth and fast batch rendering.
+- Hand-drawn micro-life: subtle 1.4 px organic wobble on stickman joints via `@remotion/noise`, stepped at 6 fps ("animated on fives") for handmade charm without jitter.
 
 ## 5. Characters
 
 ### 5.1 Stickman (the default character)
 
-Build it as a **joint-based rig** in SVG, not as separate drawings.
+Built as a **curved-spine, joint-based rig** in SVG (`src/components/Stickman/`), not as separate drawings.
 
-- **Head:** filled ink circle, radius 46px. Face features are drawn on top in paper color, so they read on the dark head.
-- **Body:** one torso line (150px). Arms: upper arm 80px, forearm 75px. Legs: thigh 95px, shin 95px. Hands and feet are rounded line ends, with no fingers and no separate foot shapes (a short 22px foot line is allowed when walking).
-- **Stroke:** 8px, round caps and joins, ink color. Elbows and knees are real joints: limbs bend there, never stretch.
-- **Total height** about 520px at default scale. Allow scale 0.5x-1.4x for wide and close shots.
+- **Head:** filled ink circle, radius `46px`, cleanly seated at `HEAD_OFFSET = 53px` above the neck (no floating gap). Face features are drawn in paper color on the dark head.
+- **Body:** quadratic Bezier curved spine (`150px` torso with per-pose `spineBend` for weight and line-of-action). Arms: upper arm `80px`, forearm `75px`. Legs: thigh `95px`, shin `95px`. Hands and feet are rounded line ends (`22px` foot line allowed when walking/running/sitting/bracing). Far limbs sit at `76%` opacity for depth.
+- **Stroke:** `8px`, round caps and joins, ink color (automatically switches to paper on `space` night sets). Elbows and knees are real joints: limbs bend there, never stretch.
+- **Total height:** about `510px` at default scale (`RIG_SCALE = 1.14`). Allow scale `0.5x–1.4x` for wide and close shots. Includes a dynamic vector ground contact shadow beneath the feet.
 - **Face (the emotion carrier):**
-  - Eyes: two paper-colored dots, radius 6px. They can blink (a quick 3-frame squash) every 2-4 seconds.
-  - Eyebrows: 4px paper-colored lines, the main way to show emotion.
-  - Mouth: a quadratic curve. States: neutral, smile, open (surprise), worried wobble, smug one-sided.
+  - Eyes: paper-colored dots (`~6px`), blinking (3-frame squash) deterministically every `2.4–4.0 s`. Specialized eye states: wide + tiny pupil (`surprised`), half-lidded (`smug`), amber starlight (`eureka`).
+  - Eyebrows: `4.2px` paper-colored lines, auto-lifted cleanly above glasses rims so expressions never crowd.
+  - Mouth: distinct silhouettes (curve, wide D-smile, O-mouth, worried wobble + teal sweat drop, lopsided smirk). Subtle animated cadence when voiceover is speaking.
   - No nose, no ears, no hair on the base character.
   - Named face states: `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka`.
-- **Pose library** (joint-angle presets, interpolated with springs): `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail` (collapse), `carry`, `build`, `look-up`, `sit`. Add new poses to the library; never hand-keyframe a one-off pose inside a scene.
-- **Accessories signal role and era** and are small, separate SVG pieces attached to a joint: top hat, bowler, goggles, lab coat (a trapezoid over the torso), cap, crown, toolbelt, scarf, glasses, wig, apron. Never add extra body parts. Accessories use the palette; keep them simple (under about 6 shapes each).
-- **The host / recurring character:** a stickman with small round glasses in amber. Use as the "audience stand-in" who reacts to the story (surprise, confusion, delight). It appears in at least one scene of every video.
-- **Crowds:** background stickmen are drawn smaller (0.5x), flat ink with no face, and animate with a simple shared loop.
+- **Pose library** (distinct silhouettes with `spineBend` and continuous pose-specific `activity` loops so characters never freeze): `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `build`, `look-up`, `sit`. Add new poses to `poses.ts`; never hand-keyframe a one-off pose inside a scene.
+- **Accessories** attach to head or torso groups with true delayed-spring secondary sway: `topHat`, `bowler`, `goggles` (see-through amber rims so eyes remain expressive), `labCoat` (contoured to spine), `cap`, `crown`, `toolbelt`, `scarf`, `glasses`, `wig` (sculpted baroque silhouette), `apron` (contoured with upper pocket clear of legs).
+- **The host / recurring character:** stickman with crisp round amber glasses + subtle paper lens glint. Appears in at least one scene of every video as the audience stand-in.
+- **Crowds:** background stickmen drawn smaller (`~0.55x`), flat ink with `faceless: true`, animating on simple loops.
 
 ### 5.2 Flat vector person (secondary; use sparingly)
 
-Use only when a recognizable historical or named figure needs a silhouette that a stickman can't carry (a beard, a hairstyle, a hat, a dress).
+Use only when a recognizable historical or named figure needs a silhouette that a stickman can't carry (a beard, hairstyle, hat, dress).
 
-- Build as a modular kit: head shape + hair + facial hair + torso/clothing + accessory, all composed from SVG primitives.
-- Same ink outline (4px), same palette, same 1:5 head-to-body ratio as the stickman so the two styles can share a scene.
-- Faces: two dot eyes and a small mouth line only. No realistic skin rendering; use a flat warm tone from the palette's extended set (define 4-5 skin tones in `theme.ts`).
-- Treat real people respectfully; no caricature.
-- Prefer stickmen. If a video mixes both, the host is always the stickman.
+- Modular SVG kit (`src/components/FlatPerson/`): head shape + hair + facial hair + curved-shoulder clothing + accessory + relaxed stance legs + ground contact shadow.
+- Same `4px` ink outline, same palette, same `1:5` head-to-body ratio (`~448` rig units) as the stickman.
+- Faces: two dot eyes and a small mouth only. Flat warm skin tones from `SKIN_TONES` in `theme.ts`.
+- Treat real people respectfully; no caricature. Prefer stickmen; host is always the stickman.
 
 ## 6. Animation rules
 
 **Motion language**
-- **Draw-on:** lines, outlines, arrows and underlines **draw themselves** with `evolvePath` instead of fading in. This is the signature of the channel.
-- **Springs:** default spring is slightly bouncy (damping about 12, stiffness about 120, mass 0.8). Define two or three presets in `theme.ts` (soft, snappy, bouncy) and use only those.
-- **Anticipation and follow-through:** big movements start with a 3-5 frame anticipation (small pull back) and settle with a small overshoot. Objects landing get a light squash and stretch (max 12%).
-- **Secondary motion:** accessories, scarves and loose parts lag behind the character by a few frames.
-- **Pop-ins:** props and text scale from 0.8 to 1.0 with overshoot, with an 8-frame spring, not a linear fade.
-- **Reaction beats:** when a surprising fact is spoken, cut to or hold on the host reacting (eyebrows up, a small jump or recoil) for 8-15 frames.
+- **Draw-on:** arrows (`Callout`) and headline marker underlines (`KeyText`) **draw themselves** with `evolvePath` instead of fading in. This is the signature of the channel.
+- **Springs:** only use the three presets in `theme.ts` (`soft`, `snappy`, `bouncy`).
+- **Anticipation, squash-and-stretch & follow-through:** energetic poses (`surprised`, `celebrate`, `fail`, `eureka`) pull back with a 3-frame anticipation dip, volume-preserving squash-and-stretch (max `12%`), and snappy reaction hops. Hats, scarves, and garments lag behind body motion via a delayed soft spring.
+- **Continuous life (no dead frames):** after a pose settles, characters run subtle pose-appropriate loops (`talk` gestures, `think` chin-rub & eye-darts, `build` crafting rhythm, `carry` exertion strain, `celebrate` bounce) and props animate functionally (spinning `pottersWheel`, rotating `gear`, rolling cart wheels, pulsing `lightbulb`, bobbing `questionMark`, shuddering gag `crate`).
+- **Pop-ins:** delayed props stay hidden (`opacity: 0`) until their `delay` frame, then spring cleanly from `0` to `1.0` with bouncy overshoot.
+- **Reaction beats:** on `surprised` or `eureka` beats, the host performs an unmistakable 10–14 frame recoil/hop + eyebrow lift.
 
-**Camera and scene changes**
-- Every scene gets a slow camera move on a wrapper `<AbsoluteFill>` transform: push-in (100% -> 108%), pull-out, or a gentle pan. Alternate between scenes. Never leave a scene static.
-- Photos and images: slow Ken Burns move (scale 1.0 -> 1.12 plus a small pan).
-- Transitions between scenes: mostly **hard cuts on the beat of the voiceover**. Use 8-12 frame transitions (slide, whip wipe, paper-tear or iris) for big topic changes only. Do not use the same transition twice in a row.
+**Camera, parallax & scene changes**
+- World space gets a gentle camera move (`pushIn` 100% -> 106.5%, `pullOut`, or `pan`) paired with **3-plane background parallax** (`far`, `mid`, `near`). Alternate moves between scenes. HUD elements stay fixed inside safe zones.
+- Photos and images: spring slap-in + masking tape slap + slow Ken Burns drift (`1.0 -> 1.11`).
+- Transitions between scenes: mostly **hard cuts on the beat of the voiceover**. Use 10-frame transitions (`slide`, `whipWipe`, `paperTear`, `iris`, or `inkSwipe`) for big topic changes only. Never use the same transition twice in a row.
 - Scene length: 2-5 seconds. A single scene never exceeds 5 seconds.
 
-**On-screen text**
-- Key words from the narration pop in synced to speech, large and bold, max **7 words** at once.
-- Captions: always on, word-by-word highlighting (the spoken word in amber, others in ink/paper). Generate them from `voice.wav` using Whisper, and store them in `captions.json`. Keep 1-3 words per line group, max 2 lines.
-- `YearStamp`: when a scene happens in a specific year, show a large year counter that ticks (like a flip-clock) from the previous year to the new year in the top-safe area.
+**On-screen text & hooks**
+- **Scene 0 Hook:** opening scene gets bold staggered word-by-word hook typography, coral emphasis on the final hook word, and an `evolvePath` amber underline so the first 3 seconds stop scrolling immediately.
+- **KeyText:** max **7 words** per line, crisp editorial card + `evolvePath` underline. Consecutive sub-scenes sharing identical `text` stay rock-solid without redundant re-slamming.
+- **Captions:** always on, word-by-word highlighted via Whisper `captions.json`. Auto-grouped to 1–3 words / max ~20 chars per page, trimmed tightly (`+45ms` max, never overlapping next page) so words never bleed across cuts.
+- **`YearStamp`:** tactile split-flap charcoal tiles with warm paper numerals and an amber `BCE` pill badge in the top-safe area (`y = 0.145`).
 
-**FX (use lightly):** small impact bursts (3-5 radiating lines) on big reveals; sparkle for "eureka"; speed lines for fast movement; dust puffs on landings. A "eureka" moment uses the amber lightbulb prop, a brief flash of `Night` background, and a sound effect.
+**FX (transient & targeted):**
+- `impactBurst`: 6 radiating amber/ink strokes that fire outward AND retract cleanly over 18 frames (never stays frozen), anchored to the focal prop/character.
+- `sparkle`: staggered 4-point editorial stars orbiting *around* the focal prop without covering it.
+- `dust`: cartoon puff clouds anchored dynamically to the active character's feet.
+- `speedLines`: continuously streaming horizontal teal/ink motion streaks.
+- `eureka`: flat-vector `Night` spotlight cutout (zero gradients!) + expanding amber starburst rays + lightbulb prop + ding SFX.
 
 ## 7. Images, music and sound
 
@@ -128,7 +142,7 @@ Use only when a recognizable historical or named figure needs a silhouette that 
 - Prefer **public domain / CC0** sources: Wikimedia Commons, Library of Congress, Smithsonian Open Access, NASA, Internet Archive, Pixabay. If an image requires attribution (CC-BY), record it.
 - Never use images from news sites, stock sites with restrictive licenses, or anything with a visible watermark. Never use logos or copyrighted characters. If unsure of the license, don't use it and say so in your report.
 - Log every image in `credits.json`: `{ file, sourceUrl, author, license }`.
-- **Unify the look:** run every photo through the same treatment: warm duotone (ink to paper), light halftone or grain, then place it inside a "torn paper" or taped-photo frame with a soft shadow, slightly rotated (-3 to +3 degrees). A stickman should be able to interact with it (point at it, hold it, stand in front of it).
+- **Unify the look (`ImageFrame`):** every photo runs through an inline SVG `<feColorMatrix>` warm ink-to-paper duotone (`#2B2B33` darks -> `#F6EFE3` highlights), mounted in a 16-step deckle-edge torn paper frame with soft shadow, slight rotation (`-3°` to `+3°`), spring slap-in, and amber masking tape strips.
 - When a photo of a real person from the past is used, keep it as a framed "portrait" prop; don't animate the face.
 - Don't use images of living private people. Don't use photos of children.
 
@@ -150,7 +164,7 @@ Use only when a recognizable historical or named figure needs a silhouette that 
   "year": 1968,
   "voiceFile": "voice.wav",
   "captionsFile": "captions.json",
-  "music": { "track": "curious-03", "mood": "curious" },
+  "music": { "track": "curious-03", "mood": "curious", "file": "music/curious-01.mp3" },
   "facts": ["Spencer Silver (3M chemist) developed a weak adhesive in 1968", "..."],
   "scenes": [
     {
@@ -159,11 +173,12 @@ Use only when a recognizable historical or named figure needs a silhouette that 
       "endMs": 2800,
       "narration": "A failed glue just made millions of people's lives easier.",
       "background": "lab",
+      "accent": "amber",
       "characters": [
-        { "type": "stickman", "id": "host", "pose": "surprised", "face": "surprised", "x": 0.5, "scale": 1.0, "accessories": ["glasses"] }
+        { "type": "stickman", "id": "host", "pose": "surprised", "face": "surprised", "x": 0.44, "scale": 1.0, "accessories": ["glasses"] }
       ],
-      "props": [ { "name": "stickyNote", "x": 0.5, "y": 0.45, "enter": "popIn" } ],
-      "images": [ { "file": "assets/silver.jpg", "treatment": "duotone-torn", "x": 0.25, "y": 0.3 } ],
+      "props": [ { "name": "stickyNote", "x": 0.68, "y": 0.5, "enter": "popIn", "color": "amber" } ],
+      "images": [ { "file": "assets/silver.jpg", "treatment": "duotone-torn", "x": 0.25, "y": 0.38 } ],
       "text": ["FAILED GLUE"],
       "yearStamp": 1968,
       "camera": "pushIn",
@@ -175,13 +190,13 @@ Use only when a recognizable historical or named figure needs a silhouette that 
 }
 ```
 
-If the script has a scene breakdown but missing fields, make sensible choices following this file and note them. Scene timings come from the voiceover (use `captions.json` word timings to align cuts), not from guesswork.
+If the script has a scene breakdown but missing fields, make sensible choices following this file and note them. Scene timings come from the voiceover (use `captions.json` word timings to align cuts), not from guesswork. Keep any future schema additions strictly optional for backward compatibility.
 
 ## 9. Workflow for each video
 
 1. Read `script.json` (or convert the provided script into it, matching section 8).
 2. Transcribe `voice.wav` to `captions.json` (Whisper). Align scene boundaries to sentence or clause breaks.
-3. Check that every prop, background and pose used already exists. Build missing ones as reusable components first.
+3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all poses, faces, and backgrounds). Build missing ones as reusable components first.
 4. Find and treat images (section 7), logging credits as you go.
 5. Assemble the composition. Don't write per-video custom code unless unavoidable.
 6. **Check before rendering:** render stills (`npx remotion still`) at the middle of each scene, plus the first and last frames. Look for: overlapping elements, text clipping, anything in the UI safe zones, characters cut off, unreadable captions, wrong colors. Fix, then render the full video.

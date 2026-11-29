@@ -1,5 +1,5 @@
 import React from "react";
-import { COLORS } from "../../theme";
+import { COLORS, TONES } from "../../theme";
 
 export type AccessoryName =
   | "topHat"
@@ -46,77 +46,106 @@ type HeadProps = { lineColor: string; sway: number };
 
 const TopHat: React.FC<HeadProps> = ({ lineColor }) => (
   <g>
-    <rect x={-44} y={-42} width={88} height={11} rx={5.5} fill={lineColor} />
-    <rect x={-27} y={-88} width={54} height={50} rx={6} fill={lineColor} />
-    <rect x={-27} y={-50} width={54} height={9} fill={COLORS.amber} />
-  </g>
-);
-
-const Bowler: React.FC<HeadProps> = ({ lineColor }) => (
-  <g>
-    <ellipse cx={0} cy={-38} rx={46} ry={8} fill={lineColor} />
+    <rect x={-46} y={-44} width={92} height={11} rx={5.5} fill={lineColor} />
     <path
-      d="M -31 -38 Q -31 -76 0 -79 Q 31 -76 31 -38 Z"
+      d="M -29 -42 L -26 -88 Q 0 -92 26 -88 L 29 -42 Z"
       fill={lineColor}
       stroke={lineColor}
       strokeWidth={3}
       strokeLinejoin="round"
     />
-    <rect x={-31} y={-51} width={62} height={7} fill={COLORS.amber} />
+    <rect x={-28} y={-53} width={56} height={9} rx={2} fill={COLORS.amber} />
   </g>
 );
 
+const Bowler: React.FC<HeadProps> = ({ lineColor }) => (
+  <g>
+    <ellipse cx={0} cy={-40} rx={48} ry={8.5} fill={lineColor} />
+    <path
+      d="M -32 -40 Q -32 -78 0 -81 Q 32 -78 32 -40 Z"
+      fill={lineColor}
+      stroke={lineColor}
+      strokeWidth={3}
+      strokeLinejoin="round"
+    />
+    <rect x={-32} y={-52} width={64} height={7} rx={2} fill={COLORS.amber} />
+  </g>
+);
+
+/** See-through rimmed goggles so eyes & expressions stay readable. */
 const Goggles: React.FC<HeadProps> = ({ lineColor }) => (
   <g>
-    <rect x={-46} y={-14} width={92} height={9} rx={4} fill={lineColor} opacity={0.9} />
-    <circle cx={-17} cy={-9} r={14} fill={COLORS.amber} stroke={lineColor} strokeWidth={4} />
-    <circle cx={17} cy={-9} r={14} fill={COLORS.amber} stroke={lineColor} strokeWidth={4} />
-    <path d="M -3 -9 L 3 -9" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
+    <path d="M -46 -6 L -31 -6 M 31 -6 L 46 -6" stroke={COLORS.amber} strokeWidth={7} strokeLinecap="round" />
+    <circle
+      cx={-16}
+      cy={-6}
+      r={13.5}
+      fill={COLORS.amber}
+      fillOpacity={0.22}
+      stroke={COLORS.amber}
+      strokeWidth={4.5}
+    />
+    <circle
+      cx={16}
+      cy={-6}
+      r={13.5}
+      fill={COLORS.amber}
+      fillOpacity={0.22}
+      stroke={COLORS.amber}
+      strokeWidth={4.5}
+    />
+    <circle cx={-16} cy={-6} r={15.2} fill="none" stroke={lineColor} strokeWidth={2} opacity={0.45} />
+    <circle cx={16} cy={-6} r={15.2} fill="none" stroke={lineColor} strokeWidth={2} opacity={0.45} />
+    <path d="M -3 -6 L 3 -6" stroke={COLORS.amber} strokeWidth={4.5} strokeLinecap="round" />
   </g>
 );
 
 const Cap: React.FC<HeadProps> = ({ lineColor }) => (
   <g>
     <path
-      d="M -40 -22 Q -40 -60 0 -63 Q 40 -60 40 -22 Z"
+      d="M -41 -24 Q -40 -62 0 -64 Q 40 -62 41 -24 Z"
       fill={COLORS.teal}
       stroke={lineColor}
       strokeWidth={4}
       strokeLinejoin="round"
     />
     <path
-      d="M 8 -25 Q 54 -27 62 -14 Q 36 -11 8 -18 Z"
+      d="M 6 -26 Q 52 -28 63 -14 Q 36 -11 6 -19 Z"
       fill={COLORS.teal}
       stroke={lineColor}
       strokeWidth={4}
       strokeLinejoin="round"
     />
-    <circle cx={0} cy={-60} r={4.5} fill={COLORS.amber} />
+    <circle cx={0} cy={-63} r={5} fill={COLORS.amber} stroke={lineColor} strokeWidth={2.5} />
   </g>
 );
 
 const Crown: React.FC<HeadProps> = ({ lineColor }) => (
   <g>
     <path
-      d="M -36 -30 L -41 -68 L -22 -53 L -12 -76 L 0 -55 L 12 -76 L 22 -53 L 41 -68 L 36 -30 Z"
+      d="M -35 -33 L -41 -70 L -21 -54 L -11 -78 L 0 -56 L 11 -78 L 21 -54 L 41 -70 L 35 -33 Z"
       fill={COLORS.amber}
       stroke={lineColor}
       strokeWidth={4}
       strokeLinejoin="round"
     />
-    <circle cx={-22} cy={-46} r={4} fill={lineColor} />
-    <circle cx={0} cy={-42} r={4} fill={lineColor} />
-    <circle cx={22} cy={-46} r={4} fill={lineColor} />
+    <circle cx={-21} cy={-46} r={4} fill={COLORS.coral} />
+    <circle cx={0} cy={-44} r={4.5} fill={COLORS.teal} />
+    <circle cx={21} cy={-46} r={4} fill={COLORS.coral} />
   </g>
 );
 
+/** Iconic host signature: crisp round amber glasses with subtle lens glint. */
 const Glasses: React.FC<HeadProps> = () => (
-  <g fill="none" stroke={COLORS.amber} strokeWidth={5} strokeLinecap="round">
-    <circle cx={-17} cy={-8} r={13} fill="none" />
-    <circle cx={17} cy={-8} r={13} fill="none" />
-    <path d="M -4 -8 L 4 -8" strokeWidth={4} />
-    <path d="M -30 -8 L -42 -3" strokeWidth={4} />
-    <path d="M 30 -8 L 42 -3" strokeWidth={4} />
+  <g fill="none" stroke={COLORS.amber} strokeWidth={4.6} strokeLinecap="round">
+    <circle cx={-16} cy={-6} r={12.5} fill={COLORS.amber} fillOpacity={0.08} />
+    <circle cx={16} cy={-6} r={12.5} fill={COLORS.amber} fillOpacity={0.08} />
+    <path d="M -3.5 -6 Q 0 -9 3.5 -6" strokeWidth={4} />
+    <path d="M -28.5 -6 L -43 -2" strokeWidth={3.8} />
+    <path d="M 28.5 -6 L 43 -2" strokeWidth={3.8} />
+    {/* Tiny crisp lens glints */}
+    <path d="M -22 -12 L -19 -14" stroke={COLORS.paper} strokeWidth={2.4} opacity={0.55} />
+    <path d="M 10 -12 L 13 -14" stroke={COLORS.paper} strokeWidth={2.4} opacity={0.55} />
   </g>
 );
 
@@ -132,19 +161,17 @@ const HEAD_ACCESSORIES: Record<
   glasses: Glasses,
 };
 
-/** Hair is drawn behind the head circle so only the edges show. */
+/** Sculpted baroque powdered wig drawn behind the head circle. */
 export const BehindHeadAccessory: React.FC<{ items: AccessoryName[]; lineColor: string }> = ({
   items,
   lineColor,
 }) => {
   if (!items.includes("wig")) return null;
   return (
-    <g fill={COLORS.paper} stroke={lineColor} strokeWidth={3}>
-      <circle cx={-38} cy={-18} r={18} />
-      <circle cx={38} cy={-18} r={18} />
-      <circle cx={0} cy={-50} r={18} />
-      <circle cx={-44} cy={2} r={12} />
-      <circle cx={44} cy={2} r={12} />
+    <g fill={TONES.paperLight} stroke={lineColor} strokeWidth={3.5} strokeLinejoin="round">
+      <path d="M -38 -28 Q -56 -28 -54 -6 Q -56 16 -38 22 Q -26 24 -24 6 L 24 6 Q 26 24 38 22 Q 56 16 54 -6 Q 56 -28 38 -28 Q 34 -60 0 -62 Q -34 -60 -38 -28 Z" />
+      <path d="M -48 -6 Q -38 -8 -36 2" fill="none" strokeWidth={2.5} opacity={0.55} />
+      <path d="M 48 -6 Q 38 -8 36 2" fill="none" strokeWidth={2.5} opacity={0.55} />
     </g>
   );
 };
@@ -164,7 +191,7 @@ export const HeadAccessories: React.FC<{ items: AccessoryName[]; lineColor: stri
         const Component = HEAD_ACCESSORIES[name];
         const isHat = name === "topHat" || name === "bowler" || name === "cap" || name === "crown";
         return (
-          <g key={name} transform={isHat ? `rotate(${sway * 0.35} 0 -38)` : undefined}>
+          <g key={name} transform={isHat ? `rotate(${sway * 0.65} 0 -38)` : undefined}>
             <Component lineColor={lineColor} sway={sway} />
           </g>
         );
@@ -173,129 +200,148 @@ export const HeadAccessories: React.FC<{ items: AccessoryName[]; lineColor: stri
   );
 };
 
-type BodyProps = { lineColor: string; sway: number };
+type BodyProps = { lineColor: string; sway: number; spineBend?: number };
 
-const LabCoat: React.FC<BodyProps> = ({ lineColor }) => (
-  <g>
-    <path
-      d="M -56 -150 L 56 -150 L 76 34 L -76 34 Z"
-      fill={COLORS.paper}
-      stroke={lineColor}
-      strokeWidth={4}
-      strokeLinejoin="round"
-    />
-    <path
-      d="M -21 -150 L 0 -118 L 21 -150"
-      fill="none"
-      stroke={lineColor}
-      strokeWidth={4}
-      strokeLinejoin="round"
-    />
-    <path d="M 0 -118 L 0 34" stroke={lineColor} strokeWidth={3} />
-    <path d="M -54 -2 L -24 -2" stroke={lineColor} strokeWidth={3} strokeLinecap="round" />
-    <path d="M 24 -2 L 54 -2" stroke={lineColor} strokeWidth={3} strokeLinecap="round" />
-  </g>
-);
+const LabCoat: React.FC<BodyProps> = ({ lineColor, sway, spineBend = 0 }) => {
+  const b = spineBend * 0.5;
+  const hem = sway * 1.1;
+  return (
+    <g>
+      <path
+        d={`M -44 -144 L 44 -144 Q ${54 + b} -66 ${62 + hem} 26 Q 0 32 ${-62 + hem} 26 Q ${-54 + b} -66 -44 -144 Z`}
+        fill={TONES.paperLight}
+        stroke={lineColor}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <path
+        d={`M -18 -144 L ${b * 0.4} -106 L 18 -144`}
+        fill={TONES.paperWarm}
+        stroke={lineColor}
+        strokeWidth={3.5}
+        strokeLinejoin="round"
+      />
+      <path d={`M ${b * 0.4} -106 Q ${b * 0.6} -40 ${hem * 0.5} 28`} fill="none" stroke={lineColor} strokeWidth={3} />
+      <rect x={-44 + b * 0.3} y={-44} width={26} height={22} rx={4} fill={TONES.paperWarm} stroke={lineColor} strokeWidth={2.8} />
+      <rect x={18 + b * 0.3} y={-44} width={26} height={22} rx={4} fill={TONES.paperWarm} stroke={lineColor} strokeWidth={2.8} />
+    </g>
+  );
+};
 
-const Apron: React.FC<BodyProps> = ({ lineColor }) => (
-  <g>
-    <path
-      d="M -40 -112 L 40 -112 L 52 34 L -52 34 Z"
-      fill={COLORS.paper}
-      stroke={lineColor}
-      strokeWidth={4}
-      strokeLinejoin="round"
-    />
-    <path d="M -24 -112 L -10 -150" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
-    <path d="M 24 -112 L 10 -150" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
-    <rect
-      x={-22}
-      y={-22}
-      width={44}
-      height={30}
-      rx={4}
-      fill="none"
-      stroke={lineColor}
-      strokeWidth={3}
-    />
-    <path d="M -52 2 L 52 2" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
-  </g>
-);
+const Apron: React.FC<BodyProps> = ({ lineColor, sway, spineBend = 0 }) => {
+  const b = spineBend * 0.45;
+  const hem = sway * 1.1;
+  return (
+    <g>
+      <path d="M -22 -114 Q -18 -138 -8 -148" fill="none" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
+      <path d="M 22 -114 Q 18 -138 8 -148" fill="none" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
+      <path
+        d={`M -34 -114 L 34 -114 Q ${40 + b} -56 ${44 + hem} 10 Q 0 16 ${-44 + hem} 10 Q ${-40 + b} -56 -34 -114 Z`}
+        fill={TONES.paperWarm}
+        stroke={lineColor}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <path d={`M ${-37 + b * 0.5} -58 Q ${b} -54 ${37 + b * 0.5} -58`} fill="none" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
+      <rect
+        x={-18 + b * 0.4}
+        y={-44}
+        width={36}
+        height={24}
+        rx={5}
+        fill={COLORS.paper}
+        stroke={lineColor}
+        strokeWidth={3}
+      />
+    </g>
+  );
+};
 
 const Scarf: React.FC<BodyProps> = ({ lineColor, sway }) => (
   <g>
     <path
-      d="M -42 -148 Q 0 -132 42 -148 L 42 -136 Q 0 -120 -42 -136 Z"
+      d={`M 22 -136 Q ${36 + sway * 1.2} -98 ${32 + sway * 2.2} -60 L ${16 + sway * 2.0} -58 Q ${20 + sway * 0.8} -98 10 -134 Z`}
       fill={COLORS.coral}
       stroke={lineColor}
-      strokeWidth={3}
+      strokeWidth={3.2}
       strokeLinejoin="round"
     />
     <path
-      d={`M 26 -138 Q ${40 + sway * 0.4} -100 ${35 + sway} -64 L ${19 + sway} -62 Q 24 -100 12 -136 Z`}
+      d="M -38 -146 Q 0 -130 38 -146 L 38 -132 Q 0 -116 -38 -132 Z"
       fill={COLORS.coral}
       stroke={lineColor}
-      strokeWidth={3}
+      strokeWidth={3.2}
       strokeLinejoin="round"
     />
     <path
-      d={`M -26 -138 Q ${-36 - sway * 0.3} -110 ${-30 - sway * 0.7} -86`}
+      d={`M -22 -136 Q ${-32 - sway * 0.8} -106 ${-26 - sway * 1.6} -82`}
       fill="none"
       stroke={COLORS.coral}
-      strokeWidth={10}
+      strokeWidth={11}
       strokeLinecap="round"
+    />
+    <path
+      d={`M -22 -136 Q ${-32 - sway * 0.8} -106 ${-26 - sway * 1.6} -82`}
+      fill="none"
+      stroke={lineColor}
+      strokeWidth={3}
+      strokeLinecap="round"
+      opacity={0.45}
     />
   </g>
 );
 
-const Toolbelt: React.FC<BodyProps> = ({ lineColor }) => (
+const Toolbelt: React.FC<BodyProps> = ({ lineColor, sway }) => (
   <g>
     <rect
-      x={-52}
-      y={-8}
-      width={104}
+      x={-48}
+      y={-12}
+      width={96}
       height={18}
-      rx={5}
+      rx={6}
       fill={COLORS.amber}
       stroke={lineColor}
       strokeWidth={4}
     />
     <rect
-      x={-9}
-      y={-6}
-      width={18}
+      x={-10}
+      y={-10}
+      width={20}
       height={14}
       rx={3}
       fill={COLORS.paper}
       stroke={lineColor}
       strokeWidth={3}
     />
-    <rect
-      x={28}
-      y={8}
-      width={26}
-      height={26}
-      rx={5}
-      fill={COLORS.paper}
-      stroke={lineColor}
-      strokeWidth={3}
-    />
-    <path d="M 34 12 L 48 20" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
+    <g transform={`rotate(${sway * 0.8} 34 6)`}>
+      <rect
+        x={22}
+        y={6}
+        width={26}
+        height={26}
+        rx={5}
+        fill={TONES.paperWarm}
+        stroke={lineColor}
+        strokeWidth={3.5}
+      />
+      <path d="M 28 11 L 42 20" stroke={lineColor} strokeWidth={4} strokeLinecap="round" />
+    </g>
   </g>
 );
 
 /** Rendered inside the torso group (pelvis = 0,0, neck = 0,-150). */
-export const BodyAccessories: React.FC<{ items: AccessoryName[]; lineColor: string; sway: number }> = ({
-  items,
-  lineColor,
-  sway,
-}) => {
+export const BodyAccessories: React.FC<{
+  items: AccessoryName[];
+  lineColor: string;
+  sway: number;
+  spineBend?: number;
+}> = ({ items, lineColor, sway, spineBend = 0 }) => {
   return (
     <g>
-      {items.includes("labCoat") && <LabCoat lineColor={lineColor} sway={sway} />}
-      {items.includes("apron") && <Apron lineColor={lineColor} sway={sway} />}
-      {items.includes("scarf") && <Scarf lineColor={lineColor} sway={sway} />}
-      {items.includes("toolbelt") && <Toolbelt lineColor={lineColor} sway={sway} />}
+      {items.includes("labCoat") && <LabCoat lineColor={lineColor} sway={sway} spineBend={spineBend} />}
+      {items.includes("apron") && <Apron lineColor={lineColor} sway={sway} spineBend={spineBend} />}
+      {items.includes("scarf") && <Scarf lineColor={lineColor} sway={sway} spineBend={spineBend} />}
+      {items.includes("toolbelt") && <Toolbelt lineColor={lineColor} sway={sway} spineBend={spineBend} />}
     </g>
   );
 };
