@@ -2,7 +2,7 @@
 
 You are the production agent for a short-form animated video channel about human inventions. You build videos in **Remotion** (React + TypeScript). A human supplies a script and a voiceover recording; you turn them into finished vertical videos for TikTok, Instagram Reels and YouTube Shorts.
 
-Read this whole file before doing anything. Do not change the visual identity, theme or character spec unless the human explicitly asks.
+Read this whole file before doing anything (and consult [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md) for the step-by-step daily batch playbook and pre-ship QA checklist). Do not change the visual identity, theme or character spec unless the human explicitly asks.
 
 ## 1. Goal and vibe
 
@@ -151,7 +151,7 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 **On-screen text & hooks**
 - **Scene 0 Hook:** opening scene gets bold staggered word-by-word hook typography, coral emphasis on the final hook word, and an `evolvePath` amber underline so the first 3 seconds stop scrolling immediately.
 - **KeyText:** max **7 words** per line, crisp editorial card + `evolvePath` underline. Consecutive sub-scenes sharing identical `text` stay rock-solid without redundant re-slamming.
-- **Captions:** always on, word-by-word highlighted via Whisper `captions.json`. Auto-grouped to 1–3 words / max ~20 chars per page, trimmed tightly (`+45ms` max, never overlapping next page) so words never bleed across cuts.
+- **Captions (Whisper DTW acoustic sync):** always on, word-by-word highlighted via Whisper `captions.json` with DTW `timestampMs` enabled. `normalizeCaptionTimings()` automatically anchors word onsets/ends to `timestampMs` (eliminating `whisper.cpp`'s +300–560 ms sentence-end `offsets.from/to` drift and silence stretching) and feeds the same normalized timings to `Caption`, Stickman `computeWordPulse`, and `MusicTrack` auto-ducking. Pages auto-group to 1–3 words / max ~20 chars, swap with a 40 ms visual lead via latest-started-token lookup (zero tail-overlap lag across consecutive words), and clear cleanly during real speech pauses. Optional `captionsOffsetMs` in `script.json` supports per-video fine-tuning.
 - **`YearStamp`:** tactile split-flap charcoal tiles with warm paper numerals and an amber `BCE` pill badge in the top-safe area (`y = 0.145`).
 
 **FX (transient & targeted):**
@@ -189,6 +189,7 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
   "year": 1968,
   "voiceFile": "voice.wav",
   "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
   "music": { "track": "curious-03", "mood": "curious", "file": "music/curious-01.mp3" },
   "facts": ["Spencer Silver (3M chemist) developed a weak adhesive in 1968", "..."],
   "scenes": [
@@ -224,7 +225,7 @@ If the script has a scene breakdown but missing fields, make sensible choices fo
 ## 9. Workflow for each video
 
 1. Place all video files in one canonical folder: `public/videos/<video-id>/` (`script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`). No `src/Root.tsx` edits or `src/videos/` duplication needed.
-2. Transcribe `voice.wav` to `captions.json` (Whisper). Align scene boundaries to sentence or clause breaks.
+2. Transcribe `voice.wav` to `captions.json` using Whisper with **DTW `timestampMs` enabled** (`produce.mjs` warns if missing). Align scene boundaries to sentence or clause breaks.
 3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all 14 poses, 8 faces + Host, and 10 backgrounds). Build missing ones as reusable components first.
 4. Find and treat images (section 7), logging credits as you go.
 5. **Validate & generate the single-image QA storyboard first:** run `npm run produce -- <video-id> --qa` (or add `--normalize` if voice audit flags loudness far from `-14 LUFS`). Inspect the generated `out/<YYYY-MM-DD>/<slug>-qa.png` storyboard (with dashed platform safe-zone guides) and verify:

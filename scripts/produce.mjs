@@ -179,6 +179,23 @@ function auditScript(script) {
     const capPath = resolveAssetPublicPath(script.id, script.captionsFile);
     if (capPath && !fs.existsSync(capPath)) {
       warnings.push(`Missing captions file: ${path.relative(REPO_ROOT, capPath)}`);
+    } else if (capPath) {
+      try {
+        const capData = JSON.parse(fs.readFileSync(capPath, "utf8"));
+        const tokens = Array.isArray(capData) ? capData : capData?.tokens ?? [];
+        if (tokens.length > 0) {
+          const withDtw = tokens.filter(
+            (t) => typeof t.timestampMs === "number" && Number.isFinite(t.timestampMs),
+          ).length;
+          if (withDtw < tokens.length * 0.5) {
+            warnings.push(
+              `captions.json lacks Whisper DTW timestampMs (${withDtw}/${tokens.length}); subtitle sync may lag at sentence ends.`,
+            );
+          }
+        }
+      } catch {
+        warnings.push(`Could not parse captions file: ${path.relative(REPO_ROOT, capPath)}`);
+      }
     }
   }
   if (script.music?.file) {

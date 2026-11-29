@@ -174,4 +174,10 @@ Reviewing the first redesigned render of `d01-v01-wheel` surfaced two high-impac
 - **Event-synced micro-SFX & 9-track rotating music library:** Added 4 procedural CC0 micro-SFX (`sfx-tick`, `sfx-scrape`, `sfx-scribble`, `sfx-pop-soft`) wired to `YearStamp` flips, comedic rope tugs, `Callout` draw-ons, and delayed prop entrances, plus 8 additional verified CC-BY tracks in `public/music/` (9 total across `curious`, `tension`, and `warm`).
 - **Offline fonts & batch production pipeline (`scripts/produce.mjs` + `Video-QASheet`):** Self-hosted Poppins (`700`/`800`) and Inter (`400–700`) `.woff2` fonts in `public/fonts/` for 100% offline sandbox renders, added generic `Video` + `Video-QASheet` compositions (eliminating `src/videos/` duplication and `src/Root.tsx` edits for future videos), and shipped a one-command validator/auditor/QA/render CLI (`npm run produce`).
 
+### Iteration 5 — Whisper DTW Acoustic Subtitle Sync & Speech-Locked Mouth/Ducking
+- **Root cause diagnosed against `voice.wav` waveform:** `whisper.cpp`'s raw `startMs`/`endMs` (`offsets.from`/`offsets.to`) linearly smear words across trailing inter-sentence silences (drifting `+300–560 ms` late by sentence ends), while `captions.json` already contains DTW `timestampMs` (`t_dtw`) tracking the true spoken vowel center within ~±40 ms. In addition, `Caption.tsx`'s forward `findIndex` had a `+35 ms` tail overlap that delayed every consecutive word transition.
+- **Acoustic normalization (`normalizeCaptionTimings`):** Reconstructs tight onset/end windows anchored to `timestampMs` (falling back seamlessly when absent), fixes word highlighting via latest-started-token lookup (`40 ms` visual lead + snappy 5-frame pop), and shares normalized speech windows with Stickman mouth cadence (`computeWordPulse`) and `MusicTrack` auto-ducking so characters rest during real pauses.
+- **Guardrails:** Added optional `captionsOffsetMs` in `script.json`, automatic DTW `timestampMs` verification in `scripts/produce.mjs`, and consolidated all daily batch rules into [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md).
+
+
 

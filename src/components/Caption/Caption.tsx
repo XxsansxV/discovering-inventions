@@ -17,6 +17,59 @@ export type CaptionPage = {
   endMs: number;
 };
 
+/**
+ * Reconstruct acoustically accurate [startMs, endMs] from Whisper DTW `timestampMs`
+ * when available. `whisper.cpp`'s raw `offsets.from/to` linearly smear words across
+ * trailing inter-sentence silences (drifting +300-560ms late), whereas `timestampMs`
+ * (`t_dtw`) tracks the real spoken vowel center within ~±40ms.
+ * Falls back transparently to raw `startMs`/`endMs` when `timestampMs` is absent.
+ */
+export const normalizeCaptionTimings = (tokens: CaptionToken[]): CaptionToken[] => {
+  if (!tokens || tokens.length === 0) return tokens;
+  const dtwCount = tokens.filter(
+    (t) => typeof t.timestampMs === "number" && Number.isFinite(t.timestampMs),
+  ).length;
+  if (dtwCount < tokens.length * 0.5) return tokens;
+
+  const cleanLetters = (s: string) => s.trim().replace(/[^a-zA-Z0-9]/g, "").length;
+  const baseDur = (s: string) => Math.max(130, Math.min(760, 90 + cleanLetters(s) * 45));
+
+  const rawStarts = tokens.map((t, i) => {
+    const center =
+      typeof t.timestampMs === "number" && Number.isFinite(t.timestampMs)
+        ? t.timestampMs
+        : (t.startMs + t.endMs) * 0.5;
+    const prevCenter =
+      i > 0 && typeof tokens[i - 1].timestampMs === "number" && Number.isFinite(tokens[i - 1].timestampMs!)
+        ? (tokens[i - 1].timestampMs as number)
+        : null;
+    const lead = baseDur(t.text) * 0.44;
+    let start = Math.round(center - lead);
+    if (prevCenter !== null) {
+      const midBoundary = Math.round(prevCenter + (center - prevCenter) * 0.35);
+      start = Math.max(start, midBoundary);
+    }
+    return Math.max(0, start);
+  });
+
+  for (let i = 1; i < rawStarts.length; i++) {
+    if (rawStarts[i] < rawStarts[i - 1] + 40) {
+      rawStarts[i] = rawStarts[i - 1] + 40;
+    }
+  }
+
+  return tokens.map((t, i) => {
+    const startMs = rawStarts[i];
+    const nextStart = i + 1 < tokens.length ? rawStarts[i + 1] : Infinity;
+    const trimmed = t.text.trim();
+    const isSentenceEnd = /[.?!]$/.test(trimmed);
+    const isClauseEnd = /[,;:]$/.test(trimmed);
+    const estEnd = startMs + baseDur(t.text) + (isSentenceEnd ? 110 : isClauseEnd ? 60 : 20);
+    const endMs = Math.max(startMs + 60, Math.round(Math.min(nextStart, estEnd)));
+    return { ...t, startMs, endMs };
+  });
+};
+
 export const groupCaptionTokens = (
   tokens: CaptionToken[],
   maxWords = 3,
@@ -87,16 +140,17 @@ export const Caption: React.FC<CaptionProps> = ({
   const timeMs = (frame / fps) * 1000 - offsetMs;
 
   const pages = useMemo(
-    () => groupCaptionTokens(captions, maxWordsPerPage),
+    () => groupCaptionTokens(normalizeCaptionTimings(captions), maxWordsPerPage),
     [captions, maxWordsPerPage],
   );
 
+  const LEAD_MS = 40;
   let pageIndex = -1;
   for (let i = 0; i < pages.length; i++) {
     const p = pages[i];
     const nextStart = pages[i + 1]?.startMs ?? Infinity;
-    const hardEnd = Math.min(p.endMs + 45, nextStart - 10);
-    if (timeMs >= p.startMs - 55 && timeMs <= hardEnd) {
+    const hardEnd = Math.min(p.endMs + 140, nextStart - LEAD_MS - 1);
+    if (timeMs >= p.startMs - LEAD_MS && timeMs <= hardEnd) {
       pageIndex = i;
       break;
     }
@@ -107,24 +161,23 @@ export const Caption: React.FC<CaptionProps> = ({
 
   const pageStartFrame = Math.round(((page.startMs + offsetMs) / 1000) * fps);
   const pageEnter = spring({
-    frame: Math.max(0, frame - pageStartFrame + 1),
+    frame: Math.max(0, frame - pageStartFrame + 2),
     fps,
     config: SPRINGS.bouncy,
-    durationInFrames: 8,
+    durationInFrames: 6,
   });
-  const pageScale = 0.9 + 0.1 * Math.min(1.06, Math.max(0, pageEnter));
+  const pageScale = 0.92 + 0.08 * Math.min(1.06, Math.max(0, pageEnter));
 
-  let activeIndex = page.tokens.findIndex(
-    (token) => timeMs >= token.startMs - 25 && timeMs < token.endMs + 35,
-  );
-  if (activeIndex < 0) {
-    // Hold highlight on the last started token within this page
-    for (let i = page.tokens.length - 1; i >= 0; i--) {
-      if (timeMs >= page.tokens[i].startMs - 25) {
-        activeIndex = i;
-        break;
-      }
+  // Always pick the latest started token (zero tail-overlap lag across consecutive words)
+  let activeIndex = -1;
+  for (let i = page.tokens.length - 1; i >= 0; i--) {
+    if (timeMs >= page.tokens[i].startMs - LEAD_MS) {
+      activeIndex = i;
+      break;
     }
+  }
+  if (activeIndex < 0) {
+    activeIndex = 0;
   }
 
   const padLeft = Math.round(width * LAYOUT.safe.left) + 18;
@@ -173,10 +226,10 @@ export const Caption: React.FC<CaptionProps> = ({
           const tokenStartFrame = Math.round(((token.startMs + offsetMs) / 1000) * fps);
           const wordPop = active
             ? spring({
-                frame: Math.max(0, frame - tokenStartFrame),
+                frame: Math.max(0, frame - tokenStartFrame + 1),
                 fps,
                 config: SPRINGS.bouncy,
-                durationInFrames: 7,
+                durationInFrames: 5,
               })
             : 0;
           const popClamped = Math.min(1.08, Math.max(0, wordPop));

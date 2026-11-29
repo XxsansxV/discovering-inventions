@@ -98,6 +98,8 @@ export type Script = {
   year?: number;
   voiceFile: string;
   captionsFile?: string;
+  /** Optional global caption timing nudge in ms (negative = earlier, positive = later). */
+  captionsOffsetMs?: number;
   music?: { track: string; mood?: string; file?: string };
   facts?: string[];
   scenes: ScriptScene[];

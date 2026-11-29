@@ -1,0 +1,100 @@
+# Production Guide & Agent Playbook
+
+Step-by-step operational playbook for producing daily short-form videos (**7–14 videos/day**) to the locked channel standard defined in [AGENTS.md](./AGENTS.md). Follow this checklist for every new video so quality, timing, physics, and safe zones never regress.
+
+---
+
+## 1. Producing a New Video (5-Step Pipeline)
+
+Every new video is **purely data** inside a single canonical folder — **do not duplicate into `src/videos/` and do not edit `src/Root.tsx`**.
+
+```
+public/videos/<video-id>/
+  script.json        # Scene data, props, characters, camera, shot, callouts, music
+  voice.wav          # Provided human voiceover (never alter pitch or timing)
+  captions.json      # Whisper word-level JSON WITH DTW `timestampMs`
+  assets/            # Public-domain / CC0 / CC-BY archival photos (if any)
+  credits.json       # { file, sourceUrl, author, license } for every image
+```
+
+### Step 1 — Transcribe `voice.wav` with Whisper DTW enabled
+- Generate `captions.json` using `@remotion/install-whisper-cpp` with DTW token timestamps enabled so every token includes `timestampMs` (`t_dtw * 10`).
+- **Why this is mandatory:** `whisper.cpp`'s raw `startMs`/`endMs` (`offsets.from`/`offsets.to`) linearly smear words across trailing inter-sentence silences, causing subtitles to drift **+300–560 ms late** by the end of sentences. `Caption.tsx` and `VideoComposition.tsx` run `normalizeCaptionTimings()` automatically on `timestampMs` to lock subtitles, Stickman mouth animation, and music auto-ducking within **±20–60 ms** of real speech.
+- If a specific voiceover still needs a tiny global shift, add optional `"captionsOffsetMs": -40` (negative = earlier, positive = later) to `script.json` instead of editing component code.
+
+### Step 2 — Write `script.json` using the Reusable Asset Catalog
+Align scene cuts to sentence/clause breaks from `captions.json` (each scene **2–5 s**, never > `5000 ms`, new visual change at least every 3 s, characters on screen **≥ 80%** of runtime, max **1** visual gag, max **7 words** per `text` line).
+
+| Category | Available Values |
+|---|---|
+| **Backgrounds (10)** | `workshop`, `street`, `field`, `sea`, `lab`, `space` *(night)*, `home`, `ancient`, `industrial`, `office` |
+| **Stickman Poses (14)** | `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull`, `build`, `look-up`, `sit` |
+| **Stickman Faces (8)** | `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka` |
+| **Accessories (11)** | `glasses` *(Host)*, `topHat`, `bowler`, `goggles`, `labCoat`, `cap`, `crown`, `toolbelt`, `scarf`, `wig`, `apron` |
+| **Props (18)** | *Grounded:* `woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump` · *Floating/Diagram:* `lightbulb`, `questionMark`, `axle`, `gear`, `wheel`, `solidWheel`, `clayPot`, `stickyNote`, `book`, `flask`, `spark` · *Coupled:* `rope` |
+| **Transitions (6)** | `cut` *(default)*, `slide`, `whipWipe`, `paperTear`, `iris`, `inkSwipe` *(never repeat a non-cut transition twice in a row)* |
+| **FX (5)** | `impactBurst`, `sparkle`, `dust`, `speedLines`, `eureka` |
+| **Shot Framing** | `"wide"` *(default, 1.0×)*, `"medium"` *(1.15×)*, `"closeup"` *(1.28×)* |
+| **Camera Moves** | `"pushIn"`, `"pullOut"`, `"pan"`, `"static"` *(alternate between scenes)* |
+| **Music Library (9)** | `music/curious-01..03.mp3`, `music/tension-01..03.mp3`, `music/warm-01..03.mp3` *(rotate so no two consecutive videos repeat a track)* |
+
+### Step 3 — Validate & Generate the QA Storyboard (Offline, ~10 s)
+```bash
+npm run lint
+npm run produce -- <video-id> --qa
+```
+This runs in a single command (100% offline using self-hosted `public/fonts/`):
+- Validates `script.json` (durations, gaps/overlaps, word counts, ≥80% character time, transition repeats, gag count, asset existence, DTW `timestampMs` presence).
+- Audits `credits.json` and `public/music/licenses.md`.
+- Audits `voice.wav` via `ffmpeg` (duration, integrated LUFS, peak clipping, silences > 1.5 s). Add `--normalize` if loudness is outside `-18..-11 LUFS` (applies non-destructive 80 Hz high-pass + `-14 LUFS`, backing up `voice.raw.wav` without altering pitch or timing).
+- Renders `out/<YYYY-MM-DD>/<slug>-qa.png` with Hook, every scene midpoint, End frame, and **dashed coral UI safe-zone guides** (top 10%, right 15%, bottom 20%).
+
+### Step 4 — Inspect the QA Storyboard & Fix Layout Before Rendering MP4
+Open `out/<YYYY-MM-DD>/<slug>-qa.png` and check every tile against the QA Gate in Section 3 below. Fix any overlap, safe-zone graze, or floating prop in `script.json` and re-run `--qa` until every tile is clean.
+
+### Step 5 — Render Final H.264 MP4 & Watch End-to-End
+```bash
+npm run produce -- <video-id> --render
+```
+Outputs `out/<YYYY-MM-DD>/<slug>.mp4` (`1080×1920`, `30 fps`, H.264, `yuv420p`) via the generic `Video` composition. Watch the rendered video to verify motion, audio levels, micro-SFX, and subtitle-to-voice sync, then write a concise 3–6 line report.
+
+---
+
+## 2. Non-Negotiable Craft Rules (Hard-Won Lessons)
+
+### Characters & Animation
+- **No shaking / no jitter:** Never add per-frame `noise2D` joint boil or high-frequency (>1.5 Hz) continuous sine loops on torso, head, or limbs. Use calm slow breathing (`~0.35 Hz`, `< 0.5°`) + **Pose → Hold → Accent Beat** synced to `captions.json`.
+- **Foot-Lock Leg IK:** Grounded poses pin feet cleanly to `LAYOUT.groundY = 0.735`. Don't override `y` on normal standing characters (only background `faceless` crowds use a slight depth offset like `y: 0.77`).
+- **Arm IK for Crafting (`build`):** When a Stickman uses `"pose": "build"` next to a grounded workstation (`pottersWheel`, `clayLump`), place the character within `~0.18–0.24` frame width of the prop (e.g., character `x: 0.41–0.43`, workstation `x: 0.63–0.65`) so 2-bone analytical Arm IK reaches and physically touches the clay/turntable instead of gesturing in air.
+- **Physical Rope & Carry Coupling:**
+  - Pairing `"pose": "carry"` with a `"rope"` prop and `"crate"`/`"sack"` automatically upgrades the character to the braced lean-back `"pull"` pose and connects `TetheredRope` dynamically from the character's animated fists to the crate's iron ring (with synced `sfx-scrape.wav` when `gag` is set).
+  - Direct `"pose": "carry"` without a rope seats held items (`solidWheel`, `wheel`, or any prop with `"placement": "held"`) directly into the character's animated hands.
+
+### Props, Backgrounds & Composition
+- **No levitating physical objects:** Floor objects that default to `"floating"` (such as `clayPot`) MUST include `"placement": "grounded"` when placed beside a character on the floor so they sit on `LAYOUT.groundY` with a ground contact shadow.
+- **Match historical eras:** Use `ancient` for antiquity (e.g. Mesopotamia, chariots, early tools), `industrial` for 18th–early 20th c. factories/machinery, `office` for modern desk inventions, `lab` for chemistry/science, `sea` for maritime, `space` for astronomy/rockets.
+- **Safe-zone framing on zoomed shots (`"shot": "medium"` / `"closeup"`):** World space zooms `1.15×–1.28×` around the focal subject (HUD stays locked in safe zones). Keep hero props within `x: 0.20–0.66` on `medium`/`closeup` scenes so zoomed objects never drift past the right 15% safe margin.
+- **Callout + ImageFrame separation:** When a scene has both a `Callout` and an `ImageFrame`, place them on opposite sides (e.g. `Callout` at `labelX: 0.25`, `ImageFrame` at `x: 0.65, width: 320`) so there is clean daylight between cards.
+- **Building new reusable assets:** Any new prop in `src/props/index.tsx` MUST use a `200×200` viewBox, size-normalized stroke weight, flat 2D multi-layer craft (zero gradients), and a complete `PROP_META` entry (`defaultPlacement`, `heroBoost`, `groundBottomFrac`, `bodyHeightFrac`, plus `ringOffset` or `diagramHalo` where applicable). Any new background in `src/components/Backgrounds/index.tsx` MUST have 3 parallax planes, `TONES` muted surfaces, `3.5px` `inkSoft`/`inkFaint` outlines, and floor aligned to `y ≈ 1358`.
+
+### Subtitles, Sound & Integrity
+- **Facts only from the script:** Never invent dates, names, labels, or callout text that aren't backed by `script.json` `facts`/`narration`.
+- **Flat 2D purity:** Zero CSS/SVG gradients, zero glossy effects, zero 3D, zero pure `#000000`/`#FFFFFF`, zero `<feTurbulence>` filters.
+- **Licenses logged:** Every image in `credits.json`, every music/SFX/font in `public/music/licenses.md`. Never use watermarked or unverified assets.
+
+---
+
+## 3. Pre-Ship QA Gate Checklist
+
+Before delivering any video, verify all 10 items on `<slug>-qa.png` and `<slug>.mp4`:
+
+1. [ ] **Hook (< 3 s):** Staggered hook headline + `evolvePath` underline + expressive Host + hero prop stop scrolling immediately.
+2. [ ] **Safe zones:** Zero headlines, year stamps, captions, callouts, faces, or hero props inside the top 10%, right 15%, or bottom 20% dashed guides.
+3. [ ] **Zero overlaps:** No collisions between `KeyText`, `YearStamp`, `Callout`, `ImageFrame`, characters, props, or `Caption`.
+4. [ ] **Clean character motion:** Zero shaking/tremor, feet locked cleanly to floor, Arm IK touching workstations on `build` scenes, smooth glide on same-character cuts.
+5. [ ] **Grounded stage physics:** All physical objects grounded with shadows at hero scale; ropes and carried items physically coupled to animated hands.
+6. [ ] **Era & visual variety:** Era-appropriate backgrounds, varied `shot`/`camera` framing, visual change at least every 3 s, no repeated non-cut transitions.
+7. [ ] **Locked subtitle sync:** Whisper DTW `timestampMs` present (`0` warnings from `produce.mjs`), amber highlight hits on the spoken beat, captions clear during real pauses, mouth cadence rests during pauses.
+8. [ ] **Balanced audio:** Voice clear (`~-14 LUFS`, no clipping), music ducking smoothly underneath, micro-SFX crisp and unobtrusive, no pitch/timing edits.
+9. [ ] **Factual & license compliance:** All text/dates/callouts match verified script facts; every asset logged in `credits.json` and `public/music/licenses.md`.
+10. [ ] **Clean repo & lint:** `npm run lint` passes with 0 errors; no leftover test renders or unused assets in `public/` or `out/`.

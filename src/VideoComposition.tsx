@@ -15,7 +15,11 @@ import {
 } from "remotion";
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
 import { evolvePath } from "@remotion/paths";
-import { Caption, type CaptionToken } from "./components/Caption/Caption";
+import {
+  Caption,
+  normalizeCaptionTimings,
+  type CaptionToken,
+} from "./components/Caption/Caption";
 import { Background } from "./components/Backgrounds";
 import { Callout } from "./components/Callout/Callout";
 import { FlatPerson, type FlatFaceName, type FlatPoseName } from "./components/FlatPerson";
@@ -66,8 +70,8 @@ export const useCaptions = (script: Script, skip = false): CaptionToken[] | null
         );
         if (!response.ok) return [];
         const data = await response.json();
-        if (Array.isArray(data)) return data as CaptionToken[];
-        if (Array.isArray(data?.tokens)) return data.tokens as CaptionToken[];
+        if (Array.isArray(data)) return normalizeCaptionTimings(data as CaptionToken[]);
+        if (Array.isArray(data?.tokens)) return normalizeCaptionTimings(data.tokens as CaptionToken[]);
         return [];
       } catch {
         return [];
@@ -1002,7 +1006,9 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
         );
       })}
 
-      {captions && <Caption captions={captions} />}
+      {captions && (
+        <Caption captions={captions} offsetMs={script.captionsOffsetMs ?? 0} />
+      )}
 
       {!mute && script.voiceFile && (
         <Audio src={staticFile(resolveAssetPath(script.id, script.voiceFile))} />

@@ -4,10 +4,11 @@ Data-driven Remotion pipeline for producing **1080×1920 (9:16), 30 fps, H.264**
 
 ## Required Reading for Agents & Contributors
 
-1. **[AGENTS.md](./AGENTS.md)** — Single source of truth for the visual identity, curved-spine Stickman rig, Foot-Lock IK, Pose → Hold → Accent Beat animation rules, grounded stage physics, `200×200` hero prop authoring standard, `script.json` schema, and production workflow. Read this in full before making any edits.
-2. **[DESIGN_REVIEW.md](./DESIGN_REVIEW.md)** — Critique of the original handoff, redesign rationale, and post-review iterations (anti-shake IK & acting polish, grounded hero props, and live hand-to-object coupling).
-3. **[PLAN.md](./PLAN.md)** — Month-one content plan, script structure, daily batch workflow, and QC checklist.
-4. **[public/music/licenses.md](./public/music/licenses.md)** — Music and SFX attribution/license ledger.
+1. **[AGENTS.md](./AGENTS.md)** — Single source of truth for the visual identity, curved-spine Stickman rig, Foot-Lock Leg IK + Arm IK, Pose → Hold → Accent Beat animation rules, grounded stage physics, `200×200` hero prop authoring standard, Whisper DTW subtitle sync, `script.json` schema, and production workflow. Read this in full before making any edits.
+2. **[PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)** — Actionable 5-step batch production playbook, full reusable asset catalog (10 backgrounds, 14 poses, 8 faces, 11 accessories, 18 props, 9 music tracks), hard-won craft rules, and 10-point Pre-Ship QA Gate checklist.
+3. **[DESIGN_REVIEW.md](./DESIGN_REVIEW.md)** — Critique of the original handoff, redesign rationale, and post-review iterations (Iterations 2–5: anti-shake IK, grounded hero props, era backgrounds & CLI, and Whisper DTW acoustic subtitle sync).
+4. **[PLAN.md](./PLAN.md)** — Month-one content plan, script structure, daily batch workflow, and QC checklist.
+5. **[public/music/licenses.md](./public/music/licenses.md)** — Music, SFX, and self-hosted font attribution/license ledger.
 
 ## Key Commands
 
