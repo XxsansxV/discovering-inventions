@@ -48,6 +48,8 @@ export type ScriptProp = {
   enter?: "popIn" | "slideUp" | "drawIn" | "none";
   delay?: number;
   color?: ColorName;
+  /** Optional physical placement override (defaults automatically by prop category). */
+  placement?: "grounded" | "floating" | "held";
 };
 
 export type ScriptImage = {

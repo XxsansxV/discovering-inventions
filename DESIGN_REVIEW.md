@@ -148,3 +148,22 @@ Keep all 6 core colors (`paper`, `ink`, `amber`, `teal`, `coral`, `night`) untou
 3. **Scroll-stopping opening hook:** Kinetic `evolvePath` marker underline + bouncy host reaction + spinning/animated hero prop + transient impact burst give the first 3 seconds unmistakable craft and momentum.
 4. **Zero dead frames:** Continuous character life, living props, parallax camera depth, and clean transient FX maintain visual energy from second 0 to second 46 without clutter.
 5. **Faster batch rendering:** Removing full-frame `<feTurbulence>` and per-element CSS blur `drop-shadow` filters in favor of crisp vector shadows and tiled grain keeps render times fast for 7–14 videos/day.
+
+---
+
+## 5. Post-Review Iterations & Final Locked Standard (Nov 29)
+
+Reviewing the first redesigned render of `d01-v01-wheel` surfaced two high-impact refinements that are now implemented and locked into `AGENTS.md`:
+
+### Iteration 2 — Eliminating Shaking & Grounding Character Motion
+- **Removed joint-level noise jitter & high-frequency sine loops:** The stepped `@remotion/noise` joint wobble proposed in §3.2 and continuous 2+ Hz speaking/activity oscillations read as nervous tremor on screen. All joint jitter and high-frequency torso/head sine waves were removed in favor of calm slow breathing (`~0.35 Hz`, `< 0.5°`).
+- **2-Bone Analytical Leg IK (`solveLegIK`):** Grounded poses lock ankles cleanly to `y = 0` via Law of Cosines knee solving, eliminating foot sliding and floor clipping during crouches, leans, and landing cushions.
+- **Pose → Hold → Accent Beat acting:** Characters settle crisply into pose, hold cleanly, and fire one deliberate spring-eased emphasis gesture synced to a key mid-scene word from `captions.json`, paired with true word-onset mouth cadence (`computeWordPulse`) and smart auto-gaze toward active/delayed props.
+- **Continuity & transitions:** Same-character same-background hard cuts glide smoothly (`fromX -> x` over 12 frames) instead of teleporting; directional transitions push the outgoing scene back (`translateX(-6%) scale(0.97)`); hook/reveal cuts get an 8-frame micro-settle punch.
+
+### Iteration 3 — Grounded Stage Physics, Live Physical Coupling & Hero Props
+- **Grounded stage physics (`PROP_META`):** Heavy physical props (`woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump`) auto-seat precisely on `LAYOUT.groundY = 0.735` with ground contact shadows and automatic stacking (plus an optional `placement: "grounded" | "floating" | "held"` override in `script.json`). Floating technical diagrams (`axle`, `gear`, `wheel`, `solidWheel`) carry a subtle flat blueprint halo.
+- **Live physical hand-to-object coupling:** `Stickman.tsx` exports `computeStickmanScreenHands(...)` and a braced lean-back `pull` pose (auto-activated when `carry` is paired with a `rope`). `TetheredRope` dynamically connects the stickman's live animated fists straight to the crate's iron pull-ring (pulling taut on `comedicTugCurve` peaks while kicking up friction dust as the crate scrapes, then sagging into a catenary curve on recovery). Direct `carry` scenes without a rope seat held objects right in the character's hands.
+- **Hero prop craftsmanship (`200×200` viewBox, `1.22×–1.56×` hero scale):** Rebuilt featured invention props from sparse icons into detailed flat-2D illustrations (8-spoke chariot `spokedCart`, planked cargo `woodenCart`, tall kick-wheel `pottersWheel`, 3-plank battened `solidWheel`, reinforced iron-ring `crate`, grounded `clayLump` on a potter's stool, and 3/4 engineered `axle`), with physics-matched rolling wheels and braking settles.
+- **Verified batch performance:** Final `1080×1920`, `30 fps`, `46.8 s` (`1,404` frames) render completed in **70.8 s** (~19.8 fps, `13.5 MB` H.264 `yuv420p`).
+

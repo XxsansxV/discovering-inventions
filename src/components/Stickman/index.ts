@@ -1,5 +1,14 @@
-export { Stickman, StickmanFigure, Host, HostFigure, HeadPreview, STICKMAN_HEIGHT } from "./Stickman";
-export type { StickmanProps, StickmanRigProps } from "./Stickman";
+export {
+  Stickman,
+  StickmanFigure,
+  Host,
+  HostFigure,
+  HeadPreview,
+  STICKMAN_HEIGHT,
+  comedicTugCurve,
+  computeStickmanScreenHands,
+} from "./Stickman";
+export type { StickmanProps, StickmanRigProps, LookTarget } from "./Stickman";
 export { Face, FacePreview, FACES, FACE_NAMES, FACE_LABELS, HEAD_RADIUS } from "./faces";
 export type { FaceName } from "./faces";
 export { POSES, POSE_NAMES, POSE_LABELS } from "./poses";

@@ -142,18 +142,17 @@ const FlatRig: React.FC<FlatPersonRigProps & { frame: number; fps: number }> = (
   const squashX = 1 / squashY;
 
   const phaseOffset = (seedNum % 11) * 0.43;
-  const breath = animate ? Math.sin(time * 2.2 + phaseOffset) : 0;
-  const gesture = animate ? Math.sin(time * 3.6 + phaseOffset) : 0;
+  const breath = animate ? Math.sin(time * 2.0 + phaseOffset) : 0;
 
-  const torsoLean = lerp(idle.torsoLean, target.torsoLean, p) + breath * 0.9;
-  const headTilt = lerp(idle.headTilt, target.headTilt, p) + breath * 1.4;
+  const torsoLean = lerp(idle.torsoLean, target.torsoLean, p) + breath * 0.45;
+  const headTilt = lerp(idle.headTilt, target.headTilt, p) + breath * 0.7;
   const farAngles: [number, number] = [
-    lerp(idle.far[0], target.far[0], p) + breath * 1.8,
-    lerp(idle.far[1], target.far[1], p) + gesture * (pose === "present" ? 4.5 : 1.5),
+    lerp(idle.far[0], target.far[0], p) + breath * 0.8,
+    lerp(idle.far[1], target.far[1], p) + breath * 0.8,
   ];
   const nearAngles: [number, number] = [
-    lerp(idle.near[0], target.near[0], p) - breath * 1.8,
-    lerp(idle.near[1], target.near[1], p) + gesture * (pose === "point" || pose === "present" ? 5.5 : 1.5),
+    lerp(idle.near[0], target.near[0], p) - breath * 0.8,
+    lerp(idle.near[1], target.near[1], p) - breath * 0.8,
   ];
 
   // Deterministic subtle blink

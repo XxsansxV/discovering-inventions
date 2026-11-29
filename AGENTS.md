@@ -29,7 +29,7 @@ Read this whole file before doing anything. Do not change the visual identity, t
 src/
   theme.ts                 <- single source of truth: COLORS, TONES, fonts, strokes, layout, springs
   components/
-    Stickman/              <- curved-spine SVG rig, 13 poses, 8 faces, 11 accessories, Host
+    Stickman/              <- curved-spine SVG rig, 14 poses, 8 faces, 11 accessories, Foot-Lock IK, Host
     FlatPerson/            <- modular flat vector person for named historical figures (section 5)
     Caption/               <- word-by-word editorial captions with amber highlight badge
     YearStamp/             <- tactile split-flap year counter
@@ -38,7 +38,7 @@ src/
     Backgrounds/           <- 7 reusable 3-plane parallax sets (workshop, street, field, sea, lab, space, home)
     ImageFrame/            <- SVG ink-to-paper duotone + deckle-edge torn archival photo frame
     FX/                    <- tiled paper grain, transient impactBurst, sparkle, dust, speedLines, eureka spotlight
-  props/                   <- reusable animated SVG components per invention/object
+  props/                   <- reusable 200×200 flat-vector hero props (PROP_META) + TetheredRope
   kit/                     <- visual QA contact sheets (including master Kit-ContactSheet)
   videos/<video-id>/
     script.json            <- scene data (section 8)
@@ -75,7 +75,7 @@ out/<YYYY-MM-DD>/<NN>-<slug>.mp4
 - Lines have round caps and round joins. Stroke weights come from `theme.ts`: characters `8px`, props `5px` (normalized by prop size), background scenery `3.5px`, flat-person outlines `4px`, fine details `3px`.
 - Editorial UI cards (`KeyText`, `Caption`, `YearStamp`, `Callout`) use crisp flat offset shadows (`CARD_SHADOW`). Archival photo frames use one soft drop shadow (`SHADOW: 0px 8px 12px rgba(43,43,51,0.15)`). Characters and grounded props use fast vector ground contact shadow ellipses instead of CSS blur filters.
 - A lightweight tiled SVG paper-grain overlay (`160×160` cotton speckle & fiber pattern, zero `<feTurbulence>` filter) runs over every scene for warmth and fast batch rendering.
-- Hand-drawn micro-life: subtle 1.4 px organic wobble on stickman joints via `@remotion/noise`, stepped at 6 fps ("animated on fives") for handmade charm without jitter.
+- Crisp vector precision: do **not** apply random per-frame noise jitter to character joints or grounded ankles (it reads as nervous tremor). Character warmth comes from curved Bezier spines, spring physics, and clean Pose → Hold → Accent Beat acting.
 
 ## 5. Characters
 
@@ -93,7 +93,8 @@ Built as a **curved-spine, joint-based rig** in SVG (`src/components/Stickman/`)
   - Mouth: distinct silhouettes (curve, wide D-smile, O-mouth, worried wobble + teal sweat drop, lopsided smirk). Subtle animated cadence when voiceover is speaking.
   - No nose, no ears, no hair on the base character.
   - Named face states: `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka`.
-- **Pose library** (distinct silhouettes with `spineBend` and continuous pose-specific `activity` loops so characters never freeze): `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `build`, `look-up`, `sit`. Add new poses to `poses.ts`; never hand-keyframe a one-off pose inside a scene.
+- **Pose library** (14 presets with `spineBend` and Pose → Hold → Accent Beat acting): `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull` (braced lean-back tug, auto-activated when `carry` is paired with a `rope`), `build`, `look-up`, `sit`. Add new poses to `poses.ts`; never hand-keyframe a one-off pose inside a scene.
+- **Live hand-coordinate coupling:** `Stickman.tsx` exports `computeStickmanScreenHands(...)` using the exact same skeleton solver as rendering so ropes (`TetheredRope`) and carried objects stay mathematically locked to the character's animated fists on every frame.
 - **Accessories** attach to head or torso groups with true delayed-spring secondary sway: `topHat`, `bowler`, `goggles` (see-through amber rims so eyes remain expressive), `labCoat` (contoured to spine), `cap`, `crown`, `toolbelt`, `scarf`, `glasses`, `wig` (sculpted baroque silhouette), `apron` (contoured with upper pocket clear of legs).
 - **The host / recurring character:** stickman with crisp round amber glasses + subtle paper lens glint. Appears in at least one scene of every video as the audience stand-in.
 - **Crowds:** background stickmen drawn smaller (`~0.55x`), flat ink with `faceless: true`, animating on simple loops.
@@ -107,20 +108,40 @@ Use only when a recognizable historical or named figure needs a silhouette that 
 - Faces: two dot eyes and a small mouth only. Flat warm skin tones from `SKIN_TONES` in `theme.ts`.
 - Treat real people respectfully; no caricature. Prefer stickmen; host is always the stickman.
 
+### 5.3 Props & Backgrounds Craft Standard (For Building New Assets)
+
+Never ship sparse 4-shape floating icons for featured inventions. Whenever a video needs a new prop in `src/props/index.tsx` or a new background in `src/components/Backgrounds/index.tsx`, build it once to this standard:
+
+- **Props (`src/props/index.tsx`):**
+  - Author inside a **`200×200` viewBox** with size-normalized ink stroke weight (`(5.2 / displaySize) * 200`, round caps/joins) and pure flat 2D multi-layer storytelling craft (planks, fasteners/rivets, wood seams, rims/spokes, flat `TONES` shading surfaces, subtle paper highlight arcs — zero gradients).
+  - Register every prop in `PROP_META` with:
+    - `defaultPlacement`: `"grounded"` for physical heavy objects/vehicles/workstations (wheels, carts, crates, machines, benches) or `"floating"` for conceptual/diagram overlays (`lightbulb`, `questionMark`, `axle`, `gear`, `stickyNote`).
+    - `heroBoost`: `1.22–1.56` for hero inventions/vehicles/workstations so they carry real visual weight (~280–360 px on stage); `1.08–1.15` for small accent icons.
+    - `groundBottomFrac` & `bodyHeightFrac`: exact bottom-touch fraction (`~0.90–0.92`) so grounded bases/wheels seat precisely on `LAYOUT.groundY = 0.735` with a crisp vector floor contact shadow ellipse, and stacked grounded props stack cleanly without overlap.
+    - `ringOffset` (for pullable/draggable props) so `TetheredRope` hooks directly into a visible anchor ring.
+    - `diagramHalo: true` on floating conceptual/technical diagrams so the viewer instantly reads *"diagram"* vs. *"physical object on stage"*.
+  - **No levitating physical objects & no treadmill motion:** workstations (e.g. `pottersWheel`, `clayLump` on a wooden stool) reach down to `LAYOUT.groundY` so their working surface sits at character hand height. Wheeled props rotate strictly in proportion to horizontal roll-in distance and brake cleanly with a slight tilt.
+- **Backgrounds (`src/components/Backgrounds/index.tsx`):**
+  - Build **3 parallax layers** (`far`, `mid`, `near`) driven by `parallax` (`-1..1`).
+  - Use warm `TONES` surface fills and muted `3.5px` `TONES.inkSoft` / `TONES.inkFaint` outlines so backgrounds never compete visually with `#2B2B33` foreground characters or hero props.
+  - Align the stage floor/horizon line cleanly with `LAYOUT.groundY = 0.735` (`y ≈ 1358–1375` in the `1080×1920` viewBox) and keep center-stage uncluttered behind characters and props.
+
 ## 6. Animation rules
 
 **Motion language**
 - **Draw-on:** arrows (`Callout`) and headline marker underlines (`KeyText`) **draw themselves** with `evolvePath` instead of fading in. This is the signature of the channel.
 - **Springs:** only use the three presets in `theme.ts` (`soft`, `snappy`, `bouncy`).
-- **Anticipation, squash-and-stretch & follow-through:** energetic poses (`surprised`, `celebrate`, `fail`, `eureka`) pull back with a 3-frame anticipation dip, volume-preserving squash-and-stretch (max `12%`), and snappy reaction hops. Hats, scarves, and garments lag behind body motion via a delayed soft spring.
-- **Continuous life (no dead frames):** after a pose settles, characters run subtle pose-appropriate loops (`talk` gestures, `think` chin-rub & eye-darts, `build` crafting rhythm, `carry` exertion strain, `celebrate` bounce) and props animate functionally (spinning `pottersWheel`, rotating `gear`, rolling cart wheels, pulsing `lightbulb`, bobbing `questionMark`, shuddering gag `crate`).
-- **Pop-ins:** delayed props stay hidden (`opacity: 0`) until their `delay` frame, then spring cleanly from `0` to `1.0` with bouncy overshoot.
-- **Reaction beats:** on `surprised` or `eureka` beats, the host performs an unmistakable 10–14 frame recoil/hop + eyebrow lift.
+- **Anticipation, squash-and-stretch & Foot-Lock IK:** energetic poses (`surprised`, `celebrate`, `fail`, `eureka`) pull back with a 3-frame anticipation crouch, volume-preserving squash-and-stretch (max `12%`), and a single crisp reaction hop with knee-bend landing cushion. Grounded poses use **2-bone analytical Leg IK** (Law of Cosines) so feet remain 100% locked to the floor without sliding or clipping. Hats, scarves, and garments lag behind body motion via a delayed soft spring.
+- **Pose → Hold → Accent Beat choreography (no frantic fidgeting):** after snapping into a pose, characters hold with calm slow breathing (`~0.35 Hz`, `< 0.5°` torso sway) and fire **one deliberate spring-eased emphasis beat** synced to a key mid-scene word from `captions.json` (plus deliberate 2-tap crafting on `build` and synced pull-hold-recover on `carry`). Avoid high-frequency continuous sine loops on torso, head, or limbs.
+- **True word-onset cadence & smart auto-gaze:** mouth cadence pulses cleanly from `captions.json` word timestamps (resting between words). The lead character's eyes and subtle head turn automatically track the active prop/image and glance toward delayed props on arrival.
+- **Grounded stage physics, physical coupling & hero props:** heavy physical props (`woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump`) auto-seat cleanly on `LAYOUT.groundY` with ground contact shadows and hero presence (`1.22x–1.56x` display boost, optional `placement: "grounded" | "floating" | "held"` override in `script.json`). Floating diagram props (`axle`, `gear`, `wheel`, `solidWheel`) carry a subtle flat blueprint halo. When a scene pairs a `rope` with a character and heavy prop, `TetheredRope` dynamically connects the stickman's live animated hands (`computeStickmanScreenHands`) directly to the crate's iron pull-ring (pulling taut on `comedicTugCurve` peaks while scraping the crate with friction dust). Direct `carry` scenes without a rope seat held objects right in the character's animated hands. Rolling props (`woodenCart`, `spokedCart`, `solidWheel`, `wheel`) roll smoothly into place with wheel rotation locked to actual horizontal travel and brake cleanly.
+- **Reaction beats:** on `surprised` or `eureka` beats, the host performs an unmistakable 10–14 frame recoil/hop + eyebrow lift, then cushions cleanly onto grounded feet.
 
 **Camera, parallax & scene changes**
-- World space gets a gentle camera move (`pushIn` 100% -> 106.5%, `pullOut`, or `pan`) paired with **3-plane background parallax** (`far`, `mid`, `near`). Alternate moves between scenes. HUD elements stay fixed inside safe zones.
+- World space gets a gentle camera move (`pushIn` 100% -> 106%, `pullOut`, or `pan`) paired with **3-plane background parallax** (`far`, `mid`, `near`) and a subtle 8-frame micro-settle punch on hook/reveal cuts (`impactBurst`, `eureka`). Alternate moves between scenes. HUD elements stay fixed inside safe zones.
+- Same-character continuity: when consecutive scenes share the same background and character `id` across a hard `cut`, the character glides smoothly from its previous `x` over 12 frames instead of teleporting.
 - Photos and images: spring slap-in + masking tape slap + slow Ken Burns drift (`1.0 -> 1.11`).
-- Transitions between scenes: mostly **hard cuts on the beat of the voiceover**. Use 10-frame transitions (`slide`, `whipWipe`, `paperTear`, `iris`, or `inkSwipe`) for big topic changes only. Never use the same transition twice in a row.
+- Transitions between scenes: mostly **hard cuts on the beat of the voiceover**. Use 10-frame transitions (`slide`, `whipWipe`, `paperTear`, `iris`, or `inkSwipe`) for big topic changes only, with subtle outgoing-scene parallax push-back (`translateX(-6%) scale(0.97)`) on directional wipes. Never use the same transition twice in a row.
 - Scene length: 2-5 seconds. A single scene never exceeds 5 seconds.
 
 **On-screen text & hooks**
@@ -177,7 +198,9 @@ Use only when a recognizable historical or named figure needs a silhouette that 
       "characters": [
         { "type": "stickman", "id": "host", "pose": "surprised", "face": "surprised", "x": 0.44, "scale": 1.0, "accessories": ["glasses"] }
       ],
-      "props": [ { "name": "stickyNote", "x": 0.68, "y": 0.5, "enter": "popIn", "color": "amber" } ],
+      "props": [
+        { "name": "stickyNote", "x": 0.68, "y": 0.5, "enter": "popIn", "color": "amber", "placement": "floating" }
+      ],
       "images": [ { "file": "assets/silver.jpg", "treatment": "duotone-torn", "x": 0.25, "y": 0.38 } ],
       "text": ["FAILED GLUE"],
       "yearStamp": 1968,
@@ -199,7 +222,12 @@ If the script has a scene breakdown but missing fields, make sensible choices fo
 3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all poses, faces, and backgrounds). Build missing ones as reusable components first.
 4. Find and treat images (section 7), logging credits as you go.
 5. Assemble the composition. Don't write per-video custom code unless unavoidable.
-6. **Check before rendering:** render stills (`npx remotion still`) at the middle of each scene, plus the first and last frames. Look for: overlapping elements, text clipping, anything in the UI safe zones, characters cut off, unreadable captions, wrong colors. Fix, then render the full video.
+6. **Check before rendering:** render stills (`npx remotion still`) at the middle of each scene, plus the first and last frames (and watch the full render for motion QA). Verify:
+   - Zero character shaking/tremor, no frantic sine-wave fidgeting, and grounded feet locked cleanly to the floor (no sliding or floor clipping).
+   - Physical props grounded solidly on `LAYOUT.groundY` with contact shadows (never levitating in mid-air), and hero invention props scaled prominently enough to read effortlessly on a phone.
+   - Active physical interactions actually connected (ropes tethered from live animated hands to prop anchor rings; carried objects seated in hands; workstations at crafting height).
+   - No overlapping elements, no text clipping, nothing inside UI safe zones (bottom 20%, right 15%, top 10%), captions cleanly below character torsos with zero bleed across cuts, and backgrounds receding cleanly behind foreground ink.
+   Fix any issues, then render the full video.
 7. Render to `out/<YYYY-MM-DD>/<NN>-<slug>.mp4`. When processing a batch, render videos in parallel within the machine's limits.
 8. Write a short report per video (3-6 lines): duration, anything you changed or assumed, any asset-license doubts, any audio problems, anything the human should double-check.
 

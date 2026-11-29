@@ -57,7 +57,7 @@ story about this invention is disputed, say so instead of presenting it as fact.
 4. **Review (about 2 min/video):** watch each render at full speed on your phone. Use the QC checklist below. Send fixes back as short notes.
 5. **Post:** upload natively to each platform (no TikTok-watermarked exports on Reels/Shorts; the render should be the clean master). Write a short caption plus 3-5 relevant hashtags per platform.
 
-**QC checklist:** hook lands in 3 seconds; captions never cover the face or props and are readable; nothing sits in the platform UI zones (bottom 20%, right 15%, top 10%); voice is clear over music; facts match the verified list; image/music licenses logged; ends on the loop line.
+**QC checklist:** hook lands in 3 seconds (bold staggered headline + underline + host reaction + hero prop); zero character shaking/tremor and feet planted cleanly on the ground (no sliding); physical props grounded on `LAYOUT.groundY` at hero scale (never tiny floating clipart) and interactive scenes physically connected (ropes tethered to live hands & prop rings, carried items seated in hands); captions sit cleanly below character torsos with zero bleed across cuts; nothing sits in platform UI safe zones (bottom 20%, right 15%, top 10%); voice is clear over ducked music; facts match the verified list; image/music licenses logged; ends on the loop line.
 
 ## 6. Month timeline
 

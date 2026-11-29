@@ -17,6 +17,7 @@ export type PoseActivity =
   | "think"
   | "build"
   | "strain"
+  | "pull"
   | "celebrate"
   | "recoil"
   | "slump";
@@ -58,6 +59,7 @@ export type PoseName =
   | "celebrate"
   | "fail"
   | "carry"
+  | "pull"
   | "build"
   | "look-up"
   | "sit";
@@ -205,6 +207,20 @@ export const POSES: Record<PoseName, Pose> = {
     gaze: [4, 2],
     activity: "strain",
   },
+  pull: {
+    pelvis: [-14, 26],
+    torso: -22,
+    spineBend: -14,
+    head: 10,
+    armFar: [88, 90],
+    armNear: [78, 84],
+    legFar: [-10, -2],
+    legNear: [32, 16],
+    footFar: 82,
+    footNear: 88,
+    gaze: [5, 1],
+    activity: "pull",
+  },
   build: {
     pelvis: [0, 10],
     torso: 10,
@@ -262,6 +278,7 @@ export const POSE_LABELS: Record<PoseName, string> = {
   celebrate: "Celebrate",
   fail: "Fail",
   carry: "Carry",
+  pull: "Pull",
   build: "Build",
   "look-up": "Look up",
   sit: "Sit",

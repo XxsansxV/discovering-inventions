@@ -1,10 +1,9 @@
 import React from "react";
-import { noise2D } from "@remotion/noise";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, LAYOUT, MOTION, SPRINGS, STROKES } from "../../theme";
 import { BodyAccessories, BehindHeadAccessory, HeadAccessories, type AccessoryName } from "./accessories";
 import { Face, HEAD_RADIUS, type FaceName } from "./faces";
-import { lerpPose, POSES, type PoseName } from "./poses";
+import { lerpPose, POSES, type Pose, type PoseName } from "./poses";
 
 /** Rig units -> screen px at scale 1. The default character is ~510 px tall. */
 export const RIG_SCALE = 1.14;
@@ -36,12 +35,87 @@ const evalQuad = (
   };
 };
 
+/** Compute natural grounded ankle X for a pose's stance so Foot-Lock IK pins feet cleanly. */
+const stanceFootX = (pose: Pose, side: -1 | 1): number => {
+  const angles = side === -1 ? pose.legFar : pose.legNear;
+  const hipX = pose.pelvis[0] + HIP_OFFSET * side;
+  const a = vec(angles[0]);
+  const b = vec(angles[1]);
+  return hipX + a.x * THIGH + b.x * SHIN;
+};
+
+/**
+ * Exact 2-bone analytical Inverse Kinematics (Law of Cosines).
+ * Keeps grounded feet 100% locked to the floor while hips crouch, lean, or cushion landings.
+ */
+const solveLegIK = (
+  hip: { x: number; y: number },
+  target: { x: number; y: number },
+  bendDir: -1 | 1,
+) => {
+  const dx = target.x - hip.x;
+  const dy = target.y - hip.y;
+  const rawDist = Math.hypot(dx, dy);
+  const maxReach = THIGH + SHIN - 0.6;
+  const dist = Math.max(12, Math.min(maxReach, rawDist));
+
+  const baseAngle = Math.atan2(dy, dx);
+  const cosAlpha = Math.max(-1, Math.min(1, dist / (2 * THIGH)));
+  const alpha = Math.acos(cosAlpha);
+  const thighAngle = baseAngle + bendDir * alpha;
+
+  const knee = {
+    x: hip.x + Math.cos(thighAngle) * THIGH,
+    y: hip.y + Math.sin(thighAngle) * THIGH,
+  };
+
+  const ankle =
+    rawDist > maxReach && rawDist > 0.001
+      ? { x: hip.x + (dx / rawDist) * maxReach, y: hip.y + (dy / rawDist) * maxReach }
+      : { x: target.x, y: target.y };
+
+  return { hip, knee, ankle };
+};
+
 const hashString = (value: string) => {
   let hash = 0;
   for (let i = 0; i < value.length; i++) {
     hash = (hash * 31 + value.charCodeAt(i)) | 0;
   }
   return Math.abs(hash);
+};
+
+/** Smooth 0 -> 1 -> 0 bell pulse for deliberate single accent beats (zero sine vibration). */
+const beatPulse = (frame: number, triggerFrame: number, duration = 14): number => {
+  const local = frame - triggerFrame;
+  if (local <= 0 || local >= duration) return 0;
+  const u = local / duration;
+  if (u < 0.35) {
+    return Easing.out(Easing.cubic)(u / 0.35);
+  }
+  return 1 - Easing.inOut(Easing.quad)((u - 0.35) / 0.65);
+};
+
+/**
+ * Shared comedic tug-hold-recover curve (used by Stickman pull/carry, tethered rope,
+ * and gag crate) so character strain, rope tension, and crate scrape stay 100% locked in sync.
+ */
+export const comedicTugCurve = (time: number): number => {
+  const period = 1.55;
+  const u = (((time - 0.18) % period) + period) % period / period;
+  if (time < 0.18) return 0;
+  if (u < 0.32) return Easing.inOut(Easing.cubic)(u / 0.32);
+  if (u < 0.56) return 1;
+  if (u < 0.82) return 1 - Easing.out(Easing.quad)((u - 0.56) / 0.26);
+  return 0;
+};
+
+export type LookTarget = {
+  /** Target position in normalized frame fractions (0..1). */
+  x: number;
+  y: number;
+  /** Optional scene-local frame when this target appears (triggers a crisp glance). */
+  enterFrame?: number;
 };
 
 export type StickmanRigProps = {
@@ -57,28 +131,40 @@ export type StickmanRigProps = {
   faceless?: boolean;
   shadow?: boolean;
   opacity?: number;
-  /** Optional voice-active flag for subtle speaking cadence & gestures. */
+  /** Optional voice-active flag (fallback when wordPulse is not supplied). */
   speaking?: boolean;
+  /** True word-onset mouth cadence (0..1) computed from captions.json timestamps. */
+  wordPulse?: number;
+  /** Scene-local frame for one deliberate mid-scene emphasis gesture. */
+  accentFrame?: number;
+  /** Optional scene target (prop/image) for smart auto-gaze & glance reaction. */
+  lookTarget?: LookTarget;
+  /** Character's screen anchor in frame fractions (used for auto-gaze vector). */
+  screenX?: number;
+  screenY?: number;
+  flip?: boolean;
 };
 
 type RigProps = StickmanRigProps & { frame: number; fps: number };
 
-const Rig: React.FC<RigProps> = ({
+const solveStickmanSkeleton = ({
   pose = "idle",
   fromPose = "idle",
   face = "neutral",
-  accessories = [],
-  color = COLORS.ink,
   animate = true,
   delay = 0,
   seed = "stickman",
   faceless = false,
-  shadow = true,
-  opacity = 1,
   speaking = false,
+  wordPulse,
+  accentFrame,
+  lookTarget,
+  screenX = 0.5,
+  screenY = LAYOUT.groundY,
+  flip = false,
   frame,
   fps,
-}) => {
+}: RigProps) => {
   const seedNum = hashString(seed);
   const time = frame / fps;
   const localFrame = frame - delay;
@@ -86,7 +172,6 @@ const Rig: React.FC<RigProps> = ({
   const isEnergetic =
     pose === "surprised" || pose === "celebrate" || pose === "fail" || face === "eureka";
 
-  // 3-frame anticipation dip before big pose reveals
   const antDip =
     animate && isEnergetic && localFrame >= 0 && localFrame < 4
       ? Math.sin((localFrame / 4) * Math.PI)
@@ -101,9 +186,8 @@ const Rig: React.FC<RigProps> = ({
         durationInFrames: MOTION.poseFrames,
       })
     : 1;
-  const progress = Math.min(1.16, Math.max(0, rawProgress));
+  const progress = Math.min(1.12, Math.max(0, rawProgress));
 
-  // Delayed spring for true secondary follow-through on hats, scarves, coats
   const lagProgress = animate
     ? spring({
         frame: frame - poseDelay - 3,
@@ -113,120 +197,164 @@ const Rig: React.FC<RigProps> = ({
       })
     : 1;
 
-  const p = lerpPose(POSES[fromPose], POSES[pose], progress);
+  const fromDef = POSES[fromPose];
+  const toDef = POSES[pose];
+  const p = lerpPose(fromDef, toDef, progress);
 
-  // Squash & stretch on entrance + reaction beats (volume-preserving, max ~11%)
   let squashY = 1;
   let reactionHop = 0;
+  let landingCushion = 0;
   let browLift = 0;
 
   if (animate) {
-    // Gentle landing settle at scene start
     const entrySquash =
-      localFrame >= 0 && localFrame < 14
-        ? Math.sin((localFrame / 14) * Math.PI) * (isEnergetic ? 0.08 : 0.045) * Math.exp(-localFrame * 0.14)
+      localFrame >= 0 && localFrame < 12
+        ? Math.sin((localFrame / 12) * Math.PI) *
+          (isEnergetic ? 0.065 : 0.035) *
+          Math.exp(-localFrame * 0.16)
         : 0;
-    squashY = 1 + entrySquash - antDip * 0.09;
+    squashY = 1 + entrySquash - antDip * 0.08;
 
-    // Snappy reaction hop for surprised / eureka beats
-    if ((pose === "surprised" || face === "eureka" || pose === "celebrate") && localFrame >= 2 && localFrame < 16) {
-      const hopPhase = (localFrame - 2) / 14;
-      reactionHop = Math.sin(hopPhase * Math.PI) * (pose === "celebrate" ? 26 : 16);
-      squashY += Math.sin(hopPhase * Math.PI * 2) * 0.07;
-      browLift = Math.sin(hopPhase * Math.PI) * 3.5;
+    if (pose === "surprised" || face === "eureka" || pose === "celebrate") {
+      if (localFrame >= 2 && localFrame < 16) {
+        const hopPhase = (localFrame - 2) / 14;
+        reactionHop = Math.sin(hopPhase * Math.PI) * (pose === "celebrate" ? 24 : 15);
+        squashY += Math.sin(hopPhase * Math.PI * 2) * 0.055;
+        browLift = Math.sin(hopPhase * Math.PI) * 3.5;
+      } else if (localFrame >= 16 && localFrame < 24) {
+        const cushionPhase = (localFrame - 16) / 8;
+        landingCushion = Math.sin(cushionPhase * Math.PI) * (pose === "celebrate" ? 12 : 8);
+        squashY -= Math.sin(cushionPhase * Math.PI) * 0.045;
+      }
     }
   }
 
   const squashX = 1 / squashY;
 
-  // Expressive continuous life so the character is NEVER a statue after frame 18
   const phaseOffset = (seedNum % 17) * 0.37;
-  const breath = animate ? Math.sin(time * 2.4 + phaseOffset) : 0;
-  const talkWave = animate && speaking ? Math.sin(time * 13.5 + phaseOffset) : 0;
-  const talkPulse = animate && speaking ? Math.max(0, Math.sin(time * 15 + phaseOffset)) * 0.85 : 0;
+  const breath = animate ? Math.sin(time * 2.1 + phaseOffset) : 0;
+
+  const talkPulse =
+    animate && wordPulse !== undefined
+      ? wordPulse
+      : animate && speaking
+        ? Math.max(0, Math.sin(time * 9 + phaseOffset)) * 0.65
+        : 0;
+
+  const accent =
+    animate && accentFrame !== undefined ? beatPulse(frame, accentFrame, 16) : 0;
 
   if (animate) {
-    // Base organic breathing + subtle speaking head nod
-    p.torso += breath * 1.1 + (speaking ? talkWave * 0.7 : 0);
-    p.spineBend += breath * 1.8;
-    p.head += breath * 1.5 + (speaking ? Math.sin(time * 7.2 + phaseOffset) * 2.2 : 0);
-    p.armFar = [p.armFar[0] + breath * 1.6, p.armFar[1] + breath * 1.4];
-    p.armNear = [p.armNear[0] - breath * 1.6, p.armNear[1] - breath * 1.4];
+    p.torso += breath * 0.4;
+    p.spineBend += breath * 0.7;
+    p.head += breath * 0.65;
+    p.armFar = [p.armFar[0] + breath * 0.7, p.armFar[1] + breath * 0.6];
+    p.armNear = [p.armNear[0] - breath * 0.7, p.armNear[1] - breath * 0.6];
 
-    // Pose-specific continuous secondary action
-    if (p.activity === "talk") {
-      const g = Math.sin(time * (speaking ? 5.6 : 2.8) + phaseOffset);
-      p.armNear = [p.armNear[0] + g * 4.5, p.armNear[1] + g * 8.5];
-      p.head += g * 2.0;
+    if (p.activity === "talk" || p.activity === "idle") {
+      if (accent > 0) {
+        p.armNear = [p.armNear[0] + accent * 6, p.armNear[1] + accent * 12];
+        p.head += accent * 3.2;
+        p.torso += accent * 1.4;
+        p.pelvis = [p.pelvis[0], p.pelvis[1] + accent * 3.5];
+        browLift = Math.max(browLift, accent * 2.2);
+      }
     } else if (p.activity === "think") {
-      const rub = Math.sin(time * 3.2 + phaseOffset);
-      p.armNear = [p.armNear[0] + rub * 2.5, p.armNear[1] + rub * 4.5];
-      // Subtle curious gaze shift
-      const dart = interpolate(Math.sin(time * 1.7 + phaseOffset), [-1, 1], [-2.2, 2.2]);
-      p.gaze = [p.gaze[0] + dart, p.gaze[1] + Math.cos(time * 1.3) * 1.2];
+      if (accent > 0) {
+        p.armNear = [p.armNear[0] + accent * 3, p.armNear[1] + accent * 6];
+        p.head += accent * 3.5;
+        browLift = Math.max(browLift, accent * 2.4);
+      }
     } else if (p.activity === "build") {
-      const hammer = Math.sin(time * 6.4 + phaseOffset);
-      const dip = Math.max(0, hammer);
-      p.armNear = [p.armNear[0] + hammer * 11, p.armNear[1] + hammer * 18];
-      p.armFar = [p.armFar[0] - hammer * 5, p.armFar[1] - hammer * 9];
-      p.pelvis = [p.pelvis[0], p.pelvis[1] + dip * 5];
-      p.torso += hammer * 2.2;
+      const period = 1.25;
+      const u = (((time - 0.15) % period) + period) % period / period;
+      const tap = time >= 0.15 && u < 0.42 ? Math.sin((u / 0.42) * Math.PI) : 0;
+      p.armNear = [p.armNear[0] + tap * 10, p.armNear[1] + tap * 16];
+      p.armFar = [p.armFar[0] - tap * 4, p.armFar[1] - tap * 7];
+      p.pelvis = [p.pelvis[0], p.pelvis[1] + tap * 5];
+      p.torso += tap * 2.2;
     } else if (p.activity === "strain") {
-      // Comedic heavy tug / effort tremor
-      const tug = Math.sin(time * 4.2 + phaseOffset);
-      const tremor = Math.sin(time * 26 + phaseOffset) * 1.8;
-      p.torso += tug * 4.5 + tremor * 0.4;
-      p.spineBend += tug * 3.5;
-      p.pelvis = [p.pelvis[0] + tug * 4, p.pelvis[1] + Math.abs(tug) * 3];
-      p.armNear = [p.armNear[0] + tremor, p.armNear[1] + tug * 5];
-      p.armFar = [p.armFar[0] - tremor, p.armFar[1] + tug * 5];
+      const tug = comedicTugCurve(time);
+      p.torso -= tug * 5.5;
+      p.spineBend -= tug * 4.0;
+      p.pelvis = [p.pelvis[0] - tug * 3, p.pelvis[1] + tug * 6];
+      p.armNear = [p.armNear[0] - tug * 4, p.armNear[1] - tug * 5];
+      p.armFar = [p.armFar[0] - tug * 4, p.armFar[1] - tug * 5];
+    } else if (p.activity === "pull") {
+      // Full-body lean-back pull synced to rope tension & crate scrape!
+      const tug = comedicTugCurve(time);
+      p.torso -= tug * 10.5;
+      p.spineBend -= tug * 6.5;
+      p.head += tug * 4.5;
+      p.pelvis = [p.pelvis[0] - tug * 10, p.pelvis[1] + tug * 9];
+      // Arms pull straighter under load as the body leans back
+      p.armFar = [p.armFar[0] + tug * 5, p.armFar[1] + tug * 4];
+      p.armNear = [p.armNear[0] + tug * 6, p.armNear[1] + tug * 5];
     } else if (p.activity === "celebrate") {
-      const cheer = Math.abs(Math.sin(time * 4.6 + phaseOffset));
-      p.pelvis = [p.pelvis[0], p.pelvis[1] - cheer * 10];
-      p.armFar = [p.armFar[0] - cheer * 6, p.armFar[1] - cheer * 10];
-      p.armNear = [p.armNear[0] + cheer * 6, p.armNear[1] + cheer * 10];
-    } else if (p.activity === "recoil") {
-      const settle = Math.sin(time * 5.2 + phaseOffset) * Math.exp(-Math.max(0, time) * 0.6);
-      p.armFar = [p.armFar[0] + settle * 6, p.armFar[1] + settle * 8];
-      p.armNear = [p.armNear[0] - settle * 6, p.armNear[1] - settle * 8];
+      if (accent > 0) {
+        p.armFar = [p.armFar[0] - accent * 8, p.armFar[1] - accent * 10];
+        p.armNear = [p.armNear[0] + accent * 8, p.armNear[1] + accent * 10];
+        p.pelvis = [p.pelvis[0], p.pelvis[1] - accent * 6];
+        browLift = Math.max(browLift, accent * 2.5);
+      }
     }
   }
 
-  // Crisp looping gait for walk & run (anatomically natural elbow & knee swing)
+  if (animate && lookTarget && !faceless) {
+    const enterF = lookTarget.enterFrame ?? 0;
+    const glanceP = spring({
+      frame: frame - enterF,
+      fps,
+      config: SPRINGS.snappy,
+      durationInFrames: 10,
+    });
+    const gClamped = Math.max(0, Math.min(1, glanceP));
+    const dirSign = flip ? -1 : 1;
+    const dx = (lookTarget.x - screenX) * dirSign;
+    const dy = lookTarget.y - (screenY - 0.24);
+    const targetGazeX = Math.max(-5.5, Math.min(5.5, dx * 16));
+    const targetGazeY = Math.max(-4.5, Math.min(4, dy * 14));
+
+    const weight = pose === "shrug" || pose === "celebrate" ? 0.35 : 0.72;
+    p.gaze = [
+      p.gaze[0] * (1 - weight * gClamped) + targetGazeX * (weight * gClamped),
+      p.gaze[1] * (1 - weight * gClamped) + targetGazeY * (weight * gClamped),
+    ];
+    p.head += Math.max(-4, Math.min(4, dx * 8)) * weight * gClamped;
+    if (enterF > 2) {
+      browLift = Math.max(browLift, beatPulse(frame, enterF + 1, 10) * 2.2);
+    }
+  }
+
   if (animate && p.cycle) {
     const isRun = p.cycle === "run";
-    const amp = isRun ? 32 : 21;
-    const freq = isRun ? 2.35 : 1.75;
+    const amp = isRun ? 30 : 20;
+    const freq = isRun ? 2.25 : 1.7;
     const theta = time * Math.PI * 2 * freq + (seedNum % 10);
     const phase = Math.sin(theta);
     const bob = Math.abs(Math.cos(theta));
 
-    p.legFar = [p.legFar[0] + phase * amp, p.legFar[1] + phase * (isRun ? 22 : 12)];
-    p.legNear = [p.legNear[0] - phase * amp, p.legNear[1] - phase * (isRun ? 22 : 12)];
-    p.armFar = [p.armFar[0] - phase * amp * 0.85, p.armFar[1] - phase * amp * 0.55];
-    p.armNear = [p.armNear[0] + phase * amp * 0.85, p.armNear[1] + phase * amp * 0.55];
-    p.pelvis = [p.pelvis[0], p.pelvis[1] - bob * (isRun ? 9 : 4.5)];
+    p.legFar = [p.legFar[0] + phase * amp, p.legFar[1] + phase * (isRun ? 20 : 11)];
+    p.legNear = [p.legNear[0] - phase * amp, p.legNear[1] - phase * (isRun ? 20 : 11)];
+    p.armFar = [p.armFar[0] - phase * amp * 0.8, p.armFar[1] - phase * amp * 0.5];
+    p.armNear = [p.armNear[0] + phase * amp * 0.8, p.armNear[1] + phase * amp * 0.5];
+    p.pelvis = [p.pelvis[0], p.pelvis[1] - bob * (isRun ? 8 : 4)];
   }
-
-  // Hand-drawn ink micro-wobble stepped at 6 fps ("animated on fives")
-  const boilStep = animate ? Math.floor(frame / 5) : 0;
-  const jitter = (key: number) =>
-    animate ? noise2D(`sm-${seedNum}-${key}`, boilStep * 0.71, key * 0.37) * 1.4 : 0;
 
   const torsoRad = deg(p.torso);
   const up = { x: Math.sin(torsoRad), y: -Math.cos(torsoRad) };
   const perp = { x: Math.cos(torsoRad), y: Math.sin(torsoRad) };
   const pelvis = {
-    x: p.pelvis[0] + jitter(1) * 0.5,
-    y: PELVIS_Y + p.pelvis[1] - reactionHop + antDip * 10,
+    x: p.pelvis[0],
+    y: PELVIS_Y + p.pelvis[1] - reactionHop + antDip * 11 + landingCushion,
   };
   const neck = {
-    x: pelvis.x + up.x * TORSO + jitter(2) * 0.6,
-    y: pelvis.y + up.y * TORSO + jitter(3) * 0.6,
+    x: pelvis.x + up.x * TORSO,
+    y: pelvis.y + up.y * TORSO,
   };
   const spineMid = {
-    x: pelvis.x + up.x * (TORSO * 0.52) + perp.x * p.spineBend + jitter(4),
-    y: pelvis.y + up.y * (TORSO * 0.52) + perp.y * p.spineBend + jitter(5),
+    x: pelvis.x + up.x * (TORSO * 0.52) + perp.x * p.spineBend,
+    y: pelvis.y + up.y * (TORSO * 0.52) + perp.y * p.spineBend,
   };
   const shoulder = evalQuad(pelvis, spineMid, neck, 0.9);
   const head = {
@@ -234,42 +362,200 @@ const Rig: React.FC<RigProps> = ({
     y: neck.y + up.y * HEAD_OFFSET + perp.y * (p.spineBend * 0.14),
   };
 
-  const armPoints = (angles: readonly [number, number], keyBase: number) => {
+  const armPoints = (angles: readonly [number, number]) => {
     const a = vec(angles[0]);
     const b = vec(angles[1]);
     const elbow = {
-      x: shoulder.x + a.x * UPPER_ARM + jitter(keyBase),
-      y: shoulder.y + a.y * UPPER_ARM + jitter(keyBase + 1),
+      x: shoulder.x + a.x * UPPER_ARM,
+      y: shoulder.y + a.y * UPPER_ARM,
     };
     const hand = {
-      x: elbow.x + b.x * FOREARM + jitter(keyBase + 2),
-      y: elbow.y + b.y * FOREARM + jitter(keyBase + 3),
+      x: elbow.x + b.x * FOREARM,
+      y: elbow.y + b.y * FOREARM,
     };
     return { elbow, hand };
   };
 
-  const legPoints = (angles: readonly [number, number], side: -1 | 1, keyBase: number) => {
+  const legPointsFK = (angles: readonly [number, number], side: -1 | 1) => {
     const hip = {
       x: pelvis.x + perp.x * HIP_OFFSET * side,
       y: pelvis.y + perp.y * HIP_OFFSET * side,
     };
     const a = vec(angles[0]);
     const b = vec(angles[1]);
-    const knee = {
-      x: hip.x + a.x * THIGH + jitter(keyBase),
-      y: hip.y + a.y * THIGH + jitter(keyBase + 1),
-    };
-    const ankle = {
-      x: knee.x + b.x * SHIN + jitter(keyBase + 2) * 0.5,
-      y: knee.y + b.y * SHIN,
-    };
+    const knee = { x: hip.x + a.x * THIGH, y: hip.y + a.y * THIGH };
+    const ankle = { x: knee.x + b.x * SHIN, y: knee.y + b.y * SHIN };
     return { hip, knee, ankle };
   };
 
-  const farArm = armPoints(p.armFar, 10);
-  const nearArm = armPoints(p.armNear, 20);
-  const farLeg = legPoints(p.legFar, -1, 30);
-  const nearLeg = legPoints(p.legNear, 1, 40);
+  const useFootLockIK =
+    !p.cycle &&
+    pose !== "fail" &&
+    pose !== "sit" &&
+    !(pose === "celebrate" && reactionHop > 4) &&
+    !(fromPose === "fail" && progress < 0.7) &&
+    !(fromPose === "sit" && progress < 0.7);
+
+  const farHip = {
+    x: pelvis.x - perp.x * HIP_OFFSET,
+    y: pelvis.y - perp.y * HIP_OFFSET,
+  };
+  const nearHip = {
+    x: pelvis.x + perp.x * HIP_OFFSET,
+    y: pelvis.y + perp.y * HIP_OFFSET,
+  };
+
+  let farLeg: { hip: { x: number; y: number }; knee: { x: number; y: number }; ankle: { x: number; y: number } };
+  let nearLeg: { hip: { x: number; y: number }; knee: { x: number; y: number }; ankle: { x: number; y: number } };
+
+  if (useFootLockIK) {
+    const tAnchor = Math.min(1, Math.max(0, progress));
+    const farFootX = stanceFootX(fromDef, -1) * (1 - tAnchor) + stanceFootX(toDef, -1) * tAnchor;
+    const nearFootX = stanceFootX(fromDef, 1) * (1 - tAnchor) + stanceFootX(toDef, 1) * tAnchor;
+    const footY = -reactionHop;
+
+    const isSymmetric = pose === "shrug" || pose === "surprised" || pose === "idle";
+    const farBendDir: -1 | 1 = isSymmetric ? 1 : -1;
+    const nearBendDir: -1 | 1 = -1;
+
+    farLeg = solveLegIK(farHip, { x: farFootX, y: footY }, farBendDir);
+    nearLeg = solveLegIK(nearHip, { x: nearFootX, y: footY }, nearBendDir);
+  } else {
+    farLeg = legPointsFK(p.legFar, -1);
+    nearLeg = legPointsFK(p.legNear, 1);
+  }
+
+  const farArm = armPoints(p.armFar);
+  const nearArm = armPoints(p.armNear);
+
+  const lagDelta = (progress - lagProgress) * 14;
+  const sway = animate ? Math.sin(time * 1.6 + seedNum) * 1.6 - lagDelta : 0;
+
+  const blinkPeriod = 2.4 + (seedNum % 5) * 0.4;
+  const blinkT = (time + (seedNum % 100) / 100) % blinkPeriod;
+  const blink =
+    animate && blinkT < 0.11 ? 1 - Math.sin((blinkT / 0.11) * Math.PI) * 0.94 : 1;
+
+  return {
+    p,
+    pelvis,
+    neck,
+    spineMid,
+    shoulder,
+    head,
+    farArm,
+    nearArm,
+    farLeg,
+    nearLeg,
+    squashX,
+    squashY,
+    reactionHop,
+    sway,
+    blink,
+    talkPulse,
+    browLift,
+  };
+};
+
+export type StickmanProps = StickmanRigProps & {
+  /** Horizontal position as a fraction of frame width. */
+  x?: number;
+  /** Optional starting horizontal fraction when gliding smoothly from a previous same-background scene. */
+  fromX?: number;
+  /** Ground position as a fraction of frame height. */
+  y?: number;
+  /** Multiplier on the default ~510 px height. */
+  scale?: number;
+  flip?: boolean;
+  style?: React.CSSProperties;
+};
+
+/**
+ * Pure helper: computes exact screen-space pixel coordinates of a Stickman's animated hands
+ * on the current frame so ropes and held props stay 100% physically locked to the rig!
+ */
+export const computeStickmanScreenHands = (
+  props: StickmanProps,
+  frame: number,
+  fps: number,
+  stageWidth: number,
+  stageHeight: number,
+) => {
+  const x = props.x ?? 0.5;
+  const y = props.y ?? LAYOUT.groundY;
+  const scale = props.scale ?? 1;
+  const flip = props.flip ?? false;
+  const s = RIG_SCALE * scale;
+
+  let curX = x;
+  if (props.fromX !== undefined && Math.abs(props.fromX - x) > 0.01) {
+    const glide = spring({
+      frame,
+      fps,
+      config: SPRINGS.snappy,
+      durationInFrames: 12,
+    });
+    const clamped = Math.max(0, Math.min(1, glide));
+    curX = props.fromX + (x - props.fromX) * clamped;
+  }
+
+  const skel = solveStickmanSkeleton({
+    ...props,
+    screenX: curX,
+    screenY: y,
+    flip,
+    frame,
+    fps,
+  });
+
+  const px = curX * stageWidth;
+  const py = y * stageHeight;
+  const sx = flip ? -s : s;
+
+  const toScreen = (pt: { x: number; y: number }) => ({
+    x: px + pt.x * skel.squashX * sx,
+    y: py + pt.y * skel.squashY * s,
+  });
+
+  const nearHand = toScreen(skel.nearArm.hand);
+  const farHand = toScreen(skel.farArm.hand);
+  const grip = {
+    x: (nearHand.x + farHand.x) * 0.5,
+    y: (nearHand.y + farHand.y) * 0.5,
+  };
+
+  return { nearHand, farHand, grip };
+};
+
+const Rig: React.FC<RigProps> = (rigProps) => {
+  const {
+    face = "neutral",
+    accessories = [],
+    color = COLORS.ink,
+    faceless = false,
+    shadow = true,
+    opacity = 1,
+  } = rigProps;
+
+  const {
+    p,
+    pelvis,
+    neck,
+    spineMid,
+    shoulder,
+    head,
+    farArm,
+    nearArm,
+    farLeg,
+    nearLeg,
+    squashX,
+    squashY,
+    reactionHop,
+    sway,
+    blink,
+    talkPulse,
+    browLift,
+  } = solveStickmanSkeleton(rigProps);
 
   const footEnd = (ankle: { x: number; y: number }, angle: number | null) => {
     if (angle === null) return null;
@@ -282,16 +568,6 @@ const Rig: React.FC<RigProps> = ({
   const faceColor = color === COLORS.paper ? COLORS.ink : COLORS.paper;
   const hasGlasses = accessories.includes("glasses");
 
-  // True secondary follow-through sway (velocity lag + ambient motion)
-  const lagDelta = (progress - lagProgress) * 18;
-  const sway = animate ? Math.sin(time * 2.1 + seedNum) * 2.8 - lagDelta : 0;
-
-  // Deterministic blink every 2.4-4.0 s, seeded per character
-  const blinkPeriod = 2.4 + (seedNum % 5) * 0.4;
-  const blinkT = (time + (seedNum % 100) / 100) % blinkPeriod;
-  const blink =
-    animate && blinkT < 0.11 ? 1 - Math.sin((blinkT / 0.11) * Math.PI) * 0.94 : 1;
-
   const strokeProps = {
     stroke: color,
     strokeWidth: STROKES.character,
@@ -300,17 +576,16 @@ const Rig: React.FC<RigProps> = ({
     fill: "none",
   };
 
-  // Contact shadow shrinks subtly when the character hops
-  const liftFactor = Math.max(0.62, 1 - reactionHop * 0.01);
+  const liftFactor = Math.max(0.65, 1 - reactionHop * 0.01);
   const shadowColor = color === COLORS.paper ? COLORS.paper : COLORS.ink;
+  const shadowCenterX = (farLeg.ankle.x + nearLeg.ankle.x) * 0.5;
 
   return (
     <g opacity={opacity}>
-      {/* Crisp vector ground contact shadow (fast, zero blur filter) */}
       {shadow && (
         <ellipse
-          cx={pelvis.x * 0.4}
-          cy={6}
+          cx={shadowCenterX}
+          cy={5}
           rx={56 * liftFactor}
           ry={10 * liftFactor}
           fill={shadowColor}
@@ -319,7 +594,7 @@ const Rig: React.FC<RigProps> = ({
       )}
 
       <g transform={`scale(${squashX} ${squashY})`}>
-        {/* Far limbs sit behind the torso and slightly softened for instant depth */}
+        {/* Far limbs sit behind the torso at 76% opacity for depth */}
         <g opacity={0.76}>
           <path
             d={`M ${farLeg.hip.x} ${farLeg.hip.y} L ${farLeg.knee.x} ${farLeg.knee.y} L ${farLeg.ankle.x} ${farLeg.ankle.y}`}
@@ -398,20 +673,10 @@ const Rig: React.FC<RigProps> = ({
   );
 };
 
-export type StickmanProps = StickmanRigProps & {
-  /** Horizontal position as a fraction of frame width. */
-  x?: number;
-  /** Ground position as a fraction of frame height. */
-  y?: number;
-  /** Multiplier on the default ~510 px height. */
-  scale?: number;
-  flip?: boolean;
-  style?: React.CSSProperties;
-};
-
 /** Scene character, positioned in frame fractions. */
 export const Stickman: React.FC<StickmanProps> = ({
   x = 0.5,
+  fromX,
   y = LAYOUT.groundY,
   scale = 1,
   flip = false,
@@ -421,7 +686,20 @@ export const Stickman: React.FC<StickmanProps> = ({
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const s = RIG_SCALE * scale;
-  const px = x * width;
+
+  let curX = x;
+  if (fromX !== undefined && Math.abs(fromX - x) > 0.01) {
+    const glide = spring({
+      frame,
+      fps,
+      config: SPRINGS.snappy,
+      durationInFrames: 12,
+    });
+    const clamped = Math.max(0, Math.min(1, glide));
+    curX = fromX + (x - fromX) * clamped;
+  }
+
+  const px = curX * width;
   const py = y * height;
 
   return (
@@ -437,7 +715,14 @@ export const Stickman: React.FC<StickmanProps> = ({
       }}
     >
       <g transform={`translate(${px} ${py}) scale(${flip ? -s : s} ${s})`}>
-        <Rig {...rig} frame={frame} fps={fps} />
+        <Rig
+          {...rig}
+          screenX={curX}
+          screenY={y}
+          flip={flip}
+          frame={frame}
+          fps={fps}
+        />
       </g>
     </svg>
   );

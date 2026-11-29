@@ -26,9 +26,21 @@ import {
   transitionDuration,
   type TransitionName,
 } from "./components/SceneTransition/SceneTransition";
-import { Stickman } from "./components/Stickman";
+import {
+  Stickman,
+  computeStickmanScreenHands,
+  type LookTarget,
+  type PoseName,
+} from "./components/Stickman";
 import { YearStamp } from "./components/YearStamp/YearStamp";
-import { Prop } from "./props";
+import {
+  PROP_META,
+  Prop,
+  TetheredRope,
+  computePropScreenBox,
+  getPropDisplaySize,
+  type PropName,
+} from "./props";
 import {
   msToFrames,
   resolveAssetPath,
@@ -253,14 +265,58 @@ const mapFlatFace = (face?: string): FlatFaceName => {
   return "neutral";
 };
 
+/** True word-onset mouth cadence (0..1) directly from captions.json timestamps. */
+const computeWordPulse = (captions: CaptionToken[] | null, globalTimeMs: number): number => {
+  if (!captions || captions.length === 0) return 0;
+  const token = captions.find(
+    (t) => globalTimeMs >= t.startMs - 15 && globalTimeMs <= t.endMs + 15,
+  );
+  if (!token) return 0;
+  const dur = Math.max(80, token.endMs - token.startMs);
+  const u = Math.max(0, Math.min(1, (globalTimeMs - token.startMs) / dur));
+  const envelope = Math.sin(u * Math.PI);
+  if (dur > 340) {
+    return envelope * (0.55 + 0.45 * Math.abs(Math.sin(u * Math.PI * 2)));
+  }
+  return envelope;
+};
+
+/** Pick one strong mid-scene spoken word to drive a crisp Pose -> Hold -> Accent Beat gesture. */
+const pickAccentFrame = (
+  captions: CaptionToken[] | null,
+  sceneStartMs: number,
+  sceneEndMs: number,
+  fps: number,
+): number | undefined => {
+  const durMs = sceneEndMs - sceneStartMs;
+  if (durMs < 1500) return undefined;
+  const minMs = sceneStartMs + 700;
+  const maxMs = sceneEndMs - 450;
+  if (captions && captions.length > 0) {
+    const candidates = captions.filter((t) => t.startMs >= minMs && t.startMs <= maxMs);
+    if (candidates.length > 0) {
+      let best = candidates[Math.floor(candidates.length / 2)];
+      for (const c of candidates) {
+        if (c.text.trim().length > best.text.trim().length) {
+          best = c;
+        }
+      }
+      return Math.round(((best.startMs - sceneStartMs) / 1000) * fps);
+    }
+  }
+  return Math.round(((durMs * 0.52) / 1000) * fps);
+};
+
 const SceneRenderer: React.FC<{
   scene: ScriptScene;
   script: Script;
   sceneIndex: number;
   enterTransition: TransitionName;
+  outgoingTransition: TransitionName;
   sceneFrames: number;
   previousYear?: number;
   sameHeadlineAsPrev: boolean;
+  prevCharXMap: Record<string, number>;
   captions: CaptionToken[] | null;
   sceneStartMs: number;
 }> = ({
@@ -268,9 +324,11 @@ const SceneRenderer: React.FC<{
   script,
   sceneIndex,
   enterTransition,
+  outgoingTransition,
   sceneFrames,
   previousYear,
   sameHeadlineAsPrev,
+  prevCharXMap,
   captions,
   sceneStartMs,
 }) => {
@@ -288,15 +346,43 @@ const SceneRenderer: React.FC<{
     extrapolateRight: "clamp",
   });
 
+  // Subtle 8-frame micro-settle punch on hook & big reveal cuts (impactBurst / eureka)
+  const hasRevealPunch =
+    isHook || (scene.fx?.includes("impactBurst") ?? false) || (scene.fx?.includes("eureka") ?? false);
+  const punchSpring = hasRevealPunch
+    ? spring({
+        frame,
+        fps,
+        config: SPRINGS.snappy,
+        durationInFrames: 9,
+      })
+    : 1;
+  const punchScale = hasRevealPunch ? 1 + (1 - Math.min(1, Math.max(0, punchSpring))) * 0.025 : 1;
+
+  // Outgoing scene parallax push-back during slide / whipWipe / paperTear / inkSwipe
+  const outHold = transitionDuration(outgoingTransition);
+  const outP =
+    outHold > 0 && outgoingTransition !== "iris"
+      ? interpolate(frame, [sceneFrames, sceneFrames + outHold], [0, 1], {
+          easing: Easing.out(Easing.cubic),
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0;
+  const outTransform =
+    outP > 0.001
+      ? `translateX(${(-6 * outP).toFixed(3)}%) scale(${(1 - 0.03 * outP).toFixed(4)})`
+      : undefined;
+
   // Smooth world-space camera move (HUD typography stays rock-solid inside safe zones!)
   const cameraTransform =
     camera === "pushIn"
-      ? `scale(${1 + 0.065 * cameraProgress})`
+      ? `scale(${((1 + 0.06 * cameraProgress) * punchScale).toFixed(4)})`
       : camera === "pullOut"
-        ? `scale(${1.065 - 0.065 * cameraProgress})`
+        ? `scale(${((1.06 - 0.06 * cameraProgress) * punchScale).toFixed(4)})`
         : camera === "pan"
-          ? `translateX(${-1.6 + 3.2 * cameraProgress}%) scale(1.04)`
-          : "scale(1)";
+          ? `translateX(${(-1.5 + 3.0 * cameraProgress).toFixed(3)}%) scale(${(1.04 * punchScale).toFixed(4)})`
+          : `scale(${punchScale.toFixed(4)})`;
 
   // Parallax driver (-1..1) fed to 3-plane backgrounds
   const parallax =
@@ -308,32 +394,150 @@ const SceneRenderer: React.FC<{
           ? 0.35 - 0.7 * cameraProgress
           : 0;
 
-  // Voice activity at this exact frame for subtle speaking cadence on lead character
+  // True word-onset speaking pulse & mid-scene accent frame from captions.json
   const globalTimeMs = sceneStartMs + (frame / fps) * 1000;
-  const isSpeaking =
-    captions?.some(
-      (token) => globalTimeMs >= token.startMs - 40 && globalTimeMs <= token.endMs + 40,
-    ) ?? false;
+  const wordPulse = computeWordPulse(captions, globalTimeMs);
+  const accentFrame = pickAccentFrame(captions, scene.startMs, scene.endMs, fps);
+  const sceneTime = frame / fps;
 
-  // Smart focal anchors for FX so bursts, sparkles, eureka & dust hit real scene targets
+  // Smart focal anchors & physical coupling between characters and props
   const leadChar =
     scene.characters?.find((c) => c.id === "host") ??
     scene.characters?.find((c) => !c.faceless) ??
     scene.characters?.[0];
-  const bulbProp = scene.props?.find((p) => p.name === "lightbulb");
-  const primaryProp = bulbProp ?? scene.props?.[0];
+  const sceneProps = scene.props ?? [];
+  const hasRope = sceneProps.some((p) => p.name === "rope");
+  const ropeTargetProp = hasRope
+    ? sceneProps.find((p) => p.name === "crate" || p.name === "sack")
+    : undefined;
 
-  const focalX = bulbProp
-    ? bulbProp.x
-    : primaryProp
-      ? primaryProp.x
+  // Resolve lead character's effective pose (auto-upgrades carry + rope -> braced pull stance!)
+  const resolveCharPose = (charPose?: PoseName): PoseName => {
+    if (hasRope && charPose === "carry") return "pull";
+    return charPose ?? "idle";
+  };
+
+  // Compute smart vertical stack offsets when multiple grounded props share a tight horizontal column
+  const stackOffsets: number[] = sceneProps.map((prop, idx) => {
+    const meta = PROP_META[prop.name as PropName];
+    if (!meta) return 0;
+    const placement = prop.placement ?? meta.defaultPlacement;
+    if (placement !== "grounded") return 0;
+    let offset = 0;
+    for (let j = 0; j < sceneProps.length; j++) {
+      if (j === idx) continue;
+      const other = sceneProps[j];
+      const otherMeta = PROP_META[other.name as PropName];
+      if (!otherMeta) continue;
+      const otherPlacement = other.placement ?? otherMeta.defaultPlacement;
+      if (otherPlacement !== "grounded") continue;
+      if (Math.abs(other.x - prop.x) < 0.11 && other.y > prop.y + 0.04) {
+        const otherSize = getPropDisplaySize(other.name, other.size ?? 220);
+        offset = Math.max(offset, Math.round(otherSize * otherMeta.bodyHeightFrac * 0.58));
+      }
+    }
+    return offset;
+  });
+
+  // Pre-compute grounded/screen positions of every prop for auto-gaze, FX targeting, and rope tethering
+  const propBoxes = sceneProps.map((prop, idx) =>
+    computePropScreenBox(
+      {
+        name: prop.name,
+        x: prop.x,
+        y: prop.y,
+        size: prop.size,
+        placement: prop.placement,
+        shudder: Boolean(scene.gag) && (prop.name === "crate" || prop.name === "sack"),
+        stackOffsetPx: stackOffsets[idx],
+      },
+      LAYOUT.width,
+      LAYOUT.height,
+      sceneTime,
+    ),
+  );
+
+  const bulbIdx = sceneProps.findIndex((p) => p.name === "lightbulb");
+  const primaryPropIdx =
+    bulbIdx >= 0
+      ? bulbIdx
+      : sceneProps.findIndex((p) => p.name !== "rope");
+  const primaryProp = primaryPropIdx >= 0 ? sceneProps[primaryPropIdx] : undefined;
+  const primaryBox = primaryPropIdx >= 0 ? propBoxes[primaryPropIdx] : undefined;
+
+  // Auto-gaze aims at the prop's actual grounded/rendered screen coordinates
+  const delayedIdx = sceneProps.findIndex((p) => (p.delay ?? 0) > 2 && p.name !== "rope");
+  const firstImage = scene.images?.[0];
+  let lookTarget: LookTarget | undefined;
+  if (delayedIdx >= 0 && frame >= (sceneProps[delayedIdx].delay ?? 0) - 1) {
+    lookTarget = {
+      x: propBoxes[delayedIdx].centerX / LAYOUT.width,
+      y: propBoxes[delayedIdx].centerY / LAYOUT.height,
+      enterFrame: sceneProps[delayedIdx].delay,
+    };
+  } else if (primaryProp && primaryBox) {
+    lookTarget = {
+      x: primaryBox.centerX / LAYOUT.width,
+      y: primaryBox.centerY / LAYOUT.height,
+      enterFrame: primaryProp.delay ?? 2,
+    };
+  } else if (firstImage) {
+    lookTarget = { x: firstImage.x, y: firstImage.y, enterFrame: 2 };
+  }
+
+  // Compute exact live screen-space hand coordinates for the lead Stickman (for rope & held props)
+  const leadHands =
+    leadChar && leadChar.type === "stickman"
+      ? computeStickmanScreenHands(
+          {
+            pose: resolveCharPose(leadChar.pose),
+            fromPose: leadChar.fromPose ?? "idle",
+            face: leadChar.face ?? "neutral",
+            x: leadChar.x,
+            fromX: leadChar.id ? prevCharXMap[leadChar.id] : undefined,
+            y: leadChar.y ?? LAYOUT.groundY,
+            scale: leadChar.scale ?? 1,
+            flip: leadChar.flip,
+            delay: leadChar.delay ?? 1,
+            seed: leadChar.id ?? "character-0",
+            faceless: leadChar.faceless,
+            wordPulse,
+            accentFrame,
+            lookTarget,
+          },
+          frame,
+          fps,
+          LAYOUT.width,
+          LAYOUT.height,
+        )
+      : undefined;
+
+  // Identify a held prop when a carry character (without a rope) directly grips a wheel/object
+  const isDirectCarry =
+    !hasRope &&
+    leadChar?.type === "stickman" &&
+    leadChar.pose === "carry" &&
+    Boolean(leadHands);
+  const heldPropIdx = isDirectCarry
+    ? sceneProps.findIndex(
+        (p) =>
+          p.placement === "held" ||
+          p.name === "solidWheel" ||
+          p.name === "wheel",
+      )
+    : -1;
+
+  const ropeTargetIdx = ropeTargetProp ? sceneProps.indexOf(ropeTargetProp) : -1;
+
+  const focalX =
+    primaryBox
+      ? primaryBox.centerX / LAYOUT.width
       : leadChar
         ? leadChar.x
         : 0.5;
-  const focalY = bulbProp
-    ? bulbProp.y
-    : primaryProp
-      ? primaryProp.y
+  const focalY =
+    primaryBox
+      ? primaryBox.centerY / LAYOUT.height
       : leadChar
         ? Math.max(0.32, (leadChar.y ?? LAYOUT.groundY) - 0.26)
         : 0.44;
@@ -354,14 +558,15 @@ const SceneRenderer: React.FC<{
         type={enterTransition}
         durationInFrames={transitionDuration(enterTransition)}
       >
-        {/* WORLD SPACE: parallax backgrounds, archival photos, props, characters, world FX */}
-        <AbsoluteFill
-          style={{
-            transform: cameraTransform,
-            transformOrigin: "50% 56%",
-            overflow: "hidden",
-          }}
-        >
+        <AbsoluteFill style={{ transform: outTransform, transformOrigin: "50% 50%" }}>
+          {/* WORLD SPACE: parallax backgrounds, archival photos, props, characters, world FX */}
+          <AbsoluteFill
+            style={{
+              transform: cameraTransform,
+              transformOrigin: "50% 56%",
+              overflow: "hidden",
+            }}
+          >
           <Background name={scene.background} accent={accent} parallax={parallax} />
 
           {/* Pure flat-vector Night spotlight cutout behind characters/props on Eureka beats */}
@@ -413,20 +618,50 @@ const SceneRenderer: React.FC<{
             />
           ))}
 
-          {scene.props?.map((prop, index) => (
-            <Prop
-              key={`${prop.name}-${index}`}
-              name={prop.name}
-              x={prop.x}
-              y={prop.y}
-              size={prop.size}
-              rotation={prop.rotation}
-              enter={prop.enter}
-              delay={prop.delay}
-              color={prop.color}
-              shudder={Boolean(scene.gag) && (prop.name === "crate" || prop.name === "sack")}
-            />
-          ))}
+          {sceneProps.map((prop, index) => {
+            // Physically tether rope directly from the stickman's live hands to the heavy prop's iron ring
+            if (prop.name === "rope" && leadHands && ropeTargetIdx >= 0) {
+              return (
+                <TetheredRope
+                  key={`tethered-rope-${index}`}
+                  from={leadHands.grip}
+                  to={propBoxes[ropeTargetIdx].ringScreen}
+                  enter={prop.enter}
+                  delay={prop.delay}
+                  color={prop.color}
+                />
+              );
+            }
+
+            // Physically seat directly carried prop into the character's animated hands
+            let screenCenterOverride: { x: number; y: number } | undefined;
+            if (index === heldPropIdx && leadHands) {
+              const dir = leadChar?.flip ? -1 : 1;
+              const dSize = propBoxes[index].displaySize;
+              screenCenterOverride = {
+                x: leadHands.grip.x + dir * dSize * 0.24,
+                y: leadHands.grip.y - dSize * 0.08,
+              };
+            }
+
+            return (
+              <Prop
+                key={`${prop.name}-${index}`}
+                name={prop.name}
+                x={prop.x}
+                y={prop.y}
+                size={prop.size}
+                rotation={prop.rotation}
+                enter={prop.enter}
+                delay={prop.delay}
+                color={prop.color}
+                placement={prop.placement}
+                screenCenterOverride={screenCenterOverride}
+                stackOffsetPx={stackOffsets[index]}
+                shudder={Boolean(scene.gag) && (prop.name === "crate" || prop.name === "sack")}
+              />
+            );
+          })}
 
           {scene.characters?.map((character, index) => {
             const isLead = character.id === leadChar?.id && !character.faceless;
@@ -460,10 +695,11 @@ const SceneRenderer: React.FC<{
             ) : (
               <Stickman
                 key={character.id ?? index}
-                pose={character.pose ?? "idle"}
+                pose={isLead ? resolveCharPose(character.pose) : character.pose ?? "idle"}
                 fromPose={character.fromPose ?? "idle"}
                 face={character.face ?? "neutral"}
                 x={character.x}
+                fromX={character.id ? prevCharXMap[character.id] : undefined}
                 y={character.y ?? LAYOUT.groundY}
                 scale={character.scale ?? 1}
                 flip={character.flip}
@@ -478,7 +714,9 @@ const SceneRenderer: React.FC<{
                 delay={character.delay ?? 1}
                 seed={character.id ?? `character-${index}`}
                 faceless={character.faceless}
-                speaking={isLead && isSpeaking}
+                wordPulse={isLead ? wordPulse : 0}
+                accentFrame={isLead ? accentFrame : undefined}
+                lookTarget={isLead ? lookTarget : undefined}
               />
             );
           })}
@@ -503,21 +741,22 @@ const SceneRenderer: React.FC<{
             characterX={characterX}
             characterY={characterY}
           />
+          </AbsoluteFill>
+
+          {/* HUD SPACE: locked safely inside top/left/right UI margins (immune to camera zoom) */}
+          {hasYearStamp && <YearStamp year={scene.yearStamp!} from={previousYear} />}
+
+          {scene.text && scene.text.length > 0 && (
+            <KeyText
+              lines={scene.text}
+              onNight={onNight}
+              hasYearStamp={hasYearStamp}
+              isHook={isHook}
+              accent={accent}
+              steady={sameHeadlineAsPrev}
+            />
+          )}
         </AbsoluteFill>
-
-        {/* HUD SPACE: locked safely inside top/left/right UI margins (immune to camera zoom) */}
-        {hasYearStamp && <YearStamp year={scene.yearStamp!} from={previousYear} />}
-
-        {scene.text && scene.text.length > 0 && (
-          <KeyText
-            lines={scene.text}
-            onNight={onNight}
-            hasYearStamp={hasYearStamp}
-            isHook={isHook}
-            accent={accent}
-            steady={sameHeadlineAsPrev}
-          />
-        )}
       </SceneTransition>
     </AbsoluteFill>
   );
@@ -640,6 +879,14 @@ export const VideoComposition: React.FC<VideoProps> = ({ script }) => {
           prevHasYear === currHasYear &&
           enterTransition === "cut";
 
+        const prevScene = index > 0 ? script.scenes[index - 1] : undefined;
+        const prevCharXMap: Record<string, number> = {};
+        if (prevScene && enterTransition === "cut" && prevScene.background === scene.background) {
+          for (const pc of prevScene.characters ?? []) {
+            if (pc.id) prevCharXMap[pc.id] = pc.x;
+          }
+        }
+
         return (
           <Sequence
             key={scene.id}
@@ -652,9 +899,11 @@ export const VideoComposition: React.FC<VideoProps> = ({ script }) => {
               script={script}
               sceneIndex={index}
               enterTransition={enterTransition}
+              outgoingTransition={outgoing}
               sceneFrames={isLast ? seqDuration : sceneFrames}
               previousYear={previousYears[index]}
               sameHeadlineAsPrev={sameHeadlineAsPrev}
+              prevCharXMap={prevCharXMap}
               captions={captions}
               sceneStartMs={scene.startMs}
             />

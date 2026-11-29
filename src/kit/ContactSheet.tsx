@@ -22,6 +22,7 @@ const POSE_FACE: Partial<Record<PoseName, FaceName>> = {
   fail: "worried",
   run: "determined",
   build: "determined",
+  pull: "worried",
   shrug: "thinking",
   point: "happy",
 };
@@ -118,12 +119,12 @@ export const ContactSheet: React.FC = () => {
             marginTop: 8,
           }}
         >
-          13 curved-spine poses · 8 expressive faces + Host · 7 tonal parallax backgrounds
+          14 curved-spine poses · 8 expressive faces + Host · 7 tonal parallax backgrounds
         </div>
       </div>
 
-      {/* SECTION 1: 13 POSES (5 cols x 3 rows) */}
-      <SectionTitle title="STICKMAN POSES" count="13 presets · curved spine + continuous life" top={196} />
+      {/* SECTION 1: 14 POSES (5 cols x 3 rows) */}
+      <SectionTitle title="STICKMAN POSES" count="14 presets · curved spine + Foot-Lock IK" top={196} />
       {POSE_NAMES.map((pose, index) => {
         const col = index % 5;
         const row = Math.floor(index / 5);
@@ -193,50 +194,50 @@ export const ContactSheet: React.FC = () => {
         );
       })}
 
-      {/* Host highlight card in bottom-right of poses grid (cols 3-4, row 2) */}
+      {/* Host highlight card in bottom-right cell of poses grid (col 4, row 2) */}
       <div
         style={{
           position: "absolute",
-          left: 56 + 3 * (258 + 16),
+          left: 56 + 4 * (258 + 16),
           top: 248 + 2 * (264 + 16),
-          width: 258 * 2 + 16,
+          width: 258,
           height: 264,
           borderRadius: 16,
           border: `3.5px solid ${COLORS.ink}`,
           backgroundColor: TONES.amberSoft,
           boxShadow: "5px 5px 0px rgba(43,43,51,0.85)",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
-          padding: "0 28px",
+          justifyContent: "center",
+          padding: "12px 16px",
           boxSizing: "border-box",
-          gap: 24,
+          textAlign: "center",
+          gap: 8,
         }}
       >
-        <HeadPreview face="happy" accessories={["glasses"]} size={156} />
-        <div>
-          <div
-            style={{
-              fontFamily: FONTS.display,
-              fontWeight: 800,
-              fontSize: 30,
-              color: COLORS.ink,
-              lineHeight: 1.05,
-            }}
-          >
-            HOST
-          </div>
-          <div
-            style={{
-              marginTop: 6,
-              fontFamily: FONTS.body,
-              fontWeight: 600,
-              fontSize: 18,
-              lineHeight: 1.38,
-              color: COLORS.ink,
-            }}
-          >
-            Amber round glasses with subtle lens glint &amp; lifted brow clearance.
-          </div>
+        <HeadPreview face="happy" accessories={["glasses"]} size={136} />
+        <div
+          style={{
+            fontFamily: FONTS.display,
+            fontWeight: 800,
+            fontSize: 24,
+            color: COLORS.ink,
+            lineHeight: 1.05,
+          }}
+        >
+          HOST
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.body,
+            fontWeight: 600,
+            fontSize: 13.5,
+            lineHeight: 1.3,
+            color: COLORS.ink,
+          }}
+        >
+          Amber glasses · lens glint
         </div>
       </div>
 
