@@ -35,6 +35,9 @@ const BG_LABELS: Record<string, string> = {
   lab: "Lab",
   space: "Space",
   home: "Home",
+  ancient: "Ancient",
+  industrial: "Industrial",
+  office: "Office",
 };
 
 const SectionTitle: React.FC<{ title: string; count: string; top: number }> = ({
@@ -77,12 +80,12 @@ const SectionTitle: React.FC<{ title: string; count: string; top: number }> = ({
 );
 
 /**
- * Combined master contact sheet: all 13 Stickman poses, all 8 face states (plus Host),
- * and all 7 layered parallax background sets.
+ * Combined master contact sheet: all 14 Stickman poses, all 8 face states (plus Host),
+ * and all 10 layered parallax background sets.
  */
 export const ContactSheet: React.FC = () => {
-  const bgW = 186;
-  const bgH = 330;
+  const bgW = 256;
+  const bgH = 455;
   const bgScale = bgW / 1080;
 
   return (
@@ -119,7 +122,7 @@ export const ContactSheet: React.FC = () => {
             marginTop: 8,
           }}
         >
-          14 curved-spine poses · 8 expressive faces + Host · 7 tonal parallax backgrounds
+          14 curved-spine poses · 8 expressive faces + Host · 10 tonal parallax backgrounds
         </div>
       </div>
 
@@ -292,15 +295,17 @@ export const ContactSheet: React.FC = () => {
         );
       })}
 
-      {/* SECTION 3: 7 BACKGROUNDS (7 cols x 1 row) */}
+      {/* SECTION 3: 10 BACKGROUNDS (5 cols x 2 rows) */}
       <SectionTitle
         title="BACKGROUND SETS"
-        count="7 layered parallax sets · muted tonal ink so foreground pops"
+        count="10 layered parallax sets · muted tonal ink so foreground pops"
         top={1404}
       />
       {BACKGROUND_NAMES.map((name, index) => {
-        const left = 56 + index * (bgW + 10);
-        const top = 1456;
+        const col = index % 5;
+        const row = Math.floor(index / 5);
+        const left = 56 + col * (bgW + 19);
+        const top = 1456 + row * (bgH + 54);
         return (
           <div key={name}>
             <div
@@ -335,7 +340,7 @@ export const ContactSheet: React.FC = () => {
               style={{
                 position: "absolute",
                 left,
-                top: top + bgH + 10,
+                top: top + bgH + 8,
                 width: bgW,
                 textAlign: "center",
                 fontFamily: FONTS.display,

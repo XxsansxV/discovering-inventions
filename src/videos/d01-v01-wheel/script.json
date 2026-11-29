@@ -38,12 +38,13 @@
         }
       ],
       "props": [
-        { "name": "solidWheel", "x": 0.72, "y": 0.5, "size": 210, "enter": "popIn", "color": "amber" },
-        { "name": "questionMark", "x": 0.18, "y": 0.44, "size": 150, "enter": "drawIn", "color": "coral", "delay": 5 }
+        { "name": "solidWheel", "x": 0.66, "y": 0.5, "size": 210, "enter": "popIn", "color": "amber" },
+        { "name": "questionMark", "x": 0.2, "y": 0.44, "size": 150, "enter": "drawIn", "color": "coral", "delay": 5 }
       ],
       "text": ["Not originally for transport?"],
       "yearStamp": null,
       "camera": "pushIn",
+      "shot": "medium",
       "fx": ["impactBurst"],
       "transitionOut": "cut",
       "gag": null
@@ -53,7 +54,7 @@
       "startMs": 3460,
       "endMs": 7500,
       "narration": "Thousands of years ago, people needed better ways to shape clay.",
-      "background": "workshop",
+      "background": "ancient",
       "accent": "coral",
       "characters": [
         {
@@ -62,14 +63,14 @@
           "pose": "build",
           "fromPose": "idle",
           "face": "worried",
-          "x": 0.34,
+          "x": 0.43,
           "scale": 1.0,
           "accessories": ["apron"]
         }
       ],
       "props": [
-        { "name": "clayLump", "x": 0.7, "y": 0.54, "size": 195, "enter": "popIn", "color": "coral" },
-        { "name": "clayPot", "x": 0.54, "y": 0.49, "size": 135, "enter": "slideUp", "color": "amber", "delay": 8 }
+        { "name": "clayLump", "x": 0.65, "y": 0.54, "size": 195, "enter": "popIn", "color": "coral" },
+        { "name": "clayPot", "x": 0.21, "y": 0.54, "size": 135, "enter": "slideUp", "color": "amber", "delay": 8, "placement": "grounded" }
       ],
       "text": ["Thousands of years ago"],
       "yearStamp": null,
@@ -83,7 +84,7 @@
       "startMs": 7500,
       "endMs": 9560,
       "narration": "In ancient Mesopotamia,",
-      "background": "workshop",
+      "background": "ancient",
       "accent": "amber",
       "characters": [
         {
@@ -124,7 +125,7 @@
       "startMs": 9560,
       "endMs": 13160,
       "narration": "rotating platforms helped potters form smoother pots.",
-      "background": "workshop",
+      "background": "ancient",
       "accent": "amber",
       "characters": [
         {
@@ -133,14 +134,17 @@
           "pose": "build",
           "fromPose": "idle",
           "face": "determined",
-          "x": 0.32,
+          "x": 0.41,
           "scale": 1.0,
           "accessories": ["apron"]
         }
       ],
       "props": [
-        { "name": "pottersWheel", "x": 0.65, "y": 0.52, "size": 235, "enter": "popIn", "color": "amber" },
-        { "name": "clayPot", "x": 0.18, "y": 0.45, "size": 135, "enter": "popIn", "color": "teal", "delay": 10 }
+        { "name": "pottersWheel", "x": 0.63, "y": 0.52, "size": 235, "enter": "popIn", "color": "amber" },
+        { "name": "clayPot", "x": 0.19, "y": 0.48, "size": 135, "enter": "popIn", "color": "teal", "delay": 10, "placement": "grounded" }
+      ],
+      "callouts": [
+        { "text": "SPINNING CLAY", "targetX": 0.63, "targetY": 0.56, "labelX": 0.37, "labelY": 0.35, "color": "amber" }
       ],
       "text": ["Mesopotamia"],
       "yearStamp": null,
@@ -170,8 +174,8 @@
       ],
       "props": [
         { "name": "pottersWheel", "x": 0.2, "y": 0.51, "size": 175, "enter": "popIn", "color": "amber" },
-        { "name": "sack", "x": 0.68, "y": 0.53, "size": 165, "enter": "slideUp", "color": "coral", "delay": 4 },
-        { "name": "crate", "x": 0.74, "y": 0.41, "size": 150, "enter": "slideUp", "color": "amber", "delay": 8 }
+        { "name": "sack", "x": 0.65, "y": 0.53, "size": 165, "enter": "slideUp", "color": "coral", "delay": 4 },
+        { "name": "crate", "x": 0.69, "y": 0.41, "size": 150, "enter": "slideUp", "color": "amber", "delay": 8 }
       ],
       "text": ["A different problem"],
       "yearStamp": null,
@@ -214,7 +218,7 @@
       "startMs": 19360,
       "endMs": 22720,
       "narration": "Somewhere along the way, people connected rotating wheels to axles,",
-      "background": "workshop",
+      "background": "ancient",
       "accent": "amber",
       "characters": [
         {
@@ -230,11 +234,12 @@
       ],
       "props": [
         { "name": "lightbulb", "x": 0.34, "y": 0.38, "size": 145, "enter": "popIn", "color": "amber" },
-        { "name": "axle", "x": 0.66, "y": 0.48, "size": 225, "enter": "popIn", "color": "teal", "delay": 5 }
+        { "name": "axle", "x": 0.62, "y": 0.48, "size": 215, "enter": "popIn", "color": "teal", "delay": 5 }
       ],
       "text": ["Wheel + axle = cart"],
       "yearStamp": -3500,
       "camera": "pushIn",
+      "shot": "medium",
       "fx": ["eureka", "sparkle"],
       "transitionOut": "cut",
       "gag": null
@@ -244,7 +249,7 @@
       "startMs": 22720,
       "endMs": 26920,
       "narration": "creating carts that could carry far more with less effort.",
-      "background": "workshop",
+      "background": "ancient",
       "accent": "teal",
       "characters": [
         {
@@ -283,7 +288,7 @@
       "startMs": 26920,
       "endMs": 30040,
       "narration": "Early wheels were solid wood, heavy and clumsy.",
-      "background": "workshop",
+      "background": "ancient",
       "accent": "coral",
       "characters": [
         {
@@ -321,7 +326,7 @@
       "startMs": 30040,
       "endMs": 34600,
       "narration": "Later, lighter spoked wheels made vehicles faster and more practical.",
-      "background": "street",
+      "background": "ancient",
       "accent": "teal",
       "characters": [
         {
@@ -339,14 +344,17 @@
         {
           "file": "assets/spoked-chariot.jpg",
           "treatment": "duotone-torn",
-          "x": 0.6,
-          "y": 0.42,
-          "width": 350,
+          "x": 0.65,
+          "y": 0.41,
+          "width": 320,
           "rotation": 2
         }
       ],
       "props": [
         { "name": "spokedCart", "x": 0.64, "y": 0.58, "size": 210, "enter": "slideUp", "color": "teal", "delay": 4 }
+      ],
+      "callouts": [
+        { "text": "LIGHTER SPOKES", "targetX": 0.61, "targetY": 0.64, "labelX": 0.25, "labelY": 0.37, "color": "teal" }
       ],
       "text": ["Lighter. Faster. Better."],
       "yearStamp": -2000,
@@ -360,7 +368,7 @@
       "startMs": 34600,
       "endMs": 36760,
       "narration": "No single inventor gets the credit.",
-      "background": "street",
+      "background": "ancient",
       "accent": "amber",
       "characters": [
         {
@@ -404,7 +412,7 @@
       "startMs": 36760,
       "endMs": 39460,
       "narration": "The wheel evolved across ancient societies,",
-      "background": "street",
+      "background": "ancient",
       "accent": "teal",
       "characters": [
         {
@@ -443,7 +451,7 @@
       "startMs": 39460,
       "endMs": 42280,
       "narration": "transforming trade, travel, and machinery.",
-      "background": "street",
+      "background": "industrial",
       "accent": "amber",
       "characters": [
         {
@@ -489,12 +497,13 @@
         }
       ],
       "props": [
-        { "name": "pottersWheel", "x": 0.65, "y": 0.51, "size": 235, "enter": "popIn", "color": "amber" },
-        { "name": "clayPot", "x": 0.18, "y": 0.45, "size": 135, "enter": "popIn", "color": "teal", "delay": 8 }
+        { "name": "pottersWheel", "x": 0.61, "y": 0.51, "size": 225, "enter": "popIn", "color": "amber" },
+        { "name": "clayPot", "x": 0.22, "y": 0.45, "size": 130, "enter": "popIn", "color": "teal", "delay": 8, "placement": "grounded" }
       ],
       "text": ["Where it all began?"],
       "yearStamp": null,
       "camera": "pushIn",
+      "shot": "medium",
       "fx": ["sparkle"],
       "transitionOut": "cut",
       "gag": null

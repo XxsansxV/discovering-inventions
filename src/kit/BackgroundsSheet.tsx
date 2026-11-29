@@ -11,23 +11,26 @@ const LABELS: Record<string, string> = {
   lab: "Lab",
   space: "Space",
   home: "Home",
+  ancient: "Ancient",
+  industrial: "Industrial",
+  office: "Office",
 };
 
-const PANEL_W = 300;
-const PANEL_H = 533;
+const PANEL_W = 228;
+const PANEL_H = 405;
 const SCALE = PANEL_W / 1080;
 
 export const BackgroundsSheet: React.FC = () => {
   return (
     <Sheet
       title="BACKGROUND SETS"
-      subtitle="7 reusable flat SVG sets · 1080×1920 · one or two accents per set"
+      subtitle="10 reusable 3-plane parallax SVG sets · 1080×1920 · muted tonal ink"
     >
       {BACKGROUND_NAMES.map((name, index) => {
-        const col = index % 3;
-        const row = Math.floor(index / 3);
-        const x = 50 + col * 325;
-        const y = 200 + row * 563;
+        const col = index % 4;
+        const row = Math.floor(index / 4);
+        const x = 52 + col * 248;
+        const y = 215 + row * 442;
         return (
           <div
             key={name}
@@ -68,7 +71,7 @@ export const BackgroundsSheet: React.FC = () => {
                 padding: "4px 10px 5px",
                 fontFamily: FONTS.display,
                 fontWeight: 800,
-                fontSize: 17,
+                fontSize: 16,
                 color: COLORS.ink,
               }}
             >
@@ -81,13 +84,13 @@ export const BackgroundsSheet: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: 50 + 325,
-          top: 200 + 2 * 563,
+          left: 52 + 2 * 248,
+          top: 215 + 2 * 442,
           width: PANEL_W,
           height: PANEL_H,
           border: `3px dashed rgba(43,43,51,0.25)`,
           borderRadius: 16,
-          padding: 24,
+          padding: 20,
           boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
@@ -98,7 +101,7 @@ export const BackgroundsSheet: React.FC = () => {
           style={{
             fontFamily: FONTS.display,
             fontWeight: 800,
-            fontSize: 28,
+            fontSize: 24,
             lineHeight: 1.15,
             color: COLORS.ink,
           }}
@@ -107,10 +110,10 @@ export const BackgroundsSheet: React.FC = () => {
         </div>
         <div
           style={{
-            marginTop: 12,
+            marginTop: 10,
             fontFamily: FONTS.body,
-            fontSize: 17,
-            lineHeight: 1.5,
+            fontSize: 15,
+            lineHeight: 1.45,
             color: COLORS.ink,
             opacity: 0.65,
           }}
@@ -123,13 +126,13 @@ export const BackgroundsSheet: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: 50 + 2 * 325,
-          top: 200 + 2 * 563,
+          left: 52 + 3 * 248,
+          top: 215 + 2 * 442,
           width: PANEL_W,
           height: PANEL_H,
           border: `3px dashed rgba(43,43,51,0.25)`,
           borderRadius: 16,
-          padding: 24,
+          padding: 20,
           boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
@@ -140,7 +143,7 @@ export const BackgroundsSheet: React.FC = () => {
           style={{
             fontFamily: FONTS.display,
             fontWeight: 800,
-            fontSize: 28,
+            fontSize: 24,
             lineHeight: 1.15,
             color: COLORS.ink,
           }}
@@ -149,10 +152,10 @@ export const BackgroundsSheet: React.FC = () => {
         </div>
         <div
           style={{
-            marginTop: 12,
+            marginTop: 10,
             fontFamily: FONTS.body,
-            fontSize: 17,
-            lineHeight: 1.5,
+            fontSize: 15,
+            lineHeight: 1.45,
             color: COLORS.ink,
             opacity: 0.65,
           }}

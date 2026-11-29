@@ -1,0 +1,512 @@
+{
+  "id": "d01-v01-wheel",
+  "title": "What if the wheel wasn't invented for transportation?",
+  "year": -3500,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "music": {
+    "track": "curious-01",
+    "mood": "curious",
+    "file": "music/curious-01.mp3"
+  },
+  "facts": [
+    "Thousands of years ago, people needed better ways to shape clay.",
+    "In ancient Mesopotamia (c. 3500 BCE), rotating platforms helped potters form smoother pots.",
+    "People later connected rotating wheels to axles (c. 3500 BCE), creating carts that could carry far more with less effort.",
+    "Early wheels were solid wood, heavy and clumsy.",
+    "Later (c. 2000 BCE), lighter spoked wheels made vehicles faster and more practical.",
+    "No single inventor gets the credit; the wheel evolved across ancient societies, transforming trade, travel, and machinery."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 3460,
+      "narration": "What if the wheel wasn't invented for transportation?",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.42,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "solidWheel", "x": 0.66, "y": 0.5, "size": 210, "enter": "popIn", "color": "amber" },
+        { "name": "questionMark", "x": 0.2, "y": 0.44, "size": 150, "enter": "drawIn", "color": "coral", "delay": 5 }
+      ],
+      "text": ["Not originally for transport?"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 3460,
+      "endMs": 7500,
+      "narration": "Thousands of years ago, people needed better ways to shape clay.",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "potter-early",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.43,
+          "scale": 1.0,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        { "name": "clayLump", "x": 0.65, "y": 0.54, "size": 195, "enter": "popIn", "color": "coral" },
+        { "name": "clayPot", "x": 0.21, "y": 0.54, "size": 135, "enter": "slideUp", "color": "amber", "delay": 8, "placement": "grounded" }
+      ],
+      "text": ["Thousands of years ago"],
+      "yearStamp": null,
+      "camera": "pan",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3a",
+      "startMs": 7500,
+      "endMs": 9560,
+      "narration": "In ancient Mesopotamia,",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "flatPerson",
+          "id": "mesopotamian-potter",
+          "x": 0.64,
+          "scale": 0.96,
+          "skinTone": 2,
+          "headShape": "oval",
+          "hair": "curly",
+          "facialHair": "beard",
+          "clothing": "tunic",
+          "clothingColor": "amber",
+          "flatAccessory": "apron",
+          "flatPose": "present",
+          "flatFace": "happy"
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/potters-wheel.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.31,
+          "y": 0.45,
+          "width": 370,
+          "rotation": -2
+        }
+      ],
+      "text": ["Mesopotamia"],
+      "yearStamp": -3500,
+      "camera": "pullOut",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3b",
+      "startMs": 9560,
+      "endMs": 13160,
+      "narration": "rotating platforms helped potters form smoother pots.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "potter-spin",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.41,
+          "scale": 1.0,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        { "name": "pottersWheel", "x": 0.63, "y": 0.52, "size": 235, "enter": "popIn", "color": "amber" },
+        { "name": "clayPot", "x": 0.19, "y": 0.48, "size": 135, "enter": "popIn", "color": "teal", "delay": 10, "placement": "grounded" }
+      ],
+      "callouts": [
+        { "text": "SPINNING CLAY", "targetX": 0.63, "targetY": 0.56, "labelX": 0.37, "labelY": 0.35, "color": "amber" }
+      ],
+      "text": ["Mesopotamia"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "fx": ["sparkle"],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 13160,
+      "endMs": 16380,
+      "narration": "But spinning clay wasn't the same as moving heavy loads.",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.44,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "pottersWheel", "x": 0.2, "y": 0.51, "size": 175, "enter": "popIn", "color": "amber" },
+        { "name": "sack", "x": 0.65, "y": 0.53, "size": 165, "enter": "slideUp", "color": "coral", "delay": 4 },
+        { "name": "crate", "x": 0.69, "y": 0.41, "size": 150, "enter": "slideUp", "color": "amber", "delay": 8 }
+      ],
+      "text": ["A different problem"],
+      "yearStamp": null,
+      "camera": "pan",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 16380,
+      "endMs": 19360,
+      "narration": "Dragging goods remained exhausting.",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "dragger",
+          "pose": "carry",
+          "fromPose": "run",
+          "face": "worried",
+          "x": 0.27,
+          "scale": 0.98
+        }
+      ],
+      "props": [
+        { "name": "rope", "x": 0.46, "y": 0.56, "size": 160, "enter": "drawIn", "color": "amber" },
+        { "name": "crate", "x": 0.68, "y": 0.52, "size": 255, "enter": "none", "color": "coral" }
+      ],
+      "text": ["Dragging was hard"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "fx": ["dust"],
+      "transitionOut": "iris",
+      "gag": "The crate barely moves."
+    },
+    {
+      "id": "s6a",
+      "startMs": 19360,
+      "endMs": 22720,
+      "narration": "Somewhere along the way, people connected rotating wheels to axles,",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "think",
+          "face": "eureka",
+          "x": 0.34,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "lightbulb", "x": 0.34, "y": 0.38, "size": 145, "enter": "popIn", "color": "amber" },
+        { "name": "axle", "x": 0.62, "y": 0.48, "size": 215, "enter": "popIn", "color": "teal", "delay": 5 }
+      ],
+      "text": ["Wheel + axle = cart"],
+      "yearStamp": -3500,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka", "sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6b",
+      "startMs": 22720,
+      "endMs": 26920,
+      "narration": "creating carts that could carry far more with less effort.",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "builder",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["toolbelt"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/ur-wagon.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.6,
+          "y": 0.38,
+          "width": 360,
+          "rotation": 2
+        }
+      ],
+      "props": [
+        { "name": "woodenCart", "x": 0.64, "y": 0.56, "size": 215, "enter": "slideUp", "color": "amber", "delay": 4 }
+      ],
+      "text": ["Wheel + axle = cart"],
+      "yearStamp": null,
+      "camera": "pan",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 26920,
+      "endMs": 30040,
+      "narration": "Early wheels were solid wood, heavy and clumsy.",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "lifter",
+          "pose": "carry",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.3,
+          "scale": 0.98
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/solid-wheel.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.59,
+          "y": 0.38,
+          "width": 350,
+          "rotation": -2
+        }
+      ],
+      "props": [
+        { "name": "solidWheel", "x": 0.56, "y": 0.56, "size": 195, "enter": "popIn", "color": "coral" }
+      ],
+      "text": ["Solid wooden wheels"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "fx": ["dust"],
+      "transitionOut": "whipWipe",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 30040,
+      "endMs": 34600,
+      "narration": "Later, lighter spoked wheels made vehicles faster and more practical.",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/spoked-chariot.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.65,
+          "y": 0.41,
+          "width": 320,
+          "rotation": 2
+        }
+      ],
+      "props": [
+        { "name": "spokedCart", "x": 0.64, "y": 0.58, "size": 210, "enter": "slideUp", "color": "teal", "delay": 4 }
+      ],
+      "callouts": [
+        { "text": "LIGHTER SPOKES", "targetX": 0.61, "targetY": 0.64, "labelX": 0.25, "labelY": 0.37, "color": "teal" }
+      ],
+      "text": ["Lighter. Faster. Better."],
+      "yearStamp": -2000,
+      "camera": "pan",
+      "fx": ["speedLines"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9a",
+      "startMs": 34600,
+      "endMs": 36760,
+      "narration": "No single inventor gets the credit.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "crowd-1",
+          "pose": "walk",
+          "x": 0.14,
+          "y": 0.77,
+          "scale": 0.58,
+          "faceless": true
+        },
+        {
+          "type": "stickman",
+          "id": "crowd-2",
+          "pose": "idle",
+          "x": 0.75,
+          "y": 0.77,
+          "scale": 0.58,
+          "faceless": true
+        },
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "surprised",
+          "face": "happy",
+          "x": 0.44,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "text": ["No single inventor"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9b",
+      "startMs": 36760,
+      "endMs": 39460,
+      "narration": "The wheel evolved across ancient societies,",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "shrug",
+          "face": "happy",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/ancient-cart.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.59,
+          "y": 0.41,
+          "width": 365,
+          "rotation": -2
+        }
+      ],
+      "props": [
+        { "name": "woodenCart", "x": 0.62, "y": 0.57, "size": 190, "enter": "popIn", "color": "amber" }
+      ],
+      "text": ["No single inventor"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9c",
+      "startMs": 39460,
+      "endMs": 42280,
+      "narration": "transforming trade, travel, and machinery.",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "point",
+          "face": "happy",
+          "x": 0.42,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "sack", "x": 0.18, "y": 0.51, "size": 145, "enter": "popIn", "color": "coral" },
+        { "name": "spokedCart", "x": 0.68, "y": 0.53, "size": 185, "enter": "popIn", "color": "teal", "delay": 4 },
+        { "name": "gear", "x": 0.65, "y": 0.36, "size": 150, "enter": "popIn", "color": "amber", "delay": 8 }
+      ],
+      "text": ["No single inventor"],
+      "yearStamp": null,
+      "camera": "pan",
+      "fx": ["impactBurst"],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 42280,
+      "endMs": 46293,
+      "narration": "And that spinning platform? It may have started the whole thing.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "smug",
+          "x": 0.34,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "pottersWheel", "x": 0.61, "y": 0.51, "size": 225, "enter": "popIn", "color": "amber" },
+        { "name": "clayPot", "x": 0.22, "y": 0.45, "size": 130, "enter": "popIn", "color": "teal", "delay": 8, "placement": "grounded" }
+      ],
+      "text": ["Where it all began?"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

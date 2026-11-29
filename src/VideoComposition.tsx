@@ -51,11 +51,12 @@ import {
 } from "./script";
 import { CARD_SHADOW, COLORS, FONTS, LAYOUT, SPRINGS, TONES, type ColorName } from "./theme";
 
-const useCaptions = (script: Script): CaptionToken[] | null => {
+export const useCaptions = (script: Script, skip = false): CaptionToken[] | null => {
   const [captions, setCaptions] = useState<CaptionToken[] | null>(null);
-  const [handle] = useState(() => delayRender(`captions:${script.id}`));
+  const [handle] = useState(() => (skip ? null : delayRender(`captions:${script.id}`)));
 
   useEffect(() => {
+    if (skip || handle === null) return;
     let cancelled = false;
     const load = async () => {
       if (!script.captionsFile) return [];
@@ -82,7 +83,7 @@ const useCaptions = (script: Script): CaptionToken[] | null => {
     return () => {
       cancelled = true;
     };
-  }, [handle, script.captionsFile, script.id]);
+  }, [handle, script.captionsFile, script.id, skip]);
 
   return captions;
 };
@@ -374,30 +375,6 @@ const SceneRenderer: React.FC<{
       ? `translateX(${(-6 * outP).toFixed(3)}%) scale(${(1 - 0.03 * outP).toFixed(4)})`
       : undefined;
 
-  // Smooth world-space camera move (HUD typography stays rock-solid inside safe zones!)
-  const cameraTransform =
-    camera === "pushIn"
-      ? `scale(${((1 + 0.06 * cameraProgress) * punchScale).toFixed(4)})`
-      : camera === "pullOut"
-        ? `scale(${((1.06 - 0.06 * cameraProgress) * punchScale).toFixed(4)})`
-        : camera === "pan"
-          ? `translateX(${(-1.5 + 3.0 * cameraProgress).toFixed(3)}%) scale(${(1.04 * punchScale).toFixed(4)})`
-          : `scale(${punchScale.toFixed(4)})`;
-
-  // Parallax driver (-1..1) fed to 3-plane backgrounds
-  const parallax =
-    camera === "pan"
-      ? -1 + 2 * cameraProgress
-      : camera === "pushIn"
-        ? -0.35 + 0.7 * cameraProgress
-        : camera === "pullOut"
-          ? 0.35 - 0.7 * cameraProgress
-          : 0;
-
-  // True word-onset speaking pulse & mid-scene accent frame from captions.json
-  const globalTimeMs = sceneStartMs + (frame / fps) * 1000;
-  const wordPulse = computeWordPulse(captions, globalTimeMs);
-  const accentFrame = pickAccentFrame(captions, scene.startMs, scene.endMs, fps);
   const sceneTime = frame / fps;
 
   // Smart focal anchors & physical coupling between characters and props
@@ -439,7 +416,7 @@ const SceneRenderer: React.FC<{
     return offset;
   });
 
-  // Pre-compute grounded/screen positions of every prop for auto-gaze, FX targeting, and rope tethering
+  // Pre-compute grounded/screen positions of every prop for auto-gaze, Arm IK, FX targeting, and rope tethering
   const propBoxes = sceneProps.map((prop, idx) =>
     computePropScreenBox(
       {
@@ -456,6 +433,68 @@ const SceneRenderer: React.FC<{
       sceneTime,
     ),
   );
+
+  // Editorial shot framing ("wide" | "medium" | "closeup") in world space (HUD stays locked in safe zones!)
+  const shot = scene.shot ?? "wide";
+  const shotScale = shot === "closeup" ? 1.28 : shot === "medium" ? 1.15 : 1.0;
+  const panAmp = shot === "wide" ? 1.5 : 1.1;
+  const shotOriginX =
+    shot === "wide"
+      ? 50
+      : Math.max(
+          34,
+          Math.min(
+            66,
+            (leadChar && propBoxes[0]
+              ? (leadChar.x * 0.62 + (propBoxes[0].centerX / LAYOUT.width) * 0.38)
+              : (leadChar?.x ?? 0.5)) * 100,
+          ),
+        );
+  const shotOriginY = shot === "closeup" ? 50 : shot === "medium" ? 54 : 56;
+
+  // Smooth world-space camera move composed with editorial shot scale
+  const cameraTransform =
+    camera === "pushIn"
+      ? `scale(${(shotScale * (1 + 0.06 * cameraProgress) * punchScale).toFixed(4)})`
+      : camera === "pullOut"
+        ? `scale(${(shotScale * (1.06 - 0.06 * cameraProgress) * punchScale).toFixed(4)})`
+        : camera === "pan"
+          ? `translateX(${(-panAmp + panAmp * 2 * cameraProgress).toFixed(3)}%) scale(${(shotScale * 1.04 * punchScale).toFixed(4)})`
+          : `scale(${(shotScale * punchScale).toFixed(4)})`;
+
+  // Parallax driver (-1..1) fed to 3-plane backgrounds
+  const parallax =
+    camera === "pan"
+      ? -1 + 2 * cameraProgress
+      : camera === "pushIn"
+        ? -0.35 + 0.7 * cameraProgress
+        : camera === "pullOut"
+          ? 0.35 - 0.7 * cameraProgress
+          : 0;
+
+  // True word-onset speaking pulse & mid-scene accent frame from captions.json
+  const globalTimeMs = sceneStartMs + (frame / fps) * 1000;
+  const wordPulse = computeWordPulse(captions, globalTimeMs);
+  const accentFrame = pickAccentFrame(captions, scene.startMs, scene.endMs, fps);
+
+  // Auto-compute Arm IK reach target when a crafting (`build`) stickman stands beside a workstation prop
+  let leadReachTarget: { x: number; y: number } | undefined;
+  if (leadChar?.type === "stickman" && resolveCharPose(leadChar.pose) === "build") {
+    const workIdx = sceneProps.findIndex(
+      (p) => p.name === "pottersWheel" || p.name === "clayLump",
+    );
+    if (workIdx >= 0) {
+      const box = propBoxes[workIdx];
+      const propName = sceneProps[workIdx].name;
+      // Aim directly at the clay vessel/mound working surface on the turntable or stool
+      const offsetX = leadChar.x < sceneProps[workIdx].x ? -box.displaySize * 0.1 : box.displaySize * 0.1;
+      const offsetY = propName === "pottersWheel" ? -box.displaySize * 0.16 : -box.displaySize * 0.18;
+      leadReachTarget = {
+        x: (box.centerX + offsetX) / LAYOUT.width,
+        y: (box.centerY + offsetY) / LAYOUT.height,
+      };
+    }
+  }
 
   const bulbIdx = sceneProps.findIndex((p) => p.name === "lightbulb");
   const primaryPropIdx =
@@ -504,6 +543,7 @@ const SceneRenderer: React.FC<{
             wordPulse,
             accentFrame,
             lookTarget,
+            reachTarget: leadReachTarget,
           },
           frame,
           fps,
@@ -563,7 +603,7 @@ const SceneRenderer: React.FC<{
           <AbsoluteFill
             style={{
               transform: cameraTransform,
-              transformOrigin: "50% 56%",
+              transformOrigin: `${shotOriginX.toFixed(1)}% ${shotOriginY}%`,
               overflow: "hidden",
             }}
           >
@@ -717,6 +757,7 @@ const SceneRenderer: React.FC<{
                 wordPulse={isLead ? wordPulse : 0}
                 accentFrame={isLead ? accentFrame : undefined}
                 lookTarget={isLead ? lookTarget : undefined}
+                reachTarget={isLead ? leadReachTarget : undefined}
               />
             );
           })}
@@ -803,9 +844,20 @@ const SfxLayer: React.FC<{ script: Script }> = ({ script }) => {
     <>
       {script.scenes.map((scene, index) => {
         const startFrame = msToFrames(scene.startMs, fps);
+        const endFrame = msToFrames(scene.endMs, fps);
+        const sceneFrames = Math.max(1, endFrame - startFrame);
         const enterTransition =
           index === 0 ? "cut" : script.scenes[index - 1].transitionOut ?? "cut";
         const fx = scene.fx ?? [];
+        const hasYearStamp = scene.yearStamp !== null && scene.yearStamp !== undefined;
+        const hasCallout = Boolean(scene.callouts && scene.callouts.length > 0);
+        const delayedProps = (scene.props ?? [])
+          .filter((p) => (p.delay ?? 0) >= 3 && p.name !== "rope" && p.enter !== "none")
+          .slice(0, 2);
+        const hasDragGag =
+          Boolean(scene.gag) &&
+          (scene.props?.some((p) => p.name === "rope") ?? false) &&
+          (scene.props?.some((p) => p.name === "crate" || p.name === "sack") ?? false);
 
         return (
           <React.Fragment key={`sfx-${scene.id}`}>
@@ -829,6 +881,35 @@ const SfxLayer: React.FC<{ script: Script }> = ({ script }) => {
                 <Audio src={staticFile("music/sfx-thud.wav")} volume={0.18} />
               </Sequence>
             )}
+            {hasYearStamp && (
+              <Sequence from={startFrame + 2} durationInFrames={10}>
+                <Audio src={staticFile("music/sfx-tick.wav")} volume={0.13} />
+              </Sequence>
+            )}
+            {(hasCallout || (index === 0 && (scene.text?.length ?? 0) > 0)) && (
+              <Sequence from={startFrame + (hasCallout ? 3 : 5)} durationInFrames={14}>
+                <Audio src={staticFile("music/sfx-scribble.wav")} volume={0.12} />
+              </Sequence>
+            )}
+            {delayedProps.map((prop, pIdx) => (
+              <Sequence
+                key={`prop-pop-${pIdx}`}
+                from={startFrame + Math.max(3, prop.delay ?? 4)}
+                durationInFrames={8}
+              >
+                <Audio src={staticFile("music/sfx-pop-soft.wav")} volume={0.11} />
+              </Sequence>
+            ))}
+            {hasDragGag && sceneFrames > 24 && (
+              <Sequence from={startFrame + 18} durationInFrames={14}>
+                <Audio src={staticFile("music/sfx-scrape.wav")} volume={0.14} />
+              </Sequence>
+            )}
+            {hasDragGag && sceneFrames >= 74 && (
+              <Sequence from={startFrame + 64} durationInFrames={14}>
+                <Audio src={staticFile("music/sfx-scrape.wav")} volume={0.14} />
+              </Sequence>
+            )}
           </React.Fragment>
         );
       })}
@@ -836,9 +917,19 @@ const SfxLayer: React.FC<{ script: Script }> = ({ script }) => {
   );
 };
 
-export const VideoComposition: React.FC<VideoProps> = ({ script }) => {
+export type VideoCompositionProps = VideoProps & {
+  mute?: boolean;
+  preloadedCaptions?: CaptionToken[] | null;
+};
+
+export const VideoComposition: React.FC<VideoCompositionProps> = ({
+  script,
+  mute = false,
+  preloadedCaptions,
+}) => {
   const { fps, durationInFrames } = useVideoConfig();
-  const captions = useCaptions(script);
+  const loadedCaptions = useCaptions(script, preloadedCaptions !== undefined);
+  const captions = preloadedCaptions !== undefined ? preloadedCaptions : loadedCaptions;
 
   const previousYears: Array<number | undefined> = [];
   let lastYear: number | undefined = undefined;
@@ -913,11 +1004,11 @@ export const VideoComposition: React.FC<VideoProps> = ({ script }) => {
 
       {captions && <Caption captions={captions} />}
 
-      {script.voiceFile && (
+      {!mute && script.voiceFile && (
         <Audio src={staticFile(resolveAssetPath(script.id, script.voiceFile))} />
       )}
-      <MusicTrack script={script} captions={captions} />
-      <SfxLayer script={script} />
+      {!mute && <MusicTrack script={script} captions={captions} />}
+      {!mute && <SfxLayer script={script} />}
 
       <PaperGrain />
     </AbsoluteFill>

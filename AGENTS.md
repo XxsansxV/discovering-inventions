@@ -27,31 +27,35 @@ Read this whole file before doing anything. Do not change the visual identity, t
 
 ```
 src/
-  theme.ts                 <- single source of truth: COLORS, TONES, fonts, strokes, layout, springs
+  theme.ts                 <- single source of truth: COLORS, TONES, self-hosted fonts, strokes, layout, springs
   components/
-    Stickman/              <- curved-spine SVG rig, 14 poses, 8 faces, 11 accessories, Foot-Lock IK, Host
+    Stickman/              <- curved-spine SVG rig, 14 poses, 8 faces, 11 accessories, Foot-Lock Leg IK + Arm IK, Host
     FlatPerson/            <- modular flat vector person for named historical figures (section 5)
     Caption/               <- word-by-word editorial captions with amber highlight badge
     YearStamp/             <- tactile split-flap year counter
     Callout/               <- editorial label + evolvePath draw-on arrow
     SceneTransition/       <- cut, slide, whipWipe, paperTear, iris, inkSwipe
-    Backgrounds/           <- 7 reusable 3-plane parallax sets (workshop, street, field, sea, lab, space, home)
+    Backgrounds/           <- 10 reusable 3-plane parallax sets (workshop, street, field, sea, lab, space, home, ancient, industrial, office)
     ImageFrame/            <- SVG ink-to-paper duotone + deckle-edge torn archival photo frame
     FX/                    <- tiled paper grain, transient impactBurst, sparkle, dust, speedLines, eureka spotlight
   props/                   <- reusable 200×200 flat-vector hero props (PROP_META) + TetheredRope
-  kit/                     <- visual QA contact sheets (including master Kit-ContactSheet)
-  videos/<video-id>/
+  kit/                     <- visual QA contact sheets (Kit-ContactSheet + Video-QASheet storyboard)
+  VideoComposition.tsx     <- generic composition (`Video`) driven by script.json via --props
+scripts/
+  produce.mjs              <- one-command validator, audio auditor/normalizer, QA storyboard & MP4 renderer
+public/
+  fonts/                   <- self-hosted Poppins (700/800) & Inter (400-700) .woff2 fonts (100% offline renders)
+  music/                   <- 9 rotating licensed music tracks (curious/tension/warm) + 8 CC0 SFX + licenses.md
+  videos/<video-id>/       <- single canonical folder per video (no src/videos duplication or Root.tsx edits needed)
     script.json            <- scene data (section 8)
     voice.wav              <- human voiceover
     captions.json          <- generated from voice.wav
     assets/                <- images downloaded for this video
     credits.json           <- source + license for every image/music file
-  VideoComposition.tsx     <- generic composition driven by script.json
-public/music/              <- licensed music tracks + a licenses.md
 out/<YYYY-MM-DD>/<NN>-<slug>.mp4
 ```
 
-**Efficiency rule:** the channel produces 7-14 videos a day. A new video must be **mostly data** (a new `script.json`), not new code. If you need a new prop or background, build it once as a reusable component in `props/` or `Backgrounds/`, and then reuse it. Do not hardcode colors, sizes or timing inside scenes; always take them from `theme.ts` or `script.json`.
+**Efficiency rule:** the channel produces 7-14 videos a day. A new video must be **purely data** inside `public/videos/<video-id>/` (no `src/Root.tsx` registration or `src/videos/` duplication required — render via `npm run produce -- <video-id> --qa --render` using the generic `Video` composition). If you need a new prop or background, build it once as a reusable component in `props/` or `Backgrounds/`, and then reuse it. Do not hardcode colors, sizes or timing inside scenes; always take them from `theme.ts` or `script.json`.
 
 ## 4. Visual identity (put these in `theme.ts`)
 
@@ -67,7 +71,7 @@ out/<YYYY-MM-DD>/<NN>-<slug>.mp4
 **Derived Tonal Surfaces (`TONES`)**
 - To guarantee instant figure-ground readability on mobile screens, background sets use muted warm surface fills (`paperLight: #FAF5EC`, `paperWarm: #ECE1CD`, `paperDeep: #DFD0B5`, pastel washes `amberSoft`, `tealSoft`, `coralSoft`) and softened background strokes (`inkSoft: #595968`, `inkMuted: #87848C`, `inkFaint: #BEB5A6` at `3.5px`). Full-contrast `#2B2B33` ink is reserved for foreground characters, props, and editorial cards.
 
-**Typography:** Poppins (`700`, `800`) for display headlines, captions, stamps, and callouts; Inter (`400`, `600`, `700`) for secondary text. Loaded via `@remotion/google-fonts`.
+**Typography:** Poppins (`700`, `800`) for display headlines, captions, stamps, and callouts; Inter (`400`, `600`, `700`) for secondary text. Self-hosted as local `.woff2` files in `public/fonts/` and loaded via `FontFace` + `staticFile` in `src/theme.ts` so every render runs 100% deterministically and offline.
 - **Captions:** `#2B2B33` ink text on a `#FAF5EC` editorial card (`4px solid #2B2B33`, flat offset shadow `CARD_SHADOW: 5px 5px 0px rgba(43,43,51,0.92)`). The active spoken word pops inside a spring-animated `#F2A93B` amber badge with `#2B2B33` ink text (AAA contrast on phones).
 
 **Rendering style**
@@ -94,7 +98,7 @@ Built as a **curved-spine, joint-based rig** in SVG (`src/components/Stickman/`)
   - No nose, no ears, no hair on the base character.
   - Named face states: `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka`.
 - **Pose library** (14 presets with `spineBend` and Pose → Hold → Accent Beat acting): `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull` (braced lean-back tug, auto-activated when `carry` is paired with a `rope`), `build`, `look-up`, `sit`. Add new poses to `poses.ts`; never hand-keyframe a one-off pose inside a scene.
-- **Live hand-coordinate coupling:** `Stickman.tsx` exports `computeStickmanScreenHands(...)` using the exact same skeleton solver as rendering so ropes (`TetheredRope`) and carried objects stay mathematically locked to the character's animated fists on every frame.
+- **Live hand-coordinate coupling & Arm IK:** `Stickman.tsx` exports `computeStickmanScreenHands(...)` using the exact same skeleton solver as rendering so ropes (`TetheredRope`) and carried objects stay mathematically locked to the character's animated fists on every frame. Crafting (`build`) poses automatically engage **2-bone analytical Arm IK** (`reachTarget`) to physically touch and shape adjacent grounded workstations (`pottersWheel`, `clayLump`) with a deliberate 2-tap rhythm instead of gesturing in empty air.
 - **Accessories** attach to head or torso groups with true delayed-spring secondary sway: `topHat`, `bowler`, `goggles` (see-through amber rims so eyes remain expressive), `labCoat` (contoured to spine), `cap`, `crown`, `toolbelt`, `scarf`, `glasses`, `wig` (sculpted baroque silhouette), `apron` (contoured with upper pocket clear of legs).
 - **The host / recurring character:** stickman with crisp round amber glasses + subtle paper lens glint. Appears in at least one scene of every video as the audience stand-in.
 - **Crowds:** background stickmen drawn smaller (`~0.55x`), flat ink with `faceless: true`, animating on simple loops.
@@ -137,8 +141,8 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 - **Grounded stage physics, physical coupling & hero props:** heavy physical props (`woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump`) auto-seat cleanly on `LAYOUT.groundY` with ground contact shadows and hero presence (`1.22x–1.56x` display boost, optional `placement: "grounded" | "floating" | "held"` override in `script.json`). Floating diagram props (`axle`, `gear`, `wheel`, `solidWheel`) carry a subtle flat blueprint halo. When a scene pairs a `rope` with a character and heavy prop, `TetheredRope` dynamically connects the stickman's live animated hands (`computeStickmanScreenHands`) directly to the crate's iron pull-ring (pulling taut on `comedicTugCurve` peaks while scraping the crate with friction dust). Direct `carry` scenes without a rope seat held objects right in the character's animated hands. Rolling props (`woodenCart`, `spokedCart`, `solidWheel`, `wheel`) roll smoothly into place with wheel rotation locked to actual horizontal travel and brake cleanly.
 - **Reaction beats:** on `surprised` or `eureka` beats, the host performs an unmistakable 10–14 frame recoil/hop + eyebrow lift, then cushions cleanly onto grounded feet.
 
-**Camera, parallax & scene changes**
-- World space gets a gentle camera move (`pushIn` 100% -> 106%, `pullOut`, or `pan`) paired with **3-plane background parallax** (`far`, `mid`, `near`) and a subtle 8-frame micro-settle punch on hook/reveal cuts (`impactBurst`, `eureka`). Alternate moves between scenes. HUD elements stay fixed inside safe zones.
+**Camera, editorial shot framing, parallax & scene changes**
+- World space gets a gentle camera move (`pushIn` 100% -> 106%, `pullOut`, or `pan`) composed with optional editorial shot framing (`shot: "wide" | "medium" | "closeup"` — `1.0x`, `1.15x`, `1.28x` centered toward the lead character & hero prop for visual variety across cuts), paired with **3-plane background parallax** (`far`, `mid`, `near`) and a subtle 8-frame micro-settle punch on hook/reveal cuts (`impactBurst`, `eureka`). Alternate moves between scenes. Match backgrounds to historical eras (`ancient` for antiquity, `industrial` for 18th–early 20th c. factories, `office` for modern desk inventions, etc.). HUD elements stay fixed inside safe zones.
 - Same-character continuity: when consecutive scenes share the same background and character `id` across a hard `cut`, the character glides smoothly from its previous `x` over 12 frames instead of teleporting.
 - Photos and images: spring slap-in + masking tape slap + slow Ken Burns drift (`1.0 -> 1.11`).
 - Transitions between scenes: mostly **hard cuts on the beat of the voiceover**. Use 10-frame transitions (`slide`, `whipWipe`, `paperTear`, `iris`, or `inkSwipe`) for big topic changes only, with subtle outgoing-scene parallax push-back (`translateX(-6%) scale(0.97)`) on directional wipes. Never use the same transition twice in a row.
@@ -169,10 +173,10 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 
 **Music.**
 - Royalty-free tracks that explicitly allow commercial use on social platforms (YouTube Audio Library, Pixabay Music, Free Music Archive CC0/CC-BY, Incompetech with attribution). Record the track, source and license in `public/music/licenses.md`.
-- Keep a small rotating library (aim for 8-10 tracks) in three moods: **curious** (light, plucky, playful), **tension** (building, for problems), **warm** (resolved, for payoffs). Rotate tracks so no two consecutive videos use the same one.
+- Rotating library of **9 verified tracks** in `public/music/` across three moods: **curious** (`curious-01..03`), **tension** (`tension-01..03`), and **warm** (`warm-01..03`). Rotate tracks so no two consecutive videos use the same one.
 - Music sits **under** the voice: about -24 dB relative to speech, auto-ducking by an extra 6 dB whenever the voice is speaking. Fade in over 0.5 s and out over 1 s. Loop or trim to length.
 
-**Sound effects.** Small and tasteful: whoosh on transitions, pop on text/prop pop-ins, a soft "ding" for eureka, a thud for landings. Use royalty-free SFX with the same license logging. SFX peak at about -12 dB below voice peaks.
+**Sound effects.** Event-synced procedural CC0 micro-SFX in `public/music/` (logged in `licenses.md`), wired automatically by `SfxLayer`: `sfx-whoosh.wav` on non-cut transitions, `sfx-pop.wav` on `impactBurst`, `sfx-pop-soft.wav` on delayed prop entrances, `sfx-ding.wav` on `eureka`, `sfx-thud.wav` on `dust`, `sfx-tick.wav` on `YearStamp` flips, `sfx-scribble.wav` on `Callout` / hook draw-ons, and `sfx-scrape.wav` synced to comedic tug peaks. SFX peak at about -12 dB below voice peaks.
 
 **Voice.** `voice.wav` is provided by the human. Do not alter the pitch or timing. You may apply light normalization (target about -14 LUFS integrated for the final mix) and trim leading/trailing silence only. If the audio is noisy, clipped or has long gaps, flag it in your report; don't silently fix it.
 
@@ -205,6 +209,8 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
       "text": ["FAILED GLUE"],
       "yearStamp": 1968,
       "camera": "pushIn",
+      "shot": "medium",
+      "callouts": [ { "text": "WEAK ADHESIVE", "targetX": 0.68, "targetY": 0.5, "color": "amber" } ],
       "fx": ["impactBurst"],
       "transitionOut": "cut",
       "gag": null
@@ -217,19 +223,19 @@ If the script has a scene breakdown but missing fields, make sensible choices fo
 
 ## 9. Workflow for each video
 
-1. Read `script.json` (or convert the provided script into it, matching section 8).
+1. Place all video files in one canonical folder: `public/videos/<video-id>/` (`script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`). No `src/Root.tsx` edits or `src/videos/` duplication needed.
 2. Transcribe `voice.wav` to `captions.json` (Whisper). Align scene boundaries to sentence or clause breaks.
-3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all poses, faces, and backgrounds). Build missing ones as reusable components first.
+3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all 14 poses, 8 faces + Host, and 10 backgrounds). Build missing ones as reusable components first.
 4. Find and treat images (section 7), logging credits as you go.
-5. Assemble the composition. Don't write per-video custom code unless unavoidable.
-6. **Check before rendering:** render stills (`npx remotion still`) at the middle of each scene, plus the first and last frames (and watch the full render for motion QA). Verify:
+5. **Validate & generate the single-image QA storyboard first:** run `npm run produce -- <video-id> --qa` (or add `--normalize` if voice audit flags loudness far from `-14 LUFS`). Inspect the generated `out/<YYYY-MM-DD>/<slug>-qa.png` storyboard (with dashed platform safe-zone guides) and verify:
    - Zero character shaking/tremor, no frantic sine-wave fidgeting, and grounded feet locked cleanly to the floor (no sliding or floor clipping).
    - Physical props grounded solidly on `LAYOUT.groundY` with contact shadows (never levitating in mid-air), and hero invention props scaled prominently enough to read effortlessly on a phone.
-   - Active physical interactions actually connected (ropes tethered from live animated hands to prop anchor rings; carried objects seated in hands; workstations at crafting height).
-   - No overlapping elements, no text clipping, nothing inside UI safe zones (bottom 20%, right 15%, top 10%), captions cleanly below character torsos with zero bleed across cuts, and backgrounds receding cleanly behind foreground ink.
+   - Active physical interactions actually connected (ropes tethered from live animated hands to prop anchor rings; carried objects seated in hands; crafting `build` hands reaching grounded workstations via Arm IK).
+   - Era-accurate backgrounds receding cleanly behind foreground ink, varied `shot` framing where appropriate, and deliberate `Callout` arrows with zero overlaps.
+   - No overlapping elements, no text clipping, nothing inside UI safe zones (bottom 20%, right 15%, top 10%), captions cleanly below character torsos with zero bleed across cuts.
    Fix any issues, then render the full video.
-7. Render to `out/<YYYY-MM-DD>/<NN>-<slug>.mp4`. When processing a batch, render videos in parallel within the machine's limits.
-8. Write a short report per video (3-6 lines): duration, anything you changed or assumed, any asset-license doubts, any audio problems, anything the human should double-check.
+6. Render to `out/<YYYY-MM-DD>/<NN>-<slug>.mp4` via `npm run produce -- <video-id> --render` (uses the generic `Video` composition with `h264` + `yuv420p`, 100% offline). Watch the rendered MP4 for motion & audio QA. When processing a batch, run videos in parallel within the machine's limits.
+7. Write a short report per video (3-6 lines): duration, anything you changed or assumed, any asset-license doubts, any audio problems, anything the human should double-check.
 
 ## 10. Hard rules
 

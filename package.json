@@ -33,7 +33,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "produce": "node scripts/produce.mjs",
+    "validate": "node scripts/produce.mjs --validate-only"
   },
   "allowScripts": {
     "esbuild": false

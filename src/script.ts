@@ -84,6 +84,8 @@ export type ScriptScene = {
   text?: string[];
   yearStamp?: number | null;
   camera?: "pushIn" | "pullOut" | "pan" | "static";
+  /** Optional editorial framing scale in world space (defaults to "wide" for full backward compatibility). */
+  shot?: "wide" | "medium" | "closeup";
   fx?: string[];
   transitionOut?: TransitionName;
   gag?: string | null;

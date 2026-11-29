@@ -8,6 +8,7 @@ import { FlatPersonSheet } from "./kit/FlatPersonSheet";
 import { FXSheet } from "./kit/FXSheet";
 import { StickmanSheet } from "./kit/StickmanSheet";
 import { TransitionsSheet } from "./kit/TransitionsSheet";
+import { calculateQASheetMetadata, VideoQASheet } from "./kit/VideoQASheet";
 import type { Script } from "./script";
 import { LAYOUT } from "./theme";
 import demoScriptJson from "./videos/kit-demo/script.json";
@@ -31,7 +32,7 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={1}
         fps={LAYOUT.fps}
         width={1470}
-        height={1880}
+        height={2490}
       />
       <Composition
         id="Kit-Stickman"
@@ -89,6 +90,24 @@ export const RemotionRoot: React.FC = () => {
         {...SHEET}
         defaultProps={{ script: demoScript }}
         calculateMetadata={calculateVideoMetadata}
+      />
+      <Composition
+        id="Video"
+        component={VideoComposition}
+        durationInFrames={1404}
+        {...SHEET}
+        defaultProps={{ script: wheelScript }}
+        calculateMetadata={calculateVideoMetadata}
+      />
+      <Composition
+        id="Video-QASheet"
+        component={VideoQASheet}
+        durationInFrames={1}
+        fps={LAYOUT.fps}
+        width={1642}
+        height={2000}
+        defaultProps={{ script: wheelScript, showSafeZones: true }}
+        calculateMetadata={calculateQASheetMetadata}
       />
       <Composition
         id="d01-v01-wheel"

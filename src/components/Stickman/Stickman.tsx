@@ -77,6 +77,50 @@ const solveLegIK = (
   return { hip, knee, ankle };
 };
 
+/**
+ * Exact 2-bone analytical Arm Inverse Kinematics (general Law of Cosines for unequal segments).
+ * Allows crafting/building poses to touch actual grounded workstations (potter's wheel, clay lump)
+ * without stretching limbs or snapping.
+ */
+const solveArmIK = (
+  shoulder: { x: number; y: number },
+  target: { x: number; y: number },
+) => {
+  const dx = target.x - shoulder.x;
+  const dy = target.y - shoulder.y;
+  const rawDist = Math.hypot(dx, dy);
+  const maxReach = UPPER_ARM + FOREARM - 1.2;
+  const minReach = Math.abs(UPPER_ARM - FOREARM) + 8;
+  const dist = Math.max(minReach, Math.min(maxReach, rawDist));
+
+  const baseAngle = Math.atan2(dy, dx);
+  const cosAlpha = Math.max(
+    -1,
+    Math.min(
+      1,
+      (UPPER_ARM * UPPER_ARM + dist * dist - FOREARM * FOREARM) / (2 * UPPER_ARM * dist),
+    ),
+  );
+  const alpha = Math.acos(cosAlpha);
+  // Natural gravity-assisted downward elbow bend
+  const bendDir: -1 | 1 = dx >= 0 ? 1 : -1;
+  const upperAngle = baseAngle + bendDir * alpha;
+
+  const elbow = {
+    x: shoulder.x + Math.cos(upperAngle) * UPPER_ARM,
+    y: shoulder.y + Math.sin(upperAngle) * UPPER_ARM,
+  };
+
+  const hand =
+    rawDist > maxReach && rawDist > 0.001
+      ? { x: shoulder.x + (dx / rawDist) * maxReach, y: shoulder.y + (dy / rawDist) * maxReach }
+      : rawDist < minReach && rawDist > 0.001
+        ? { x: shoulder.x + (dx / rawDist) * minReach, y: shoulder.y + (dy / rawDist) * minReach }
+        : { x: target.x, y: target.y };
+
+  return { elbow, hand, rawDist };
+};
+
 const hashString = (value: string) => {
   let hash = 0;
   for (let i = 0; i < value.length; i++) {
@@ -139,9 +183,14 @@ export type StickmanRigProps = {
   accentFrame?: number;
   /** Optional scene target (prop/image) for smart auto-gaze & glance reaction. */
   lookTarget?: LookTarget;
-  /** Character's screen anchor in frame fractions (used for auto-gaze vector). */
+  /** Optional screen-fraction target (0..1) for 2-bone analytical Arm IK during crafting/build poses. */
+  reachTarget?: { x: number; y: number };
+  /** Character's screen anchor in frame fractions (used for auto-gaze & Arm IK vectors). */
   screenX?: number;
   screenY?: number;
+  rigScale?: number;
+  stageWidth?: number;
+  stageHeight?: number;
   flip?: boolean;
 };
 
@@ -159,8 +208,12 @@ const solveStickmanSkeleton = ({
   wordPulse,
   accentFrame,
   lookTarget,
+  reachTarget,
   screenX = 0.5,
   screenY = LAYOUT.groundY,
+  rigScale = RIG_SCALE,
+  stageWidth = LAYOUT.width,
+  stageHeight = LAYOUT.height,
   flip = false,
   frame,
   fps,
@@ -425,8 +478,50 @@ const solveStickmanSkeleton = ({
     nearLeg = legPointsFK(p.legNear, 1);
   }
 
-  const farArm = armPoints(p.armFar);
-  const nearArm = armPoints(p.armNear);
+  let farArm = armPoints(p.armFar);
+  let nearArm = armPoints(p.armNear);
+
+  // 2-bone analytical Arm IK: lets `build` characters physically touch/shape grounded workstations
+  if (pose === "build" && reachTarget) {
+    const sx = flip ? -rigScale : rigScale;
+    const localTarget = {
+      x: ((reachTarget.x - screenX) * stageWidth) / (sx * squashX),
+      y: ((reachTarget.y - screenY) * stageHeight) / (rigScale * squashY),
+    };
+    const rawCheck = Math.hypot(localTarget.x - shoulder.x, localTarget.y - shoulder.y);
+    if (rawCheck <= 245) {
+      // Deliberate 2-tap crafting lift/press rhythm synced to build pose
+      const period = 1.25;
+      const u = (((time - 0.15) % period) + period) % period / period;
+      const tap = animate && time >= 0.15 && u < 0.42 ? Math.sin((u / 0.42) * Math.PI) : 0;
+
+      const nearTarget = {
+        x: localTarget.x - tap * 8,
+        y: localTarget.y - tap * 22,
+      };
+      const farTarget = {
+        x: localTarget.x + 18,
+        y: localTarget.y + 8 + tap * 5,
+      };
+
+      const ikNear = solveArmIK(shoulder, nearTarget);
+      const ikFar = solveArmIK(shoulder, farTarget);
+      const blend = Math.max(0, Math.min(1, progress));
+      const lerpPt = (a: { x: number; y: number }, b: { x: number; y: number }, w: number) => ({
+        x: a.x + (b.x - a.x) * w,
+        y: a.y + (b.y - a.y) * w,
+      });
+
+      nearArm = {
+        elbow: lerpPt(nearArm.elbow, ikNear.elbow, blend),
+        hand: lerpPt(nearArm.hand, ikNear.hand, blend),
+      };
+      farArm = {
+        elbow: lerpPt(farArm.elbow, ikFar.elbow, blend * 0.85),
+        hand: lerpPt(farArm.hand, ikFar.hand, blend * 0.85),
+      };
+    }
+  }
 
   const lagDelta = (progress - lagProgress) * 14;
   const sway = animate ? Math.sin(time * 1.6 + seedNum) * 1.6 - lagDelta : 0;
@@ -503,6 +598,9 @@ export const computeStickmanScreenHands = (
     ...props,
     screenX: curX,
     screenY: y,
+    rigScale: s,
+    stageWidth,
+    stageHeight,
     flip,
     frame,
     fps,
@@ -719,6 +817,9 @@ export const Stickman: React.FC<StickmanProps> = ({
           {...rig}
           screenX={curX}
           screenY={y}
+          rigScale={s}
+          stageWidth={width}
+          stageHeight={height}
           flip={flip}
           frame={frame}
           fps={fps}

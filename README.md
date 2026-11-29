@@ -21,24 +21,33 @@ npm run dev
 # TypeScript + ESLint verification (must pass before every render)
 npm run lint
 
-# Render master visual QA contact sheet (all 14 poses, 8 faces + Host, 7 backgrounds)
+# Validate script.json, credits.json, and voice.wav loudness/clipping
+npm run validate -- <video-id>
+
+# Generate single-image QA storyboard with safe-zone overlays (fast, ~10s, 100% offline)
+npm run produce -- <video-id> --qa
+
+# Render finished 1080x1920 30fps H.264 MP4 via generic `Video` composition (no Root.tsx edits!)
+npm run produce -- <video-id> --qa --render
+
+# Optional: normalize voice.wav to -14 LUFS (+ 80Hz high-pass, backs up voice.raw.wav)
+npm run produce -- <video-id> --normalize --qa --render
+
+# Render master visual QA contact sheet (14 poses, 8 faces + Host, 10 backgrounds)
 npx remotion still Kit-ContactSheet out/kit/contact-sheet.png
-
-# Render a still from a specific video composition
-npx remotion still d01-v01-wheel out/test-still.png --frame=52
-
-# Render a finished vertical video (1080x1920, 30fps, H.264 yuv420p)
-npx remotion render d01-v01-wheel out/<YYYY-MM-DD>/<NN>-<slug>.mp4 --codec=h264 --pixel-format=yuv420p
 ```
 
 ## Project Layout
 
-- `src/theme.ts` — Core `COLORS`, derived `TONES`, fonts (`Poppins` + `Inter`), strokes, safe zones (`groundY: 0.735`), shadows, and spring presets.
-- `src/components/Stickman/` — Curved-spine SVG rig, 14 poses (incl. `pull`), 8 faces, 11 accessories, Foot-Lock IK, and live `computeStickmanScreenHands(...)`.
+- `src/theme.ts` — Core `COLORS`, derived `TONES`, self-hosted fonts (`public/fonts/` Poppins + Inter), strokes, safe zones (`groundY: 0.735`), shadows, and spring presets.
+- `src/components/Stickman/` — Curved-spine SVG rig, 14 poses (incl. `pull`), 8 faces, 11 accessories, Foot-Lock Leg IK, 2-bone crafting Arm IK (`reachTarget`), and live `computeStickmanScreenHands(...)`.
 - `src/components/FlatPerson/` — Modular flat vector character for named historical figures.
-- `src/components/Backgrounds/` — 7 reusable 3-plane parallax sets (`workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`).
+- `src/components/Backgrounds/` — 10 reusable 3-plane parallax sets (`workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`, `ancient`, `industrial`, `office`).
 - `src/props/index.tsx` — Ground-aware `200×200` hero invention props (`PROP_META`) + live `TetheredRope`.
 - `src/components/{Caption,YearStamp,Callout,ImageFrame,FX,SceneTransition}/` — Editorial HUD, duotone archival photos, transient targeted FX, tiled cotton paper grain, and topic-change transitions.
-- `src/VideoComposition.tsx` — Generic data-driven composition wired to `script.json`, `voice.wav`, and Whisper `captions.json`.
-- `src/kit/` — Visual QA contact sheets (`Kit-ContactSheet`, `Kit-Stickman`, `Kit-Accessories`, `Kit-Backgrounds`, `Kit-Transitions`, `Kit-FX`, `Kit-FlatPerson`, `Kit-Caption`, `Kit-YearStamp`, `Kit-Callout`).
-- `src/videos/<video-id>/` — Per-video `script.json`, `voice.wav`, `captions.json`, `assets/`, and `credits.json`.
+- `src/VideoComposition.tsx` — Generic data-driven composition (`Video`) supporting `shot` framing, event-synced micro-SFX, and Whisper `captions.json`.
+- `src/kit/` — Visual QA contact sheets (`Kit-ContactSheet`, `Video-QASheet`, plus individual component sheets).
+- `scripts/produce.mjs` — One-command validator, audio auditor/normalizer, QA storyboard & MP4 renderer.
+- `public/fonts/` — Self-hosted `.woff2` Poppins & Inter fonts for 100% offline renders.
+- `public/music/` — 9 rotating licensed tracks (`curious`, `tension`, `warm`) + 8 procedural CC0 micro-SFX + `licenses.md`.
+- `public/videos/<video-id>/` — Single canonical per-video folder (`script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`).

@@ -2,18 +2,48 @@
  * Single source of truth for the channel's visual identity.
  * Do not change palette, fonts, stroke weights or spring presets per-video.
  */
-import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
-import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
+import { continueRender, delayRender, staticFile } from "remotion";
 
-const poppins = loadPoppins("normal", {
-  weights: ["700", "800"],
-  subsets: ["latin"],
-});
+/**
+ * Self-hosted Poppins (700, 800) & Inter (400–700) fonts stored in `public/fonts/`.
+ * Renders 100% deterministically and offline with zero external network latency.
+ * License: SIL Open Font License 1.1.
+ */
+const loadSelfHostedFonts = () => {
+  if (typeof document === "undefined" || typeof FontFace === "undefined") {
+    return;
+  }
+  const handle = delayRender("Loading self-hosted Poppins & Inter fonts");
+  const faces = [
+    new FontFace("Poppins", `url(${staticFile("fonts/poppins-700.woff2")}) format("woff2")`, {
+      weight: "700",
+      style: "normal",
+    }),
+    new FontFace("Poppins", `url(${staticFile("fonts/poppins-800.woff2")}) format("woff2")`, {
+      weight: "800",
+      style: "normal",
+    }),
+    new FontFace("Inter", `url(${staticFile("fonts/inter-latin.woff2")}) format("woff2")`, {
+      weight: "400 700",
+      style: "normal",
+    }),
+  ];
+  Promise.all(
+    faces.map((face) =>
+      face.load().then((loaded) => {
+        document.fonts.add(loaded);
+      }),
+    ),
+  )
+    .catch((err) => {
+      console.warn("[theme] Failed to load self-hosted font:", err);
+    })
+    .finally(() => {
+      continueRender(handle);
+    });
+};
 
-const inter = loadInter("normal", {
-  weights: ["400", "600", "700"],
-  subsets: ["latin"],
-});
+loadSelfHostedFonts();
 
 /** The six core colors. Never use pure black or pure white. */
 export const COLORS = {
@@ -57,9 +87,9 @@ export const SKIN_TONES = [
 
 export const FONTS = {
   /** Heavy rounded geometric sans for emphasis text, labels, years, captions. */
-  display: poppins.fontFamily,
+  display: "'Poppins', sans-serif",
   /** Clean sans for secondary text and small labels. */
-  body: inter.fontFamily,
+  body: "'Inter', sans-serif",
 } as const;
 
 /** Stroke weights, in px. */

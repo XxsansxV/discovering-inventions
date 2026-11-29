@@ -9,7 +9,10 @@ export type BackgroundName =
   | "sea"
   | "lab"
   | "space"
-  | "home";
+  | "home"
+  | "ancient"
+  | "industrial"
+  | "office";
 
 export const BACKGROUND_NAMES: BackgroundName[] = [
   "workshop",
@@ -19,6 +22,9 @@ export const BACKGROUND_NAMES: BackgroundName[] = [
   "lab",
   "space",
   "home",
+  "ancient",
+  "industrial",
+  "office",
 ];
 
 export type BackgroundProps = {
@@ -742,6 +748,452 @@ const Home: React.FC<BackgroundProps> = ({ accent = "coral", parallax = 0 }) => 
   );
 };
 
+const Ancient: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
+      <Svg>
+        {/* Warm desert sky wash */}
+        <rect x={0} y={0} width={1080} height={1358} fill={TONES.paperLight} opacity={0.45} />
+
+        {/* Far plane: sun, drifting clouds, stepped ziggurat silhouette & desert dunes */}
+        <g transform={`translate(${parallax * 10} 0)`}>
+          <circle cx={835} cy={290} r={118} fill={TONES.amberSoft} opacity={0.62} />
+          <circle cx={835} cy={290} r={74} fill={COLORS.amber} opacity={0.88} />
+          <Cloud x={210 + Math.sin(t * 0.14) * 14} y={270} scale={0.9} opacity={0.78} />
+          <Cloud x={615 + Math.sin(t * 0.11 + 1.8) * 12} y={405} scale={0.6} opacity={0.62} />
+
+          {/* Distant Mesopotamian stepped ziggurat (soft silhouette, zero heavy ink) */}
+          <g fill={TONES.paperWarm} opacity={0.85}>
+            <rect x={365} y={965} width={350} height={180} rx={4} />
+            <rect x={415} y={885} width={250} height={86} rx={4} />
+            <rect x={465} y={818} width={150} height={72} rx={4} />
+            <rect x={505} y={774} width={70} height={48} rx={3} />
+            {/* Central temple staircase hint */}
+            <polygon points="524,1145 556,1145 548,885 532,885" fill={TONES.paperDeep} opacity={0.55} />
+          </g>
+
+          {/* Distant sun-baked dunes */}
+          <path
+            d="M -100 1145 Q 200 1055 510 1130 Q 820 1200 1180 1080 L 1180 1440 L -100 1440 Z"
+            fill={TONES.paperWarm}
+          />
+        </g>
+
+        {/* Mid plane: mudbrick colonnade framing left & right, terracotta canopy, palm & amphorae */}
+        <g transform={`translate(${parallax * 20} 0)`}>
+          {/* Low mudbrick courtyard wall behind stage */}
+          <rect
+            x={-80}
+            y={1145}
+            width={1240}
+            height={213}
+            fill={TONES.paperWarm}
+            stroke={TONES.inkFaint}
+            strokeWidth={3.5}
+          />
+          {/* Subtle mudbrick course lines */}
+          <g stroke={TONES.inkFaint} strokeWidth={2.5} opacity={0.45}>
+            <line x1={-60} y1={1205} x2={1140} y2={1205} />
+            <line x1={-60} y1={1265} x2={1140} y2={1265} />
+            <line x1={260} y1={1145} x2={260} y2={1205} />
+            <line x1={520} y1={1205} x2={520} y2={1265} />
+            <line x1={740} y1={1145} x2={740} y2={1205} />
+          </g>
+
+          {/* Left mudbrick archway & recessed market awning (frames stage without crowding center) */}
+          <g>
+            <path
+              d="M -40 590 L 236 590 L 236 1358 L 166 1358 L 166 890 Q 166 790 88 790 Q 10 790 10 890 L 10 1358 L -40 1358 Z"
+              fill={TONES.paperWarm}
+              stroke={TONES.inkSoft}
+              strokeWidth={3.5}
+              strokeLinejoin="round"
+            />
+            {/* Sunlit terracotta fabric canopy */}
+            <path
+              d="M -20 692 L 268 692 L 246 742 L -20 742 Z"
+              fill={accentColor}
+              opacity={0.72}
+              stroke={TONES.inkSoft}
+              strokeWidth={3}
+              strokeLinejoin="round"
+            />
+            <line x1={70} y1={692} x2={62} y2={742} stroke={TONES.paperLight} strokeWidth={4} opacity={0.55} />
+            <line x1={154} y1={692} x2={144} y2={742} stroke={TONES.paperLight} strokeWidth={4} opacity={0.55} />
+            {/* Small stacked clay amphorae tucked on far left */}
+            <ellipse cx={64} cy={1314} rx={24} ry={34} fill={TONES.coralSoft} stroke={TONES.inkSoft} strokeWidth={3} />
+            <rect x={54} y={1272} width={20} height={14} rx={4} fill={TONES.coralSoft} stroke={TONES.inkSoft} strokeWidth={3} />
+            <ellipse cx={114} cy={1326} rx={18} ry={24} fill={tint} stroke={TONES.inkSoft} strokeWidth={3} />
+          </g>
+
+          {/* Right mudbrick pillar & gently swaying date palm tucked on far right */}
+          <g>
+            <rect
+              x={908}
+              y={650}
+              width={190}
+              height={708}
+              rx={6}
+              fill={TONES.paperWarm}
+              stroke={TONES.inkSoft}
+              strokeWidth={3.5}
+            />
+            {/* Arched alcove window on right mudbrick wall */}
+            <path
+              d="M 948 845 Q 948 792 988 792 Q 1028 792 1028 845 L 1028 940 L 948 940 Z"
+              fill={TONES.paperDeep}
+              stroke={TONES.inkFaint}
+              strokeWidth={3}
+            />
+            {/* Gently swaying date palm peeking beside the right pillar */}
+            <g transform={`rotate(${Math.sin(t * 0.95) * 1.4} 875 1358)`}>
+              <path
+                d="M 862 1358 Q 872 1180 854 1030 L 876 1030 Q 894 1180 888 1358 Z"
+                fill={TONES.paperDeep}
+                stroke={TONES.inkSoft}
+                strokeWidth={3}
+              />
+              <g fill={TONES.tealSoft} stroke={TONES.inkSoft} strokeWidth={3} strokeLinejoin="round">
+                <path d="M 865 1034 Q 800 985 752 1022 Q 810 1020 865 1044 Z" />
+                <path d="M 865 1032 Q 815 954 768 968 Q 824 988 865 1038 Z" />
+                <path d="M 865 1030 Q 892 954 948 972 Q 896 992 868 1038 Z" />
+                <path d="M 868 1036 Q 928 996 972 1032 Q 918 1026 868 1044 Z" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        {/* Near plane: sun-baked sandstone courtyard road aligned cleanly with groundY = 0.735 */}
+        <g transform={`translate(${parallax * 32} 0)`}>
+          <rect x={-120} y={1358} width={1320} height={600} fill={TONES.paperDeep} opacity={0.68} />
+          <line x1={-120} y1={1358} x2={1200} y2={1358} stroke={TONES.inkSoft} strokeWidth={4} opacity={0.68} />
+          <line x1={-120} y1={1446} x2={1200} y2={1446} stroke={TONES.inkFaint} strokeWidth={2.5} opacity={0.55} />
+          <line x1={-120} y1={1565} x2={1200} y2={1565} stroke={TONES.inkFaint} strokeWidth={2.5} opacity={0.42} />
+          {/* Flagstone perspective joints */}
+          {Array.from({ length: 8 }, (_, i) => (
+            <path
+              key={i}
+              d={`M ${i * 180 - 110} 1358 L ${i * 180 - 210} 1940`}
+              stroke={TONES.inkFaint}
+              strokeWidth={2.5}
+              opacity={0.45}
+            />
+          ))}
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const Industrial: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
+  const gearRot = t * 10;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
+      <Svg>
+        <InteriorStage parallax={parallax} wallTint={TONES.paperWarm} />
+
+        {/* Far plane: subtle masonry brickwork & distant rooftop chimneys outside arched window */}
+        <g transform={`translate(${parallax * 10} 0)`}>
+          {/* Subtle brick course ticks on left wall */}
+          <g stroke={TONES.paperWarm} strokeWidth={3} opacity={0.8}>
+            {Array.from({ length: 10 }, (_, i) => (
+              <line key={i} x1={-20} y1={160 + i * 90} x2={640} y2={160 + i * 90} />
+            ))}
+          </g>
+        </g>
+
+        {/* Mid plane: arched factory window, diagonal light beam, riveted iron girder & slow flywheel */}
+        <g transform={`translate(${parallax * 18} 0)`}>
+          {/* Diagonal flat light shaft from arched factory window */}
+          <polygon
+            points="670,350 985,350 560,1358 190,1358"
+            fill={tint}
+            opacity={0.28}
+          />
+
+          {/* Large arched industrial multi-pane window on right */}
+          <g>
+            <path
+              d="M 672 410 A 156 146 0 0 1 984 410 L 984 748 L 672 748 Z"
+              fill={TONES.paperLight}
+              stroke={TONES.inkSoft}
+              strokeWidth={4.5}
+              strokeLinejoin="round"
+            />
+            {/* Distant factory chimney & drifting steam puffs visible through window */}
+            <rect x={852} y={585} width={28} height={162} fill={TONES.paperDeep} opacity={0.75} />
+            <rect x={896} y={625} width={22} height={122} fill={TONES.paperDeep} opacity={0.65} />
+            <circle
+              cx={866 + ((t * 14) % 44)}
+              cy={568 - ((t * 16) % 48)}
+              r={12}
+              fill={TONES.paperWarm}
+              opacity={0.75}
+            />
+            <circle
+              cx={880 + ((t * 11 + 20) % 44)}
+              cy={548 - ((t * 13 + 22) % 48)}
+              r={15}
+              fill={TONES.paperWarm}
+              opacity={0.55}
+            />
+            {/* Multi-pane iron mullions */}
+            <g stroke={TONES.inkSoft} strokeWidth={3} opacity={0.5}>
+              <line x1={672} y1={410} x2={984} y2={410} />
+              <line x1={672} y1={525} x2={984} y2={525} />
+              <line x1={672} y1={640} x2={984} y2={640} />
+              <line x1={776} y1={276} x2={776} y2={748} />
+              <line x1={880} y1={276} x2={880} y2={748} />
+            </g>
+            <rect x={658} y={748} width={340} height={16} rx={4} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          </g>
+
+          {/* Overhead riveted iron I-beam girder */}
+          <g>
+            <rect x={-40} y={136} width={1160} height={36} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            {Array.from({ length: 12 }, (_, i) => (
+              <circle key={i} cx={40 + i * 92} cy={154} r={4.5} fill={TONES.inkMuted} />
+            ))}
+          </g>
+
+          {/* Slowly rotating background machinery gears tucked upper-left */}
+          <g transform={`translate(210 470) rotate(${gearRot})`} opacity={0.48}>
+            <circle r={88} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={4} />
+            <circle r={42} fill={COLORS.paper} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            {Array.from({ length: 8 }, (_, i) => (
+              <rect
+                key={i}
+                x={-11}
+                y={-106}
+                width={22}
+                height={24}
+                rx={4}
+                fill={TONES.paperWarm}
+                stroke={TONES.inkSoft}
+                strokeWidth={3.5}
+                transform={`rotate(${i * 45})`}
+              />
+            ))}
+            <line x1={-82} y1={0} x2={82} y2={0} stroke={TONES.inkSoft} strokeWidth={4} />
+            <line x1={0} y1={-82} x2={0} y2={82} stroke={TONES.inkSoft} strokeWidth={4} />
+          </g>
+          <g transform={`translate(342 560) rotate(${-gearRot * 1.45})`} opacity={0.45}>
+            <circle r={54} fill={tint} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <circle r={22} fill={COLORS.paper} stroke={TONES.inkSoft} strokeWidth={3} />
+            {Array.from({ length: 6 }, (_, i) => (
+              <rect
+                key={i}
+                x={-8}
+                y={-68}
+                width={16}
+                height={18}
+                rx={3}
+                fill={tint}
+                stroke={TONES.inkSoft}
+                strokeWidth={3}
+                transform={`rotate(${i * 60})`}
+              />
+            ))}
+          </g>
+
+          {/* Recessed heavy steel tool chest on far left */}
+          <rect x={42} y={1180} width={226} height={178} rx={6} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <line x1={42} y1={1238} x2={268} y2={1238} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.6} />
+          <line x1={42} y1={1298} x2={268} y2={1298} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.6} />
+          <rect x={126} y={1204} width={58} height={10} rx={4} fill={accentColor} opacity={0.75} />
+          <rect x={126} y={1262} width={58} height={10} rx={4} fill={TONES.inkSoft} opacity={0.55} />
+        </g>
+
+        {/* Near hanging industrial enamel lamp */}
+        <g transform={`translate(${parallax * 24} 0) rotate(${Math.sin(t * 0.85) * 1.3} 480 172)`}>
+          <line x1={480} y1={172} x2={480} y2={236} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <path
+            d="M 432 236 L 528 236 L 546 272 L 414 272 Z"
+            fill={TONES.inkSoft}
+            opacity={0.75}
+            stroke={TONES.inkSoft}
+            strokeWidth={3}
+            strokeLinejoin="round"
+          />
+          <circle cx={480} cy={274} r={12} fill={accentColor} />
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const Office: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
+      <Svg>
+        {/* Far plane: crisp vertical office wall pinstripes */}
+        <g transform={`translate(${parallax * 8} 0)`}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <line
+              key={i}
+              x1={60 + i * 110}
+              y1={0}
+              x2={60 + i * 110}
+              y2={1358}
+              stroke={TONES.paperWarm}
+              strokeWidth={2.5}
+              opacity={0.7}
+            />
+          ))}
+        </g>
+
+        <InteriorStage parallax={parallax} wallTint={TONES.paperWarm} />
+
+        {/* Mid plane: corkboard with pinned notes, slatted blind window, filing cabinet & desk lamp */}
+        <g transform={`translate(${parallax * 18} 0)`}>
+          {/* Framed corkboard on upper-left */}
+          <rect
+            x={68}
+            y={305}
+            width={450}
+            height={320}
+            rx={10}
+            fill={TONES.paperWarm}
+            stroke={TONES.inkSoft}
+            strokeWidth={4.5}
+          />
+          <rect
+            x={82}
+            y={319}
+            width={422}
+            height={292}
+            rx={5}
+            fill={TONES.paperDeep}
+            opacity={0.52}
+          />
+          {/* Pinned sticky notes & index cards (clean editorial cluster) */}
+          <g stroke={TONES.inkSoft} strokeWidth={2.8} strokeLinejoin="round">
+            <rect x={110} y={352} width={96} height={92} rx={5} fill={TONES.amberSoft} transform="rotate(-3 158 398)" />
+            <rect x={228} y={346} width={118} height={82} rx={5} fill={TONES.paperLight} transform="rotate(2 287 387)" />
+            <rect x={368} y={360} width={96} height={92} rx={5} fill={TONES.tealSoft} transform="rotate(-2 416 406)" />
+            <rect x={144} y={472} width={114} height={90} rx={5} fill={TONES.coralSoft} transform="rotate(3 201 517)" />
+            <rect x={294} y={468} width={132} height={94} rx={5} fill={TONES.paperLight} transform="rotate(-1.5 360 515)" />
+          </g>
+          {/* Pushpins */}
+          <circle cx={158} cy={360} r={5} fill={COLORS.coral} />
+          <circle cx={287} cy={356} r={5} fill={accentColor} />
+          <circle cx={416} cy={368} r={5} fill={COLORS.amber} />
+          <circle cx={201} cy={480} r={5} fill={COLORS.teal} />
+          <circle cx={360} cy={478} r={5} fill={COLORS.coral} />
+          {/* Faint sketched lines on index card */}
+          <g stroke={TONES.inkFaint} strokeWidth={3} strokeLinecap="round">
+            <line x1={248} y1={378} x2={324} y2={378} />
+            <line x1={248} y1={398} x2={308} y2={398} />
+            <line x1={314} y1={504} x2={406} y2={504} />
+            <line x1={314} y1={526} x2={388} y2={526} />
+          </g>
+
+          {/* Slatted blind office window on upper-right */}
+          <rect
+            x={648}
+            y={280}
+            width={346}
+            height={360}
+            rx={8}
+            fill={TONES.paperLight}
+            stroke={TONES.inkSoft}
+            strokeWidth={4}
+          />
+          <circle cx={878} cy={386} r={46} fill={TONES.amberSoft} opacity={0.85} />
+          {/* Venetian blind slats */}
+          {Array.from({ length: 7 }, (_, i) => (
+            <rect
+              key={i}
+              x={656}
+              y={292 + i * 24}
+              width={330}
+              height={10}
+              rx={3}
+              fill={TONES.paperWarm}
+              stroke={TONES.inkFaint}
+              strokeWidth={2}
+            />
+          ))}
+          <rect x={636} y={640} width={370} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+
+          {/* Wall clock */}
+          <g transform="translate(580 355)">
+            <circle r={34} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <line x1={0} y1={0} x2={0} y2={-18} stroke={TONES.inkSoft} strokeWidth={3.5} strokeLinecap="round" />
+            <line
+              x1={0}
+              y1={0}
+              x2={Math.cos(t * 0.4) * 14}
+              y2={Math.sin(t * 0.4) * 14}
+              stroke={accentColor}
+              strokeWidth={3}
+              strokeLinecap="round"
+            />
+          </g>
+
+          {/* Recessed filing cabinet + banker desk lamp tucked on far right */}
+          <g>
+            <polygon points="846,1120 930,1120 976,1358 800,1358" fill={TONES.amberSoft} opacity={0.28} />
+            <rect x={806} y={1156} width={206} height={202} rx={6} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
+            <line x1={806} y1={1224} x2={1012} y2={1224} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.6} />
+            <line x1={806} y1={1290} x2={1012} y2={1290} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.6} />
+            <rect x={882} y={1182} width={54} height={16} rx={3} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={2.5} />
+            <rect x={882} y={1248} width={54} height={16} rx={3} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={2.5} />
+            <rect x={882} y={1314} width={54} height={16} rx={3} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={2.5} />
+            {/* Desk lamp sitting cleanly on cabinet */}
+            <path d="M 888 1156 L 888 1106 L 866 1094" stroke={TONES.inkSoft} strokeWidth={4.5} fill="none" strokeLinecap="round" />
+            <path d="M 848 1108 L 916 1108 L 902 1084 L 862 1084 Z" fill={tint} stroke={TONES.inkSoft} strokeWidth={3} strokeLinejoin="round" />
+            <ellipse cx={888} cy={1156} rx={22} ry={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          </g>
+        </g>
+
+        {/* Near plane: clean modern editorial rug */}
+        <g transform={`translate(${parallax * 28} 0)`}>
+          <rect
+            x={165}
+            y={1418}
+            width={750}
+            height={118}
+            rx={20}
+            fill={TONES.paperWarm}
+            stroke={TONES.inkFaint}
+            strokeWidth={3.5}
+          />
+          <rect
+            x={190}
+            y={1434}
+            width={700}
+            height={86}
+            rx={14}
+            fill="none"
+            stroke={accentColor}
+            strokeWidth={3}
+            opacity={0.35}
+          />
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
 const REGISTRY: Record<BackgroundName, React.FC<BackgroundProps>> = {
   workshop: Workshop,
   street: Street,
@@ -750,6 +1202,9 @@ const REGISTRY: Record<BackgroundName, React.FC<BackgroundProps>> = {
   lab: Lab,
   space: Space,
   home: Home,
+  ancient: Ancient,
+  industrial: Industrial,
+  office: Office,
 };
 
 export const Background: React.FC<BackgroundProps & { name: string }> = ({

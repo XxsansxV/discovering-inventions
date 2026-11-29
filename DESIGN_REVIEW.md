@@ -167,3 +167,11 @@ Reviewing the first redesigned render of `d01-v01-wheel` surfaced two high-impac
 - **Hero prop craftsmanship (`200×200` viewBox, `1.22×–1.56×` hero scale):** Rebuilt featured invention props from sparse icons into detailed flat-2D illustrations (8-spoke chariot `spokedCart`, planked cargo `woodenCart`, tall kick-wheel `pottersWheel`, 3-plank battened `solidWheel`, reinforced iron-ring `crate`, grounded `clayLump` on a potter's stool, and 3/4 engineered `axle`), with physics-matched rolling wheels and braking settles.
 - **Verified batch performance:** Final `1080×1920`, `30 fps`, `46.8 s` (`1,404` frames) render completed in **70.8 s** (~19.8 fps, `13.5 MB` H.264 `yuv420p`).
 
+### Iteration 4 — Era Backgrounds, Arm IK, Shot Variety, Micro-SFX & Production CLI
+- **3 reusable era backgrounds (`ancient`, `industrial`, `office`):** Expanded `src/components/Backgrounds/` from 7 to 10 3-plane parallax sets so ancient Mesopotamia and industrial machinery scenes no longer reuse modern apartments or generic workshops.
+- **2-bone analytical Arm IK (`solveArmIK` / `reachTarget`):** Crafting (`build`) characters now physically reach out and touch/shape adjacent grounded workstations (`pottersWheel`, `clayLump`) with a deliberate 2-tap rhythm instead of gesturing in empty air.
+- **Editorial `shot` framing & active `Callout` usage:** Added optional `shot?: "wide" | "medium" | "closeup"` world-space framing (HUD stays locked in safe zones) and showcased hand-drawn `Callout` arrows (`SPINNING CLAY`, `LIGHTER SPOKES`) in `d01-v01-wheel`.
+- **Event-synced micro-SFX & 9-track rotating music library:** Added 4 procedural CC0 micro-SFX (`sfx-tick`, `sfx-scrape`, `sfx-scribble`, `sfx-pop-soft`) wired to `YearStamp` flips, comedic rope tugs, `Callout` draw-ons, and delayed prop entrances, plus 8 additional verified CC-BY tracks in `public/music/` (9 total across `curious`, `tension`, and `warm`).
+- **Offline fonts & batch production pipeline (`scripts/produce.mjs` + `Video-QASheet`):** Self-hosted Poppins (`700`/`800`) and Inter (`400–700`) `.woff2` fonts in `public/fonts/` for 100% offline sandbox renders, added generic `Video` + `Video-QASheet` compositions (eliminating `src/videos/` duplication and `src/Root.tsx` edits for future videos), and shipped a one-command validator/auditor/QA/render CLI (`npm run produce`).
+
+

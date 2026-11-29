@@ -1,0 +1,38 @@
+[
+  {
+    "file": "assets/potters-wheel.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:History_of_Inventions_USNM_48_Potter%27s_Wheel.jpg",
+    "author": "United States National Museum (Smithsonian Institution)",
+    "license": "Public domain"
+  },
+  {
+    "file": "assets/ur-wagon.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ur_chariot.jpg",
+    "author": "Unknown (Standard of Ur, c. 2500 BCE)",
+    "license": "Public domain"
+  },
+  {
+    "file": "assets/solid-wheel.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ljubljana_Marshes_Wheel_with_axle_(oldest_wooden_wheel_yet_discovered).jpg",
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)"
+  },
+  {
+    "file": "assets/spoked-chariot.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assyrian_war_chariot.jpg",
+    "author": "Unknown (Ottův slovník naučný, 1908)",
+    "license": "Public domain"
+  },
+  {
+    "file": "assets/ancient-cart.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PSM_V18_D470_Ancient_roman_farm_kart_and_oxen.jpg",
+    "author": "Unknown (Popular Science Monthly, Vol. 18, 1881)",
+    "license": "Public domain"
+  },
+  {
+    "file": "music/curious-01.mp3",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Divertissement_-_Pizzicato_(from_the_ballet_Sylvia)_(ISRC_USUAN1100256).mp3",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)"
+  }
+]
