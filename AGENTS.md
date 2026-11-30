@@ -2,7 +2,7 @@
 
 You are the production agent for a short-form animated video channel about human inventions. You build videos in **Remotion** (React + TypeScript). A human supplies a script and a voiceover recording; you turn them into finished vertical videos for TikTok, Instagram Reels and YouTube Shorts.
 
-Read this whole file before doing anything (and consult [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md) for the step-by-step daily batch playbook and pre-ship QA checklist). Do not change the visual identity, theme or character spec unless the human explicitly asks.
+Read this whole file before doing anything (and consult [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md) for the step-by-step weekly batch playbook and pre-ship QA checklist). Do not change the visual identity, theme or character spec unless the human explicitly asks.
 
 ## 1. Goal and vibe
 
@@ -65,7 +65,7 @@ public/
 out/<YYYY-MM-DD>/<NN>-<slug>.mp4
 ```
 
-**Efficiency rule:** the channel produces 7-14 videos a day. A new video must be **purely data** inside `public/videos/<video-id>/` (no `src/Root.tsx` registration or `src/videos/` duplication required — render via `npm run produce -- <video-id> --qa --render` using the generic `Video` composition). If you need a new prop or background, build it once as a reusable component in `props/` or `Backgrounds/`, and then reuse it. Do not hardcode colors, sizes or timing inside scenes; always take them from `theme.ts` or `script.json`.
+**Efficiency rule:** the channel uploads **5 videos a week** across a two-person + multi-agent workflow. A new video must be **purely data** inside `public/videos/<video-id>/` (no `src/Root.tsx` registration or `src/videos/` duplication required — render via `npm run produce -- <video-id> --qa --render` using the generic `Video` composition). If you need a new prop or background, build it once as a reusable component in `props/` or `Backgrounds/`, and then reuse it. Do not hardcode colors, sizes or timing inside scenes; always take them from `theme.ts` or `script.json`.
 
 ## 4. Visual identity (put these in `theme.ts`)
 

@@ -8,7 +8,7 @@ Data-driven Remotion pipeline for producing **1080×1920 (9:16), 30 fps, H.264**
 2. **[PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)** — Actionable 5-step batch production playbook, full reusable asset catalog (10 backgrounds, 14 poses, 8 faces, 11 accessories, 25 props, 9 music tracks), hard-won craft rules, and 10-point Pre-Ship QA Gate checklist.
 3. **[EPISODES.md](./EPISODES.md)** — Episode ownership, production status, and background music rotation log.
 4. **[DESIGN_REVIEW.md](./DESIGN_REVIEW.md)** — Critique of the original handoff, redesign rationale, and post-review iterations.
-5. **[PLAN.md](./PLAN.md)** — Month-one content plan, script structure, daily batch workflow, and QC checklist.
+5. **[PLAN.md](./PLAN.md)** — Month-one Indonesian content plan (5 uploads/week), script prompt, weekly batch workflow, and QC checklist.
 6. **[public/music/licenses.md](./public/music/licenses.md)** — Music, SFX, and self-hosted font attribution/license ledger.
 
 *(Thin pointer files in `CLAUDE.md`, `.github/copilot-instructions.md`, and `.cursor/rules/channel.mdc` automatically direct Claude Code, Copilot, and Cursor to `AGENTS.md` and `PRODUCTION_GUIDE.md`.)*

@@ -1,124 +1,128 @@
-# Month-One Plan: "Human Inventions" Short-Form Channel
+# Month-One Plan: "Human Inventions" Short-Form Channel (Bahasa Indonesia)
 
-Goal for month one: **gather an audience**, not monetize. Everything below serves that.
+Goal for month one: **build a loyal Indonesian audience**, not monetize yet. Everything below serves retention, clarity, and sustainable weekly output.
 
 ## 1. Assumptions (change any of these and the plan adjusts)
 
-- Language: English, global general audience.
-- Format: vertical 9:16, 1080x1920, 30fps, **35-50 seconds** per video (about 90-120 spoken words).
-- Same video goes to TikTok, Instagram Reels and YouTube Shorts. One account per platform, same handle everywhere.
-- Scripts: ChatGPT. Voice: you. Animation: OpenCode + Remotion. Music and images: found online, license-checked.
-- Characters: stickmen (default) and flat vector characters. No object-only motion graphics.
+- **Language:** **Indonesian exclusively (`"lang": "id"`)**, general Indonesian audience. All narration, word-by-word captions, on-screen text, callouts, era stamps (`SM`), and platform captions are in natural Bahasa Indonesia. *(Production metadata/hints in drafts and code enums stay in English.)*
+- **Upload cadence:** **5 uploads per week** (~20 videos in Month 1, e.g. Mon–Fri, 1 video/day on weekdays).
+- **Format:** vertical 9:16, `1080×1920`, `30 fps`, H.264 (`yuv420p`), **35–50 seconds** per video (~90–120 spoken Indonesian words).
+- **Platforms:** same clean master goes natively to TikTok, Instagram Reels, and YouTube Shorts (one account per platform, same handle everywhere).
+- **Production setup:** two-person team + AI coding agents + Remotion (shared Git repo with `EPISODES.md` handoff, GitHub Actions CI, self-hosted offline fonts, local Whisper `large-v3-turbo` Indonesian DTW transcription, and auto-conversion from any dropped voice format `.wav`/`.m4a`/`.opus`/`.mp3`/etc. to `voice.wav`).
+- **Characters:** stickmen (default, including the glasses-wearing Host) and flat vector characters only for recognizable historical figures. No object-only motion graphics.
 
-## 2. Volume: what I recommend
+## 2. Cadence & Variety (5 Uploads / Week)
 
-You said 7-14 videos/day is feasible. That is 210-420 videos in 30 days, which is a lot of data to learn from, so I'd use it. Two cautions:
+Posting **5 videos/week** (~20/month) gives enough volume to test hooks and themes rapidly while keeping craft high and burnout low:
 
-- **Start at 7/day, not 14.** Posting 14/day to one account on each platform can dilute performance (each video competes with your own) and platforms are increasingly strict about repetitive, mass-produced content. Scale to 10-14 only once the retention numbers hold at 7.
-- **Make every video visibly different.** Different hook, different gag, different scene set, different music track. Same *look*, different *content*. Never reuse the same script skeleton word-for-word.
+- **Consistency beats spam:** aim for a steady weekday rhythm (e.g., Mon–Fri) instead of dumping multiple uploads back-to-back where videos cannibalize each other.
+- **Post in Indonesian peak windows (WIB):** test lunch (`12:00–13:00 WIB`) and evening (`18:30–21:00 WIB`) slots during Weeks 1–2, then lock into the best-performing window in Weeks 3–4.
+- **Make every video visibly distinct:** vary the hook angle, visual gag (max 1 per video), era background (10 reusable sets), shot framing (`wide`/`medium`/`closeup`), and background music track (rotate the 9 tracks in `public/music/` via `EPISODES.md` so no two consecutive uploads repeat a track). Never reuse the same script skeleton word-for-word.
 
-Spread the 7 posts across the day (roughly every 3 hours) instead of posting all at once. For the first 10 days, rotate the posting windows evenly. After that, shift more posts into the windows that earned the most views.
-
-If you scale to 14/day, the "bonus 7" slot for each day is: "Myth or true?" and "What if X never existed?" videos on that day's theme. They reuse the same research, so they cost little extra.
-
-## 3. Video structure (every video)
+## 3. Video Structure (Every Video)
 
 | Time | Beat | Notes |
 |---|---|---|
-| 0-3s | **Hook** | A question, a surprising claim, or a visual shock. Starts mid-action. No intro, no logo. |
-| 3-12s | Setup | Who needed this, and what was the problem? |
-| 12-30s | Story | Failed attempts, the breakthrough, one funny reaction beat. |
-| 30-42s | Twist / impact | The surprising part, or how it changed the world. |
-| Last 3s | **Loop line** | Final sentence flows back into the hook, so viewers rewatch. Optional tiny "next: ..." teaser. |
+| 0–3 s | **Hook** | A surprising question, counterintuitive claim, or visual shock. Starts mid-action. No intro, no logo. |
+| 3–12 s | Setup | Who needed this, and what everyday problem did they face? |
+| 12–30 s | Story | Failed attempts, the breakthrough, one funny character/prop reaction beat. |
+| 30–42 s | Twist / impact | The surprising twist, or how it reshaped modern life. |
+| Last 3 s | **Loop line** | Final sentence flows smoothly back into the hook so viewers rewatch (use optional `"tailSec": 0.15` for tight loops). |
 
-Rules: a visual change at least every 3 seconds, burned-in word-by-word captions, one visual gag per video, a year stamp when the story is historical.
+Rules: a visual change at least every 3 seconds, burned-in Indonesian word-by-word captions, at most one visual gag per video, and a `YearStamp` (`SM` for BCE) whenever the story is historical.
 
-## 4. ChatGPT script prompt (paste and fill the invention)
+## 4. Script Prompt (Bahasa Indonesia — Paste & Fill the Invention)
 
 ```
-Write a 35-50 second voiceover script (90-120 words) about: [INVENTION].
-Audience: general. Tone: serious and fact-driven, playful, with at most one light joke.
-Structure: Hook (max 12 words, a surprising question or claim) -> setup -> problem ->
-attempts/failures -> breakthrough -> twist or global impact -> a final line that loops
-back to the hook.
-Then output: (1) a numbered list of every factual claim (names, dates, places) so I can
-verify them; (2) a scene breakdown with one line per scene: narration, what the stickman
-does, what image or prop appears, and any year stamp. Do not invent quotes. If a popular
-story about this invention is disputed, say so instead of presenting it as fact.
+Tulis naskah voiceover 35-50 detik (90-120 kata dalam Bahasa Indonesia yang natural,
+mengalir, dan enak dibacakan — bukan gaya kaku/terjemahan) tentang penemuan: [NAMA PENEMUAN].
+Audiens: umum Indonesia. Nada: serius dan berbasis fakta, tapi ringan seperti teman pintar
+yang penasaran menjelaskan sesuatu yang mengejutkan, dengan maksimal satu lelucon ringan.
+Struktur: Hook (maks 12 kata, pertanyaan atau klaim mengejutkan) -> latar belakang -> masalah ->
+percobaan/kegagalan -> terobosan -> fakta mengejutkan/dampak -> kalimat penutup yang nyambung
+kembali ke hook (loop).
+Lalu keluarkan:
+(1) daftar bernomor semua klaim faktual (nama tokoh, tahun, tempat) agar bisa diverifikasi;
+(2) breakdown per adegan (masing-masing 2-5 detik): narasi Bahasa Indonesia persis, aksi stickman,
+prop atau gambar arsip yang muncul, dan yearStamp jika historis (gunakan "SM" untuk Sebelum Masehi).
+Jangan mengarang kutipan. Jika kisah populer tentang penemuan ini masih diperdebatkan sejarawan,
+katakan apa adanya alih-alih menyajikannya sebagai fakta pasti.
 ```
 
-**Fact-check rule:** ChatGPT misattributes inventions and repeats myths. Check every dates/names list from step (1) against a second source before recording. Wrong facts are the fastest way to lose trust (and get corrected in the comments).
+**Fact-check rule:** AI models misattribute inventions and repeat popular myths. Verify every date, name, and claim from step (1) against a second reliable source before recording. Wrong facts are the fastest way to lose credibility (and get called out in comments).
 
-## 5. Daily workflow (built for batches)
+## 5. Weekly Batch Workflow (Built for 5 Videos/Week + Team Handoff)
 
-1. **Evening before:** generate the next day's 7 scripts in one ChatGPT session, fact-check them.
-2. **Morning:** record all 7 voiceovers in one sitting (same mic, same distance, same room, so they sound consistent). Export as WAV.
-3. **Hand to the production agent:** one canonical folder per video in `public/videos/<video-id>/` (`script.json` + `voice.wav`). The agent transcribes with Whisper DTW (`timestampMs`), runs `npm run produce -- <video-id> --qa` to validate scripts/credits/loudness and inspect the single-image QA storyboard (with safe-zone overlays), then renders offline with `--render` via the generic `Video` composition (see [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)).
-4. **Review (about 2 min/video):** watch each render at full speed on your phone. Use the QC checklist below. Send fixes back as short notes.
-5. **Post:** upload natively to each platform (no TikTok-watermarked exports on Reels/Shorts; the render should be the clean master). Write a short caption plus 3-5 relevant hashtags per platform.
+1. **Plan & claim (once or twice a week):** pick the week's 5 topics from Section 9, claim them in [EPISODES.md](./EPISODES.md) with owner and next unused music track, generate & fact-check the Indonesian scripts.
+2. **Record voiceovers in a mini-batch (2–5 at once):** record in the same room/mic distance for consistent tone. Any format works (`.wav`, `.m4a`, `.opus`, `.ogg`, `.mp3`, etc.) — drop the audio into `public/videos/<video-id>/` (gitignored, share raw recordings via your team Drive if handing off).
+3. **Hand to the production agent (on a short-lived branch):**
+   - `npm run transcribe -- <video-id>` (auto-converts non-WAV audio to `voice.wav`, transcribes in Indonesian with Whisper `large-v3-turbo` + DTW `timestampMs`, and diffs against `script.json` narration; use `--align-script` for safe isolated ASR typo fixes if needed).
+   - Build any missing reusable props in `src/props/` (check `Kit-Props` first to avoid duplicates) and author `script.json` (`"lang": "id"`, exact Indonesian script fidelity) + `credits.json`.
+   - Run `npm run lint` and `npm run produce -- <video-id> --qa` to validate scripts/credits/loudness and inspect the single-image QA storyboard (`out/<date>/<slug>-qa.png` with safe-zone overlays).
+   - Once every tile passes, render locally with `npm run produce -- <video-id> --normalize --render` (`-14 LUFS`, `-1.5 dBTP` limiter, offline via generic `Video` composition — see [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)).
+4. **Review (~2 min/video):** watch each render at full speed on a phone using the QC checklist below. Merge the episode branch (`script.json`, `captions.json`, `credits.json`, small `assets/`, `EPISODES.md`, any new reusable props) to `main` — GitHub Actions CI automatically verifies lint & validation.
+5. **Post (Mon–Fri):** upload the clean master natively to TikTok, Instagram Reels, and YouTube Shorts (no cross-platform watermarks) with a concise Indonesian caption + 3–5 relevant hashtags.
 
-**QC checklist:** hook lands in 3 seconds (bold staggered headline + underline + host reaction + hero prop); era-accurate backgrounds and varied `shot` framing; zero character shaking/tremor, feet planted via Foot-Lock Leg IK, and crafting `build` hands touching workstations via Arm IK; physical props grounded on `LAYOUT.groundY` at hero scale (never tiny floating clipart) and interactive scenes physically connected (ropes tethered to live hands & prop rings, carried items seated in hands); captions sit cleanly below character torsos and lock tightly to speech via Whisper DTW `timestampMs` (clearing cleanly during pauses, zero bleed across cuts); nothing sits in platform UI safe zones (bottom 20%, right 15%, top 10%); voice is clear (~-14 LUFS) over ducked rotating music and event-synced micro-SFX; facts match the verified list; image/music licenses logged; ends on the loop line.
+**QC checklist:** hook lands in 3 seconds (staggered headline + underline + host reaction + hero prop); era-accurate backgrounds and varied `shot` framing; zero character shaking/tremor, feet planted via Foot-Lock Leg IK, and crafting `build` hands touching workstations via Arm IK; physical props grounded on `LAYOUT.groundY` at hero scale and interactive scenes physically connected (ropes tethered to live hands & prop rings, carried items seated in hands); Indonesian captions sit cleanly below character torsos, match the script faithfully, and lock tightly to speech via Whisper DTW `timestampMs` (clearing cleanly during pauses, zero bleed across cuts); nothing sits in platform UI safe zones (bottom 20%, right 15%, top 10%); voice is clear (`-14 LUFS`, no `0.0 dBFS` clipping via `--normalize`) over ducked rotating music and event-synced micro-SFX; facts match the verified list; image/music licenses logged; ends cleanly on the loop line.
 
-## 6. Month timeline
+## 6. Month-One Timeline (4 Weeks · 20 Videos @ 5/Week)
 
-- **Days 1-7, "Find the hooks":** 7 themes, 49 videos. Goal: learn which hook styles hold viewers. Log the first-3-seconds hold rate for every video.
-- **Days 8-14, "Double down":** keep what worked. Rewrite hooks that underperformed. Start naming recurring series from the themes that overperform.
-- **Days 15-21, "Make it a show":** audiences follow *series*. Put the winning themes under recurring names and consistent thumbnails/cover frames. Pin the best videos on each profile.
-- **Days 22-30, "Lean into winners":** about 60% of videos go to proven formats, 40% to experiments. Days 29-30 are countdowns and audience-driven content to convert viewers into followers.
+- **Week 1 (5 videos) — "Cari Hook":** relatable everyday objects (*roda, resleting, klip kertas, peniti, kancing*). Test 5 distinct hook angles and log 3-second hold rates.
+- **Week 2 (5 videos) — "Penemuan Tak Sengaja":** high-curiosity accidental inventions (*microwave, penisilin, Post-it, Velcro, keripik kentang*). Compare hold and completion rates against Week 1.
+- **Week 3 (5 videos) — "Bangun Seri":** double down on the top-performing hooks/themes from Weeks 1–2 (e.g., *ide yang dulu ditertawakan* or *penemuan kuno*), start consistent series framing, and pin the top 3 videos on each profile.
+- **Week 4 (5 videos) — "Perkuat Pemenang & Interaksi":** 3 videos in proven winning formats + 2 experiments (including 1 quick countdown/ranking or 1 viewer-requested topic from Indonesian comments) to drive follows and shares.
 
-## 7. What to measure
+## 7. What to Measure
 
-Check daily (5 minutes), decide weekly. Rules of thumb, not guarantees:
+Check briefly each upload day (5 minutes), decide every weekend. Rules of thumb, not guarantees:
 
-- **Hold at 3 seconds** (viewed vs. swiped away): the hook's score. Aim for 70%+.
-- **Average % watched / completion:** the story's score. Aim for 70%+ on 40-second videos. Above 100% means people loop it.
-- **Shares and saves per 1,000 views:** best predictor of spread.
-- **Follows per 1,000 views:** the actual goal this month.
+- **Hold at 3 seconds** (viewed vs. swiped away): the hook's score. Aim for `70%+`.
+- **Average % watched / completion:** the story's score. Aim for `70%+` on 40-second videos (`>100%` means viewers are looping).
+- **Shares and saves per 1,000 views:** best predictor of organic spread in Indonesia (especially WhatsApp/IG DM shares).
+- **Follows per 1,000 views:** the primary Month-1 goal.
 
-**Weekly decisions (days 7, 14, 21):** top 20% of videos by watch time, what do they share (theme, hook style, music, length)? Make more of that. Bottom 20%, what do they share? Stop that.
+**Weekly review (every weekend):** compare the week's 5 videos — what did the top 2 share (hook type, topic era, pacing, length)? Repeat that next week. What did the bottom 2 share? Fix or drop it.
 
-## 8. Risks to manage
+## 8. Risks to Manage
 
-- **Copyright:** use only images and music with a license that allows reuse and monetization. Public-domain and CC0 first (Wikimedia Commons, Library of Congress, Smithsonian Open Access, Pixabay, YouTube Audio Library). The agent logs the source and license of every asset in `credits.json`.
-- **Repetition flags:** vary scenes, gags, music and pacing (see section 2).
-- **Burnout:** 7 voiceovers a day is real work. Plan a lighter day each week; a few videos can use pre-recorded batches.
-- **Accuracy:** see the fact-check rule.
+- **Copyright:** use only images and music with verified commercial-reuse licenses (public domain / CC0 first: Wikimedia Commons, Library of Congress, Smithsonian Open Access, NASA, Pixabay; CC-BY with attribution). Log every image in `credits.json` and every shared track in `public/music/licenses.md`.
+- **Repetition flags:** vary hooks, era backgrounds, visual gags, and rotating music tracks (never repeat a track consecutively in `EPISODES.md`).
+- **Consistency / buffer:** at 5/week across two teammates, keep a **3–5 video buffer** scripted/voiced ahead so travel, sick days, or busy weeks never break the schedule.
+- **Audio consistency across mics:** always run `--normalize` (`-14 LUFS`, `-1.5 dBTP` limiter) so episodes recorded on different days or mics sound equally punchy on phone speakers.
+- **Accuracy & Indonesian quality:** follow the fact-check rule and review `caption-diff` warnings so historical names and Indonesian phrasing are never mangled on screen.
 
-## 9. Day-by-day topics (7 per day, 210 total)
+## 9. Month-One Launch Slate & Topic Backlog
 
-Each topic is one video. Days 27-28 deliberately take fresh angles on earlier inventions, so they're not repeats.
+### Month-One Launch Slate (20 Videos · 5/Week)
 
-| Day | Theme | Videos |
+| Week | Theme | 5 Videos |
 |---|---|---|
-| 1 | Everyday objects | wheel, zipper, paper clip, safety pin, button, scissors, toothbrush |
-| 2 | Happy accidents | microwave, penicillin, Post-it notes, Velcro, potato chips, Teflon, artificial sweetener (saccharin) |
-| 3 | Light & power | lightbulb, battery, electric generator, solar cell, Fresnel lens, electric motor, power grid |
-| 4 | Writing & information | paper, printing press, pencil, ballpoint pen, typewriter, alphabet, the book (codex) |
-| 5 | Time & measurement | sundial, water clock, mechanical clock, wristwatch, calendar, thermometer, metric system |
-| 6 | Medicine | vaccine, stethoscope, X-ray, handwashing/antiseptics, anesthesia, insulin, defibrillator |
-| 7 | Ideas people mocked | umbrella, fork, bicycle, telephone, airplane, elevator safety brake, parachute |
-| 8 | On the road | steam locomotive, automobile, assembly line, traffic light, seat belt, airbag, pneumatic tire |
-| 9 | The sea | sail, compass, marine chronometer, lighthouse, propeller, life jacket, sonar |
-| 10 | Sky & space | hot air balloon, helicopter, jet engine, rocket, satellite, GPS, radar |
-| 11 | Kitchen | canning, refrigerator, gas stove, pressure cooker, blender, dishwasher, can opener |
-| 12 | Home comforts | flush toilet, plumbing, air conditioning, window glass, lock, soap, vacuum cleaner |
-| 13 | Communication | telegraph, radio, television, mobile phone, email, Wi-Fi, fiber optics |
-| 14 | Computing | abacus, Analytical Engine, transistor, integrated circuit, personal computer, computer mouse, World Wide Web |
-| 15 | Safety | fire extinguisher, smoke detector, hard hat, bulletproof vest, safety glass, bike helmet, lightning rod |
-| 16 | Farming & food | plow, irrigation, seed drill, cotton gin, tractor, synthetic fertilizer (Haber-Bosch), combine harvester |
-| 17 | Music & entertainment | piano, phonograph, photography, motion picture camera, electric guitar, video games (Pong), headphones |
-| 18 | Materials | glass, steel, concrete, plastic (Bakelite), vulcanized rubber, aluminum, nylon |
-| 19 | Ancient genius | Antikythera mechanism, aqueduct, Archimedes screw, pulley, Roman arch, hypocaust, cuneiform |
-| 20 | Toys & play | roller skates, skateboard, trampoline, frisbee, LEGO, yo-yo, Rubik's Cube |
-| 21 | What we wear | eyeglasses, contact lenses, denim jeans, sewing machine, safety razor, sunscreen, sneakers |
-| 22 | Money & trade | coins, paper money, credit card, ATM, barcode, cash register, QR code |
-| 23 | Science tools | microscope, telescope, barometer, seismograph, periodic table, Geiger counter, laser |
-| 24 | Modern marvels | LED, lithium-ion battery, touchscreen, 3D printer, drone, CRISPR, smartphone |
-| 25 | Copying nature | bullet-train nose, shark-skin swimsuit, humpback-fin wind turbine, gecko tape, lotus-effect coatings, Eastgate Centre (termite-style cooling), Wright brothers' wing warping |
-| 26 | Unlikely inventors | Hedy Lamarr's frequency hopping, windshield wiper, Kevlar, paper bag machine, Braille, popsicle, earmuffs |
-| 27 | Inventions that backfired | leaded gasoline, CFCs, asbestos, DDT, Segway, Google Glass, Betamax |
-| 28 | Invention races | telephone (Bell vs. Gray), lightbulb (Edison vs. Swan), AC vs. DC, Wright brothers vs. Langley, radio (Marconi vs. Tesla), photography (Daguerre vs. Talbot), telegraph (Morse vs. Cooke) |
-| 29 | Countdowns | 7 ranked lists built from days 1-28: Top 7 happy accidents, most-mocked inventions, everyday items, medical breakthroughs, world-changers, biggest backfires, ancient inventions |
-| 30 | Audience day | 3 viewer-requested topics from comments, "Guess the invention" quiz, "Which invention would you un-invent?" poll, best-of-the-month supercut, next-month preview |
+| **Week 1** | Benda sehari-hari | roda *(done: `d01-v02-roda`)*, resleting/zipper *(done: `d01-v03-zipper`)*, klip kertas, peniti, kancing |
+| **Week 2** | Penemuan tak sengaja | microwave, penisilin, Post-it, Velcro, keripik kentang |
+| **Week 3** | Ide yang dulu diremehkan | payung, garpu, sepeda, pesawat terbang, rem pengaman lift |
+| **Week 4** | Penemuan kuno & pemenang | kertas, mesin cetak, kompas, jam mekanik, *1 permintaan penonton / kompilasi terbaik* |
 
-Before day 1, shortlist 20 spare topics (e.g. dynamite, pasteurization, the stirrup, the screw, the chimney) so a bad batch can be swapped fast.
+### Categorized Topic Backlog (Month 2+)
+
+Pull 5 topics per week into [EPISODES.md](./EPISODES.md) as you scale:
+
+| Theme | Topics |
+|---|---|
+| **Benda sehari-hari** | gunting, sikat gigi, kacamata, lensa kontak, celana jeans, mesin jahit, pisau cukur aman, sepatu kets |
+| **Penemuan tak sengaja** | Teflon, pemanis buatan (sakarin), es loli (popsicle), Kevlar, Play-Doh, kaca pengaman |
+| **Cahaya & energi** | bola lampu, baterai, generator listrik, panel surya, lensa Fresnel, motor listrik, jaringan listrik |
+| **Tulisan & informasi** | pensil, pulpen ballpoint, mesin ketik, alfabet, buku (kodeks), aksara paku (cuneiform), Braille |
+| **Waktu & pengukuran** | jam matahari, jam air, jam tangan, kalender, termometer, sistem metrik |
+| **Kedokteran** | vaksin, stetoskop, sinar-X, antiseptik/cuci tangan, anestesi, insulin, defibrilator |
+| **Transportasi & jalan** | lokomotif uap, mobil, lini perakitan, lampu lalu lintas, sabuk pengaman, airbag, ban pneumatik |
+| **Lautan** | layar kapal, kronometer laut, mercusuar, baling-baling, pelampung, sonar |
+| **Langit & antariksa** | balon udara, helikopter, mesin jet, roket, satelit, GPS, radar, parasut |
+| **Dapur & rumah** | pengalengan makanan, kulkas, kompor gas, panci presto, blender, pembuka kaleng, toilet siram, AC, kunci pintu, sabun, penyedot debu |
+| **Komunikasi & komputasi** | telegraf, telepon, radio, televisi, ponsel, email, Wi-Fi, serat optik, sempoa, transistor, IC, komputer pribadi, mouse, World Wide Web |
+| **Keselamatan & material** | APAR, detektor asap, helm proyek, rompi antipeluru, penangkal petir, kaca, baja, beton, plastik (Bakelite), karet vulkanisir, aluminium, nilon |
+| **Pertanian & hiburan** | bajak, irigasi, traktor, pupuk sintetis (Haber-Bosch), piano, fonograf, fotografi, kamera film, gitar listrik, video game (Pong), headphone |
+| **Kejeniusan kuno** | mekanisme Antikythera, akuaduk Romawi, sekrup Archimedes, katrol, lengkungan Romawi, hipokaus |
+| **Uang, sains & modern** | koin, uang kertas, kartu kredit, ATM, barcode, QR code, mikroskop, teleskop, barometer, seismograf, tabel periodik, laser, LED, baterai litium-ion, layar sentuh, printer 3D, drone, CRISPR |
+| **Meniru alam & kisah unik** | hidung kereta cepat (Shinkansen), baju renang kulit hiu, perekat tokek, pelapis daun teratai, frequency hopping Hedy Lamarr, wiper kaca depan |
+| **Penemuan yang berbalik arah** | bensin bertimbal, CFC, asbes, DDT, Segway, Google Glass, Betamax |
+| **Perlombaan penemuan** | telepon (Bell vs. Gray), bola lampu (Edison vs. Swan), AC vs. DC, pesawat (Wright vs. Langley), radio (Marconi vs. Tesla), fotografi (Daguerre vs. Talbot), telegraf (Morse vs. Cooke) |

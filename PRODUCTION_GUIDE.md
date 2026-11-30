@@ -1,6 +1,6 @@
 # Production Guide & Agent Playbook
 
-Step-by-step operational playbook for producing daily short-form videos (**7–14 videos/day**) to the locked channel standard defined in [AGENTS.md](./AGENTS.md). Follow this checklist for every new video so quality, timing, physics, and safe zones never regress.
+Step-by-step operational playbook for producing weekly short-form Indonesian videos (**5 uploads/week**) to the locked channel standard defined in [AGENTS.md](./AGENTS.md). Follow this checklist for every new video so quality, timing, physics, and safe zones never regress.
 
 ---
 
