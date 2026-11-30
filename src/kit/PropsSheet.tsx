@@ -16,6 +16,8 @@ const PROP_ACCENT: Partial<Record<PropName, ColorName>> = {
   questionMark: "coral",
   claspLocker: "coral",
   buttonBoot: "coral",
+  scissors: "teal",
+  springScissors: "coral",
 };
 
 const COLS = 5;

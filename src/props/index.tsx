@@ -14,6 +14,7 @@ import {
   StickyNote,
 } from "./editorial";
 import type { DrawingProps, PropLayoutMeta, PropPlacement } from "./shared";
+import { Scissors, SpringScissors } from "./tools";
 import { Axle, Gear, SolidWheel, SpokedCart, Wheel, WoodenCart } from "./vehicles";
 import { ButtonBoot, ClaspLocker, Jacket, Zipper } from "./wearables";
 import {
@@ -53,7 +54,9 @@ export type PropName =
   | "claspLocker"
   | "buttonBoot"
   | "jacket"
-  | "patentDoc";
+  | "patentDoc"
+  | "scissors"
+  | "springScissors";
 
 export const PROP_NAMES: PropName[] = [
   "wheel",
@@ -81,6 +84,8 @@ export const PROP_NAMES: PropName[] = [
   "buttonBoot",
   "jacket",
   "patentDoc",
+  "scissors",
+  "springScissors",
 ];
 
 export const PROP_META: Record<PropName, PropLayoutMeta> = {
@@ -109,6 +114,8 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   buttonBoot: { defaultPlacement: "grounded", heroBoost: 1.36, groundBottomFrac: 0.91, bodyHeightFrac: 0.78 },
   jacket: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.9, bodyHeightFrac: 0.8 },
   patentDoc: { defaultPlacement: "floating", heroBoost: 1.24, groundBottomFrac: 0.88, bodyHeightFrac: 0.76 },
+  scissors: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.9, bodyHeightFrac: 0.78, diagramHalo: true },
+  springScissors: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.9, bodyHeightFrac: 0.76, diagramHalo: true },
 };
 
 const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
@@ -137,6 +144,8 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   buttonBoot: ButtonBoot,
   jacket: Jacket,
   patentDoc: PatentDoc,
+  scissors: Scissors,
+  springScissors: SpringScissors,
 };
 
 /** Helper to compute the effective rendered pixel size of a prop (clamped nicely for phone framing). */

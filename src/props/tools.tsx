@@ -1,0 +1,233 @@
+import React from "react";
+import { COLORS, TONES } from "../theme";
+import { DiagramHalo, mkStroke, type DrawingProps } from "./shared";
+
+/**
+ * Pivoted crossed-blade scissors with animated snipping blades, central rivet screw,
+ * and ergonomic accent handles (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const Scissors: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  // Smooth calm snipping cycle (~0.45 Hz) around the central pivot
+  const snip = 0.5 + 0.5 * Math.sin(time * 2.8);
+  const halfAngle = 12 + snip * 15; // 12 deg (nearly closed) to 27 deg (open)
+  const px = 98;
+  const py = 102;
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={90} />}
+
+      {/* Subtle flat offset shadow */}
+      <g opacity={0.13} transform="translate(5 7)">
+        <g transform={`rotate(${-halfAngle} ${px} ${py})`}>
+          <path d="M 90 95 L 178 96 Q 184 98 176 105 L 92 110 Z" fill={COLORS.ink} />
+          <ellipse cx={50} cy={104} rx={24} ry={17} fill="none" stroke={COLORS.ink} strokeWidth={13} />
+        </g>
+        <g transform={`rotate(${halfAngle} ${px} ${py})`}>
+          <path d="M 90 109 L 178 108 Q 184 106 176 99 L 92 94 Z" fill={COLORS.ink} />
+          <ellipse cx={50} cy={100} rx={24} ry={17} fill="none" stroke={COLORS.ink} strokeWidth={13} />
+        </g>
+      </g>
+
+      {/* Back blade + lower-traveling handle (rotates clockwise when opening) */}
+      <g transform={`rotate(${halfAngle} ${px} ${py})`}>
+        {/* Steel shank + pointed blade */}
+        <path
+          d="M 68 104 L 106 112 L 180 105 Q 184 103 177 97 L 104 94 L 68 98 Z"
+          fill={TONES.paperDeep}
+          {...s}
+        />
+        {/* Blade bevel line */}
+        <path
+          d="M 106 100 L 174 101"
+          fill="none"
+          stroke={TONES.inkSoft}
+          strokeWidth={sw * 0.55}
+          strokeLinecap="round"
+        />
+        {/* Handle bridge */}
+        <path
+          d="M 64 96 L 86 96 L 86 107 L 64 107 Z"
+          fill={accent}
+          {...s}
+          strokeWidth={sw * 0.85}
+        />
+        {/* Outer finger loop */}
+        <ellipse cx={46} cy={103} rx={26} ry={19} fill={accent} {...s} />
+        {/* Finger loop cutout */}
+        <ellipse cx={45} cy={103} rx={14} ry={9.5} fill={TONES.paperLight} {...s} strokeWidth={sw * 0.85} />
+      </g>
+
+      {/* Front blade + upper-traveling handle (rotates counter-clockwise when opening) */}
+      <g transform={`rotate(${-halfAngle} ${px} ${py})`}>
+        {/* Steel shank + pointed blade */}
+        <path
+          d="M 68 98 L 104 91 L 177 97 Q 184 101 180 105 L 106 108 L 68 104 Z"
+          fill={TONES.paperLight}
+          {...s}
+        />
+        {/* Lower honed bevel tone */}
+        <path
+          d="M 105 101 L 176 101 L 174 104 L 106 106 Z"
+          fill={TONES.paperWarm}
+        />
+        {/* Crisp blade highlight */}
+        <path
+          d="M 112 96 L 164 98"
+          fill="none"
+          stroke={COLORS.paper}
+          strokeWidth={sw * 0.55}
+          strokeLinecap="round"
+        />
+        {/* Handle bridge */}
+        <path
+          d="M 64 95 L 86 95 L 86 106 L 64 106 Z"
+          fill={accent}
+          {...s}
+          strokeWidth={sw * 0.85}
+        />
+        {/* Outer thumb loop */}
+        <ellipse cx={46} cy={99} rx={26} ry={19} fill={accent} {...s} />
+        {/* Thumb loop cutout */}
+        <ellipse cx={45} cy={99} rx={14} ry={9.5} fill={TONES.paperLight} {...s} strokeWidth={sw * 0.85} />
+        {/* Subtle handle highlight arc */}
+        <path
+          d="M 32 88 Q 44 82 58 86"
+          fill="none"
+          stroke={TONES.paperLight}
+          strokeWidth={sw * 0.55}
+          strokeLinecap="round"
+          opacity={0.75}
+        />
+      </g>
+
+      {/* Central pivot screw / rivet */}
+      <circle cx={px} cy={py} r={10.5} fill={COLORS.amber} {...s} strokeWidth={sw * 0.88} />
+      <circle cx={px} cy={py} r={5.5} fill={TONES.paperLight} stroke={COLORS.ink} strokeWidth={sw * 0.55} />
+      <line
+        x1={px - 3.6}
+        y1={py - 2.2}
+        x2={px + 3.6}
+        y2={py + 2.2}
+        stroke={COLORS.ink}
+        strokeWidth={sw * 0.58}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+};
+
+/**
+ * Ancient Egyptian one-piece bronze U-spring shears with curved elastic arch
+ * connecting two opposing blades that gently press closed and spring back open.
+ */
+export const SpringScissors: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  // Smooth press-and-release elasticity cycle
+  const press = 0.5 + 0.5 * Math.sin(time * 2.4);
+  const flexDeg = 13.5 - press * 9.5; // 13.5 deg open -> 4 deg pressed nearly shut
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={90} />}
+
+      {/* Subtle flat offset shadow */}
+      <g opacity={0.12} transform="translate(5 7)">
+        <path
+          d="M 66 64 C 20 60 18 140 66 136"
+          fill="none"
+          stroke={COLORS.ink}
+          strokeWidth={18}
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* Forged curved U-spring bronze arch (back loop) */}
+      <path
+        d="M 76 62 C 18 52 16 148 76 138 L 76 123 C 35 130 37 70 76 77 Z"
+        fill={accent}
+        {...s}
+      />
+      {/* Inner hammered bronze highlight on the spring arch */}
+      <path
+        d="M 64 69 C 30 66 29 134 64 131"
+        fill="none"
+        stroke={TONES.paperLight}
+        strokeWidth={sw * 0.65}
+        strokeLinecap="round"
+        opacity={0.75}
+      />
+      {/* Forged decorative notches along the outer spring arch */}
+      <path
+        d="M 28 91 L 36 93 M 27 100 L 35 100 M 28 109 L 36 107"
+        fill="none"
+        stroke={COLORS.ink}
+        strokeWidth={sw * 0.6}
+        strokeLinecap="round"
+      />
+
+      {/* Lower arm + opposing lower cutting blade (pivots up when squeezed) */}
+      <g transform={`rotate(${-flexDeg} 64 128)`}>
+        {/* Forged bronze shank */}
+        <path
+          d="M 64 123 L 114 119 L 114 131 L 64 135 Z"
+          fill={accent}
+          {...s}
+          strokeWidth={sw * 0.9}
+        />
+        {/* Tapered bronze lower blade */}
+        <path
+          d="M 108 115 L 178 109 Q 182 111 174 119 L 118 135 L 106 131 Z"
+          fill={TONES.paperDeep}
+          {...s}
+        />
+        {/* Honed cutting edge line */}
+        <path
+          d="M 112 119 L 172 113"
+          fill="none"
+          stroke={TONES.inkSoft}
+          strokeWidth={sw * 0.55}
+          strokeLinecap="round"
+        />
+        {/* Forged collar band */}
+        <rect x={103} y={116} width={10} height={17} rx={3} fill={TONES.paperWarm} {...s} strokeWidth={sw * 0.7} />
+      </g>
+
+      {/* Upper arm + opposing upper cutting blade (pivots down when squeezed) */}
+      <g transform={`rotate(${flexDeg} 64 72)`}>
+        {/* Forged bronze shank */}
+        <path
+          d="M 64 65 L 114 69 L 114 81 L 64 77 Z"
+          fill={accent}
+          {...s}
+          strokeWidth={sw * 0.9}
+        />
+        {/* Tapered bronze upper blade */}
+        <path
+          d="M 106 69 L 118 65 L 174 81 Q 182 89 178 91 L 108 85 Z"
+          fill={TONES.paperLight}
+          {...s}
+        />
+        {/* Bevel shading on upper blade */}
+        <path
+          d="M 110 79 L 174 86 L 173 89 L 108 84 Z"
+          fill={TONES.paperWarm}
+        />
+        {/* Crisp metal glint */}
+        <path
+          d="M 118 71 L 160 80"
+          fill="none"
+          stroke={COLORS.paper}
+          strokeWidth={sw * 0.55}
+          strokeLinecap="round"
+        />
+        {/* Forged collar band */}
+        <rect x={103} y={67} width={10} height={17} rx={3} fill={TONES.paperWarm} {...s} strokeWidth={sw * 0.7} />
+      </g>
+
+      {/* Small forged rivet pin on the spring arch spine */}
+      <circle cx={38} cy={100} r={5} fill={TONES.paperLight} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+    </g>
+  );
+};

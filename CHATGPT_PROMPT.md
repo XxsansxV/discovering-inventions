@@ -83,7 +83,8 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
   toolbelt, scarf, wig, apron
 - props: wheel, solidWheel, pottersWheel, clayLump, sack, rope, woodenCart, spokedCart,
   axle, lightbulb, gear, crate, clayPot, stickyNote, questionMark, hammer, book,
-  speechBubble, boulder, magnifyingGlass, zipper, claspLocker, buttonBoot, jacket, patentDoc
+  speechBubble, boulder, magnifyingGlass, zipper, claspLocker, buttonBoot, jacket,
+  patentDoc, scissors, springScissors
 - enter (prop): popIn, slideUp, drawIn, none
 - accent / color: amber, teal, coral
 - camera: pushIn, pullOut, pan, static
