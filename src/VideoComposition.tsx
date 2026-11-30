@@ -1066,8 +1066,10 @@ export const calculateVideoMetadata: CalculateMetadataFunction<VideoProps> = asy
     );
   }
 
+  const tailSec = typeof script.tailSec === "number" && script.tailSec >= 0 ? script.tailSec : 0.5;
+
   return {
-    durationInFrames: Math.max(1, Math.ceil((seconds + 0.5) * fps)),
+    durationInFrames: Math.max(1, Math.ceil((seconds + tailSec) * fps)),
     fps,
     width: LAYOUT.width,
     height: LAYOUT.height,

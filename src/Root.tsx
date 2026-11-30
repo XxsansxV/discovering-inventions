@@ -6,6 +6,7 @@ import { CalloutSheet, CaptionSheet, YearStampSheet } from "./kit/ComponentsShee
 import { ContactSheet } from "./kit/ContactSheet";
 import { FlatPersonSheet } from "./kit/FlatPersonSheet";
 import { FXSheet } from "./kit/FXSheet";
+import { calculatePropsSheetMetadata, PropsSheet } from "./kit/PropsSheet";
 import { StickmanSheet } from "./kit/StickmanSheet";
 import { TransitionsSheet } from "./kit/TransitionsSheet";
 import { calculateQASheetMetadata, VideoQASheet } from "./kit/VideoQASheet";
@@ -33,6 +34,15 @@ export const RemotionRoot: React.FC = () => {
         fps={LAYOUT.fps}
         width={1470}
         height={2490}
+      />
+      <Composition
+        id="Kit-Props"
+        component={PropsSheet}
+        durationInFrames={1}
+        fps={LAYOUT.fps}
+        width={1464}
+        height={1660}
+        calculateMetadata={calculatePropsSheetMetadata}
       />
       <Composition
         id="Kit-Stickman"

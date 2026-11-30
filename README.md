@@ -56,6 +56,10 @@ npm run lint
 
 # Transcribe voice.wav in Indonesian (default) with Whisper large-v3-turbo + DTW & script-mismatch check
 npm run transcribe -- <video-id>
+# Optional: safely reconcile close ASR typos (edit distance <= 2) against script.json while preserving DTW timestamps
+npm run transcribe -- <video-id> --align-script
+# Or run typo alignment directly on an existing captions.json without re-running Whisper
+node scripts/caption-diff.mjs <video-id> --align-script
 
 # Validate script.json, caption-vs-script diff, credits.json, and voice.wav loudness/clipping
 npm run validate -- <video-id>
@@ -66,11 +70,12 @@ npm run produce -- <video-id> --qa
 # Render finished 1080x1920 30fps H.264 MP4 via generic `Video` composition (no Root.tsx edits!)
 npm run produce -- <video-id> --qa --render
 
-# Optional: normalize voice.wav to -14 LUFS (+ 80Hz high-pass, backs up voice.raw.wav)
+# Optional: normalize voice.wav to -14 LUFS (+ 80Hz high-pass + -1.5 dBTP limiter, backs up voice.raw.wav)
 npm run produce -- <video-id> --normalize --qa --render
 
-# Render master visual QA contact sheet (14 poses, 8 faces + Host, 10 backgrounds)
+# Render visual QA contact sheets (poses/faces/backgrounds + all 25 reusable props)
 npx remotion still Kit-ContactSheet out/kit/contact-sheet.png
+npx remotion still Kit-Props out/kit/props-sheet.png
 ```
 
 ## Project Layout
@@ -79,10 +84,11 @@ npx remotion still Kit-ContactSheet out/kit/contact-sheet.png
 - `src/components/Stickman/` — Curved-spine SVG rig, 14 poses (incl. `pull`), 8 faces, 11 accessories, Foot-Lock Leg IK, 2-bone crafting Arm IK (`reachTarget`), and live `computeStickmanScreenHands(...)`.
 - `src/components/FlatPerson/` — Modular flat vector character for named historical figures.
 - `src/components/Backgrounds/` — 10 reusable 3-plane parallax sets (`workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`, `ancient`, `industrial`, `office`).
-- `src/props/index.tsx` — Ground-aware `200×200` hero invention props (`PROP_META`) + live `TetheredRope`.
+- `src/props/` — Modular ground-aware `200×200` hero invention props (`vehicles.tsx`, `workstations.tsx`, `editorial.tsx`, `wearables.tsx`, `shared.tsx`, `index.tsx` registry + `PROP_META` + live `TetheredRope`).
 - `src/components/{Caption,YearStamp,Callout,ImageFrame,FX,SceneTransition}/` — Editorial HUD, duotone archival photos, transient targeted FX, tiled cotton paper grain, and topic-change transitions.
-- `src/VideoComposition.tsx` — Generic data-driven composition (`Video`) supporting `shot` framing, event-synced micro-SFX, and Whisper `captions.json`.
-- `src/kit/` — Visual QA contact sheets (`Kit-ContactSheet`, `Video-QASheet`, plus individual component sheets).
+- `src/VideoComposition.tsx` — Generic data-driven composition (`Video`) supporting `shot` framing, optional `tailSec` loop timing, event-synced micro-SFX, and Whisper `captions.json`.
+- `src/kit/` — Visual QA contact sheets (`Kit-ContactSheet`, `Kit-Props`, `Video-QASheet`, plus individual component sheets).
+- `.github/workflows/ci.yml` — Automated GitHub Actions CI running `npm run doctor`, `npm run lint`, and `npm run validate` across every shared episode on push/PR.
 - `scripts/produce.mjs` — One-command validator, audio auditor/normalizer, QA storyboard & MP4 renderer.
 - `public/fonts/` — Self-hosted `.woff2` Poppins & Inter fonts for 100% offline renders.
 - `public/music/` — 9 rotating licensed tracks (`curious`, `tension`, `warm`) + 8 procedural CC0 micro-SFX + `licenses.md`.

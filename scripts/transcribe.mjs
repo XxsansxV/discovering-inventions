@@ -16,7 +16,11 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { compareCaptionsToScript, formatMismatchLines } from "./caption-diff.mjs";
+import {
+  compareCaptionsToScript,
+  formatMismatchLines,
+  reconcileCloseTypos,
+} from "./caption-diff.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,6 +40,7 @@ function parseArgs(argv) {
     model: DEFAULT_MODEL,
     out: null,
     setupOnly: false,
+    alignScript: false,
     threads: Math.max(1, Math.min(4, os.cpus().length)),
   };
   for (let i = 0; i < argv.length; i++) {
@@ -44,10 +49,11 @@ function parseArgs(argv) {
     else if (a === "--model" && argv[i + 1]) args.model = argv[++i];
     else if (a === "--out" && argv[i + 1]) args.out = argv[++i];
     else if (a === "--setup-only") args.setupOnly = true;
+    else if (a === "--align-script") args.alignScript = true;
     else if (a === "--threads" && argv[i + 1]) args.threads = parseInt(argv[++i], 10);
     else if (a === "--help" || a === "-h") {
       console.log(
-        "Usage: node scripts/transcribe.mjs <video-id-or-dir> [--lang id|en] [--model large-v3-turbo] [--out <captions.json>] [--threads <n>] [--setup-only]",
+        "Usage: node scripts/transcribe.mjs <video-id-or-dir> [--lang id|en] [--model large-v3-turbo] [--out <captions.json>] [--threads <n>] [--align-script] [--setup-only]",
       );
       process.exit(0);
     } else if (!a.startsWith("-") && !args.target) {
@@ -244,8 +250,21 @@ async function main() {
   }
 
   const elapsedSec = ((Date.now() - t0) / 1000).toFixed(1);
-  const captions = buildWordCaptions(whisperOut);
+  let captions = buildWordCaptions(whisperOut);
   const dtwCount = captions.filter((c) => typeof c.timestampMs === "number").length;
+
+  if (args.alignScript && scriptData) {
+    const aligned = reconcileCloseTypos(captions, scriptData);
+    captions = aligned.tokens;
+    if (aligned.changes.length > 0) {
+      console.log(`\nReconciled ${aligned.changes.length} close ASR typo(s) against script.json:`);
+      for (const ch of aligned.changes) {
+        console.log(
+          `  [ALIGNED] [${ch.sceneId}] @ ${(ch.timeMs / 1000).toFixed(2)}s: "${ch.from}" -> "${ch.to}" (editDist=${ch.charDist})`,
+        );
+      }
+    }
+  }
 
   fs.mkdirSync(path.dirname(captionsFile), { recursive: true });
   fs.writeFileSync(captionsFile, JSON.stringify(captions, null, 2) + "\n", "utf8");
