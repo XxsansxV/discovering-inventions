@@ -322,7 +322,7 @@ function auditVoice(voicePath, normalize) {
         "-i",
         rawBackup,
         "-af",
-        "highpass=f=80,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.84:attack=5:release=50",
+        "highpass=f=80,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.84:attack=5:release=50:level=disabled",
         "-ar",
         "44100",
         tmpOut,
