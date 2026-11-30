@@ -1,0 +1,591 @@
+{
+  "id": "d02-v01-gunting",
+  "title": "Gunting: Kenapa Dua Bilah Lebih Hebat?",
+  "lang": "id",
+  "year": -1500,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-01",
+    "mood": "curious",
+    "file": "music/curious-01.mp3"
+  },
+  "facts": [
+    "Asal-usul gunting awal belum diketahui secara pasti.",
+    "Gunting model pegas telah digunakan di Mesir kuno.",
+    "Bilah gunting awal terhubung oleh lengkungan logam yang berfungsi sebagai pegas.",
+    "Desain gunting berporos dan bilah bersilang berkembang pada masa Romawi.",
+    "Gunting modern memanfaatkan dua bilah yang bergerak relatif satu sama lain."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 3100,
+      "narration": "Kenapa memotong sesuatu butuh dua bilah logam?",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.31,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "scissors",
+          "x": 0.56,
+          "y": 0.51,
+          "size": 195,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Kenapa Dua Bilah?"],
+      "callouts": [
+        {
+          "text": "DUA BILAH",
+          "targetX": 0.56,
+          "targetY": 0.49,
+          "labelX": 0.48,
+          "labelY": 0.33,
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 3100,
+      "endMs": 6950,
+      "narration": "Sebelum gunting modern, manusia sudah memakai alat pemotong sederhana.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "carry",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.22,
+          "scale": 0.96,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "worker",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.67,
+          "scale": 0.96,
+          "flip": true,
+          "accessories": ["scarf"]
+        }
+      ],
+      "props": [
+        {
+          "name": "hammer",
+          "x": 0.44,
+          "y": 0.51,
+          "size": 150,
+          "enter": "none",
+          "color": "amber",
+          "placement": "held"
+        }
+      ],
+      "text": ["Alat Pemotong Awal"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 6950,
+      "endMs": 10050,
+      "narration": "Namun pekerjaan tertentu membutuhkan kontrol dan ketelitian lebih baik.",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.21,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "craftsman",
+          "pose": "fail",
+          "fromPose": "build",
+          "face": "worried",
+          "x": 0.6,
+          "scale": 0.92,
+          "flip": false,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "crate",
+          "x": 0.38,
+          "y": 0.6,
+          "size": 155,
+          "enter": "none",
+          "color": "amber"
+        }
+      ],
+      "text": ["Potongan Harus Presisi"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 10050,
+      "endMs": 13850,
+      "narration": "Gunting awal diperkirakan muncul ribuan tahun lalu.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.2,
+          "scale": 0.94,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "artisan",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["wig"]
+        }
+      ],
+      "props": [
+        {
+          "name": "springScissors",
+          "x": 0.45,
+          "y": 0.54,
+          "size": 165,
+          "enter": "drawIn",
+          "color": "amber",
+          "delay": 6
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/ancient-spring-shears.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.45,
+          "y": 0.34,
+          "width": 290,
+          "rotation": -2,
+          "caption": "Gunting model pegas dari masa kuno"
+        }
+      ],
+      "text": ["Ribuan Tahun Lalu"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 13850,
+      "endMs": 16650,
+      "narration": "Di Mesir, bilahnya terhubung oleh lengkungan logam seperti pegas.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "look-up",
+          "face": "happy",
+          "x": 0.21,
+          "scale": 0.94,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "metalworker",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "springScissors",
+          "x": 0.46,
+          "y": 0.47,
+          "size": 180,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "PEGAS LOGAM",
+          "targetX": 0.4,
+          "targetY": 0.47,
+          "labelX": 0.46,
+          "labelY": 0.34,
+          "color": "coral"
+        }
+      ],
+      "text": ["Gunting Pegas"],
+      "yearStamp": -1500,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "whipWipe",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 16650,
+      "endMs": 19300,
+      "narration": "Desain berporos berkembang kemudian, dengan bilah saling bersilang.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "eureka",
+          "x": 0.2,
+          "scale": 0.94,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "romanCraftsman",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["scarf"]
+        }
+      ],
+      "props": [
+        {
+          "name": "scissors",
+          "x": 0.53,
+          "y": 0.44,
+          "size": 165,
+          "enter": "drawIn",
+          "color": "amber"
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/roman-pivoted-scissors.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.32,
+          "y": 0.41,
+          "width": 175,
+          "rotation": -2,
+          "caption": "Gunting berporos dari masa Romawi"
+        }
+      ],
+      "text": ["Bilah Bersilang"],
+      "yearStamp": 100,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 19300,
+      "endMs": 22950,
+      "narration": "Ini membuat gerakan memotong lebih mudah dikendalikan.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.2,
+          "scale": 0.94,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "tailor",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "scissors",
+          "x": 0.45,
+          "y": 0.36,
+          "size": 175,
+          "enter": "none",
+          "color": "teal"
+        },
+        {
+          "name": "jacket",
+          "x": 0.45,
+          "y": 0.55,
+          "size": 165,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 14
+        }
+      ],
+      "text": ["Lebih Mudah Dikendalikan"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["speedLines"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 22950,
+      "endMs": 27900,
+      "narration": "Kain, rambut, dan bahan lain pun lebih praktis dipotong.",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.21,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "tailor",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "scissors",
+          "x": 0.45,
+          "y": 0.36,
+          "size": 175,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 2
+        },
+        {
+          "name": "jacket",
+          "x": 0.45,
+          "y": 0.55,
+          "size": 168,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 46
+        }
+      ],
+      "text": ["Kain, Rambut, Beragam Bahan"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 27900,
+      "endMs": 32200,
+      "narration": "Dari kerajinan hingga alat medis, prinsipnya tetap bertahan.",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "eureka",
+          "x": 0.23,
+          "scale": 0.94,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "doctor",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.61,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "scissors",
+          "x": 0.43,
+          "y": 0.39,
+          "size": 175,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 4
+        },
+        {
+          "name": "book",
+          "x": 0.47,
+          "y": 0.59,
+          "size": 135,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 42
+        }
+      ],
+      "text": ["Prinsipnya Bertahan"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "iris",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "startMs": 32200,
+      "endMs": 34200,
+      "narration": "Dua bilah bekerja bersama, bukan saling menggantikan.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.31,
+          "scale": 0.96,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "scissors",
+          "x": 0.55,
+          "y": 0.49,
+          "size": 185,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": ["Bekerja Bersama"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "startMs": 34200,
+      "endMs": 37419,
+      "narration": "Jadi, kenapa memotong sesuatu butuh dua bilah logam?",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "celebrate",
+          "face": "smug",
+          "x": 0.31,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "scissors",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 195,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Kenapa Dua Bilah?"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

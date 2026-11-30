@@ -14,3 +14,4 @@ Shared handoff ledger so teammates (and their agents) never animate the same epi
 | `d01-v01-wheel` | `en` | What if the wheel wasn't invented for transportation? | `curious-01.mp3` | — | `rendered` | Legacy English reference & regression fixture |
 | `d01-v02-roda` | `id` | Bayangkan hidup tanpa roda | `curious-02.mp3` | — | `rendered` | First Indonesian episode |
 | `d01-v03-zipper` | `id` | Kenapa benda sekecil ini butuh puluhan tahun untuk sempurna? | `curious-03.mp3` | — | `rendered` | Uses zipper, claspLocker, buttonBoot, jacket, patentDoc props |
+| `d02-v01-gunting` | `id` | Gunting: Kenapa Dua Bilah Lebih Hebat? | `curious-01.mp3` | — | `rendered` | Uses scissors & springScissors props; review voice-vs-script mismatches (draft s6 absent in voice, 3 Whisper small typos) |

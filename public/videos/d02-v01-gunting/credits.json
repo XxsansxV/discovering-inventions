@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/ancient-spring-shears.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Surgical_shears,_Roman,_199_BCE-500_CE_Wellcome_L0058143.jpg",
+    "author": "Wellcome Collection (https://wellcomecollection.org/works/f4nj9sxb)",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)"
+  },
+  {
+    "file": "assets/roman-pivoted-scissors.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_Roman_and_Greek_surgical_instruments_(1-9)_Wellcome_L0007299.jpg",
+    "author": "Wellcome Collection (https://wellcomecollection.org/works/tt7hcwq6), cropped to detail of Roman pivoted scissors",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)"
+  },
+  {
+    "file": "music/curious-01.mp3",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Divertissement_-_Pizzicato_(from_the_ballet_Sylvia)_(ISRC_USUAN1100256).mp3",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)"
+  }
+]
