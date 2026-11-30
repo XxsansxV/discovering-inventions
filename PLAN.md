@@ -94,7 +94,7 @@ Pull 5 topics per week into [EPISODES.md](./EPISODES.md) as you scale:
 
 | Theme | Topics |
 |---|---|
-| **Benda sehari-hari** | gunting, sikat gigi, kacamata, lensa kontak, celana jeans, mesin jahit, pisau cukur aman, sepatu kets |
+| **Benda sehari-hari** | gunting *(done : `d02-v01-gunting`)*, sikat gigi *(done : `d02-v02-sikatgigi`)*, kacamata, lensa kontak, celana jeans, mesin jahit, pisau cukur aman, sepatu kets |
 | **Penemuan tak sengaja** | Teflon, pemanis buatan (sakarin), es loli (popsicle), Kevlar, Play-Doh, kaca pengaman |
 | **Cahaya & energi** | bola lampu, baterai, generator listrik, panel surya, lensa Fresnel, motor listrik, jaringan listrik |
 | **Tulisan & informasi** | pensil, pulpen ballpoint, mesin ketik, alfabet, buku (kodeks), aksara paku (cuneiform), Braille |
