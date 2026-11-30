@@ -22,7 +22,14 @@ export type PropName =
   | "questionMark"
   | "hammer"
   | "book"
-  | "speechBubble";
+  | "speechBubble"
+  | "boulder"
+  | "magnifyingGlass"
+  | "zipper"
+  | "claspLocker"
+  | "buttonBoot"
+  | "jacket"
+  | "patentDoc";
 
 export const PROP_NAMES: PropName[] = [
   "wheel",
@@ -43,6 +50,13 @@ export const PROP_NAMES: PropName[] = [
   "hammer",
   "book",
   "speechBubble",
+  "boulder",
+  "magnifyingGlass",
+  "zipper",
+  "claspLocker",
+  "buttonBoot",
+  "jacket",
+  "patentDoc",
 ];
 
 export type PropPlacement = "grounded" | "floating" | "held";
@@ -80,6 +94,13 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   hammer: { defaultPlacement: "floating", heroBoost: 1.1, groundBottomFrac: 0.88, bodyHeightFrac: 0.72 },
   book: { defaultPlacement: "floating", heroBoost: 1.12, groundBottomFrac: 0.84, bodyHeightFrac: 0.6 },
   speechBubble: { defaultPlacement: "floating", heroBoost: 1.1, groundBottomFrac: 0.84, bodyHeightFrac: 0.7 },
+  boulder: { defaultPlacement: "grounded", heroBoost: 1.38, groundBottomFrac: 0.91, bodyHeightFrac: 0.68, ringOffset: { x: 0.16, y: 0.66 } },
+  magnifyingGlass: { defaultPlacement: "floating", heroBoost: 1.16, groundBottomFrac: 0.9, bodyHeightFrac: 0.8 },
+  zipper: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.92, bodyHeightFrac: 0.84, diagramHalo: true },
+  claspLocker: { defaultPlacement: "floating", heroBoost: 1.38, groundBottomFrac: 0.9, bodyHeightFrac: 0.82, diagramHalo: true },
+  buttonBoot: { defaultPlacement: "grounded", heroBoost: 1.36, groundBottomFrac: 0.91, bodyHeightFrac: 0.78 },
+  jacket: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.9, bodyHeightFrac: 0.8 },
+  patentDoc: { defaultPlacement: "floating", heroBoost: 1.24, groundBottomFrac: 0.88, bodyHeightFrac: 0.76 },
 };
 
 /** Helper to compute the effective rendered pixel size of a prop (clamped nicely for phone framing). */
@@ -784,6 +805,432 @@ const StandaloneRope: React.FC<DrawingProps> = ({ accent, sw, time }) => {
   );
 };
 
+const Boulder: React.FC<DrawingProps> = ({ sw }) => {
+  const s = mkStroke(sw);
+  return (
+    <g>
+      <ellipse cx={102} cy={182} rx={78} ry={12} fill={COLORS.ink} opacity={0.14} />
+      {/* Wooden sled runner peeking beneath the boulder */}
+      <path
+        d="M 24 176 L 176 176 Q 186 176 190 166"
+        fill="none"
+        stroke={COLORS.ink}
+        strokeWidth={sw * 1.4}
+        strokeLinecap="round"
+      />
+      {/* Main heavy stone silhouette */}
+      <path
+        d="M 30 168 L 26 124 Q 30 78 68 56 Q 112 42 154 68 Q 178 96 176 146 L 166 170 Z"
+        fill={TONES.paperDeep}
+        {...s}
+      />
+      {/* Shaded lower-right rock facet */}
+      <path
+        d="M 96 106 L 154 70 Q 176 98 174 146 L 164 168 L 76 168 Z"
+        fill={TONES.inkFaint}
+        opacity={0.75}
+      />
+      {/* Upper-left sunlit highlight facet */}
+      <path
+        d="M 42 116 Q 48 82 78 66 Q 108 56 128 66 L 96 104 Z"
+        fill={TONES.paperLight}
+        opacity={0.7}
+      />
+      {/* Chiseled facet ridges & geological cracks */}
+      <path
+        d="M 48 118 L 96 104 L 142 84 M 96 104 L 84 156 M 130 124 L 154 134"
+        fill="none"
+        stroke={TONES.inkSoft}
+        strokeWidth={sw * 0.65}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Re-stroke clean outer silhouette */}
+      <path
+        d="M 30 168 L 26 124 Q 30 78 68 56 Q 112 42 154 68 Q 178 96 176 146 L 166 170 Z"
+        fill="none"
+        {...s}
+      />
+      {/* Small pebbles at base for scale */}
+      <ellipse cx={42} cy={176} rx={10} ry={6} fill={TONES.inkFaint} {...s} strokeWidth={sw * 0.72} />
+      <ellipse cx={162} cy={177} rx={8} ry={5} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.72} />
+    </g>
+  );
+};
+
+const MagnifyingGlass: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+  const s = mkStroke(sw);
+  const bob = Math.sin(time * 2.1) * 4;
+  const tilt = Math.sin(time * 1.5) * 4;
+  return (
+    <g transform={`translate(0 ${bob}) rotate(${tilt} 96 96)`}>
+      {/* Drop silhouette */}
+      <circle cx={90} cy={88} r={54} fill={COLORS.ink} opacity={0.12} />
+      {/* Handle */}
+      <path
+        d="M 124 124 L 168 168"
+        stroke={COLORS.ink}
+        strokeWidth={sw * 4.4}
+        strokeLinecap="round"
+      />
+      <path
+        d="M 126 126 L 166 166"
+        stroke={accent}
+        strokeWidth={sw * 2.4}
+        strokeLinecap="round"
+      />
+      {/* Metal ferrule collar */}
+      <path
+        d="M 118 118 L 130 130"
+        stroke={TONES.paperWarm}
+        strokeWidth={sw * 2.8}
+        strokeLinecap="round"
+      />
+      {/* Outer rim */}
+      <circle cx={84} cy={82} r={54} fill={COLORS.ink} {...s} />
+      {/* Inner glass lens */}
+      <circle cx={84} cy={82} r={43} fill={TONES.tealSoft} {...s} strokeWidth={sw * 0.7} />
+      {/* Crisp paper glint arcs */}
+      <path
+        d="M 58 66 Q 66 52 84 50"
+        fill="none"
+        stroke={TONES.paperLight}
+        strokeWidth={sw * 1.2}
+        strokeLinecap="round"
+      />
+      <circle cx={56} cy={78} r={4} fill={TONES.paperLight} />
+    </g>
+  );
+};
+
+/** Interlocking-teeth modern zipper with animated slider zipping smoothly closed. */
+const Zipper: React.FC<DrawingProps> = ({ accent, sw, localFrame, showHalo }) => {
+  const s = mkStroke(sw);
+  // Slider glides smoothly upward over frames 8..42, then holds cleanly
+  const zipP = interpolate(localFrame, [8, 42], [0.22, 0.76], {
+    easing: Easing.out(Easing.cubic),
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const sliderY = 166 - zipP * 112; // ~141 -> ~81
+  const closedRows = [166, 152, 138, 124, 110, 96, 82, 68, 54];
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={92} />}
+      {/* Left & right fabric tape strips parting into a V above the slider */}
+      <path
+        d={`M 62 178 L 62 ${sliderY.toFixed(1)} L 34 26 L 60 22 L 86 ${sliderY.toFixed(1)} L 86 178 Z`}
+        fill={TONES.tealSoft}
+        {...s}
+      />
+      <path
+        d={`M 138 178 L 138 ${sliderY.toFixed(1)} L 166 26 L 140 22 L 114 ${sliderY.toFixed(1)} L 114 178 Z`}
+        fill={TONES.tealSoft}
+        {...s}
+      />
+      {/* Subtle tape stitch lines */}
+      <path
+        d={`M 71 172 L 71 ${sliderY.toFixed(1)} L 46 28`}
+        fill="none"
+        stroke={TONES.inkSoft}
+        strokeWidth={sw * 0.52}
+        strokeDasharray="6 6"
+        strokeLinecap="round"
+      />
+      <path
+        d={`M 129 172 L 129 ${sliderY.toFixed(1)} L 154 28`}
+        fill="none"
+        stroke={TONES.inkSoft}
+        strokeWidth={sw * 0.52}
+        strokeDasharray="6 6"
+        strokeLinecap="round"
+      />
+
+      {/* Interlocking metallic teeth below slider, parted teeth above slider */}
+      {closedRows.map((ry, i) => {
+        if (ry >= sliderY + 6) {
+          const isLeft = i % 2 === 0;
+          return (
+            <rect
+              key={ry}
+              x={isLeft ? 83 : 99}
+              y={ry - 4}
+              width={18}
+              height={9}
+              rx={3}
+              fill={accent}
+              {...s}
+              strokeWidth={sw * 0.72}
+            />
+          );
+        }
+        if (ry <= sliderY - 12) {
+          const spread = ((sliderY - ry) / Math.max(20, sliderY - 22)) * 28;
+          return (
+            <g key={ry}>
+              <rect
+                x={82 - spread}
+                y={ry - 4}
+                width={15}
+                height={8}
+                rx={2.5}
+                fill={accent}
+                {...s}
+                strokeWidth={sw * 0.68}
+              />
+              <rect
+                x={103 + spread}
+                y={ry - 4}
+                width={15}
+                height={8}
+                rx={2.5}
+                fill={accent}
+                {...s}
+                strokeWidth={sw * 0.68}
+              />
+            </g>
+          );
+        }
+        return null;
+      })}
+
+      {/* Bottom metal stop bar */}
+      <rect x={78} y={170} width={44} height={11} rx={4} fill={COLORS.ink} {...s} strokeWidth={sw * 0.7} />
+
+      {/* Slider body + pull-tab */}
+      <g transform={`translate(0 ${sliderY.toFixed(1)})`}>
+        <path
+          d="M 80 -14 L 120 -14 L 114 14 L 86 14 Z"
+          fill={TONES.paperLight}
+          {...s}
+        />
+        <rect x={92} y={-8} width={16} height={14} rx={4} fill={accent} {...s} strokeWidth={sw * 0.7} />
+        {/* Pull tab */}
+        <path
+          d="M 91 4 L 109 4 L 112 36 Q 100 42 88 36 Z"
+          fill={accent}
+          {...s}
+          strokeWidth={sw * 0.85}
+        />
+        <circle cx={100} cy={25} r={4.5} fill={TONES.paperLight} stroke={COLORS.ink} strokeWidth={sw * 0.6} />
+      </g>
+    </g>
+  );
+};
+
+/** Early 1893 Whitcomb Judson hook-and-eye clasp-locker prototype (bulky hooks & eyes). */
+const ClaspLocker: React.FC<DrawingProps> = ({ accent, sw, time, shudder, showHalo }) => {
+  const s = mkStroke(sw);
+  // Subtle jamming/pop-apart wobble when shudder or gentle mechanical sway
+  const popApart = shudder ? 7 + Math.max(0, Math.sin(time * 5.2)) * 9 : 2;
+  const rows = [52, 82, 112, 142];
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={92} />}
+      {/* Left & right heavy leather strips */}
+      <rect
+        x={44 - popApart * 0.5}
+        y={28}
+        width={34}
+        height={146}
+        rx={8}
+        fill={TONES.paperDeep}
+        {...s}
+      />
+      <rect
+        x={122 + popApart * 0.5}
+        y={28}
+        width={34}
+        height={146}
+        rx={8}
+        fill={TONES.paperDeep}
+        {...s}
+      />
+      {/* Brass rivets along strips */}
+      {rows.map((ry) => (
+        <g key={ry}>
+          <circle cx={58 - popApart * 0.5} cy={ry} r={4.5} fill={accent} stroke={COLORS.ink} strokeWidth={sw * 0.55} />
+          <circle cx={142 + popApart * 0.5} cy={ry} r={4.5} fill={accent} stroke={COLORS.ink} strokeWidth={sw * 0.55} />
+          {/* Left curved wire hook */}
+          <path
+            d={`M ${(78 - popApart * 0.5).toFixed(1)} ${ry} L ${(98 - popApart * 0.4).toFixed(1)} ${ry} Q ${(104 - popApart * 0.4).toFixed(1)} ${ry} ${(103 - popApart * 0.4).toFixed(1)} ${ry + 9}`}
+            fill="none"
+            stroke={COLORS.ink}
+            strokeWidth={sw * 1.15}
+            strokeLinecap="round"
+          />
+          {/* Right metal eye loop */}
+          <ellipse
+            cx={112 + popApart * 0.6}
+            cy={ry + 2}
+            rx={9}
+            ry={7}
+            fill="none"
+            stroke={accent}
+            strokeWidth={sw * 1.15}
+          />
+          <ellipse
+            cx={112 + popApart * 0.6}
+            cy={ry + 2}
+            rx={9}
+            ry={7}
+            fill="none"
+            stroke={COLORS.ink}
+            strokeWidth={sw * 0.45}
+          />
+        </g>
+      ))}
+      {/* Clunky top guide clasp */}
+      <rect
+        x={80}
+        y={shudder ? 104 : 66}
+        width={40}
+        height={24}
+        rx={6}
+        fill={TONES.paperLight}
+        {...s}
+      />
+      <circle cx={100} cy={shudder ? 116 : 78} r={6} fill={accent} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+    </g>
+  );
+};
+
+/** Grounded Victorian high-button leather boot with tiny buttons down the side. */
+const ButtonBoot: React.FC<DrawingProps> = ({ accent, sw }) => {
+  const s = mkStroke(sw);
+  const buttons = [50, 68, 86, 104, 122];
+  return (
+    <g>
+      <ellipse cx={104} cy={182} rx={72} ry={11} fill={COLORS.ink} opacity={0.14} />
+      {/* High leather boot upper */}
+      <path
+        d="M 54 32 L 106 32 L 114 114 Q 144 122 164 138 Q 178 152 174 166 L 44 166 L 48 112 Z"
+        fill={TONES.paperDeep}
+        {...s}
+      />
+      {/* Accent ankle flap / button placket */}
+      <path
+        d="M 76 36 L 106 36 L 112 126 Q 94 134 78 130 Z"
+        fill={accent}
+        opacity={0.82}
+        {...s}
+        strokeWidth={sw * 0.78}
+      />
+      {/* Toe cap reinforcement */}
+      <path
+        d="M 136 126 Q 168 138 174 164 L 128 164 Q 130 140 136 126 Z"
+        fill={TONES.inkSoft}
+        opacity={0.45}
+      />
+      {/* Thick sole & stacked heel */}
+      <path
+        d="M 42 164 L 176 164 L 176 176 L 112 176 L 94 170 L 82 180 L 42 180 Z"
+        fill={COLORS.ink}
+        {...s}
+        strokeWidth={sw * 0.8}
+      />
+      {/* Row of 5 tiny Victorian shoe buttons */}
+      {buttons.map((by) => (
+        <g key={by}>
+          <circle cx={94} cy={by} r={5.5} fill={TONES.paperLight} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+          <circle cx={94} cy={by} r={1.8} fill={COLORS.ink} />
+        </g>
+      ))}
+      {/* Top cuff collar */}
+      <path d="M 52 32 L 108 32" fill="none" stroke={COLORS.ink} strokeWidth={sw * 1.15} strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** Flat-2D everyday jacket with prominent front zipper track & pull tab. */
+const Jacket: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+  const s = mkStroke(sw);
+  const bob = Math.sin(time * 2.0) * 3.5;
+  return (
+    <g transform={`translate(0 ${bob})`}>
+      <ellipse cx={100} cy={184} rx={56} ry={9} fill={COLORS.ink} opacity={0.12} />
+      {/* Sleeves */}
+      <path
+        d="M 54 48 L 22 106 L 44 120 L 62 84 Z"
+        fill={accent}
+        {...s}
+      />
+      <path
+        d="M 146 48 L 178 106 L 156 120 L 138 84 Z"
+        fill={accent}
+        {...s}
+      />
+      {/* Main jacket torso */}
+      <path
+        d="M 54 48 L 80 34 L 120 34 L 146 48 L 142 164 L 58 164 Z"
+        fill={accent}
+        {...s}
+      />
+      {/* Subtle tonal inner torso panel */}
+      <rect x={64} y={54} width={72} height={102} rx={6} fill={TONES.paperLight} opacity={0.22} />
+      {/* Collar lapels */}
+      <path d="M 80 34 L 100 58 L 72 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
+      <path d="M 120 34 L 100 58 L 128 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
+      {/* Bottom ribbed hem */}
+      <rect x={58} y={154} width={84} height={14} rx={4} fill={COLORS.ink} />
+      {/* Center metallic zipper track */}
+      <line x1={100} y1={56} x2={100} y2={164} stroke={COLORS.ink} strokeWidth={sw * 1.3} />
+      <line
+        x1={100}
+        y1={58}
+        x2={100}
+        y2={156}
+        stroke={TONES.paperLight}
+        strokeWidth={sw * 0.7}
+        strokeDasharray="6 6"
+      />
+      {/* Zipper pull-tab */}
+      <rect x={95} y={64} width={10} height={15} rx={3} fill={COLORS.amber} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+      {/* Side pockets */}
+      <path d="M 68 122 L 84 128 M 132 122 L 116 128" fill="none" stroke={COLORS.ink} strokeWidth={sw * 0.85} strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** Official patent document sheet with technical schematic box & wax ribbon seal. */
+const PatentDoc: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+  const s = mkStroke(sw);
+  const bob = Math.sin(time * 1.9) * 3.5;
+  return (
+    <g transform={`translate(0 ${bob})`}>
+      {/* Offset paper shadow */}
+      <rect x={44} y={28} width={120} height={152} rx={10} fill={COLORS.ink} opacity={0.14} />
+      {/* Main parchment sheet */}
+      <rect x={36} y={20} width={120} height={152} rx={10} fill={TONES.paperLight} {...s} />
+      {/* Header rule */}
+      <rect x={52} y={36} width={88} height={12} rx={4} fill={COLORS.ink} />
+      {/* Technical patent diagram box */}
+      <rect x={52} y={58} width={88} height={54} rx={6} fill={TONES.paperWarm} {...s} strokeWidth={sw * 0.72} />
+      <path
+        d="M 84 68 L 84 104 M 108 68 L 108 104 M 84 76 L 108 82 M 84 88 L 108 94"
+        fill="none"
+        stroke={COLORS.ink}
+        strokeWidth={sw * 0.68}
+        strokeLinecap="round"
+      />
+      {/* Signature / text lines */}
+      <path
+        d="M 54 126 L 98 126 M 54 140 L 90 140 M 54 154 L 84 154"
+        fill="none"
+        stroke={TONES.inkSoft}
+        strokeWidth={sw * 0.75}
+        strokeLinecap="round"
+      />
+      {/* Official wax seal + twin ribbons */}
+      <path d="M 118 148 L 112 178 L 122 172 L 128 178 L 126 148 Z" fill={accent} {...s} strokeWidth={sw * 0.68} />
+      <circle cx={123} cy={142} r={17} fill={accent} {...s} strokeWidth={sw * 0.85} />
+      <circle cx={123} cy={142} r={9} fill={TONES.paperLight} stroke={COLORS.ink} strokeWidth={sw * 0.55} />
+    </g>
+  );
+};
+
 const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   wheel: Wheel,
   solidWheel: SolidWheel,
@@ -803,6 +1250,13 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   hammer: Hammer,
   book: Book,
   speechBubble: SpeechBubble,
+  boulder: Boulder,
+  magnifyingGlass: MagnifyingGlass,
+  zipper: Zipper,
+  claspLocker: ClaspLocker,
+  buttonBoot: ButtonBoot,
+  jacket: Jacket,
+  patentDoc: PatentDoc,
 };
 
 /**

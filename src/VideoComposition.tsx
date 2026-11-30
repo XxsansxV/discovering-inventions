@@ -147,7 +147,8 @@ const KeyLine: React.FC<{
       });
 
   const maxFont = isHook ? 66 : 62;
-  const fontSize = Math.min(maxFont, Math.max(40, (isHook ? 1280 : 1220) / Math.max(9, line.length)));
+  const minFont = line.length > 30 ? 36 : 40;
+  const fontSize = Math.min(maxFont, Math.max(minFont, (isHook ? 1280 : 1220) / Math.max(9, line.length)));
   const words = line.trim().split(/\s+/);
   const accentHex = COLORS[accent] ?? COLORS.amber;
 
@@ -170,14 +171,16 @@ const KeyLine: React.FC<{
           fontFamily: FONTS.display,
           fontWeight: 800,
           fontSize,
-          lineHeight: 1.06,
-          letterSpacing: -1.1,
+          lineHeight: 1.12,
+          letterSpacing: -1.0,
           color: onNight ? COLORS.paper : COLORS.ink,
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
           columnGap: 12,
-          rowGap: 2,
+          rowGap: 4,
+          textWrap: "balance",
+          overflowWrap: "break-word",
         }}
       >
         {isHook && !steady
@@ -429,7 +432,9 @@ const SceneRenderer: React.FC<{
         y: prop.y,
         size: prop.size,
         placement: prop.placement,
-        shudder: Boolean(scene.gag) && (prop.name === "crate" || prop.name === "sack"),
+        shudder:
+          Boolean(scene.gag) &&
+          (prop.name === "crate" || prop.name === "sack" || prop.name === "claspLocker"),
         stackOffsetPx: stackOffsets[idx],
       },
       LAYOUT.width,
@@ -702,7 +707,10 @@ const SceneRenderer: React.FC<{
                 placement={prop.placement}
                 screenCenterOverride={screenCenterOverride}
                 stackOffsetPx={stackOffsets[index]}
-                shudder={Boolean(scene.gag) && (prop.name === "crate" || prop.name === "sack")}
+                shudder={
+                  Boolean(scene.gag) &&
+                  (prop.name === "crate" || prop.name === "sack" || prop.name === "claspLocker")
+                }
               />
             );
           })}
@@ -789,7 +797,7 @@ const SceneRenderer: React.FC<{
           </AbsoluteFill>
 
           {/* HUD SPACE: locked safely inside top/left/right UI margins (immune to camera zoom) */}
-          {hasYearStamp && <YearStamp year={scene.yearStamp!} from={previousYear} />}
+          {hasYearStamp && <YearStamp year={scene.yearStamp!} from={previousYear} lang={script.lang} />}
 
           {scene.text && scene.text.length > 0 && (
             <KeyText

@@ -11,8 +11,8 @@ import { TransitionsSheet } from "./kit/TransitionsSheet";
 import { calculateQASheetMetadata, VideoQASheet } from "./kit/VideoQASheet";
 import type { Script } from "./script";
 import { LAYOUT } from "./theme";
-import demoScriptJson from "./videos/kit-demo/script.json";
-import wheelScriptJson from "./videos/d01-v01-wheel/script.json";
+import demoScriptJson from "../public/videos/kit-demo/script.json";
+import wheelScriptJson from "../public/videos/d01-v01-wheel/script.json";
 
 const demoScript = demoScriptJson as unknown as Script;
 const wheelScript = wheelScriptJson as unknown as Script;

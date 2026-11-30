@@ -1,0 +1,16 @@
+# Episode Queue & Music Rotation Log
+
+Shared handoff ledger so teammates (and their agents) never animate the same episode or repeat the same background music track back-to-back.
+
+- **Statuses:** `scripted` → `voiced` → `qa` → `rendered` → `posted`
+- **Music rotation rule:** Never use the same `public/music/*.mp3` track on two consecutive videos.
+  - Curious: `curious-01.mp3`, `curious-02.mp3`, `curious-03.mp3`
+  - Tension: `tension-01.mp3`, `tension-02.mp3`, `tension-03.mp3`
+  - Warm: `warm-01.mp3`, `warm-02.mp3`, `warm-03.mp3`
+- **Local-only files (not in Git):** `voice.wav` and rendered `out/*.mp4` stay local on the machine producing the render (share raw WAVs / finished MP4s via your team's Drive/chat when handing off).
+
+| Episode ID | Lang | Title | Music Track | Owner | Status | Notes |
+| :--- | :---: | :--- | :--- | :---: | :---: | :--- |
+| `d01-v01-wheel` | `en` | What if the wheel wasn't invented for transportation? | `curious-01.mp3` | — | `rendered` | Legacy English reference & regression fixture |
+| `d01-v02-roda` | `id` | Bayangkan hidup tanpa roda | `curious-02.mp3` | — | `rendered` | First Indonesian episode |
+| `d01-v03-zipper` | `id` | Kenapa benda sekecil ini butuh puluhan tahun untuk sempurna? | `curious-03.mp3` | — | `rendered` | Uses zipper, claspLocker, buttonBoot, jacket, patentDoc props |

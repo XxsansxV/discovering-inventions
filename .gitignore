@@ -1,7 +1,18 @@
 node_modules
 dist
+.remotion
 .DS_Store
+Thumbs.db
 .env
+*.log
+**/__pycache__
 
-# Ignore the output video from Git but not videos you import into src/.
+# Local renders & Whisper.cpp binary/model cache
 out
+.whisper-cpp
+
+# Local-only brand kit exports & raw per-episode voiceovers (never committed)
+brand-kit
+public/videos/**/voice*.wav
+**/*.raw.wav
+**/*.norm.wav

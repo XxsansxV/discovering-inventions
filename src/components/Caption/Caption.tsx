@@ -31,7 +31,7 @@ export const normalizeCaptionTimings = (tokens: CaptionToken[]): CaptionToken[] 
   ).length;
   if (dtwCount < tokens.length * 0.5) return tokens;
 
-  const cleanLetters = (s: string) => s.trim().replace(/[^a-zA-Z0-9]/g, "").length;
+  const cleanLetters = (s: string) => s.trim().replace(/[^\p{L}\p{N}]/gu, "").length;
   const baseDur = (s: string) => Math.max(130, Math.min(760, 90 + cleanLetters(s) * 45));
 
   const rawStarts = tokens.map((t, i) => {
@@ -94,19 +94,23 @@ export const groupCaptionTokens = (
   for (const token of tokens) {
     const last = current[current.length - 1];
     const wordLen = token.text.trim().length;
-    const endedSentence = last ? /[.?!]$/.test(last.text.trim()) : false;
-    const wouldOverflow = current.length > 0 && charCount + wordLen + 1 > maxChars;
+    const lastTrim = last ? last.text.trim() : "";
+    const endedSentence = last ? /[.?!]$/.test(lastTrim) : false;
+    const endedClause = last ? /[,;:]$/.test(lastTrim) && (current.length >= 2 || charCount >= 11) : false;
+    const nextCharCount = current.length === 0 ? wordLen : charCount + 1 + wordLen;
+    const wouldOverflow = current.length > 0 && nextCharCount > maxChars;
     if (
       last &&
       (endedSentence ||
+        endedClause ||
         token.startMs - last.endMs > maxGapMs ||
         current.length >= maxWords ||
         wouldOverflow)
     ) {
       flush();
     }
+    charCount = current.length === 0 ? wordLen : charCount + 1 + wordLen;
     current.push(token);
-    charCount += wordLen + 1;
   }
   flush();
   return pages;
@@ -183,6 +187,14 @@ export const Caption: React.FC<CaptionProps> = ({
   const padLeft = Math.round(width * LAYOUT.safe.left) + 18;
   const padRight = Math.round(width * LAYOUT.safe.right) + 16;
 
+  // Gently adapt font size only for long pages/words (common in Indonesian affixes)
+  // so captions stay on one clean horizontal card and never crowd the right safe zone.
+  const pageTextLen = page.tokens.map((t) => t.text.trim()).join(" ").length;
+  const maxWordLen = page.tokens.reduce((m, t) => Math.max(m, t.text.trim().length), 0);
+  const byTotal = pageTextLen > 17 ? Math.round((fontSize * 17.5) / pageTextLen) : fontSize;
+  const byWord = maxWordLen > 13 ? Math.round((fontSize * 13.5) / maxWordLen) : fontSize;
+  const effectiveFontSize = Math.max(40, Math.min(fontSize, byTotal, byWord));
+
   const verticalStyle: React.CSSProperties =
     y !== undefined
       ? { top: y * height }
@@ -241,7 +253,7 @@ export const Caption: React.FC<CaptionProps> = ({
               style={{
                 fontFamily: FONTS.display,
                 fontWeight: 800,
-                fontSize,
+                fontSize: effectiveFontSize,
                 lineHeight: 1.08,
                 letterSpacing: -0.7,
                 color: COLORS.ink,
@@ -249,6 +261,8 @@ export const Caption: React.FC<CaptionProps> = ({
                 borderRadius: 13,
                 padding: active ? "4px 12px 5px" : "4px 4px 5px",
                 display: "inline-block",
+                maxWidth: "100%",
+                overflowWrap: "anywhere",
                 transform: active
                   ? `translateY(${-3 * popClamped}px) scale(${0.96 + 0.08 * popClamped}) rotate(${tilt}deg)`
                   : "scale(1)",

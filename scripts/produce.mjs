@@ -20,6 +20,7 @@ import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { compareCaptionsToScript, formatMismatchLines } from "./caption-diff.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -107,12 +108,15 @@ function todayStr() {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-function auditScript(script) {
+function auditScript(script, { requireVoice = false } = {}) {
   const errors = [];
   const warnings = [];
 
   if (!script.id || !script.title) {
     errors.push("Missing required `id` or `title`.");
+  }
+  if (script.lang !== undefined && script.lang !== "id" && script.lang !== "en") {
+    warnings.push(`Unsupported \`lang\` value "${script.lang}" (expected "id" or "en").`);
   }
   if (!Array.isArray(script.facts) || script.facts.length === 0) {
     warnings.push("`facts` array is empty.");
@@ -173,12 +177,16 @@ function auditScript(script) {
   // Asset existence checks
   const voicePath = resolveAssetPublicPath(script.id, script.voiceFile);
   if (voicePath && !fs.existsSync(voicePath)) {
-    errors.push(`Missing voice file: ${path.relative(REPO_ROOT, voicePath)}`);
+    const msg = `Missing voice file: ${path.relative(REPO_ROOT, voicePath)} (voice.wav is local-only / gitignored; required before --render)`;
+    if (requireVoice) errors.push(msg);
+    else warnings.push(msg);
   }
   if (script.captionsFile) {
     const capPath = resolveAssetPublicPath(script.id, script.captionsFile);
     if (capPath && !fs.existsSync(capPath)) {
-      warnings.push(`Missing captions file: ${path.relative(REPO_ROOT, capPath)}`);
+      warnings.push(
+        `Missing captions file: ${path.relative(REPO_ROOT, capPath)} (run: npm run transcribe -- ${script.id})`,
+      );
     } else if (capPath) {
       try {
         const capData = JSON.parse(fs.readFileSync(capPath, "utf8"));
@@ -191,6 +199,16 @@ function auditScript(script) {
             warnings.push(
               `captions.json lacks Whisper DTW timestampMs (${withDtw}/${tokens.length}); subtitle sync may lag at sentence ends.`,
             );
+          }
+          const cmp = compareCaptionsToScript(tokens, script);
+          if (cmp.expectedCount > 0 && cmp.mismatches.length > 0) {
+            const pct = (cmp.matchRatio * 100).toFixed(1);
+            warnings.push(
+              `captions.json vs script narration: ${cmp.matchedCount}/${cmp.expectedCount} words match (${pct}%) — ${cmp.mismatches.length} mismatch(es) flagged below (not auto-fixed):`,
+            );
+            for (const line of formatMismatchLines(cmp)) {
+              warnings.push(`  caption-diff: ${line}`);
+            }
           }
         }
       } catch {
@@ -367,7 +385,7 @@ async function main() {
   const scriptPath = path.join(videoDir, "script.json");
   const script = JSON.parse(fs.readFileSync(scriptPath, "utf8"));
 
-  const scriptAudit = auditScript(script);
+  const scriptAudit = auditScript(script, { requireVoice: args.render || args.normalize });
   const creditsAudit = auditCredits(script, videoDir);
   const voicePath = resolveAssetPublicPath(script.id, script.voiceFile);
   const voiceAudit = auditVoice(voicePath, args.normalize);
@@ -375,7 +393,7 @@ async function main() {
   const allErrors = [...scriptAudit.errors, ...creditsAudit.errors];
   const allWarnings = [...scriptAudit.warnings, ...creditsAudit.warnings, ...voiceAudit.warnings];
 
-  console.log(`\n=== PRODUCE: ${script.id} ("${script.title}") ===`);
+  console.log(`\n=== PRODUCE: ${script.id} [lang=${script.lang ?? "id"}] ("${script.title}") ===`);
   console.log(
     `Audit: ${script.scenes.length} scenes | ${(scriptAudit.totalMs / 1000).toFixed(2)}s | chars ${scriptAudit.charPct.toFixed(0)}% | ` +
       `voice ${voiceAudit.lufs !== null ? `${voiceAudit.lufs.toFixed(1)} LUFS` : "n/a"}${voiceAudit.normalized ? " (normalized)" : ""}`,

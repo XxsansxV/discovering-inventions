@@ -17,9 +17,10 @@ public/videos/<video-id>/
   credits.json       # { file, sourceUrl, author, license } for every image
 ```
 
-### Step 1 — Transcribe `voice.wav` with Whisper DTW enabled
-- Generate `captions.json` using `@remotion/install-whisper-cpp` with DTW token timestamps enabled so every token includes `timestampMs` (`t_dtw * 10`).
-- **Why this is mandatory:** `whisper.cpp`'s raw `startMs`/`endMs` (`offsets.from`/`offsets.to`) linearly smear words across trailing inter-sentence silences, causing subtitles to drift **+300–560 ms late** by the end of sentences. `Caption.tsx` and `VideoComposition.tsx` run `normalizeCaptionTimings()` automatically on `timestampMs` to lock subtitles, Stickman mouth animation, and music auto-ducking within **±20–60 ms** of real speech.
+### Step 1 — Transcribe `voice.wav` with Whisper DTW enabled (Indonesian default)
+- Generate `captions.json` via `npm run transcribe -- <video-id>` (uses `@remotion/install-whisper-cpp` with `language: "id"` by default, `large-v3-turbo` model, and DTW token timestamps enabled so every word includes `timestampMs`).
+- **Compare captions vs script (never auto-fix):** `transcribe.mjs` and `produce.mjs` automatically compare `captions.json` against `script.json` narration lines and flag any word mismatches for human review. Never translate, rephrase, or silently alter script text.
+- **Why DTW is mandatory:** `whisper.cpp`'s raw `startMs`/`endMs` (`offsets.from`/`offsets.to`) linearly smear words across trailing inter-sentence silences, causing subtitles to drift **+300–560 ms late** by the end of sentences. `Caption.tsx` and `VideoComposition.tsx` run `normalizeCaptionTimings()` automatically on `timestampMs` to lock subtitles, Stickman mouth animation, and music auto-ducking within **±20–60 ms** of real speech.
 - If a specific voiceover still needs a tiny global shift, add optional `"captionsOffsetMs": -40` (negative = earlier, positive = later) to `script.json` instead of editing component code.
 
 ### Step 2 — Write `script.json` using the Reusable Asset Catalog
@@ -31,7 +32,7 @@ Align scene cuts to sentence/clause breaks from `captions.json` (each scene **2�
 | **Stickman Poses (14)** | `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull`, `build`, `look-up`, `sit` |
 | **Stickman Faces (8)** | `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka` |
 | **Accessories (11)** | `glasses` *(Host)*, `topHat`, `bowler`, `goggles`, `labCoat`, `cap`, `crown`, `toolbelt`, `scarf`, `wig`, `apron` |
-| **Props (18)** | *Grounded:* `woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump` · *Floating/Diagram:* `lightbulb`, `questionMark`, `axle`, `gear`, `wheel`, `solidWheel`, `clayPot`, `stickyNote`, `book`, `flask`, `spark` · *Coupled:* `rope` |
+| **Props (25)** | *Grounded:* `woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump`, `boulder`, `buttonBoot` · *Floating/Diagram:* `lightbulb`, `questionMark`, `axle`, `gear`, `wheel`, `solidWheel`, `clayPot`, `stickyNote`, `hammer`, `book`, `speechBubble`, `magnifyingGlass`, `zipper`, `claspLocker`, `jacket`, `patentDoc` · *Coupled:* `rope` |
 | **Transitions (6)** | `cut` *(default)*, `slide`, `whipWipe`, `paperTear`, `iris`, `inkSwipe` *(never repeat a non-cut transition twice in a row)* |
 | **FX (5)** | `impactBurst`, `sparkle`, `dust`, `speedLines`, `eureka` |
 | **Shot Framing** | `"wide"` *(default, 1.0×)*, `"medium"` *(1.15×)*, `"closeup"` *(1.28×)* |
@@ -98,3 +99,13 @@ Before delivering any video, verify all 10 items on `<slug>-qa.png` and `<slug>.
 8. [ ] **Balanced audio:** Voice clear (`~-14 LUFS`, no clipping), music ducking smoothly underneath, micro-SFX crisp and unobtrusive, no pitch/timing edits.
 9. [ ] **Factual & license compliance:** All text/dates/callouts match verified script facts; every asset logged in `credits.json` and `public/music/licenses.md`.
 10. [ ] **Clean repo & lint:** `npm run lint` passes with 0 errors; no leftover test renders or unused assets in `public/` or `out/`.
+
+---
+
+## 4. Team Collaboration & Handoff Protocol
+
+- **Claim before building:** Add or update the episode row in [EPISODES.md](./EPISODES.md) with your name, status (`scripted` → `voiced` → `qa` → `rendered` → `posted`), and chosen music track so nobody duplicates work or repeats a track back-to-back.
+- **Branch per episode or batch:** Work on a short-lived branch (e.g. `vid/d01-v04-peniti` or `batch/2026-12-01`), pass `npm run lint` and `npm run produce -- <id> --qa`, then merge to `main`.
+- **Keep shared engine changes separate:** If you add a reusable prop (`src/props/index.tsx`), background (`src/components/Backgrounds/`), or core fix (`src/VideoComposition.tsx`), merge it cleanly to `main` (or keep it clearly scoped) so teammates can rebase without conflicts.
+- **Never commit local binaries:** `voice.wav`, `voice.raw.wav`, `out/`, `brand-kit/`, and `.whisper-cpp/` are gitignored by design. Commit only code, shared `public/music/` & `public/fonts/`, docs, and lightweight `public/videos/<id>/{script.json,captions.json,credits.json,assets/*}`.
+

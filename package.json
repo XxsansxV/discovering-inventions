@@ -10,7 +10,6 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.545",
-    "@remotion/google-fonts": "^4.0.545",
     "@remotion/install-whisper-cpp": "^4.0.545",
     "@remotion/media-utils": "^4.0.545",
     "@remotion/noise": "^4.0.545",
@@ -35,7 +34,9 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "produce": "node scripts/produce.mjs",
-    "validate": "node scripts/produce.mjs --validate-only"
+    "validate": "node scripts/produce.mjs --validate-only",
+    "transcribe": "node scripts/transcribe.mjs",
+    "doctor": "node scripts/doctor.mjs"
   },
   "allowScripts": {
     "esbuild": false

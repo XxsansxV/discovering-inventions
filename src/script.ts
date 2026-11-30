@@ -92,9 +92,25 @@ export type ScriptScene = {
   callouts?: ScriptCallout[];
 };
 
+export type ScriptLang = "id" | "en";
+
+export const DEFAULT_SCRIPT_LANG: ScriptLang = "id";
+
+/**
+ * Format numeric quantities for on-screen display according to script language.
+ * Indonesian (`id`) uses dot for thousands and comma for decimals (e.g. `1.500`, `3,14`).
+ * Note: 4-digit calendar years on YearStamp remain plain digits (`1968`, `3500 SM`).
+ */
+export const formatLocalizedNumber = (
+  value: number,
+  lang: ScriptLang = DEFAULT_SCRIPT_LANG,
+): string => new Intl.NumberFormat(lang === "en" ? "en-US" : "id-ID").format(value);
+
 export type Script = {
   id: string;
   title: string;
+  /** Script & on-screen language. Optional for backward compatibility; defaults to "id" for new videos. */
+  lang?: ScriptLang;
   year?: number;
   voiceFile: string;
   captionsFile?: string;
@@ -128,6 +144,9 @@ export const msToFrames = (ms: number, fps: number): number =>
 /** Non-fatal checks. Returned issues are logged, never thrown. */
 export const validateScript = (script: Script): string[] => {
   const issues: string[] = [];
+  if (script.lang !== undefined && script.lang !== "id" && script.lang !== "en") {
+    issues.push(`unsupported lang "${String(script.lang)}" (expected "id" or "en")`);
+  }
   if (!script.scenes || script.scenes.length === 0) {
     issues.push("script has no scenes");
     return issues;

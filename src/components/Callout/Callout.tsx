@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { evolvePath } from "@remotion/paths";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { CARD_SHADOW, COLORS, FONTS, SPRINGS, TONES, type ColorName } from "../../theme";
+import { CARD_SHADOW, COLORS, FONTS, LAYOUT, SPRINGS, TONES, type ColorName } from "../../theme";
 
 export type CalloutProps = {
   text: string;
@@ -30,7 +30,20 @@ export const Callout: React.FC<CalloutProps> = ({
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
 
-  const lx = Math.min(0.68, Math.max(0.22, labelX ?? (targetX < 0.5 ? targetX + 0.28 : targetX - 0.28)));
+  const trimmedText = text.trim();
+  const effectiveFontSize =
+    trimmedText.length > 16
+      ? Math.max(32, Math.min(fontSize, Math.round((fontSize * 16) / trimmedText.length)))
+      : fontSize;
+  const maxCardWidth = 420;
+  const estCardWidth = Math.min(maxCardWidth, Math.round(trimmedText.length * effectiveFontSize * 0.62) + 58);
+  const leftSafePx = width * LAYOUT.safe.left + 16;
+  const rightSafePx = width * (1 - LAYOUT.safe.right) - 16;
+  const minLx = (leftSafePx + estCardWidth / 2) / width;
+  const maxLx = Math.max(minLx, (rightSafePx - estCardWidth / 2) / width);
+
+  const rawLx = labelX ?? (targetX < 0.5 ? targetX + 0.28 : targetX - 0.28);
+  const lx = Math.min(Math.min(0.68, maxLx), Math.max(Math.max(0.22, minLx), rawLx));
   const ly = Math.min(0.6, Math.max(0.18, labelY ?? targetY - 0.16));
 
   const startX = lx * width;
@@ -150,14 +163,17 @@ export const Callout: React.FC<CalloutProps> = ({
             boxShadow: CARD_SHADOW,
             fontFamily: FONTS.display,
             fontWeight: 800,
-            fontSize,
-            lineHeight: 1.05,
+            fontSize: effectiveFontSize,
+            lineHeight: 1.12,
             color: COLORS.ink,
-            whiteSpace: "nowrap",
+            maxWidth: maxCardWidth,
+            textAlign: "center",
+            whiteSpace: trimmedText.length > 18 ? "normal" : "nowrap",
+            textWrap: "balance",
             pointerEvents: "none",
           }}
         >
-          {text}
+          {trimmedText}
         </div>
       )}
     </>

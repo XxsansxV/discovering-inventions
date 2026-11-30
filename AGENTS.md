@@ -12,6 +12,14 @@ Read this whole file before doing anything (and consult [PRODUCTION_GUIDE.md](./
 - **Humor rule:** at most **one** visual gag per video, delivered through a character reaction or a prop, never by changing the facts. Never make jokes at the expense of real people or groups.
 - **No object-only videos.** A character (stickman or flat vector person) must be on screen in at least 80% of the runtime. Objects, images and text support the characters; they never replace them.
 
+## Language
+
+- **Channel language: Indonesian (`"lang": "id"`).** All narration, captions (`captions.json`), on-screen text (`text`), callouts (`callouts[].text`), image captions (`images[].caption`), and year-stamp era labels (`SM` for negative/Before Common Era years; `BCE` only when `"lang": "en"`) are in **Indonesian**.
+- **Exact script fidelity:** never translate, correct, or rephrase script text (`narration`, `text`, `callouts`, `title`). Use the supplied Indonesian text **exactly as given**. If something looks wrong or mismatched against the voiceover, flag it in your report rather than silently editing it.
+- **Number formatting:** follow Indonesian conventions when numeric quantities appear on screen — dot (`.`) for thousands and comma (`,`) for decimals (e.g., `1.500`, `3,14`; helper `formatLocalizedNumber()` in `src/script.ts`). Four-digit calendar years on `YearStamp` remain standard plain numerals (e.g., `1968`, `3500 SM`).
+- **Instruction fields may stay in English:** production metadata and authoring hints in raw script drafts (`character`, `props`, `gag`, `image`, plus component enums like poses, faces, backgrounds, and transitions) may remain in English.
+- **Backward compatibility:** `script.json` supports an optional `"lang": "id" | "en"` field (defaulting to `"id"` for new videos). Existing English videos without `"lang"` remain untouched and must continue to render cleanly.
+
 ## 2. Technical specs
 
 - Resolution **1080x1920** (9:16), **30 fps**, H.264 MP4, `yuv420p`.
@@ -42,7 +50,9 @@ src/
   kit/                     <- visual QA contact sheets (Kit-ContactSheet + Video-QASheet storyboard)
   VideoComposition.tsx     <- generic composition (`Video`) driven by script.json via --props
 scripts/
-  produce.mjs              <- one-command validator, audio auditor/normalizer, QA storyboard & MP4 renderer
+  transcribe.mjs           <- Whisper.cpp Indonesian (`id`) DTW transcription (`large-v3-turbo`) + script mismatch checker
+  caption-diff.mjs         <- word-level alignment comparing captions.json vs script narration (read-only flags)
+  produce.mjs              <- one-command validator, caption-vs-script auditor, audio auditor/normalizer, QA storyboard & MP4 renderer
 public/
   fonts/                   <- self-hosted Poppins (700/800) & Inter (400-700) .woff2 fonts (100% offline renders)
   music/                   <- 9 rotating licensed music tracks (curious/tension/warm) + 8 CC0 SFX + licenses.md
@@ -151,8 +161,8 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 **On-screen text & hooks**
 - **Scene 0 Hook:** opening scene gets bold staggered word-by-word hook typography, coral emphasis on the final hook word, and an `evolvePath` amber underline so the first 3 seconds stop scrolling immediately.
 - **KeyText:** max **7 words** per line, crisp editorial card + `evolvePath` underline. Consecutive sub-scenes sharing identical `text` stay rock-solid without redundant re-slamming.
-- **Captions (Whisper DTW acoustic sync):** always on, word-by-word highlighted via Whisper `captions.json` with DTW `timestampMs` enabled. `normalizeCaptionTimings()` automatically anchors word onsets/ends to `timestampMs` (eliminating `whisper.cpp`'s +300–560 ms sentence-end `offsets.from/to` drift and silence stretching) and feeds the same normalized timings to `Caption`, Stickman `computeWordPulse`, and `MusicTrack` auto-ducking. Pages auto-group to 1–3 words / max ~20 chars, swap with a 40 ms visual lead via latest-started-token lookup (zero tail-overlap lag across consecutive words), and clear cleanly during real speech pauses. Optional `captionsOffsetMs` in `script.json` supports per-video fine-tuning.
-- **`YearStamp`:** tactile split-flap charcoal tiles with warm paper numerals and an amber `BCE` pill badge in the top-safe area (`y = 0.145`).
+- **Captions (Whisper DTW acoustic sync):** always on, word-by-word highlighted via Whisper `captions.json` with language `"id"` (or `script.lang`), `large-v3-turbo` model, and DTW `timestampMs` enabled (`npm run transcribe -- <video-id>`). `normalizeCaptionTimings()` automatically anchors word onsets/ends to `timestampMs` (eliminating `whisper.cpp`'s +300–560 ms sentence-end `offsets.from/to` drift and silence stretching) and feeds the same normalized timings to `Caption`, Stickman `computeWordPulse`, and `MusicTrack` auto-ducking. Pages auto-group to 1–3 words / max ~20 chars (breaking cleanly at clauses and gently scaling font size down from `52px` only for extra-long Indonesian words so captions never wrap awkwardly or graze the right 15% safe zone), swap with a 40 ms visual lead via latest-started-token lookup (zero tail-overlap lag across consecutive words), and clear cleanly during real speech pauses. Optional `captionsOffsetMs` in `script.json` supports per-video fine-tuning. Always compare `captions.json` against the script narration and flag mismatches rather than silently fixing them.
+- **`YearStamp`:** tactile split-flap charcoal tiles with warm paper numerals and an amber era pill badge (`SM` for Indonesian `lang: "id"`, `BCE` for English `lang: "en"`) in the top-safe area (`y = 0.145`).
 
 **FX (transient & targeted):**
 - `impactBurst`: 6 radiating amber/ink strokes that fire outward AND retract cleanly over 18 frames (never stays frozen), anchored to the focal prop/character.
@@ -185,19 +195,20 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 ```json
 {
   "id": "d02-v03-post-it",
-  "title": "The glue that failed and made a fortune",
+  "title": "Lem gagal yang mengubah dunia",
+  "lang": "id",
   "year": 1968,
   "voiceFile": "voice.wav",
   "captionsFile": "captions.json",
   "captionsOffsetMs": 0,
-  "music": { "track": "curious-03", "mood": "curious", "file": "music/curious-01.mp3" },
-  "facts": ["Spencer Silver (3M chemist) developed a weak adhesive in 1968", "..."],
+  "music": { "track": "curious-03", "mood": "curious", "file": "music/curious-03.mp3" },
+  "facts": ["Spencer Silver (ahli kimia 3M) mengembangkan perekat lemah pada 1968", "..."],
   "scenes": [
     {
       "id": "s1",
       "startMs": 0,
       "endMs": 2800,
-      "narration": "A failed glue just made millions of people's lives easier.",
+      "narration": "Sebuah lem yang gagal justru memudahkan hidup jutaan orang.",
       "background": "lab",
       "accent": "amber",
       "characters": [
@@ -207,11 +218,11 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
         { "name": "stickyNote", "x": 0.68, "y": 0.5, "enter": "popIn", "color": "amber", "placement": "floating" }
       ],
       "images": [ { "file": "assets/silver.jpg", "treatment": "duotone-torn", "x": 0.25, "y": 0.38 } ],
-      "text": ["FAILED GLUE"],
+      "text": ["LEM GAGAL"],
       "yearStamp": 1968,
       "camera": "pushIn",
       "shot": "medium",
-      "callouts": [ { "text": "WEAK ADHESIVE", "targetX": 0.68, "targetY": 0.5, "color": "amber" } ],
+      "callouts": [ { "text": "PEREKAT LEMAH", "targetX": 0.68, "targetY": 0.5, "color": "amber" } ],
       "fx": ["impactBurst"],
       "transitionOut": "cut",
       "gag": null
@@ -225,7 +236,7 @@ If the script has a scene breakdown but missing fields, make sensible choices fo
 ## 9. Workflow for each video
 
 1. Place all video files in one canonical folder: `public/videos/<video-id>/` (`script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`). No `src/Root.tsx` edits or `src/videos/` duplication needed.
-2. Transcribe `voice.wav` to `captions.json` using Whisper with **DTW `timestampMs` enabled** (`produce.mjs` warns if missing). Align scene boundaries to sentence or clause breaks.
+2. Transcribe `voice.wav` to `captions.json` via `npm run transcribe -- <video-id>` (uses Whisper language `"id"` by default, `large-v3-turbo` model, and **DTW `timestampMs` enabled**). Review all flagged caption-vs-script mismatches without silently editing script text, and align scene boundaries to sentence or clause breaks.
 3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all 14 poses, 8 faces + Host, and 10 backgrounds). Build missing ones as reusable components first.
 4. Find and treat images (section 7), logging credits as you go.
 5. **Validate & generate the single-image QA storyboard first:** run `npm run produce -- <video-id> --qa` (or add `--normalize` if voice audit flags loudness far from `-14 LUFS`). Inspect the generated `out/<YYYY-MM-DD>/<slug>-qa.png` storyboard (with dashed platform safe-zone guides) and verify:

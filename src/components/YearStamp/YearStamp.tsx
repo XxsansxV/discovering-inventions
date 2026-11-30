@@ -1,10 +1,12 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { DEFAULT_SCRIPT_LANG, type ScriptLang } from "../../script";
 import { CARD_SHADOW, COLORS, FONTS, SPRINGS, TONES } from "../../theme";
 
-const formatYear = (year: number) => {
+const formatYear = (year: number, lang: ScriptLang = DEFAULT_SCRIPT_LANG) => {
   const digits = String(Math.abs(year)).split("");
-  return { digits, suffix: year < 0 ? "BCE" : "" };
+  const eraSuffix = lang === "en" ? "BCE" : "SM";
+  return { digits, suffix: year < 0 ? eraSuffix : "" };
 };
 
 const FlipTile: React.FC<{
@@ -102,6 +104,8 @@ export type YearStampProps = {
   year: number;
   /** Starting year. Defaults to one year earlier on the number line. */
   from?: number;
+  /** Language for era suffix ("SM" for Indonesian, "BCE" for English). Defaults to "id". */
+  lang?: ScriptLang;
   x?: number;
   y?: number;
   fontSize?: number;
@@ -111,14 +115,15 @@ export type YearStampProps = {
 export const YearStamp: React.FC<YearStampProps> = ({
   year,
   from,
+  lang = DEFAULT_SCRIPT_LANG,
   x = 0.44,
   y = 0.145,
   fontSize = 86,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const target = formatYear(year);
-  const start = formatYear(from ?? year - 1);
+  const target = formatYear(year, lang);
+  const start = formatYear(from ?? year - 1, lang);
 
   const pop = spring({
     frame,

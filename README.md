@@ -4,17 +4,49 @@ Data-driven Remotion pipeline for producing **1080×1920 (9:16), 30 fps, H.264**
 
 ## Required Reading for Agents & Contributors
 
-1. **[AGENTS.md](./AGENTS.md)** — Single source of truth for the visual identity, curved-spine Stickman rig, Foot-Lock Leg IK + Arm IK, Pose → Hold → Accent Beat animation rules, grounded stage physics, `200×200` hero prop authoring standard, Whisper DTW subtitle sync, `script.json` schema, and production workflow. Read this in full before making any edits.
-2. **[PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)** — Actionable 5-step batch production playbook, full reusable asset catalog (10 backgrounds, 14 poses, 8 faces, 11 accessories, 18 props, 9 music tracks), hard-won craft rules, and 10-point Pre-Ship QA Gate checklist.
-3. **[DESIGN_REVIEW.md](./DESIGN_REVIEW.md)** — Critique of the original handoff, redesign rationale, and post-review iterations (Iterations 2–5: anti-shake IK, grounded hero props, era backgrounds & CLI, and Whisper DTW acoustic subtitle sync).
-4. **[PLAN.md](./PLAN.md)** — Month-one content plan, script structure, daily batch workflow, and QC checklist.
-5. **[public/music/licenses.md](./public/music/licenses.md)** — Music, SFX, and self-hosted font attribution/license ledger.
+1. **[AGENTS.md](./AGENTS.md)** — Single source of truth for the visual identity, Indonesian (`lang: "id"`) channel rules, curved-spine Stickman rig, Foot-Lock Leg IK + Arm IK, Pose → Hold → Accent Beat animation rules, grounded stage physics, `200×200` hero prop authoring standard, Whisper DTW subtitle sync, `script.json` schema, and production workflow. Read this in full before making any edits.
+2. **[PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)** — Actionable 5-step batch production playbook, full reusable asset catalog (10 backgrounds, 14 poses, 8 faces, 11 accessories, 25 props, 9 music tracks), hard-won craft rules, and 10-point Pre-Ship QA Gate checklist.
+3. **[EPISODES.md](./EPISODES.md)** — Episode ownership, production status, and background music rotation log.
+4. **[DESIGN_REVIEW.md](./DESIGN_REVIEW.md)** — Critique of the original handoff, redesign rationale, and post-review iterations.
+5. **[PLAN.md](./PLAN.md)** — Month-one content plan, script structure, daily batch workflow, and QC checklist.
+6. **[public/music/licenses.md](./public/music/licenses.md)** — Music, SFX, and self-hosted font attribution/license ledger.
+
+*(Thin pointer files in `CLAUDE.md`, `.github/copilot-instructions.md`, and `.cursor/rules/channel.mdc` automatically direct Claude Code, Copilot, and Cursor to `AGENTS.md` and `PRODUCTION_GUIDE.md`.)*
+
+## New Teammate Setup (5 Minutes)
+
+Prerequisites: **Node.js 22+** (see `.nvmrc`), **`ffmpeg` / `ffprobe`** on `PATH`, and a C++ build toolchain (`cmake` + `make` / Xcode CLT) for first-time `whisper.cpp` compilation.
+
+```bash
+# 1. Clone & install dependencies
+git clone <repo-url>
+cd discovering-inventions
+npm install
+
+# 2. One-time Whisper.cpp + large-v3-turbo (Indonesian DTW) setup (~1.6 GB cached locally in .whisper-cpp/)
+npm run transcribe -- --setup-only
+
+# 3. Run environment preflight check
+npm run doctor
+
+# 4. Verify lint + offline QA storyboard render (works even without local voice.wav)
+npm run lint
+npm run produce -- d01-v02-roda --qa
+```
+
+### What Is Shared in Git vs. Kept Local
+
+| Tracked & Shared in Git | Kept Local (`.gitignore`) |
+|---|---|
+| All code (`src/`, `scripts/`), configs, and docs (`AGENTS.md`, `PRODUCTION_GUIDE.md`, `EPISODES.md`) | `public/videos/**/voice*.wav` (raw/normalized voiceovers — share via Drive/chat when handing off) |
+| Shared assets: `public/fonts/` (self-hosted `.woff2`), `public/music/` (9 licensed tracks + 8 CC0 SFX + `licenses.md`) | `out/` (rendered MP4s & QA storyboards) |
+| Lightweight per-episode metadata: `public/videos/<id>/{script.json,captions.json,credits.json,assets/*}` | `.whisper-cpp/` (`~1.6 GB` local Whisper binary & model), `brand-kit/`, `node_modules/` |
 
 ## Key Commands
 
 ```bash
-# Install dependencies
-npm install
+# Environment preflight check (Node, ffmpeg, fonts, music, Whisper)
+npm run doctor
 
 # Open Remotion Studio preview
 npm run dev
@@ -22,7 +54,10 @@ npm run dev
 # TypeScript + ESLint verification (must pass before every render)
 npm run lint
 
-# Validate script.json, credits.json, and voice.wav loudness/clipping
+# Transcribe voice.wav in Indonesian (default) with Whisper large-v3-turbo + DTW & script-mismatch check
+npm run transcribe -- <video-id>
+
+# Validate script.json, caption-vs-script diff, credits.json, and voice.wav loudness/clipping
 npm run validate -- <video-id>
 
 # Generate single-image QA storyboard with safe-zone overlays (fast, ~10s, 100% offline)

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "assets/button-boots.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boots_MET_66.101.68a-b_CP2.jpg",
+    "author": "Excelsior Button & Boot (Metropolitan Museum of Art)",
+    "license": "CC0"
+  },
+  {
+    "file": "assets/judson-1893-patent.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Judson_clasp_locker_patent_1893.png",
+    "author": "United States Patent Office (W. L. Judson, Patent No. 504,038, 1893)",
+    "license": "Public domain"
+  },
+  {
+    "file": "assets/gideon-sundback.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gideon_Sundback.jpg",
+    "author": "Unknown author (c. 1920)",
+    "license": "Public domain"
+  },
+  {
+    "file": "assets/sundback-1917-patent.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:001_Sundback_zipper_1917_patent.jpg",
+    "author": "Gideon Sundbäck (United States Patent No. 1,219,881, 1917)",
+    "license": "Public domain"
+  },
+  {
+    "file": "music/curious-03.mp3",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monkeys_Spinning_Monkeys_(ISRC_USUAN1400011).mp3",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)"
+  }
+]

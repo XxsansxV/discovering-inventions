@@ -1,0 +1,474 @@
+{
+  "id": "d01-v03-zipper",
+  "title": "Kenapa benda sekecil ini butuh puluhan tahun untuk sempurna?",
+  "lang": "id",
+  "year": 1893,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-03",
+    "mood": "curious",
+    "file": "music/curious-03.mp3"
+  },
+  "facts": [
+    "Sebelum resleting, mengancingkan sepatu bisa merepotkan.",
+    "Tahun 1893, Whitcomb Judson memperkenalkan alat bernama clasp-locker, rangkaian kait yang bisa dibuka dengan penggeser.",
+    "Alat clasp-locker sering macet dan terbuka sendiri.",
+    "Gideon Sundback memperbaiki desainnya; tahun 1913 ia mengembangkan pengunci dengan deretan gigi yang saling mengait.",
+    "Desain Gideon Sundback jauh lebih andal dan patennya terbit tahun 1917.",
+    "Awalnya resleting digunakan pada sepatu dan perlengkapan militer sebelum merambah pakaian.",
+    "Nama zipper muncul dari suara zip saat ditarik (1923)."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 2820,
+      "narration": "Kenapa benda sekecil ini butuh puluhan tahun untuk sempurna?",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.37,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "buttonBoot", "x": 0.61, "y": 0.56, "size": 200, "enter": "popIn", "color": "amber" },
+        { "name": "questionMark", "x": 0.18, "y": 0.43, "size": 140, "enter": "drawIn", "color": "coral", "delay": 4 }
+      ],
+      "text": ["Kenapa butuh puluhan tahun?"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 2820,
+      "endMs": 6080,
+      "narration": "Sebelum resleting, mengancingkan sepatu bisa merepotkan.",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "shoe-owner",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.31,
+          "scale": 0.98
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/button-boots.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.6,
+          "y": 0.38,
+          "width": 330,
+          "rotation": -2
+        }
+      ],
+      "props": [
+        { "name": "buttonBoot", "x": 0.61, "y": 0.57, "size": 210, "enter": "slideUp", "color": "coral", "delay": 4 }
+      ],
+      "text": ["Sepatu dulu lebih merepotkan"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3a",
+      "startMs": 6080,
+      "endMs": 10600,
+      "narration": "Tahun 1893, Whitcomb Judson memperkenalkan alat bernama clasp-locker,",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "flatPerson",
+          "id": "whitcomb-judson",
+          "x": 0.64,
+          "scale": 0.96,
+          "skinTone": 1,
+          "headShape": "oval",
+          "hair": "short",
+          "facialHair": "mustache",
+          "clothing": "coat",
+          "clothingColor": "teal",
+          "flatPose": "present",
+          "flatFace": "happy"
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/judson-1893-patent.png",
+          "treatment": "duotone-torn",
+          "x": 0.3,
+          "y": 0.48,
+          "width": 335,
+          "rotation": -2
+        }
+      ],
+      "text": ["1893 — Clasp-Locker"],
+      "yearStamp": 1893,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3b",
+      "startMs": 10600,
+      "endMs": 13340,
+      "narration": "rangkaian kait yang bisa dibuka dengan penggeser.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.31,
+          "scale": 0.98,
+          "accessories": ["goggles"]
+        }
+      ],
+      "props": [
+        { "name": "claspLocker", "x": 0.62, "y": 0.51, "size": 215, "enter": "popIn", "color": "amber" }
+      ],
+      "callouts": [
+        { "text": "KAIT & PENGGESER", "targetX": 0.62, "targetY": 0.51, "labelX": 0.44, "labelY": 0.31, "color": "amber" }
+      ],
+      "text": ["1893 — Clasp-Locker"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 13340,
+      "endMs": 16480,
+      "narration": "Sayangnya, alat ini sering macet dan terbuka sendiri.",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "surprised",
+          "fromPose": "celebrate",
+          "face": "worried",
+          "x": 0.32,
+          "scale": 0.98,
+          "accessories": ["goggles"]
+        }
+      ],
+      "props": [
+        { "name": "claspLocker", "x": 0.62, "y": 0.45, "size": 210, "enter": "popIn", "color": "coral" },
+        { "name": "buttonBoot", "x": 0.62, "y": 0.6, "size": 170, "enter": "slideUp", "color": "amber", "delay": 5 }
+      ],
+      "text": ["Sering macet!"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "slide",
+      "gag": "The fastener pops open just as the stickman celebrates."
+    },
+    {
+      "id": "s5",
+      "startMs": 16480,
+      "endMs": 19400,
+      "narration": "Lalu, Gideon Sundback memperbaiki desainnya.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "flatPerson",
+          "id": "gideon-sundback",
+          "x": 0.63,
+          "scale": 0.96,
+          "skinTone": 0,
+          "headShape": "square",
+          "hair": "short",
+          "facialHair": "mustache",
+          "clothing": "suit",
+          "clothingColor": "amber",
+          "flatPose": "think",
+          "flatFace": "thinking"
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/gideon-sundback.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.29,
+          "y": 0.43,
+          "width": 290,
+          "rotation": -2
+        }
+      ],
+      "props": [
+        { "name": "patentDoc", "x": 0.32, "y": 0.62, "size": 150, "enter": "slideUp", "color": "teal", "delay": 6 }
+      ],
+      "text": ["Desain diperbaiki"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 19400,
+      "endMs": 23980,
+      "narration": "Tahun 1913, ia mengembangkan pengunci dengan deretan gigi yang saling mengait.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "think",
+          "face": "eureka",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "lightbulb", "x": 0.28, "y": 0.41, "size": 120, "enter": "popIn", "color": "amber" },
+        { "name": "zipper", "x": 0.62, "y": 0.56, "size": 215, "enter": "popIn", "color": "amber", "delay": 4 }
+      ],
+      "callouts": [
+        { "text": "GIGI SALING MENGAIT", "targetX": 0.62, "targetY": 0.55, "labelX": 0.56, "labelY": 0.37, "color": "teal" }
+      ],
+      "text": ["1913 — Gigi saling mengunci"],
+      "yearStamp": 1913,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": ["eureka", "sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 23980,
+      "endMs": 28960,
+      "narration": "Desainnya jauh lebih andal, dan patennya terbit tahun 1917.",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/sundback-1917-patent.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.61,
+          "y": 0.44,
+          "width": 310,
+          "rotation": 2
+        }
+      ],
+      "props": [
+        { "name": "patentDoc", "x": 0.58, "y": 0.61, "size": 165, "enter": "slideUp", "color": "amber", "delay": 6 }
+      ],
+      "text": ["Paten terbit 1917"],
+      "yearStamp": 1917,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "iris",
+      "gag": null
+    },
+    {
+      "id": "s8a",
+      "startMs": 28960,
+      "endMs": 32820,
+      "narration": "Awalnya, resleting digunakan pada sepatu dan perlengkapan militer,",
+      "background": "street",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.3,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "buttonBoot", "x": 0.63, "y": 0.58, "size": 210, "enter": "slideUp", "color": "amber" },
+        { "name": "zipper", "x": 0.61, "y": 0.39, "size": 165, "enter": "popIn", "color": "teal", "delay": 6 }
+      ],
+      "text": ["Dari sepatu ke pakaian"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8b",
+      "startMs": 32820,
+      "endMs": 34960,
+      "narration": "sebelum merambah pakaian.",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "surprised",
+          "face": "happy",
+          "x": 0.3,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "jacket", "x": 0.62, "y": 0.51, "size": 225, "enter": "popIn", "color": "teal" }
+      ],
+      "text": ["Dari sepatu ke pakaian"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["speedLines"],
+      "transitionOut": "whipWipe",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 34960,
+      "endMs": 38820,
+      "narration": "Nama zipper sendiri muncul dari suara zip saat ditarik.",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.31,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "jacket", "x": 0.63, "y": 0.53, "size": 215, "enter": "popIn", "color": "coral" }
+      ],
+      "callouts": [
+        { "text": "SUARA ZIP!", "targetX": 0.63, "targetY": 0.49, "labelX": 0.45, "labelY": 0.35, "color": "coral" }
+      ],
+      "text": ["Zip! Nama yang melekat"],
+      "yearStamp": 1923,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": ["impactBurst"],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s10a",
+      "startMs": 38820,
+      "endMs": 41420,
+      "narration": "Jadi, kenapa benda sekecil ini butuh puluhan tahun?",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.43,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "claspLocker", "x": 0.19, "y": 0.48, "size": 165, "enter": "popIn", "color": "coral" },
+        { "name": "zipper", "x": 0.66, "y": 0.48, "size": 175, "enter": "popIn", "color": "teal", "delay": 5 }
+      ],
+      "text": ["Penemuan perlu disempurnakan"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10b",
+      "startMs": 41420,
+      "endMs": 45393,
+      "narration": "Karena penemuan hebat kadang perlu disempurnakan berkali-kali.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "shrug",
+          "face": "smug",
+          "x": 0.33,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "jacket", "x": 0.58, "y": 0.53, "size": 205, "enter": "popIn", "color": "teal" },
+        { "name": "lightbulb", "x": 0.58, "y": 0.35, "size": 125, "enter": "popIn", "color": "amber", "delay": 8 }
+      ],
+      "text": ["Penemuan perlu disempurnakan"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

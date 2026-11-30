@@ -1,0 +1,457 @@
+{
+  "id": "d01-v02-roda",
+  "title": "Bayangkan hidup tanpa roda",
+  "lang": "id",
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-02",
+    "mood": "curious",
+    "file": "music/curious-02.mp3"
+  },
+  "facts": [
+    "Ribuan tahun lalu, manusia mulai memahami bahwa benda bulat bisa berputar dan mempermudah pekerjaan.",
+    "Awalnya, roda kemungkinan digunakan untuk membuat tembikar, bukan kendaraan.",
+    "Manusia mengembangkan roda yang dipasang pada poros, membentuk kereta sederhana.",
+    "Roda awal terbuat dari kayu padat, berat, dan belum cocok untuk semua medan.",
+    "Teknologi ini mengubah perdagangan, perjalanan, hingga mesin.",
+    "Tidak ada satu penemu yang pasti, dan asal-usulnya masih diperdebatkan."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 4860,
+      "narration": "Bayangkan kalau setiap barang harus kita seret, bukan kita dorong dengan roda.",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "dragger",
+          "pose": "carry",
+          "fromPose": "run",
+          "face": "worried",
+          "x": 0.27,
+          "scale": 0.98
+        }
+      ],
+      "props": [
+        { "name": "rope", "x": 0.46, "y": 0.56, "size": 160, "enter": "drawIn", "color": "amber" },
+        { "name": "crate", "x": 0.67, "y": 0.52, "size": 250, "enter": "none", "color": "coral" }
+      ],
+      "text": ["Bayangkan hidup tanpa roda"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": ["impactBurst", "dust"],
+      "transitionOut": "cut",
+      "gag": "The stickman's feet slide backward while the box barely moves."
+    },
+    {
+      "id": "s2a",
+      "startMs": 4860,
+      "endMs": 7180,
+      "narration": "Ribuan tahun lalu, manusia mulai memahami",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.38,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "solidWheel", "x": 0.58, "y": 0.5, "size": 195, "enter": "popIn", "color": "amber" },
+        { "name": "hammer", "x": 0.18, "y": 0.5, "size": 135, "enter": "slideUp", "color": "teal", "delay": 6 }
+      ],
+      "text": ["Benda bulat bisa berputar"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2b",
+      "startMs": 7180,
+      "endMs": 10860,
+      "narration": "bahwa benda bulat bisa berputar dan mempermudah pekerjaan.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "think",
+          "face": "surprised",
+          "x": 0.3,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/solid-wheel.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.6,
+          "y": 0.38,
+          "width": 330,
+          "rotation": 2
+        }
+      ],
+      "props": [
+        { "name": "wheel", "x": 0.61, "y": 0.56, "size": 190, "enter": "popIn", "color": "amber", "delay": 4 }
+      ],
+      "text": ["Benda bulat bisa berputar"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 10860,
+      "endMs": 15560,
+      "narration": "Awalnya, roda kemungkinan digunakan untuk membuat tembikar, bukan kendaraan.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "potter",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.43,
+          "scale": 1.0,
+          "accessories": ["apron"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/potters-wheel.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.22,
+          "y": 0.4,
+          "width": 260,
+          "rotation": -2
+        }
+      ],
+      "props": [
+        { "name": "pottersWheel", "x": 0.64, "y": 0.52, "size": 225, "enter": "popIn", "color": "amber" },
+        { "name": "clayPot", "x": 0.19, "y": 0.54, "size": 130, "enter": "slideUp", "color": "teal", "delay": 10, "placement": "grounded" }
+      ],
+      "callouts": [
+        { "text": "MEMBUAT TEMBIKAR", "targetX": 0.64, "targetY": 0.55, "labelX": 0.49, "labelY": 0.31, "color": "amber" }
+      ],
+      "text": ["Awalnya untuk membuat tembikar"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 15560,
+      "endMs": 18820,
+      "narration": "Namun, memindahkan barang berat tetap menjadi masalah.",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "pusher",
+          "pose": "fail",
+          "fromPose": "carry",
+          "face": "worried",
+          "x": 0.41,
+          "scale": 0.98
+        }
+      ],
+      "props": [
+        { "name": "boulder", "x": 0.65, "y": 0.54, "size": 240, "enter": "popIn", "color": "coral" }
+      ],
+      "text": ["Barang berat tetap sulit"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "iris",
+      "gag": null
+    },
+    {
+      "id": "s5a",
+      "startMs": 18820,
+      "endMs": 22060,
+      "narration": "Lalu, manusia mengembangkan roda yang dipasang pada poros,",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "think",
+          "face": "eureka",
+          "x": 0.31,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "lightbulb", "x": 0.31, "y": 0.36, "size": 135, "enter": "popIn", "color": "amber" },
+        { "name": "axle", "x": 0.58, "y": 0.5, "size": 200, "enter": "popIn", "color": "teal", "delay": 5 }
+      ],
+      "callouts": [
+        { "text": "RODA & POROS", "targetX": 0.58, "targetY": 0.5, "labelX": 0.5, "labelY": 0.3, "color": "teal" }
+      ],
+      "text": ["Roda dan poros"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka", "sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5b",
+      "startMs": 22060,
+      "endMs": 24100,
+      "narration": "membentuk kereta sederhana.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "builder",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["toolbelt"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/ur-wagon.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.6,
+          "y": 0.38,
+          "width": 345,
+          "rotation": 2
+        }
+      ],
+      "props": [
+        { "name": "woodenCart", "x": 0.64, "y": 0.56, "size": 215, "enter": "slideUp", "color": "amber", "delay": 4 }
+      ],
+      "text": ["Roda dan poros"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 24100,
+      "endMs": 28260,
+      "narration": "Roda awal terbuat dari kayu padat, berat, dan belum cocok untuk semua medan.",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "cart-pusher",
+          "pose": "carry",
+          "fromPose": "walk",
+          "face": "worried",
+          "x": 0.29,
+          "scale": 0.98
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/solid-wheel.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.59,
+          "y": 0.37,
+          "width": 325,
+          "rotation": -2
+        }
+      ],
+      "props": [
+        { "name": "solidWheel", "x": 0.52, "y": 0.54, "size": 180, "enter": "popIn", "color": "coral" },
+        { "name": "woodenCart", "x": 0.62, "y": 0.58, "size": 190, "enter": "slideUp", "color": "amber", "delay": 5 }
+      ],
+      "text": ["Kayu padat, berat"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "whipWipe",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 28260,
+      "endMs": 32840,
+      "narration": "Meski begitu, teknologi ini mengubah perdagangan, perjalanan, hingga mesin.",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/ancient-cart.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.59,
+          "y": 0.37,
+          "width": 330,
+          "rotation": 2
+        }
+      ],
+      "props": [
+        { "name": "spokedCart", "x": 0.64, "y": 0.57, "size": 205, "enter": "slideUp", "color": "teal", "delay": 4 },
+        { "name": "gear", "x": 0.2, "y": 0.42, "size": 140, "enter": "popIn", "color": "amber", "delay": 10 }
+      ],
+      "text": ["Mengubah dunia"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["speedLines"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 32840,
+      "endMs": 37160,
+      "narration": "Tidak ada satu penemu yang pasti, dan asal-usulnya masih diperdebatkan.",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "surprised",
+          "face": "thinking",
+          "x": 0.32,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/spoked-chariot.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.62,
+          "y": 0.39,
+          "width": 320,
+          "rotation": -2
+        }
+      ],
+      "props": [
+        { "name": "magnifyingGlass", "x": 0.53, "y": 0.56, "size": 155, "enter": "popIn", "color": "teal", "delay": 5 },
+        { "name": "questionMark", "x": 0.17, "y": 0.42, "size": 135, "enter": "drawIn", "color": "coral", "delay": 8 },
+        { "name": "book", "x": 0.64, "y": 0.62, "size": 145, "enter": "slideUp", "color": "amber", "delay": 10, "placement": "grounded" }
+      ],
+      "text": ["Siapa penemunya? Tak diketahui"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s9a",
+      "startMs": 37160,
+      "endMs": 41500,
+      "narration": "Dari gerobak sampai mesin modern, semuanya berawal dari satu ide sederhana:",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "happy",
+          "x": 0.34,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "woodenCart", "x": 0.61, "y": 0.57, "size": 195, "enter": "slideUp", "color": "amber" },
+        { "name": "gear", "x": 0.6, "y": 0.38, "size": 160, "enter": "popIn", "color": "teal", "delay": 8 }
+      ],
+      "text": ["Bagaimana kalau benda ini berputar?"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9b",
+      "startMs": 41500,
+      "endMs": 44629,
+      "narration": "bagaimana kalau benda ini berputar?",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "point",
+          "face": "smug",
+          "x": 0.34,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        { "name": "wheel", "x": 0.57, "y": 0.52, "size": 210, "enter": "popIn", "color": "amber" },
+        { "name": "gear", "x": 0.18, "y": 0.45, "size": 140, "enter": "popIn", "color": "teal", "delay": 6 },
+        { "name": "lightbulb", "x": 0.57, "y": 0.35, "size": 130, "enter": "popIn", "color": "coral", "delay": 10 }
+      ],
+      "text": ["Bagaimana kalau benda ini berputar?"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

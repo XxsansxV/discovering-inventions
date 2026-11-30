@@ -1,0 +1,13 @@
+---
+description: Channel production rules for Discovering Inventions (Remotion short-form animated videos)
+globs: "**/*"
+alwaysApply: true
+---
+
+Before editing any file or producing a video, read `AGENTS.md`, `PRODUCTION_GUIDE.md`, and `EPISODES.md` in the repository root.
+
+Key invariants:
+- Channel language is Indonesian (`"lang": "id"`) with exact script fidelity (never translate, rephrase, or auto-fix script text).
+- Keep all episode files in `public/videos/<video-id>/` (never create `src/videos/` or register episodes in `src/Root.tsx`).
+- Never commit `voice.wav`, `out/`, `brand-kit/`, or `.whisper-cpp/`.
+- Run `npm run lint` and `npm run produce -- <video-id> --qa` and visually inspect the QA storyboard before rendering final MP4s.
