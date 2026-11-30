@@ -28,6 +28,9 @@ jobs:
       - name: ESLint + TypeScript check
         run: npm run lint
 
+      - name: Verify CHATGPT_PROMPT.md catalog sync
+        run: npm run catalog -- --check
+
       - name: Validate all shared episodes in public/videos/
         run: |
           for dir in public/videos/*/; do

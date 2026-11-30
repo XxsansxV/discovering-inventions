@@ -36,7 +36,8 @@
     "produce": "node scripts/produce.mjs",
     "validate": "node scripts/produce.mjs --validate-only",
     "transcribe": "node scripts/transcribe.mjs",
-    "doctor": "node scripts/doctor.mjs"
+    "doctor": "node scripts/doctor.mjs",
+    "catalog": "node scripts/chatgpt-catalog.mjs"
   },
   "allowScripts": {
     "esbuild": false

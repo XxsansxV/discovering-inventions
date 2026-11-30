@@ -24,6 +24,17 @@ public/videos/<video-id>/
 - **Why DTW is mandatory:** `whisper.cpp`'s raw `startMs`/`endMs` (`offsets.from`/`offsets.to`) linearly smear words across trailing inter-sentence silences, causing subtitles to drift **+300–560 ms late** by the end of sentences. `Caption.tsx` and `VideoComposition.tsx` run `normalizeCaptionTimings()` automatically on `timestampMs` to lock subtitles, Stickman mouth animation, and music auto-ducking within **±20–60 ms** of real speech.
 - If a specific voiceover still needs a tiny global shift, add optional `"captionsOffsetMs": -40` (negative = earlier, positive = later) to `script.json` instead of editing component code.
 
+### Converting a ChatGPT draft into `script.json`
+
+A ChatGPT draft produced from [CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md) supplies story, narration, facts, and visual selections, with **no timings or coordinates**. Convert it into `public/videos/<video-id>/script.json` in this order:
+
+1. **Build `ASET BARU` props first:** implement any new props listed under `ASET BARU` following the `200×200` flat-2D craft standard (Section 2), then run `npm run catalog` so `CHATGPT_PROMPT.md` stays in sync.
+2. **Find & log archival images:** use each scene image's `"search"` hint to source a verified public-domain / CC0 / CC-BY image into `assets/`, log `{ file, sourceUrl, author, license }` in `credits.json`, and **replace `"search"` with `"file"`** in `script.json` (drop the image entry if no licensable image can be verified and mention it in your report).
+3. **Add audio & timings:** set `"voiceFile": "voice.wav"` and `"captionsFile": "captions.json"`, then populate each scene's `startMs` / `endMs` directly from `captions.json` word timestamps (never from guesswork).
+4. **Pick the music track:** map the draft's `music.mood` (`curious` / `tension` / `warm`) to a specific `public/music/<mood>-0N.mp3` file using the [EPISODES.md](./EPISODES.md) rotation rule so no two consecutive episodes repeat a track.
+5. **Assign layout & safe-zone coordinates:** add `x`/`y`, `size`, `placement`, and callout coordinates (`targetX`, `targetY`, `labelX`, `labelY`) following the ground-line, Arm IK, zoomed-shot, and platform safe-zone rules in Section 2.
+6. **Exact wording fidelity:** never edit, translate, or rephrase `narration`, `text`, or `callouts[].text` from the draft.
+
 ### Step 2 — Write `script.json` using the Reusable Asset Catalog
 Align scene cuts to sentence/clause breaks from `captions.json` (each scene **2–5 s**, never > `5000 ms`, new visual change at least every 3 s, characters on screen **≥ 80%** of runtime, max **1** visual gag, max **7 words** per `text` line).
 
@@ -78,6 +89,7 @@ Outputs `out/<YYYY-MM-DD>/<slug>.mp4` (`1080×1920`, `30 fps`, H.264, `yuv420p`)
 - **Safe-zone framing on zoomed shots (`"shot": "medium"` / `"closeup"`):** World space zooms `1.15×–1.28×` around the focal subject (HUD stays locked in safe zones). Keep hero props within `x: 0.20–0.66` on `medium`/`closeup` scenes so zoomed objects never drift past the right 15% safe margin.
 - **Callout + ImageFrame separation:** When a scene has both a `Callout` and an `ImageFrame`, place them on opposite sides (e.g. `Callout` at `labelX: 0.25`, `ImageFrame` at `x: 0.65, width: 320`) so there is clean daylight between cards.
 - **Building new reusable assets:** Add new props into the appropriate category module under `src/props/` (`vehicles.tsx`, `workstations.tsx`, `editorial.tsx`, `wearables.tsx`, or a new category file) and register them in `src/props/index.tsx` (`PropName`, `PROP_NAMES`, `PROP_META`, `DRAWINGS`). Every prop MUST use a `200×200` viewBox, size-normalized stroke weight, flat 2D multi-layer craft (zero gradients), and a complete `PROP_META` entry (`defaultPlacement`, `heroBoost`, `groundBottomFrac`, `bodyHeightFrac`, plus `ringOffset` or `diagramHalo` where applicable); verify visually with `npx remotion still Kit-Props out/kit/props-sheet.png`. Any new background in `src/components/Backgrounds/index.tsx` MUST have 3 parallax planes, `TONES` muted surfaces, `3.5px` `inkSoft`/`inkFaint` outlines, and floor aligned to `y ≈ 1358`.
+- **Keep `CHATGPT_PROMPT.md` synced:** Whenever any prop, background, pose, face, accessory, FX, or transition is added, renamed, or removed, run `npm run catalog` and commit the updated [CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md) in the same commit (`npm run catalog -- --check` runs in CI).
 
 ### Subtitles, Sound & Integrity
 - **Facts only from the script:** Never invent dates, names, labels, or callout text that aren't backed by `script.json` `facts`/`narration`.

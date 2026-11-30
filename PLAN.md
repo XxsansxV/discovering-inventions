@@ -6,7 +6,7 @@ Goal for month one: **build a loyal Indonesian audience**, not monetize yet. Eve
 
 - **Language:** **Indonesian exclusively (`"lang": "id"`)**, general Indonesian audience. All narration, word-by-word captions, on-screen text, callouts, era stamps (`SM`), and platform captions are in natural Bahasa Indonesia. *(Production metadata/hints in drafts and code enums stay in English.)*
 - **Upload cadence:** **5 uploads per week** (~20 videos in Month 1, e.g. Mon–Fri, 1 video/day on weekdays).
-- **Format:** vertical 9:16, `1080×1920`, `30 fps`, H.264 (`yuv420p`), **35–50 seconds** per video (~90–120 spoken Indonesian words).
+- **Format:** vertical 9:16, `1080×1920`, `30 fps`, H.264 (`yuv420p`), **35–50 seconds** per video (**85–105 spoken Indonesian words**; ~2.2 words/s).
 - **Platforms:** same clean master goes natively to TikTok, Instagram Reels, and YouTube Shorts (one account per platform, same handle everywhere).
 - **Production setup:** two-person team + AI coding agents + Remotion (shared Git repo with `EPISODES.md` handoff, GitHub Actions CI, self-hosted offline fonts, local Whisper `large-v3-turbo` Indonesian DTW transcription, and auto-conversion from any dropped voice format `.wav`/`.m4a`/`.opus`/`.mp3`/etc. to `voice.wav`).
 - **Characters:** stickmen (default, including the glasses-wearing Host) and flat vector characters only for recognizable historical figures. No object-only motion graphics.
@@ -31,25 +31,11 @@ Posting **5 videos/week** (~20/month) gives enough volume to test hooks and them
 
 Rules: a visual change at least every 3 seconds, burned-in Indonesian word-by-word captions, at most one visual gag per video, and a `YearStamp` (`SM` for BCE) whenever the story is historical.
 
-## 4. Script Prompt (Bahasa Indonesia — Paste & Fill the Invention)
+## 4. Script Prompt (Bahasa Indonesia)
 
-```
-Tulis naskah voiceover 35-50 detik (90-120 kata dalam Bahasa Indonesia yang natural,
-mengalir, dan enak dibacakan — bukan gaya kaku/terjemahan) tentang penemuan: [NAMA PENEMUAN].
-Audiens: umum Indonesia. Nada: serius dan berbasis fakta, tapi ringan seperti teman pintar
-yang penasaran menjelaskan sesuatu yang mengejutkan, dengan maksimal satu lelucon ringan.
-Struktur: Hook (maks 12 kata, pertanyaan atau klaim mengejutkan) -> latar belakang -> masalah ->
-percobaan/kegagalan -> terobosan -> fakta mengejutkan/dampak -> kalimat penutup yang nyambung
-kembali ke hook (loop).
-Lalu keluarkan:
-(1) daftar bernomor semua klaim faktual (nama tokoh, tahun, tempat) agar bisa diverifikasi;
-(2) breakdown per adegan (masing-masing 2-5 detik): narasi Bahasa Indonesia persis, aksi stickman,
-prop atau gambar arsip yang muncul, dan yearStamp jika historis (gunakan "SM" untuk Sebelum Masehi).
-Jangan mengarang kutipan. Jika kisah populer tentang penemuan ini masih diperdebatkan sejarawan,
-katakan apa adanya alih-alih menyajikannya sebagai fakta pasti.
-```
+Use the canonical ChatGPT scriptwriting prompt in **[CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md)** (paste it into a new ChatGPT chat or Project, request one video per message; its `KATALOG` block is synced directly from the repo via `npm run catalog`).
 
-**Fact-check rule:** AI models misattribute inventions and repeat popular myths. Verify every date, name, and claim from step (1) against a second reliable source before recording. Wrong facts are the fastest way to lose credibility (and get called out in comments).
+**Fact-check rule:** AI models misattribute inventions and repeat popular myths. Verify every `VERIFY`-flagged fact — plus all names, dates, and numbers — against a second reliable source before recording. Wrong facts are the fastest way to lose credibility (and get called out in comments).
 
 ## 5. Weekly Batch Workflow (Built for 5 Videos/Week + Team Handoff)
 

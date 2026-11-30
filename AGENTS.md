@@ -51,8 +51,9 @@ src/
   VideoComposition.tsx     <- generic composition (`Video`) driven by script.json via --props
 scripts/
   transcribe.mjs           <- Whisper.cpp Indonesian (`id`) DTW transcription (`large-v3-turbo`) + script mismatch checker
-  caption-diff.mjs         <- word-level alignment comparing captions.json vs script narration (read-only flags)
+  caption-diff.mjs         <- word-level alignment comparing captions.json vs script narration (read-only flags + opt-in typo alignment)
   produce.mjs              <- one-command validator, caption-vs-script auditor, audio auditor/normalizer, QA storyboard & MP4 renderer
+  chatgpt-catalog.mjs      <- syncs/checks the KATALOG block in CHATGPT_PROMPT.md from source code (`npm run catalog`)
 public/
   fonts/                   <- self-hosted Poppins (700/800) & Inter (400-700) .woff2 fonts (100% offline renders)
   music/                   <- 9 rotating licensed music tracks (curious/tension/warm) + 8 CC0 SFX + licenses.md
@@ -139,6 +140,7 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
   - Build **3 parallax layers** (`far`, `mid`, `near`) driven by `parallax` (`-1..1`).
   - Use warm `TONES` surface fills and muted `3.5px` `TONES.inkSoft` / `TONES.inkFaint` outlines so backgrounds never compete visually with `#2B2B33` foreground characters or hero props.
   - Align the stage floor/horizon line cleanly with `LAYOUT.groundY = 0.735` (`y ≈ 1358–1375` in the `1080×1920` viewBox) and keep center-stage uncluttered behind characters and props.
+- **Catalog sync rule (`CHATGPT_PROMPT.md`):** whenever a prop, background, pose, face, accessory, FX, or transition is added, renamed, or removed, run `npm run catalog` and commit the updated [CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md) in the same commit (`npm run catalog -- --check` is enforced in CI).
 
 ## 6. Animation rules
 
