@@ -11,8 +11,18 @@ Thumbs.db
 out
 .whisper-cpp
 
-# Local-only brand kit exports & raw per-episode voiceovers (never committed)
+# Local-only brand kit exports & raw per-episode voiceovers (never committed, any audio format)
 brand-kit
-public/videos/**/voice*.wav
+public/videos/**/*.wav
+public/videos/**/*.m4a
+public/videos/**/*.mp3
+public/videos/**/*.opus
+public/videos/**/*.ogg
+public/videos/**/*.oga
+public/videos/**/*.aac
+public/videos/**/*.flac
+public/videos/**/*.webm
+public/videos/**/*.wma
 **/*.raw.wav
 **/*.norm.wav
+**/*.converting.wav

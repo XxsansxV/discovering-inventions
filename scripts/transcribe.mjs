@@ -21,6 +21,7 @@ import {
   formatMismatchLines,
   reconcileCloseTypos,
 } from "./caption-diff.mjs";
+import { ensureVoiceWav, hasAnyAudioFile } from "./audio-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -73,7 +74,7 @@ function resolveVideoDir(target) {
     path.join(REPO_ROOT, "src", "videos", target),
   ];
   for (const dir of candidates) {
-    if (fs.existsSync(path.join(dir, "voice.wav")) || fs.existsSync(path.join(dir, "script.json"))) {
+    if (hasAnyAudioFile(dir) || fs.existsSync(path.join(dir, "script.json"))) {
       return dir;
     }
   }
@@ -191,8 +192,14 @@ async function main() {
 
   const voiceFile =
     !Array.isArray(scriptData) && scriptData?.voiceFile ? scriptData.voiceFile : "voice.wav";
-  const voicePath = path.isAbsolute(voiceFile) ? voiceFile : path.join(videoDir, voiceFile);
-  if (!fs.existsSync(voicePath)) {
+  const voiceResult = ensureVoiceWav(videoDir, voiceFile);
+  if (voiceResult.convertedFrom) {
+    console.log(
+      `[AUDIO] Auto-converted "${voiceResult.convertedFrom}" -> voice.wav (48 kHz 16-bit PCM, original preserved)`,
+    );
+  }
+  const voicePath = voiceResult.voicePath;
+  if (voiceResult.missing || !fs.existsSync(voicePath)) {
     throw new Error(`Missing voice file: ${voicePath}`);
   }
 

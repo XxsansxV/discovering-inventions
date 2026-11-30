@@ -21,6 +21,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { compareCaptionsToScript, formatMismatchLines } from "./caption-diff.mjs";
+import { ensureVoiceWav } from "./audio-utils.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -385,9 +386,17 @@ async function main() {
   const scriptPath = path.join(videoDir, "script.json");
   const script = JSON.parse(fs.readFileSync(scriptPath, "utf8"));
 
+  // Auto-convert any dropped non-WAV voice file (e.g. .m4a, .opus, .ogg, .mp3) to voice.wav
+  const voiceEnsure = ensureVoiceWav(videoDir, script.voiceFile || "voice.wav");
+  if (voiceEnsure.convertedFrom) {
+    console.log(
+      `[AUDIO] Auto-converted "${voiceEnsure.convertedFrom}" -> voice.wav (48 kHz 16-bit PCM, original preserved)`,
+    );
+  }
+
   const scriptAudit = auditScript(script, { requireVoice: args.render || args.normalize });
   const creditsAudit = auditCredits(script, videoDir);
-  const voicePath = resolveAssetPublicPath(script.id, script.voiceFile);
+  const voicePath = voiceEnsure.voicePath ?? resolveAssetPublicPath(script.id, script.voiceFile);
   const voiceAudit = auditVoice(voicePath, args.normalize);
 
   const allErrors = [...scriptAudit.errors, ...creditsAudit.errors];

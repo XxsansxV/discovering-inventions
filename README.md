@@ -38,7 +38,7 @@ npm run produce -- d01-v02-roda --qa
 
 | Tracked & Shared in Git | Kept Local (`.gitignore`) |
 |---|---|
-| All code (`src/`, `scripts/`), configs, and docs (`AGENTS.md`, `PRODUCTION_GUIDE.md`, `EPISODES.md`) | `public/videos/**/voice*.wav` (raw/normalized voiceovers — share via Drive/chat when handing off) |
+| All code (`src/`, `scripts/`), configs, and docs (`AGENTS.md`, `PRODUCTION_GUIDE.md`, `EPISODES.md`) | `public/videos/**/*.{wav,m4a,mp3,opus,ogg,aac,flac,webm}` (raw/normalized voiceovers in any format — auto-converted to `voice.wav` locally) |
 | Shared assets: `public/fonts/` (self-hosted `.woff2`), `public/music/` (9 licensed tracks + 8 CC0 SFX + `licenses.md`) | `out/` (rendered MP4s & QA storyboards) |
 | Lightweight per-episode metadata: `public/videos/<id>/{script.json,captions.json,credits.json,assets/*}` | `.whisper-cpp/` (`~1.6 GB` local Whisper binary & model), `brand-kit/`, `node_modules/` |
 

@@ -188,7 +188,7 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 
 **Sound effects.** Event-synced procedural CC0 micro-SFX in `public/music/` (logged in `licenses.md`), wired automatically by `SfxLayer`: `sfx-whoosh.wav` on non-cut transitions, `sfx-pop.wav` on `impactBurst`, `sfx-pop-soft.wav` on delayed prop entrances, `sfx-ding.wav` on `eureka`, `sfx-thud.wav` on `dust`, `sfx-tick.wav` on `YearStamp` flips, `sfx-scribble.wav` on `Callout` / hook draw-ons, and `sfx-scrape.wav` synced to comedic tug peaks. SFX peak at about -12 dB below voice peaks.
 
-**Voice.** `voice.wav` is provided by the human. Do not alter the pitch or timing. You may apply light normalization (target about -14 LUFS integrated for the final mix) and trim leading/trailing silence only. If the audio is noisy, clipped or has long gaps, flag it in your report; don't silently fix it.
+**Voice.** The human supplies the voiceover recording (ideally `voice.wav`, or any common audio format/filename such as `.m4a`, `.opus`, `.ogg`, `.mp3`, `.aac`, `.flac`, `.webm`). If a non-WAV or differently named audio file is dropped in `public/videos/<video-id>/` without `voice.wav`, convert it to canonical `voice.wav` (48 kHz 16-bit PCM via `ffmpeg` — handled automatically by `npm run transcribe` and `npm run produce` via `scripts/audio-utils.mjs`, preserving the original file untouched) and always reference `"voiceFile": "voice.wav"` in `script.json`. Never alter the pitch or timing. You may apply light normalization (target about -14 LUFS integrated / -1.5 dBTP via `--normalize`) and trim leading/trailing silence only. If the audio is noisy, clipped or has long gaps, flag it in your report; don't silently fix it.
 
 ## 8. script.json format
 
