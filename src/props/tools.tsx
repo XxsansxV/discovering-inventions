@@ -231,3 +231,67 @@ export const SpringScissors: React.FC<DrawingProps> = ({ accent, sw, time, showH
     </g>
   );
 };
+
+/**
+ * Gem-style double-loop wire paper clip gripping a small stack of sheets
+ * (flat 2D editorial craft, 200x200 viewBox; the clip glints with a calm slow sweep).
+ */
+export const PaperClip: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+  const s = mkStroke(sw);
+  // Calm slow glint travelling down the right-hand wire (~0.2 Hz)
+  const glint = 0.5 + 0.5 * Math.sin(time * 1.3);
+  const wire =
+    "M 88 92 L 88 128 A 10 10 0 0 0 108 128 L 108 70 A 20 20 0 0 0 68 70 L 68 132 A 30 30 0 0 0 128 132 L 128 84";
+
+  return (
+    <g>
+      {/* Flat offset shadow */}
+      <g opacity={0.13} transform="translate(5 7)">
+        <rect x={48} y={72} width={100} height={104} rx={4} fill={COLORS.ink} />
+      </g>
+
+      {/* Back sheet (tilted, warm) */}
+      <g transform="rotate(-5 98 124)">
+        <rect x={50} y={68} width={96} height={106} rx={4} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.85} />
+      </g>
+      {/* Mid sheet */}
+      <g transform="rotate(3 98 124)">
+        <rect x={50} y={72} width={96} height={104} rx={4} fill={TONES.paperWarm} {...s} strokeWidth={sw * 0.85} />
+      </g>
+      {/* Front sheet with text rules */}
+      <rect x={52} y={76} width={96} height={100} rx={4} fill={TONES.paperLight} {...s} strokeWidth={sw * 0.85} />
+      {[142, 154, 166].map((y, i) => (
+        <path
+          key={y}
+          d={"M 62 " + y + " L " + (i === 2 ? 108 : 138) + " " + y}
+          fill="none"
+          stroke={TONES.inkFaint}
+          strokeWidth={sw * 0.55}
+          strokeLinecap="round"
+        />
+      ))}
+
+      {/* Wire clip: ink outline underlay, accent wire on top */}
+      <path d={wire} fill="none" stroke={COLORS.ink} strokeWidth={sw * 2.5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={wire} fill="none" stroke={accent} strokeWidth={sw * 1.2} strokeLinecap="round" strokeLinejoin="round" />
+      {/* Paper highlight arc on the outer top loop */}
+      <path
+        d="M 76 58 Q 88 46 100 52"
+        fill="none"
+        stroke={TONES.paperLight}
+        strokeWidth={sw * 0.5}
+        strokeLinecap="round"
+        opacity={0.8}
+      />
+      {/* Slow glint sliding down the right wire */}
+      <path
+        d={"M 128 " + (96 + glint * 22) + " L 128 " + (108 + glint * 22)}
+        fill="none"
+        stroke={TONES.paperLight}
+        strokeWidth={sw * 0.5}
+        strokeLinecap="round"
+        opacity={0.85}
+      />
+    </g>
+  );
+};

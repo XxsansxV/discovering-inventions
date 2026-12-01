@@ -84,7 +84,7 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
 - props: wheel, solidWheel, pottersWheel, clayLump, sack, rope, woodenCart, spokedCart,
   axle, lightbulb, gear, crate, clayPot, stickyNote, questionMark, hammer, book,
   speechBubble, boulder, magnifyingGlass, zipper, claspLocker, buttonBoot, jacket,
-  patentDoc, scissors, springScissors
+  patentDoc, scissors, springScissors, paperClip
 - enter (prop): popIn, slideUp, drawIn, none
 - accent / color: amber, teal, coral
 - camera: pushIn, pullOut, pan, static
