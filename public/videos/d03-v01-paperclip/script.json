@@ -1,0 +1,662 @@
+{
+  "id": "d03-v01-paperclip",
+  "title": "Klip Kertas: Penemuan Kecil, Solusi Besar",
+  "lang": "id",
+  "year": 1893,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-02",
+    "mood": "curious",
+    "file": "music/curious-02.mp3"
+  },
+  "facts": [
+    "Dokumen telah diikat dengan pita dan metode lain sebelum klip kertas modern.",
+    "Klip Gem berbentuk oval berlekuk dan diproteksi luas oleh Gem Manufacturing Company di Inggris.",
+    "Klip Gem yang umum digunakan memiliki pencipta yang tidak diketahui secara pasti."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 4900,
+      "narration": "Tumpukan dokumen berantakan, lalu sesuatu benda kecil menyelamatkan semuanya.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.3,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "x": 0.58,
+          "y": 0.52,
+          "size": 190,
+          "enter": "slideUp",
+          "color": "teal"
+        },
+        {
+          "name": "paperClip",
+          "x": 0.46,
+          "y": 0.4,
+          "size": 150,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 90
+        }
+      ],
+      "text": [
+        "Dokumen Berantakan?"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "impactBurst"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 4900,
+      "endMs": 8300,
+      "narration": "Sebelum klip kertas populer, orang mengikat dokumen,",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.24,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "clerk",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": [
+            "bowler"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "x": 0.46,
+          "y": 0.54,
+          "size": 170,
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "text": [
+        "Sebelum Klip Kertas Populer"
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 8300,
+      "endMs": 10700,
+      "narration": "memakai pita, atau menusuk kertas.",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.3,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "clerk",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": [
+            "bowler"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "rope",
+          "x": 0.48,
+          "y": 0.52,
+          "size": 230,
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "text": [
+        "Pita, atau Menusuk Kertas"
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [
+        "dust"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 10700,
+      "endMs": 13700,
+      "narration": "Cara itu bisa merepotkan, bahkan merusak lembaran.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.3,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "clerk",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.66,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": [
+            "bowler"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "x": 0.46,
+          "y": 0.54,
+          "size": 170,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": [
+        "Merepotkan, Merusak Lembaran"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 13700,
+      "endMs": 16000,
+      "narration": "Pada abad ke-19,",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.24,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "hammer",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 150,
+          "enter": "none",
+          "color": "teal"
+        }
+      ],
+      "text": [
+        "Abad ke-19"
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [
+        "dust"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 16000,
+      "endMs": 19100,
+      "narration": "berbagai desain pengikat kertas mulai bermunculan.",
+      "background": "industrial",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperClip",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 170,
+          "enter": "drawIn",
+          "color": "amber"
+        },
+        {
+          "name": "patentDoc",
+          "x": 0.58,
+          "y": 0.4,
+          "size": 140,
+          "enter": "slideUp",
+          "color": "teal",
+          "delay": 20
+        }
+      ],
+      "text": [
+        "Berbagai Desain Bermunculan"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 19100,
+      "endMs": 22800,
+      "narration": "Salah satu desain paling terkenal, klip berbentuk oval berlekuk,",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.26,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperClip",
+          "x": 0.52,
+          "y": 0.5,
+          "size": 200,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": [
+        "Desain Paling Terkenal"
+      ],
+      "callouts": [
+        {
+          "text": "OVAL BERLEKUK",
+          "targetX": 0.52,
+          "targetY": 0.46,
+          "labelX": 0.4,
+          "labelY": 0.31,
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [
+        "impactBurst"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 22800,
+      "endMs": 26600,
+      "narration": "diproteksi luas oleh Gem Manufacturing Company di Inggris.",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.2,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "factoryWorker",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.7,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": [
+            "cap"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperClip",
+          "x": 0.45,
+          "y": 0.56,
+          "size": 150,
+          "enter": "drawIn",
+          "color": "amber",
+          "delay": 6
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/gem-ad-1893.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.45,
+          "y": 0.34,
+          "width": 300,
+          "rotation": -2,
+          "caption": "Iklan klip kertas Gem, Januari 1893"
+        }
+      ],
+      "text": [
+        "Gem Manufacturing Company"
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 26600,
+      "endMs": 28800,
+      "narration": "Meski sering dikaitkan dengan penemunya,",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.26,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "questionMark",
+          "x": 0.52,
+          "y": 0.46,
+          "size": 170,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": [
+        "Sering Dikaitkan Penemunya"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 28800,
+      "endMs": 32000,
+      "narration": "desain ini tidak punya satu pencipta yang benar-benar pasti.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.26,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "questionMark",
+          "x": 0.5,
+          "y": 0.46,
+          "size": 170,
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "paperClip",
+          "x": 0.6,
+          "y": 0.6,
+          "size": 120,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 12
+        }
+      ],
+      "text": [
+        "Pencipta Tidak Pasti"
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "startMs": 32000,
+      "endMs": 35100,
+      "narration": "Tanpa lem, tanpa lubang, cukup jepit.",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.3,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperClip",
+          "x": 0.54,
+          "y": 0.5,
+          "size": 200,
+          "enter": "popIn",
+          "color": "teal"
+        },
+        {
+          "name": "book",
+          "x": 0.4,
+          "y": 0.64,
+          "size": 120,
+          "enter": "none",
+          "color": "amber"
+        }
+      ],
+      "text": [
+        "Tanpa Lem, Tanpa Lubang"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "startMs": 35100,
+      "endMs": 38500,
+      "narration": "Kadang, solusi paling sederhana justru yang paling berguna.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.3,
+          "scale": 1,
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperClip",
+          "x": 0.54,
+          "y": 0.5,
+          "size": 190,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": [
+        "Paling Sederhana, Paling Berguna"
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+[
+  {
+    "text": "Tumpukan",
+    "startMs": 600,
+    "endMs": 660,
+    "timestampMs": 1080,
+    "confidence": 0.861823
+  },
+  {
+    "text": "dokumen",
+    "startMs": 660,
+    "endMs": 1230,
+    "timestampMs": 1520,
+    "confidence": 0.998702
+  },
+  {
+    "text": "berantakan,",
+    "startMs": 1230,
+    "endMs": 2240,
+    "timestampMs": 1860,
+    "confidence": 0.998687
+  },
+  {
+    "text": "lalu",
+    "startMs": 2240,
+    "endMs": 2440,
+    "timestampMs": 2840,
+    "confidence": 0.965582
+  },
+  {
+    "text": "sesuatu",
+    "startMs": 2440,
+    "endMs": 2820,
+    "timestampMs": 3180,
+    "confidence": 0.950093
+  },
+  {
+    "text": "benda",
+    "startMs": 2820,
+    "endMs": 3090,
+    "timestampMs": 3420,
+    "confidence": 0.99983
+  },
+  {
+    "text": "kecil",
+    "startMs": 3090,
+    "endMs": 3360,
+    "timestampMs": 3700,
+    "confidence": 0.999929
+  },
+  {
+    "text": "menyelamatkan",
+    "startMs": 3360,
+    "endMs": 4070,
+    "timestampMs": 3960,
+    "confidence": 0.660545
+  },
+  {
+    "text": "semuanya.",
+    "startMs": 4070,
+    "endMs": 4740,
+    "timestampMs": 4480,
+    "confidence": 0.999832
+  },
+  {
+    "text": "Sebelum",
+    "startMs": 4740,
+    "endMs": 5190,
+    "timestampMs": 5460,
+    "confidence": 0.985178
+  },
+  {
+    "text": "klip",
+    "startMs": 5190,
+    "endMs": 5450,
+    "timestampMs": 5760,
+    "confidence": 0.782587
+  },
+  {
+    "text": "kertas",
+    "startMs": 5450,
+    "endMs": 5870,
+    "timestampMs": 5940,
+    "confidence": 0.997659
+  },
+  {
+    "text": "populer,",
+    "startMs": 5870,
+    "endMs": 6430,
+    "timestampMs": 6460,
+    "confidence": 0.908321
+  },
+  {
+    "text": "orang",
+    "startMs": 6430,
+    "endMs": 6760,
+    "timestampMs": 7220,
+    "confidence": 0.999762
+  },
+  {
+    "text": "mengikat",
+    "startMs": 6760,
+    "endMs": 7280,
+    "timestampMs": 7420,
+    "confidence": 0.997706
+  },
+  {
+    "text": "dokumen,",
+    "startMs": 7280,
+    "endMs": 7870,
+    "timestampMs": 7800,
+    "confidence": 0.999441
+  },
+  {
+    "text": "memakai",
+    "startMs": 7870,
+    "endMs": 8330,
+    "timestampMs": 8460,
+    "confidence": 0.996531
+  },
+  {
+    "text": "pita,",
+    "startMs": 8330,
+    "endMs": 8740,
+    "timestampMs": 8800,
+    "confidence": 0.978237
+  },
+  {
+    "text": "atau",
+    "startMs": 8740,
+    "endMs": 8970,
+    "timestampMs": 9380,
+    "confidence": 0.999725
+  },
+  {
+    "text": "menusuk",
+    "startMs": 8970,
+    "endMs": 9430,
+    "timestampMs": 9580,
+    "confidence": 0.45691
+  },
+  {
+    "text": "kertas.",
+    "startMs": 9430,
+    "endMs": 10140,
+    "timestampMs": 9880,
+    "confidence": 0.993726
+  },
+  {
+    "text": "Cara",
+    "startMs": 10140,
+    "endMs": 10400,
+    "timestampMs": 10880,
+    "confidence": 0.999438
+  },
+  {
+    "text": "itu",
+    "startMs": 10400,
+    "endMs": 10730,
+    "timestampMs": 11100,
+    "confidence": 0.999866
+  },
+  {
+    "text": "bisa",
+    "startMs": 10730,
+    "endMs": 10850,
+    "timestampMs": 11340,
+    "confidence": 0.999992
+  },
+  {
+    "text": "merepotkan,",
+    "startMs": 10850,
+    "endMs": 11620,
+    "timestampMs": 11520,
+    "confidence": 0.990316
+  },
+  {
+    "text": "bahkan",
+    "startMs": 11620,
+    "endMs": 12000,
+    "timestampMs": 12260,
+    "confidence": 0.999912
+  },
+  {
+    "text": "merusak",
+    "startMs": 12000,
+    "endMs": 12450,
+    "timestampMs": 12560,
+    "confidence": 0.999716
+  },
+  {
+    "text": "lembaran.",
+    "startMs": 12450,
+    "endMs": 13200,
+    "timestampMs": 12900,
+    "confidence": 0.999582
+  },
+  {
+    "text": "Pada",
+    "startMs": 13200,
+    "endMs": 13480,
+    "timestampMs": 13900,
+    "confidence": 0.999849
+  },
+  {
+    "text": "abad",
+    "startMs": 13480,
+    "endMs": 13760,
+    "timestampMs": 14400,
+    "confidence": 0.999523
+  },
+  {
+    "text": "ke-19,",
+    "startMs": 13760,
+    "endMs": 14540,
+    "timestampMs": 14620,
+    "confidence": 0.995822
+  },
+  {
+    "text": "berbagai",
+    "startMs": 14540,
+    "endMs": 15100,
+    "timestampMs": 15720,
+    "confidence": 0.99992
+  },
+  {
+    "text": "desain",
+    "startMs": 15100,
+    "endMs": 15610,
+    "timestampMs": 16120,
+    "confidence": 0.999617
+  },
+  {
+    "text": "pengikat",
+    "startMs": 15610,
+    "endMs": 16080,
+    "timestampMs": 16400,
+    "confidence": 0.998094
+  },
+  {
+    "text": "kertas",
+    "startMs": 16080,
+    "endMs": 16570,
+    "timestampMs": 16840,
+    "confidence": 0.999958
+  },
+  {
+    "text": "mulai",
+    "startMs": 16570,
+    "endMs": 16850,
+    "timestampMs": 17240,
+    "confidence": 0.999784
+  },
+  {
+    "text": "bermunculan.",
+    "startMs": 16850,
+    "endMs": 17940,
+    "timestampMs": 17500,
+    "confidence": 0.998317
+  },
+  {
+    "text": "Salah",
+    "startMs": 17940,
+    "endMs": 18340,
+    "timestampMs": 19280,
+    "confidence": 0.999676
+  },
+  {
+    "text": "satu",
+    "startMs": 18340,
+    "endMs": 18660,
+    "timestampMs": 19560,
+    "confidence": 0.999914
+  },
+  {
+    "text": "desain",
+    "startMs": 18660,
+    "endMs": 19150,
+    "timestampMs": 19760,
+    "confidence": 0.999836
+  },
+  {
+    "text": "paling",
+    "startMs": 19150,
+    "endMs": 19620,
+    "timestampMs": 20080,
+    "confidence": 0.987786
+  },
+  {
+    "text": "terkenal,",
+    "startMs": 19620,
+    "endMs": 20420,
+    "timestampMs": 20260,
+    "confidence": 0.999983
+  },
+  {
+    "text": "klip",
+    "startMs": 20420,
+    "endMs": 20760,
+    "timestampMs": 21000,
+    "confidence": 0.998609
+  },
+  {
+    "text": "berbentuk",
+    "startMs": 20760,
+    "endMs": 21460,
+    "timestampMs": 21240,
+    "confidence": 0.999567
+  },
+  {
+    "text": "oval",
+    "startMs": 21460,
+    "endMs": 21780,
+    "timestampMs": 21860,
+    "confidence": 0.993957
+  },
+  {
+    "text": "berlekuk,",
+    "startMs": 21780,
+    "endMs": 22460,
+    "timestampMs": 22060,
+    "confidence": 0.997193
+  },
+  {
+    "text": "diproteksi",
+    "startMs": 22460,
+    "endMs": 23100,
+    "timestampMs": 22860,
+    "confidence": 0.973459
+  },
+  {
+    "text": "luas",
+    "startMs": 23100,
+    "endMs": 23360,
+    "timestampMs": 23480,
+    "confidence": 0.949858
+  },
+  {
+    "text": "oleh",
+    "startMs": 23360,
+    "endMs": 23660,
+    "timestampMs": 23960,
+    "confidence": 0.999863
+  },
+  {
+    "text": "gem",
+    "startMs": 23660,
+    "endMs": 23810,
+    "timestampMs": 24180,
+    "confidence": 0.575958
+  },
+  {
+    "text": "manufacturing",
+    "startMs": 23810,
+    "endMs": 24660,
+    "timestampMs": 24700,
+    "confidence": 0.86098
+  },
+  {
+    "text": "company",
+    "startMs": 24660,
+    "endMs": 25110,
+    "timestampMs": 25260,
+    "confidence": 0.999811
+  },
+  {
+    "text": "di",
+    "startMs": 25110,
+    "endMs": 25240,
+    "timestampMs": 25460,
+    "confidence": 0.933802
+  },
+  {
+    "text": "Inggris.",
+    "startMs": 25240,
+    "endMs": 25940,
+    "timestampMs": 25700,
+    "confidence": 0.545516
+  },
+  {
+    "text": "Meski",
+    "startMs": 26140,
+    "endMs": 26440,
+    "timestampMs": 26740,
+    "confidence": 0.989478
+  },
+  {
+    "text": "sering",
+    "startMs": 26440,
+    "endMs": 26760,
+    "timestampMs": 27020,
+    "confidence": 0.976099
+  },
+  {
+    "text": "dikaitkan",
+    "startMs": 26760,
+    "endMs": 27290,
+    "timestampMs": 27220,
+    "confidence": 0.998896
+  },
+  {
+    "text": "dengan",
+    "startMs": 27290,
+    "endMs": 27610,
+    "timestampMs": 27780,
+    "confidence": 0.981345
+  },
+  {
+    "text": "penemunya,",
+    "startMs": 27610,
+    "endMs": 28340,
+    "timestampMs": 28020,
+    "confidence": 0.998378
+  },
+  {
+    "text": "desain",
+    "startMs": 28340,
+    "endMs": 28690,
+    "timestampMs": 28940,
+    "confidence": 0.980684
+  },
+  {
+    "text": "ini",
+    "startMs": 28690,
+    "endMs": 28850,
+    "timestampMs": 29260,
+    "confidence": 0.999003
+  },
+  {
+    "text": "tidak",
+    "startMs": 28850,
+    "endMs": 29130,
+    "timestampMs": 29480,
+    "confidence": 0.999662
+  },
+  {
+    "text": "punya",
+    "startMs": 29130,
+    "endMs": 29410,
+    "timestampMs": 29740,
+    "confidence": 0.998281
+  },
+  {
+    "text": "satu",
+    "startMs": 29410,
+    "endMs": 29640,
+    "timestampMs": 29960,
+    "confidence": 0.998169
+  },
+  {
+    "text": "pencipta",
+    "startMs": 29640,
+    "endMs": 30090,
+    "timestampMs": 30140,
+    "confidence": 0.999758
+  },
+  {
+    "text": "yang",
+    "startMs": 30090,
+    "endMs": 30340,
+    "timestampMs": 30580,
+    "confidence": 0.999866
+  },
+  {
+    "text": "benar-benar",
+    "startMs": 30340,
+    "endMs": 30930,
+    "timestampMs": 30740,
+    "confidence": 0.999628
+  },
+  {
+    "text": "pasti.",
+    "startMs": 30930,
+    "endMs": 31460,
+    "timestampMs": 31440,
+    "confidence": 0.999445
+  },
+  {
+    "text": "Tanpa",
+    "startMs": 31460,
+    "endMs": 31880,
+    "timestampMs": 32100,
+    "confidence": 0.999725
+  },
+  {
+    "text": "lem,",
+    "startMs": 31880,
+    "endMs": 32280,
+    "timestampMs": 32480,
+    "confidence": 0.999384
+  },
+  {
+    "text": "tanpa",
+    "startMs": 32280,
+    "endMs": 32680,
+    "timestampMs": 32980,
+    "confidence": 0.999619
+  },
+  {
+    "text": "lubang,",
+    "startMs": 32680,
+    "endMs": 33350,
+    "timestampMs": 33420,
+    "confidence": 0.999605
+  },
+  {
+    "text": "cukup",
+    "startMs": 33350,
+    "endMs": 33750,
+    "timestampMs": 34060,
+    "confidence": 0.99995
+  },
+  {
+    "text": "jepit.",
+    "startMs": 33750,
+    "endMs": 34500,
+    "timestampMs": 34260,
+    "confidence": 0.935946
+  },
+  {
+    "text": "Kadang,",
+    "startMs": 34500,
+    "endMs": 35090,
+    "timestampMs": 35260,
+    "confidence": 0.997141
+  },
+  {
+    "text": "solusi",
+    "startMs": 35090,
+    "endMs": 35370,
+    "timestampMs": 35880,
+    "confidence": 0.997986
+  },
+  {
+    "text": "paling",
+    "startMs": 35370,
+    "endMs": 35760,
+    "timestampMs": 36300,
+    "confidence": 0.993042
+  },
+  {
+    "text": "sederhana",
+    "startMs": 35760,
+    "endMs": 36320,
+    "timestampMs": 36500,
+    "confidence": 0.998772
+  },
+  {
+    "text": "justru",
+    "startMs": 36320,
+    "endMs": 36690,
+    "timestampMs": 37140,
+    "confidence": 0.994112
+  },
+  {
+    "text": "yang",
+    "startMs": 36690,
+    "endMs": 36940,
+    "timestampMs": 37420,
+    "confidence": 0.999807
+  },
+  {
+    "text": "paling",
+    "startMs": 36940,
+    "endMs": 37320,
+    "timestampMs": 37620,
+    "confidence": 0.999666
+  },
+  {
+    "text": "berguna.",
+    "startMs": 37320,
+    "endMs": 38020,
+    "timestampMs": 37780,
+    "confidence": 0.998723
+  }
+]
