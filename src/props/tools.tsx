@@ -295,3 +295,115 @@ export const PaperClip: React.FC<DrawingProps> = ({ accent, sw, time }) => {
     </g>
   );
 };
+
+/**
+ * Ergonomic toothbrush with contoured handle, recessed grip pad, and layered bristle tufts
+ * (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const Toothbrush: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  // Calm gentle rocking motion (~0.35 Hz)
+  const rock = Math.sin(time * 2.2) * 3.2;
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={90} />}
+
+      <g transform={`rotate(${-32 + rock} 100 104)`}>
+        {/* Subtle flat offset shadow */}
+        <g opacity={0.13} transform="translate(5 7)">
+          <path
+            d="M 24 102 Q 24 94 34 94 L 116 96 L 166 95 Q 176 95 176 103 Q 176 111 166 111 L 116 110 L 34 112 Q 24 112 24 102 Z"
+            fill={COLORS.ink}
+          />
+          <rect x={126} y={70} width={44} height={26} rx={4} fill={COLORS.ink} />
+        </g>
+
+        {/* Bristle block (layered tufts) */}
+        <path
+          d="M 126 96 L 128 71 Q 133 67 138 71 Q 143 67 148 71 Q 153 67 158 71 Q 163 67 168 71 L 170 96 Z"
+          fill={TONES.paperLight}
+          {...s}
+          strokeWidth={sw * 0.9}
+        />
+        {/* Lower bristle root tone */}
+        <rect x={129} y={86} width={38} height={8} fill={TONES.paperWarm} />
+        {/* Individual bristle tuft dividers */}
+        {[136, 144, 152, 160].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            y1={72}
+            x2={x}
+            y2={94}
+            stroke={TONES.inkSoft}
+            strokeWidth={sw * 0.52}
+            strokeLinecap="round"
+          />
+        ))}
+        {/* Accent tip band on bristles */}
+        <path
+          d="M 130 74 L 166 74"
+          fill="none"
+          stroke={COLORS.teal}
+          strokeWidth={sw * 0.7}
+          strokeLinecap="round"
+          opacity={0.75}
+        />
+
+        {/* Contoured handle & tapered neck */}
+        <path
+          d="M 22 103 Q 22 93 34 93 L 96 95 L 122 96 L 168 95 Q 178 95 178 103 Q 178 111 168 111 L 122 110 L 96 111 L 34 113 Q 22 113 22 103 Z"
+          fill={accent}
+          {...s}
+        />
+
+        {/* Recessed thumb grip pad */}
+        <rect
+          x={38}
+          y={97}
+          width={44}
+          height={12}
+          rx={6}
+          fill={TONES.paperWarm}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.65}
+        />
+        {/* Grip texture ridges */}
+        {[48, 56, 64, 72].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            y1={100}
+            x2={x}
+            y2={106}
+            stroke={TONES.inkSoft}
+            strokeWidth={sw * 0.48}
+            strokeLinecap="round"
+          />
+        ))}
+
+        {/* Neck collar ring */}
+        <line
+          x1={110}
+          y1={96}
+          x2={110}
+          y2={110}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.65}
+          strokeLinecap="round"
+        />
+
+        {/* Crisp paper highlight along upper handle */}
+        <path
+          d="M 88 98 L 120 99"
+          fill="none"
+          stroke={TONES.paperLight}
+          strokeWidth={sw * 0.5}
+          strokeLinecap="round"
+          opacity={0.8}
+        />
+      </g>
+    </g>
+  );
+};
