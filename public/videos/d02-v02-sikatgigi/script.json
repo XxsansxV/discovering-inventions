@@ -1,0 +1,544 @@
+{
+  "id": "d02-v02-sikatgigi",
+  "title": "Sikat Gigi: Dari Ranting hingga Nylon",
+  "lang": "id",
+  "year": -3500,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-03",
+    "mood": "curious",
+    "file": "music/curious-03.mp3"
+  },
+  "facts": [
+    "Bangsa Babilonia dan Mesir menggunakan ranting yang ujungnya diserabutkan untuk membersihkan gigi.",
+    "Sekitar 1600 SM, Tiongkok mengembangkan ranting kunyah aromatik.",
+    "Sikat berbulu hewan diperkirakan berkembang di Tiongkok sekitar abad ke-15.",
+    "Sikat awal menggunakan bulu babi pada gagang tulang atau bambu.",
+    "Sekitar 1780, William Addis mengembangkan sikat gigi di Inggris.",
+    "Pada 1938, sikat gigi berbulu nilon diperkenalkan."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 4500,
+      "narration": "Sikat gigi ternyata sudah ada jauh sebelum pasta gigi modern!",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.3,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.56,
+          "y": 0.5,
+          "size": 195,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Jauh Sebelum Pasta Gigi!"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 4500,
+      "endMs": 7950,
+      "narration": "Dulu, manusia membersihkan gigi menggunakan ranting",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.22,
+          "scale": 0.96,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientPerson",
+          "pose": "carry",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.67,
+          "scale": 0.96,
+          "flip": true,
+          "accessories": ["scarf"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.45,
+          "y": 0.52,
+          "size": 175,
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "text": ["Ranting Sebagai Alat"],
+      "yearStamp": -3500,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 7950,
+      "endMs": 12350,
+      "narration": "yang ujungnya dikunyah sampai berserat, mirip kuas mini.",
+      "background": "field",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "happy",
+          "x": 0.26,
+          "scale": 0.96,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientPerson",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.66,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["scarf"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.47,
+          "y": 0.52,
+          "size": 180,
+          "enter": "drawIn",
+          "color": "teal"
+        }
+      ],
+      "text": ["Kuas dari Ranting"],
+      "callouts": [
+        {
+          "text": "UJUNG BERSERAT",
+          "targetX": 0.51,
+          "targetY": 0.48,
+          "labelX": 0.44,
+          "labelY": 0.32,
+          "color": "teal"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 12350,
+      "endMs": 17250,
+      "narration": "Di berbagai peradaban, alat pembersih gigi berkembang dengan bahan berbeda.",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.2,
+          "scale": 0.94,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "artisan",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.69,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.45,
+          "y": 0.56,
+          "size": 155,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 8
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/wellcome-toothbrushes-evolution.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.45,
+          "y": 0.34,
+          "width": 300,
+          "rotation": -2,
+          "caption": "Alat pembersih gigi kuno hingga nilon (Wellcome)"
+        }
+      ],
+      "text": ["Beragam Cara Membersihkan Gigi"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 17250,
+      "endMs": 22150,
+      "narration": "Sikat berbulu yang diperkirakan berasal dari Tiongkok sekitar abad kelima belas",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "look-up",
+          "face": "eureka",
+          "x": 0.24,
+          "scale": 0.96,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "artisan",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 185,
+          "enter": "drawIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Sikat Berbulu dari Tiongkok"],
+      "yearStamp": 1498,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 22150,
+      "endMs": 27100,
+      "narration": "menggunakan bulu hewan yang dipasang pada gagang tulang atau bambu.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "craftsman",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 185,
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "BULU HEWAN",
+          "targetX": 0.5,
+          "targetY": 0.47,
+          "labelX": 0.59,
+          "labelY": 0.31,
+          "color": "amber"
+        },
+        {
+          "text": "GAGANG BAMBU",
+          "targetX": 0.42,
+          "targetY": 0.55,
+          "labelX": 0.24,
+          "labelY": 0.38,
+          "color": "teal"
+        }
+      ],
+      "text": ["Bulu Hewan, Gagang Tulang"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 27100,
+      "endMs": 31300,
+      "narration": "Sayangnya, bulu hewan bisa keras dan kurang nyaman.",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "user",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.69,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": []
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.45,
+          "y": 0.56,
+          "size": 155,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/wellcome-bristle-toothbrush.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.45,
+          "y": 0.34,
+          "width": 295,
+          "rotation": 2,
+          "caption": "Sikat gigi berbulu hewan (Wellcome Collection)"
+        }
+      ],
+      "text": ["Bulu Terlalu Keras?"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["impactBurst"],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 31300,
+      "endMs": 35300,
+      "narration": "Tahun 1938, sikat berbulu nilon diperkenalkan",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "eureka",
+          "x": 0.25,
+          "scale": 0.96,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.67,
+          "scale": 0.96,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 190,
+          "enter": "drawIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Nilon Hadir!"],
+      "yearStamp": 1938,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 35300,
+      "endMs": 38300,
+      "narration": "lebih mudah diproduksi dan konsisten.",
+      "background": "industrial",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "celebrate",
+          "face": "happy",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "factoryWorker",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.69,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["cap"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.46,
+          "y": 0.53,
+          "size": 180,
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "BULU NILON",
+          "targetX": 0.5,
+          "targetY": 0.49,
+          "labelX": 0.46,
+          "labelY": 0.33,
+          "color": "teal"
+        }
+      ],
+      "text": ["Produksi Lebih Konsisten"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["speedLines"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 38300,
+      "endMs": 42014,
+      "narration": "Ternyata, senyum bersih kita punya sejarah panjang!",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.3,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "toothbrush",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 195,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Sejarah Sebuah Senyuman"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "assets/wellcome-toothbrushes-evolution.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:6_toothbrushes,_primitive_and_modern._Wellcome_M0009112.jpg",
+    "author": "Wellcome Collection (https://wellcomecollection.org/works/x9x4ghsa)",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)"
+  },
+  {
+    "file": "assets/wellcome-bristle-toothbrush.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toothbrush_with_horsehair_bristles,_London,_England,_1870-19_Wellcome_L0058098.jpg",
+    "author": "Wellcome Collection (https://wellcomecollection.org/works/kvqpct7a)",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)"
+  },
+  {
+    "file": "music/curious-03.mp3",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monkeys_Spinning_Monkeys_(ISRC_USUAN1400011).mp3",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)"
+  }
+]
