@@ -1,0 +1,709 @@
+{
+  "id": "d04-v01-peniti",
+  "title": "Peniti: Utang yang Melahirkan Penemuan",
+  "lang": "id",
+  "year": 1849,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-01",
+    "mood": "curious",
+    "file": "music/curious-01.mp3"
+  },
+  "facts": [
+    "Walter Hunt adalah mekanik dan penemu asal New York, Amerika Serikat.",
+    "Hunt mengembangkan desain peniti modern pada 1849.",
+    "Kisah populer menyebut Hunt terinspirasi ketika memikirkan utang sebesar 15 dolar.",
+    "Hunt memperoleh paten US 6,281 pada 10 April 1849.",
+    "Desainnya menggabungkan satu kawat logam, lilitan pegas, dan pengunci.",
+    "Hunt menjual hak patennya seharga 400 dolar.",
+    "Peniti memiliki pendahulu berupa fibula yang digunakan pada zaman Romawi kuno."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 4450,
+      "narration": "Bagaimana kalau utang justru melahirkan sebuah penemuan?",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.29,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyPin",
+          "x": 0.56,
+          "y": 0.5,
+          "size": 195,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "questionMark",
+          "x": 0.44,
+          "y": 0.36,
+          "size": 105,
+          "enter": "slideUp",
+          "color": "coral",
+          "delay": 10
+        }
+      ],
+      "text": ["Utang Melahirkan Penemuan?"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 4450,
+      "endMs": 8850,
+      "narration": "Tahun 1849, Walter Hunt, seorang penemu Amerika,",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.22,
+          "scale": 0.96,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.67,
+          "scale": 0.96,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "x": 0.45,
+          "y": 0.53,
+          "size": 165,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Walter Hunt, 1849"],
+      "yearStamp": 1849,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 8850,
+      "endMs": 11650,
+      "narration": "sedang membutuhkan uang untuk membayar utang.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.66,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.45,
+          "y": 0.53,
+          "size": 160,
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "questionMark",
+          "x": 0.52,
+          "y": 0.37,
+          "size": 100,
+          "enter": "none",
+          "color": "amber"
+        }
+      ],
+      "text": ["Utang 15 Dolar"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 11650,
+      "endMs": 14550,
+      "narration": "Ia kemudian merancang peniti dari seutas kawat,",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyPin",
+          "x": 0.46,
+          "y": 0.51,
+          "size": 185,
+          "enter": "drawIn",
+          "color": "amber"
+        },
+        {
+          "name": "hammer",
+          "x": 0.56,
+          "y": 0.37,
+          "size": 110,
+          "enter": "none",
+          "color": "teal"
+        }
+      ],
+      "text": ["Seutas Kawat"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 14550,
+      "endMs": 16950,
+      "narration": "dengan lilitan sebagai pegas dan penutup",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "point",
+          "face": "eureka",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "build",
+          "fromPose": "build",
+          "face": "determined",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyPin",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 195,
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "LILITAN PEGAS",
+          "targetX": 0.41,
+          "targetY": 0.54,
+          "labelX": 0.38,
+          "labelY": 0.32,
+          "color": "amber"
+        }
+      ],
+      "text": ["Pegas dan Pengunci"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 16950,
+      "endMs": 19100,
+      "narration": "untuk menyembunyikan ujung tajamnya.",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "point",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "build",
+          "fromPose": "build",
+          "face": "determined",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyPin",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 195,
+          "enter": "none",
+          "color": "coral"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "PENGUNCI UJUNG",
+          "targetX": 0.51,
+          "targetY": 0.49,
+          "labelX": 0.46,
+          "labelY": 0.32,
+          "color": "coral"
+        }
+      ],
+      "text": ["Ujung Terlindungi"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 19100,
+      "endMs": 23450,
+      "narration": "Desain ini memungkinkan kain disatukan tanpa membiarkan ujung logam terbuka.",
+      "background": "home",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "user",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.69,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["scarf"]
+        }
+      ],
+      "props": [
+        {
+          "name": "jacket",
+          "x": 0.45,
+          "y": 0.55,
+          "size": 175,
+          "enter": "none",
+          "color": "amber"
+        },
+        {
+          "name": "safetyPin",
+          "x": 0.45,
+          "y": 0.37,
+          "size": 135,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 8
+        }
+      ],
+      "text": ["Mengikat Tanpa Ujung Terbuka"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 23450,
+      "endMs": 27150,
+      "narration": "Hunt memperoleh paten pada tahun 1849,",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.2,
+          "scale": 0.94,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.69,
+          "scale": 0.94,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "patentDoc",
+          "x": 0.45,
+          "y": 0.59,
+          "size": 130,
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "images": [
+        {
+          "file": "assets/patent-6281.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.45,
+          "y": 0.39,
+          "width": 270,
+          "rotation": -2,
+          "caption": "Dokumen paten peniti Walter Hunt, 1849"
+        }
+      ],
+      "text": ["Paten Tahun 1849"],
+      "yearStamp": 1849,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 27150,
+      "endMs": 30450,
+      "narration": "lalu menjual hak patennya seharga empat ratus dolar.",
+      "background": "industrial",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.18,
+          "scale": 0.92,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.45,
+          "scale": 0.92,
+          "accessories": ["bowler"]
+        },
+        {
+          "type": "stickman",
+          "id": "businessman",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.72,
+          "scale": 0.92,
+          "flip": true,
+          "accessories": ["topHat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "patentDoc",
+          "x": 0.59,
+          "y": 0.47,
+          "size": 125,
+          "enter": "none",
+          "color": "amber"
+        },
+        {
+          "name": "book",
+          "x": 0.32,
+          "y": 0.46,
+          "size": 110,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 8
+        }
+      ],
+      "text": ["Empat Ratus Dolar"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 30450,
+      "endMs": 34550,
+      "narration": "Ironisnya, ia tidak menikmati keuntungan besar dari penemuannya.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.25,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "walterHunt",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.66,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyPin",
+          "x": 0.46,
+          "y": 0.51,
+          "size": 175,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": ["Keuntungan yang Terbatas"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "inkSwipe",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "startMs": 34550,
+      "endMs": 37800,
+      "narration": "Sampai sekarang, prinsip desain itu masih digunakan.",
+      "background": "home",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.23,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "user",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["scarf"]
+        }
+      ],
+      "props": [
+        {
+          "name": "jacket",
+          "x": 0.46,
+          "y": 0.55,
+          "size": 170,
+          "enter": "none",
+          "color": "amber"
+        },
+        {
+          "name": "safetyPin",
+          "x": 0.46,
+          "y": 0.37,
+          "size": 135,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 6
+        }
+      ],
+      "text": ["Masih Digunakan Hingga Kini"],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "startMs": 37800,
+      "endMs": 40020,
+      "narration": "Siapa sangka, sebuah utang bisa memicu ide",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "eureka",
+          "x": 0.3,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyPin",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 190,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Ide dari Sebuah Utang"],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s13",
+      "startMs": 40020,
+      "endMs": 42048,
+      "narration": "yang bertahan hampir dua abad?",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "look-up",
+          "face": "smug",
+          "x": 0.3,
+          "scale": 1.0,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyPin",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 195,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": ["Hampir Dua Abad!"],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}
