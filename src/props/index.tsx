@@ -14,7 +14,7 @@ import {
   StickyNote,
 } from "./editorial";
 import type { DrawingProps, PropLayoutMeta, PropPlacement } from "./shared";
-import { PaperClip, Scissors, SpringScissors, Toothbrush } from "./tools";
+import { PaperClip, SafetyPin, Scissors, SpringScissors, Toothbrush } from "./tools";
 import { Axle, Gear, SolidWheel, SpokedCart, Wheel, WoodenCart } from "./vehicles";
 import { ButtonBoot, ClaspLocker, Jacket, Zipper } from "./wearables";
 import {
@@ -58,7 +58,8 @@ export type PropName =
   | "scissors"
   | "springScissors"
   | "paperClip"
-  | "toothbrush";
+  | "toothbrush"
+  | "safetyPin";
 
 export const PROP_NAMES: PropName[] = [
   "wheel",
@@ -90,6 +91,7 @@ export const PROP_NAMES: PropName[] = [
   "springScissors",
   "paperClip",
   "toothbrush",
+  "safetyPin",
 ];
 
 export const PROP_META: Record<PropName, PropLayoutMeta> = {
@@ -122,6 +124,7 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   springScissors: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.9, bodyHeightFrac: 0.76, diagramHalo: true },
   paperClip: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.88, bodyHeightFrac: 0.78, diagramHalo: true },
   toothbrush: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
+  safetyPin: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
 };
 
 const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
@@ -154,6 +157,7 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   springScissors: SpringScissors,
   paperClip: PaperClip,
   toothbrush: Toothbrush,
+  safetyPin: SafetyPin,
 };
 
 /** Helper to compute the effective rendered pixel size of a prop (clamped nicely for phone framing). */

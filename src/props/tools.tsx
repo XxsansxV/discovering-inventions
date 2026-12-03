@@ -407,3 +407,117 @@ export const Toothbrush: React.FC<DrawingProps> = ({ accent, sw, time, showHalo 
     </g>
   );
 };
+
+/**
+ * Classic Walter Hunt-style safety pin with coiled spring loop, tempered wire shaft,
+ * and protective clasp guard (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const SafetyPin: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  // Subtle calm breathing flex on the pin arm (~0.35 Hz)
+  const flex = 0.5 + 0.5 * Math.sin(time * 2.2);
+  const armDrop = flex * 2.5;
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={90} />}
+
+      <g transform="rotate(-26 100 100)">
+        {/* Subtle flat offset shadow */}
+        <g opacity={0.13} transform="translate(5 7)">
+          <circle cx={46} cy={100} r={19} fill="none" stroke={COLORS.ink} strokeWidth={12} />
+          <path d="M 46 84 L 146 84 L 146 114 L 46 114" fill="none" stroke={COLORS.ink} strokeWidth={11} strokeLinecap="round" />
+          <rect x={136} y={76} width={38} height={46} rx={12} fill={COLORS.ink} />
+        </g>
+
+        {/* Upper fixed wire spine (ink underlay + accent core) */}
+        <path
+          d="M 46 84 L 146 84"
+          fill="none"
+          stroke={COLORS.ink}
+          strokeWidth={sw * 2.3}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 46 84 L 146 84"
+          fill="none"
+          stroke={accent}
+          strokeWidth={sw * 1.05}
+          strokeLinecap="round"
+        />
+
+        {/* Lower spring-loaded pointed pin shaft */}
+        <path
+          d={`M 48 116 L 146 ${110 + armDrop}`}
+          fill="none"
+          stroke={COLORS.ink}
+          strokeWidth={sw * 2.1}
+          strokeLinecap="round"
+        />
+        <path
+          d={`M 48 116 L 146 ${110 + armDrop}`}
+          fill="none"
+          stroke={TONES.paperLight}
+          strokeWidth={sw * 0.95}
+          strokeLinecap="round"
+        />
+
+        {/* Coiled spring loop on the left (double-turn detail) */}
+        <circle cx={46} cy={100} r={17} fill="none" stroke={COLORS.ink} strokeWidth={sw * 2.35} />
+        <circle cx={46} cy={100} r={17} fill="none" stroke={accent} strokeWidth={sw * 1.05} />
+        <circle cx={46} cy={100} r={9.5} fill={TONES.paperWarm} stroke={COLORS.ink} strokeWidth={sw * 0.72} />
+        {/* Inner coil glint */}
+        <path
+          d="M 35 90 Q 43 82 54 85"
+          fill="none"
+          stroke={TONES.paperLight}
+          strokeWidth={sw * 0.45}
+          strokeLinecap="round"
+          opacity={0.85}
+        />
+
+        {/* Protective clasp head / guard hood on the right */}
+        <path
+          d="M 136 80 Q 136 74 146 74 L 160 74 Q 174 74 174 97 Q 174 120 158 120 L 144 120 Q 136 120 136 112 L 136 104 L 154 104 Q 158 104 158 97 Q 158 90 152 90 L 136 90 Z"
+          fill={accent}
+          {...s}
+          strokeWidth={sw * 0.95}
+        />
+        {/* Recessed safety catch groove inside clasp */}
+        <path
+          d="M 142 93 L 158 93 Q 163 93 163 99 L 163 107 Q 163 113 157 113 L 142 113 Z"
+          fill={TONES.paperDeep}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.62}
+          strokeLinejoin="round"
+        />
+        {/* Tucked needle tip safely seated inside guard */}
+        <path
+          d={`M 142 ${108 + armDrop * 0.4} L 156 103 L 142 ${101 + armDrop * 0.4} Z`}
+          fill={TONES.paperLight}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.45}
+          strokeLinejoin="round"
+        />
+        {/* Stamped clasp highlight & crease */}
+        <path
+          d="M 146 80 L 161 80"
+          fill="none"
+          stroke={TONES.paperLight}
+          strokeWidth={sw * 0.52}
+          strokeLinecap="round"
+          opacity={0.8}
+        />
+        {/* Crisp highlight along upper wire */}
+        <path
+          d="M 74 82 L 118 82"
+          fill="none"
+          stroke={TONES.paperLight}
+          strokeWidth={sw * 0.45}
+          strokeLinecap="round"
+          opacity={0.8}
+        />
+      </g>
+    </g>
+  );
+};
