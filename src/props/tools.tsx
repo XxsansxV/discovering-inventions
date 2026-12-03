@@ -521,3 +521,174 @@ export const SafetyPin: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }
     </g>
   );
 };
+
+/**
+ * Countertop microwave oven with glowing viewing window, spinning dish, steam wisp,
+ * digital timer, and tactile dials (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const Microwave: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+  const s = mkStroke(sw);
+  // Calm slow steam wisp drift (~0.4 Hz)
+  const drift = Math.sin(time * 2.5) * 3;
+
+  return (
+    <g>
+      {/* Sturdy rubber feet touching y = 182 (groundBottomFrac: 0.91) */}
+      <rect x={32} y={170} width={22} height={12} rx={4} fill={COLORS.ink} />
+      <rect x={146} y={170} width={22} height={12} rx={4} fill={COLORS.ink} />
+
+      {/* Outer cabinet shell */}
+      <rect x={20} y={54} width={160} height={118} rx={12} fill={TONES.paperLight} {...s} />
+      {/* Subtle bottom cabinet bevel */}
+      <path d="M 24 162 L 176 162 L 176 168 Q 176 170 172 170 L 28 170 Q 24 170 24 168 Z" fill={TONES.paperWarm} />
+
+      {/* Top vent slits */}
+      {[42, 54, 66, 78].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1={62}
+          x2={x + 6}
+          y2={62}
+          stroke={TONES.inkSoft}
+          strokeWidth={sw * 0.48}
+          strokeLinecap="round"
+        />
+      ))}
+
+      {/* Door recessed frame */}
+      <rect x={29} y={70} width={104} height={92} rx={7} fill={TONES.paperWarm} {...s} strokeWidth={sw * 0.8} />
+
+      {/* Viewing window with warm lit interior */}
+      <rect x={36} y={78} width={82} height={76} rx={5} fill={TONES.amberSoft} {...s} strokeWidth={sw * 0.85} />
+      {/* Turntable platter */}
+      <line x1={46} y1={142} x2={108} y2={142} stroke={COLORS.ink} strokeWidth={sw * 0.72} strokeLinecap="round" />
+      {/* Warming bowl inside */}
+      <path
+        d="M 58 124 L 96 124 Q 94 140 77 140 Q 60 140 58 124 Z"
+        fill={accent}
+        {...s}
+        strokeWidth={sw * 0.7}
+      />
+      {/* Gentle animated steam wisps */}
+      <path
+        d={`M ${68 + drift * 0.4} 116 Q ${65 - drift * 0.4} 106 ${70 + drift * 0.4} 98`}
+        fill="none"
+        stroke={COLORS.ink}
+        strokeWidth={sw * 0.55}
+        strokeLinecap="round"
+        opacity={0.7}
+      />
+      <path
+        d={`M ${84 - drift * 0.4} 116 Q ${87 + drift * 0.4} 106 ${82 - drift * 0.4} 96`}
+        fill="none"
+        stroke={COLORS.ink}
+        strokeWidth={sw * 0.55}
+        strokeLinecap="round"
+        opacity={0.7}
+      />
+      {/* Diagonal glass sheen lines */}
+      <line x1={44} y1={94} x2={56} y2={84} stroke={TONES.paperLight} strokeWidth={sw * 0.52} strokeLinecap="round" opacity={0.85} />
+      <line x1={44} y1={104} x2={64} y2={86} stroke={TONES.paperLight} strokeWidth={sw * 0.42} strokeLinecap="round" opacity={0.7} />
+
+      {/* Vertical door handle */}
+      <rect x={123} y={88} width={7} height={54} rx={3.5} fill={accent} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+
+      {/* Right control panel */}
+      <rect x={140} y={70} width={32} height={92} rx={6} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.75} />
+      {/* Digital timer display */}
+      <rect x={145} y={77} width={22} height={14} rx={3} fill={COLORS.ink} />
+      <line x1={149} y1={84} x2={154} y2={84} stroke={COLORS.amber} strokeWidth={sw * 0.55} strokeLinecap="round" />
+      <line x1={158} y1={84} x2={163} y2={84} stroke={COLORS.amber} strokeWidth={sw * 0.55} strokeLinecap="round" />
+
+      {/* Two rotary dials */}
+      <circle cx={156} cy={108} r={9} fill={TONES.paperLight} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+      <line x1={156} y1={108} x2={161} y2={103} stroke={COLORS.ink} strokeWidth={sw * 0.55} strokeLinecap="round" />
+
+      <circle cx={156} cy={131} r={9} fill={accent} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+      <line x1={156} y1={131} x2={156} y2={125} stroke={COLORS.ink} strokeWidth={sw * 0.55} strokeLinecap="round" />
+
+      {/* Start button */}
+      <rect x={146} y={146} width={20} height={10} rx={4} fill={COLORS.coral} stroke={COLORS.ink} strokeWidth={sw * 0.55} />
+    </g>
+  );
+};
+
+/**
+ * WWII cavity magnetron cross-section with 6 resonant cavities, central cathode,
+ * waveguide output horn, and pulsing microwave arcs (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const Magnetron: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  // Calm slow wave pulse (~0.45 Hz)
+  const pulse = 0.5 + 0.5 * Math.sin(time * 2.8);
+  const cx = 86;
+  const cy = 102;
+  const angles = [0, 60, 120, 180, 240, 300];
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={90} />}
+
+      {/* Subtle flat offset shadow */}
+      <g opacity={0.13} transform="translate(5 7)">
+        <circle cx={cx} cy={cy} r={52} fill={COLORS.ink} />
+        <rect x={128} y={90} width={34} height={24} rx={4} fill={COLORS.ink} />
+      </g>
+
+      {/* Top and bottom cooling fins */}
+      {[64, 78, 92, 106].map((x) => (
+        <g key={x}>
+          <line x1={x} y1={42} x2={x} y2={54} stroke={COLORS.ink} strokeWidth={sw * 0.8} strokeLinecap="round" />
+          <line x1={x} y1={150} x2={x} y2={162} stroke={COLORS.ink} strokeWidth={sw * 0.8} strokeLinecap="round" />
+        </g>
+      ))}
+
+      {/* Waveguide output neck & flange on right */}
+      <path d="M 128 92 L 156 92 L 156 112 L 128 112 Z" fill={TONES.paperWarm} {...s} strokeWidth={sw * 0.85} />
+      <rect x={152} y={85} width={9} height={34} rx={3} fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
+
+      {/* Outer cylindrical copper/amber anode block */}
+      <circle cx={cx} cy={cy} r={50} fill={accent} {...s} />
+      {/* Inner machined ring */}
+      <circle cx={cx} cy={cy} r={42} fill="none" stroke={TONES.paperLight} strokeWidth={sw * 0.45} opacity={0.55} />
+
+      {/* 6 radially arranged keyhole resonant cavities */}
+      {angles.map((deg) => {
+        const rad = (deg * Math.PI) / 180;
+        const hx = cx + Math.cos(rad) * 29;
+        const hy = cy + Math.sin(rad) * 29;
+        const sx = cx + Math.cos(rad) * 16;
+        const sy = cy + Math.sin(rad) * 16;
+        return (
+          <g key={deg}>
+            <line x1={sx} y1={sy} x2={hx} y2={hy} stroke={COLORS.ink} strokeWidth={sw * 1.15} strokeLinecap="round" />
+            <circle cx={hx} cy={hy} r={8.5} fill={TONES.paperWarm} stroke={COLORS.ink} strokeWidth={sw * 0.72} />
+          </g>
+        );
+      })}
+
+      {/* Central interaction chamber & hot cathode core */}
+      <circle cx={cx} cy={cy} r={16} fill={TONES.paperDeep} stroke={COLORS.ink} strokeWidth={sw * 0.8} />
+      <circle cx={cx} cy={cy} r={6.5} fill={COLORS.coral} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+
+      {/* Radiating microwave arcs exiting waveguide */}
+      <path
+        d="M 167 91 Q 174 102 167 113"
+        fill="none"
+        stroke={COLORS.teal}
+        strokeWidth={sw * 0.85}
+        strokeLinecap="round"
+        opacity={0.55 + pulse * 0.45}
+      />
+      <path
+        d="M 176 84 Q 186 102 176 120"
+        fill="none"
+        stroke={COLORS.ink}
+        strokeWidth={sw * 0.75}
+        strokeLinecap="round"
+        opacity={0.35 + (1 - pulse) * 0.55}
+      />
+    </g>
+  );
+};
