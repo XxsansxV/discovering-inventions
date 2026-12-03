@@ -1,0 +1,681 @@
+[
+  {
+    "text": "Bagaimana",
+    "startMs": 600,
+    "endMs": 930,
+    "timestampMs": 1020,
+    "confidence": 0.997742
+  },
+  {
+    "text": "radar",
+    "startMs": 930,
+    "endMs": 1030,
+    "timestampMs": 1600,
+    "confidence": 0.988071
+  },
+  {
+    "text": "perang",
+    "startMs": 1030,
+    "endMs": 1470,
+    "timestampMs": 1900,
+    "confidence": 0.999754
+  },
+  {
+    "text": "bisa",
+    "startMs": 1470,
+    "endMs": 1780,
+    "timestampMs": 2320,
+    "confidence": 0.999508
+  },
+  {
+    "text": "melahirkan",
+    "startMs": 1780,
+    "endMs": 2480,
+    "timestampMs": 2500,
+    "confidence": 0.99914
+  },
+  {
+    "text": "alat",
+    "startMs": 2480,
+    "endMs": 2760,
+    "timestampMs": 3000,
+    "confidence": 0.999874
+  },
+  {
+    "text": "masak?",
+    "startMs": 2760,
+    "endMs": 3420,
+    "timestampMs": 3300,
+    "confidence": 0.998992
+  },
+  {
+    "text": "Pada",
+    "startMs": 3420,
+    "endMs": 3750,
+    "timestampMs": 4040,
+    "confidence": 0.999697
+  },
+  {
+    "text": "Perang",
+    "startMs": 3750,
+    "endMs": 4240,
+    "timestampMs": 4300,
+    "confidence": 0.968505
+  },
+  {
+    "text": "Dunia",
+    "startMs": 4240,
+    "endMs": 4590,
+    "timestampMs": 4540,
+    "confidence": 0.999033
+  },
+  {
+    "text": "II,",
+    "startMs": 4590,
+    "endMs": 4940,
+    "timestampMs": 4900,
+    "confidence": 0.905013
+  },
+  {
+    "text": "para",
+    "startMs": 4940,
+    "endMs": 5190,
+    "timestampMs": 5560,
+    "confidence": 0.901258
+  },
+  {
+    "text": "ilmuwan",
+    "startMs": 5190,
+    "endMs": 5650,
+    "timestampMs": 5740,
+    "confidence": 0.999367
+  },
+  {
+    "text": "mengembangkan",
+    "startMs": 5650,
+    "endMs": 6480,
+    "timestampMs": 6060,
+    "confidence": 0.994886
+  },
+  {
+    "text": "magnetron",
+    "startMs": 6480,
+    "endMs": 7100,
+    "timestampMs": 6760,
+    "confidence": 0.953053
+  },
+  {
+    "text": "untuk",
+    "startMs": 7100,
+    "endMs": 7360,
+    "timestampMs": 7340,
+    "confidence": 0.943833
+  },
+  {
+    "text": "menghasilkan",
+    "startMs": 7360,
+    "endMs": 7970,
+    "timestampMs": 7520,
+    "confidence": 0.999338
+  },
+  {
+    "text": "gelombang",
+    "startMs": 7970,
+    "endMs": 8420,
+    "timestampMs": 8160,
+    "confidence": 0.998251
+  },
+  {
+    "text": "mikro",
+    "startMs": 8420,
+    "endMs": 8680,
+    "timestampMs": 8680,
+    "confidence": 0.98213
+  },
+  {
+    "text": "pada",
+    "startMs": 8680,
+    "endMs": 8910,
+    "timestampMs": 9060,
+    "confidence": 0.999771
+  },
+  {
+    "text": "radar.",
+    "startMs": 8910,
+    "endMs": 9380,
+    "timestampMs": 9360,
+    "confidence": 0.999693
+  },
+  {
+    "text": "Setelah",
+    "startMs": 9380,
+    "endMs": 9820,
+    "timestampMs": 10000,
+    "confidence": 0.999783
+  },
+  {
+    "text": "perang,",
+    "startMs": 9820,
+    "endMs": 10280,
+    "timestampMs": 10320,
+    "confidence": 0.999912
+  },
+  {
+    "text": "Insignor",
+    "startMs": 10280,
+    "endMs": 10850,
+    "timestampMs": 11020,
+    "confidence": 0.60013
+  },
+  {
+    "text": "Percy",
+    "startMs": 10850,
+    "endMs": 11060,
+    "timestampMs": 11520,
+    "confidence": 0.986848
+  },
+  {
+    "text": "Spencer",
+    "startMs": 11060,
+    "endMs": 11480,
+    "timestampMs": 11900,
+    "confidence": 0.998454
+  },
+  {
+    "text": "menyadari",
+    "startMs": 11480,
+    "endMs": 12020,
+    "timestampMs": 12140,
+    "confidence": 0.712888
+  },
+  {
+    "text": "sesuatu",
+    "startMs": 12020,
+    "endMs": 12440,
+    "timestampMs": 12560,
+    "confidence": 0.999943
+  },
+  {
+    "text": "yang",
+    "startMs": 12440,
+    "endMs": 12680,
+    "timestampMs": 12880,
+    "confidence": 0.999992
+  },
+  {
+    "text": "tidak",
+    "startMs": 12680,
+    "endMs": 12980,
+    "timestampMs": 13060,
+    "confidence": 0.999945
+  },
+  {
+    "text": "biasa.",
+    "startMs": 12980,
+    "endMs": 13480,
+    "timestampMs": 13240,
+    "confidence": 0.99983
+  },
+  {
+    "text": "Gelombang",
+    "startMs": 13480,
+    "endMs": 14070,
+    "timestampMs": 14240,
+    "confidence": 0.999533
+  },
+  {
+    "text": "dari",
+    "startMs": 14070,
+    "endMs": 14270,
+    "timestampMs": 14660,
+    "confidence": 0.999992
+  },
+  {
+    "text": "perangkat",
+    "startMs": 14270,
+    "endMs": 14810,
+    "timestampMs": 14840,
+    "confidence": 0.999899
+  },
+  {
+    "text": "radar",
+    "startMs": 14810,
+    "endMs": 15120,
+    "timestampMs": 15300,
+    "confidence": 0.959659
+  },
+  {
+    "text": "dapat",
+    "startMs": 15120,
+    "endMs": 15430,
+    "timestampMs": 15800,
+    "confidence": 0.999983
+  },
+  {
+    "text": "memanaskan",
+    "startMs": 15430,
+    "endMs": 16030,
+    "timestampMs": 16020,
+    "confidence": 0.999771
+  },
+  {
+    "text": "makanan.",
+    "startMs": 16030,
+    "endMs": 16740,
+    "timestampMs": 16540,
+    "confidence": 0.999838
+  },
+  {
+    "text": "Ia",
+    "startMs": 16740,
+    "endMs": 16860,
+    "timestampMs": 17580,
+    "confidence": 0.999201
+  },
+  {
+    "text": "kemudian",
+    "startMs": 16860,
+    "endMs": 17480,
+    "timestampMs": 17820,
+    "confidence": 0.999996
+  },
+  {
+    "text": "bereksperimen",
+    "startMs": 17480,
+    "endMs": 18120,
+    "timestampMs": 18220,
+    "confidence": 0.950798
+  },
+  {
+    "text": "dengan",
+    "startMs": 18120,
+    "endMs": 18480,
+    "timestampMs": 18840,
+    "confidence": 0.999994
+  },
+  {
+    "text": "bahan",
+    "startMs": 18480,
+    "endMs": 18780,
+    "timestampMs": 19040,
+    "confidence": 0.999813
+  },
+  {
+    "text": "makanan",
+    "startMs": 18780,
+    "endMs": 19200,
+    "timestampMs": 19340,
+    "confidence": 0.999582
+  },
+  {
+    "text": "dan",
+    "startMs": 19200,
+    "endMs": 19380,
+    "timestampMs": 19980,
+    "confidence": 0.888083
+  },
+  {
+    "text": "mengembangkan",
+    "startMs": 19380,
+    "endMs": 20160,
+    "timestampMs": 20100,
+    "confidence": 0.999186
+  },
+  {
+    "text": "gagasan",
+    "startMs": 20160,
+    "endMs": 20580,
+    "timestampMs": 20800,
+    "confidence": 0.998929
+  },
+  {
+    "text": "memasak",
+    "startMs": 20580,
+    "endMs": 21000,
+    "timestampMs": 21200,
+    "confidence": 0.999298
+  },
+  {
+    "text": "menggunakan",
+    "startMs": 21000,
+    "endMs": 21660,
+    "timestampMs": 21660,
+    "confidence": 0.999882
+  },
+  {
+    "text": "gelombang",
+    "startMs": 21660,
+    "endMs": 22200,
+    "timestampMs": 22200,
+    "confidence": 0.999979
+  },
+  {
+    "text": "mikro.",
+    "startMs": 22200,
+    "endMs": 22760,
+    "timestampMs": 22580,
+    "confidence": 0.999851
+  },
+  {
+    "text": "Pada",
+    "startMs": 22760,
+    "endMs": 23360,
+    "timestampMs": 23400,
+    "confidence": 0.999725
+  },
+  {
+    "text": "1947,",
+    "startMs": 23360,
+    "endMs": 24110,
+    "timestampMs": 24280,
+    "confidence": 0.992896
+  },
+  {
+    "text": "Raytheon",
+    "startMs": 24110,
+    "endMs": 24700,
+    "timestampMs": 25500,
+    "confidence": 0.983479
+  },
+  {
+    "text": "memperkenalkan",
+    "startMs": 24700,
+    "endMs": 25730,
+    "timestampMs": 25920,
+    "confidence": 0.999693
+  },
+  {
+    "text": "Raythe",
+    "startMs": 25730,
+    "endMs": 26170,
+    "timestampMs": 26720,
+    "confidence": 0.319286
+  },
+  {
+    "text": "Range,",
+    "startMs": 26170,
+    "endMs": 26700,
+    "timestampMs": 27160,
+    "confidence": 0.58741
+  },
+  {
+    "text": "oven",
+    "startMs": 26700,
+    "endMs": 27000,
+    "timestampMs": 27780,
+    "confidence": 0.952655
+  },
+  {
+    "text": "microwave",
+    "startMs": 27000,
+    "endMs": 27680,
+    "timestampMs": 28160,
+    "confidence": 0.996729
+  },
+  {
+    "text": "komersial",
+    "startMs": 27680,
+    "endMs": 28350,
+    "timestampMs": 28500,
+    "confidence": 0.989927
+  },
+  {
+    "text": "pertama.",
+    "startMs": 28350,
+    "endMs": 29260,
+    "timestampMs": 29240,
+    "confidence": 0.999788
+  },
+  {
+    "text": "Ukurannya",
+    "startMs": 29500,
+    "endMs": 30070,
+    "timestampMs": 30060,
+    "confidence": 0.979738
+  },
+  {
+    "text": "besar",
+    "startMs": 30070,
+    "endMs": 30380,
+    "timestampMs": 30660,
+    "confidence": 0.999743
+  },
+  {
+    "text": "dan",
+    "startMs": 30380,
+    "endMs": 30570,
+    "timestampMs": 30860,
+    "confidence": 0.999369
+  },
+  {
+    "text": "harganya",
+    "startMs": 30570,
+    "endMs": 31070,
+    "timestampMs": 31040,
+    "confidence": 0.999884
+  },
+  {
+    "text": "mahal,",
+    "startMs": 31070,
+    "endMs": 31500,
+    "timestampMs": 31460,
+    "confidence": 0.999622
+  },
+  {
+    "text": "jauh",
+    "startMs": 31500,
+    "endMs": 31740,
+    "timestampMs": 32180,
+    "confidence": 0.999411
+  },
+  {
+    "text": "dari",
+    "startMs": 31740,
+    "endMs": 32050,
+    "timestampMs": 32500,
+    "confidence": 0.999956
+  },
+  {
+    "text": "microwave",
+    "startMs": 32050,
+    "endMs": 32560,
+    "timestampMs": 33000,
+    "confidence": 0.961973
+  },
+  {
+    "text": "rumahan",
+    "startMs": 32560,
+    "endMs": 33000,
+    "timestampMs": 33220,
+    "confidence": 0.990269
+  },
+  {
+    "text": "sekarang.",
+    "startMs": 33000,
+    "endMs": 33800,
+    "timestampMs": 33780,
+    "confidence": 0.999893
+  },
+  {
+    "text": "Namun,",
+    "startMs": 33800,
+    "endMs": 34310,
+    "timestampMs": 34460,
+    "confidence": 0.999872
+  },
+  {
+    "text": "teknologinya",
+    "startMs": 34310,
+    "endMs": 35070,
+    "timestampMs": 34960,
+    "confidence": 0.999508
+  },
+  {
+    "text": "terus",
+    "startMs": 35070,
+    "endMs": 35410,
+    "timestampMs": 35680,
+    "confidence": 0.999542
+  },
+  {
+    "text": "dibekercil.",
+    "startMs": 35410,
+    "endMs": 36380,
+    "timestampMs": 35840,
+    "confidence": 0.749483
+  },
+  {
+    "text": "Kini,",
+    "startMs": 36380,
+    "endMs": 36930,
+    "timestampMs": 37080,
+    "confidence": 0.999523
+  },
+  {
+    "text": "kita",
+    "startMs": 36930,
+    "endMs": 36990,
+    "timestampMs": 37580,
+    "confidence": 0.999969
+  },
+  {
+    "text": "bisa",
+    "startMs": 36990,
+    "endMs": 37240,
+    "timestampMs": 37840,
+    "confidence": 0.999956
+  },
+  {
+    "text": "memanaskan",
+    "startMs": 37240,
+    "endMs": 37840,
+    "timestampMs": 38040,
+    "confidence": 0.997156
+  },
+  {
+    "text": "makanan",
+    "startMs": 37840,
+    "endMs": 38260,
+    "timestampMs": 38580,
+    "confidence": 0.999765
+  },
+  {
+    "text": "dalam",
+    "startMs": 38260,
+    "endMs": 38580,
+    "timestampMs": 38980,
+    "confidence": 0.999943
+  },
+  {
+    "text": "hitungan",
+    "startMs": 38580,
+    "endMs": 39060,
+    "timestampMs": 39180,
+    "confidence": 0.998769
+  },
+  {
+    "text": "menit.",
+    "startMs": 39060,
+    "endMs": 39660,
+    "timestampMs": 39540,
+    "confidence": 0.999329
+  },
+  {
+    "text": "Siapa",
+    "startMs": 39660,
+    "endMs": 40100,
+    "timestampMs": 40200,
+    "confidence": 0.99958
+  },
+  {
+    "text": "sangka,",
+    "startMs": 40100,
+    "endMs": 40440,
+    "timestampMs": 40500,
+    "confidence": 0.998856
+  },
+  {
+    "text": "teknologi",
+    "startMs": 40440,
+    "endMs": 41070,
+    "timestampMs": 41180,
+    "confidence": 0.999647
+  },
+  {
+    "text": "untuk",
+    "startMs": 41070,
+    "endMs": 41280,
+    "timestampMs": 41700,
+    "confidence": 0.999964
+  },
+  {
+    "text": "mendeteksi",
+    "startMs": 41280,
+    "endMs": 41880,
+    "timestampMs": 41940,
+    "confidence": 0.999521
+  },
+  {
+    "text": "sesuatu",
+    "startMs": 41880,
+    "endMs": 42300,
+    "timestampMs": 42420,
+    "confidence": 0.999943
+  },
+  {
+    "text": "dari",
+    "startMs": 42300,
+    "endMs": 42540,
+    "timestampMs": 42880,
+    "confidence": 0.999908
+  },
+  {
+    "text": "jauh",
+    "startMs": 42540,
+    "endMs": 42780,
+    "timestampMs": 43060,
+    "confidence": 0.999956
+  },
+  {
+    "text": "justru",
+    "startMs": 42780,
+    "endMs": 43140,
+    "timestampMs": 43620,
+    "confidence": 0.8014
+  },
+  {
+    "text": "membantu",
+    "startMs": 43140,
+    "endMs": 43710,
+    "timestampMs": 44000,
+    "confidence": 0.99988
+  },
+  {
+    "text": "menghangatkan",
+    "startMs": 43710,
+    "endMs": 44400,
+    "timestampMs": 44380,
+    "confidence": 0.999887
+  },
+  {
+    "text": "makan",
+    "startMs": 44400,
+    "endMs": 44700,
+    "timestampMs": 45000,
+    "confidence": 0.998736
+  },
+  {
+    "text": "siang",
+    "startMs": 44700,
+    "endMs": 45000,
+    "timestampMs": 45220,
+    "confidence": 0.999638
+  },
+  {
+    "text": "kita.",
+    "startMs": 45000,
+    "endMs": 45560,
+    "timestampMs": 45540,
+    "confidence": 0.999649
+  }
+]
