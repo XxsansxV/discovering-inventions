@@ -1,0 +1,823 @@
+{
+  "id": "d07-v01-penisilin",
+  "title": "Penisilin: Jamur yang Mengubah Dunia Kedokteran",
+  "lang": "id",
+  "year": 1928,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-03",
+    "mood": "curious",
+    "file": "music/curious-03.mp3"
+  },
+  "facts": [
+    "Alexander Fleming menemukan aktivitas antibakteri jamur Penicillium pada 1928 di St Mary's Hospital, London.",
+    "Fleming mengamati zona bening di sekitar jamur pada cawan kultur bakteri.",
+    "Fleming menamai zat antibakteri yang ditemukannya sebagai penisilin.",
+    "Howard Florey, Ernst Chain, dan tim Oxford mengembangkan pemurnian serta pengujian penisilin pada akhir 1930-an dan awal 1940-an.",
+    "Produksi massal penisilin berkembang selama Perang Dunia II.",
+    "Penisilin adalah antibiotik yang bekerja melawan bakteri, bukan virus."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 3650,
+      "narration": "Bagaimana jamur kecil bisa menyelamatkan jutaan nyawa?",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "petriDish",
+          "x": 0.56,
+          "y": 0.51,
+          "size": 190,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "questionMark",
+          "x": 0.43,
+          "y": 0.36,
+          "size": 100,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 8
+        }
+      ],
+      "text": ["Jamur Penyelamat Nyawa?"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 3650,
+      "endMs": 8150,
+      "narration": "Pada 1928, Alexander Fleming sedang meneliti bakteri",
+      "background": "lab",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "surprised",
+          "face": "thinking",
+          "x": 0.21,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.69,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "petriDish",
+          "x": 0.45,
+          "y": 0.53,
+          "size": 165,
+          "enter": "slideUp",
+          "color": "teal"
+        },
+        {
+          "name": "magnifyingGlass",
+          "x": 0.55,
+          "y": 0.4,
+          "size": 115,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 8
+        }
+      ],
+      "text": ["Laboratorium, Tahun 1928"],
+      "callouts": [],
+      "yearStamp": 1928,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 8150,
+      "endMs": 11700,
+      "narration": "ketika menemukan sesuatu yang aneh di laboratoriumnya.",
+      "background": "lab",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "point",
+          "face": "surprised",
+          "x": 0.25,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "think",
+          "fromPose": "think",
+          "face": "surprised",
+          "x": 0.66,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "petriDish",
+          "x": 0.46,
+          "y": 0.51,
+          "size": 190,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": ["Ada yang Tidak Biasa"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "iris",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "startMs": 11700,
+      "endMs": 14500,
+      "narration": "Sebuah cawan kultur terkontaminasi jamur,",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "look-up",
+          "face": "surprised",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "look-up",
+          "fromPose": "think",
+          "face": "worried",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "petriDish",
+          "x": 0.46,
+          "y": 0.53,
+          "size": 175,
+          "enter": "slideUp",
+          "color": "amber"
+        },
+        {
+          "name": "fungus",
+          "x": 0.54,
+          "y": 0.39,
+          "size": 115,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Jamur Masuk ke Cawan"],
+      "callouts": [
+        {
+          "text": "JAMUR",
+          "targetX": 0.51,
+          "targetY": 0.39,
+          "labelX": 0.33,
+          "labelY": 0.33,
+          "color": "coral"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 14500,
+      "endMs": 17500,
+      "narration": "tetapi bakteri di sekitarnya justru tidak tumbuh.",
+      "background": "lab",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "point",
+          "face": "surprised",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "point",
+          "fromPose": "look-up",
+          "face": "eureka",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "petriDish",
+          "x": 0.46,
+          "y": 0.53,
+          "size": 180,
+          "enter": "popIn",
+          "color": "teal"
+        },
+        {
+          "name": "bacteria",
+          "x": 0.57,
+          "y": 0.39,
+          "size": 115,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 6
+        }
+      ],
+      "text": ["Bakteri Tidak Tumbuh"],
+      "callouts": [
+        {
+          "text": "ZONA BENING",
+          "targetX": 0.43,
+          "targetY": 0.5,
+          "labelX": 0.32,
+          "labelY": 0.33,
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": "The host points at the clear area in the dish, then checks the dish again as if expecting the bacteria to reappear."
+    },
+    {
+      "id": "s6",
+      "startMs": 17500,
+      "endMs": 20700,
+      "narration": "Fleming menyelidikinya dan mengidentifikasi zat antibakteri",
+      "background": "lab",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "thinking",
+          "x": 0.23,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "think",
+          "fromPose": "point",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "petriDish",
+          "x": 0.45,
+          "y": 0.54,
+          "size": 165,
+          "enter": "slideUp",
+          "color": "coral"
+        },
+        {
+          "name": "magnifyingGlass",
+          "x": 0.52,
+          "y": 0.39,
+          "size": 125,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 6
+        }
+      ],
+      "text": ["Fleming Menyelidiki"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 20700,
+      "endMs": 23050,
+      "narration": "yang kemudian dinamai penisilin.",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "point",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "eureka",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "pillBottle",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 180,
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "text": ["Namanya: Penisilin"],
+      "callouts": [
+        {
+          "text": "PENISILIN",
+          "targetX": 0.46,
+          "targetY": 0.46,
+          "labelX": 0.44,
+          "labelY": 0.32,
+          "color": "teal"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 23050,
+      "endMs": 25250,
+      "narration": "Namun, penemuan saja belum cukup.",
+      "background": "lab",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.25,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.66,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "pillBottle",
+          "x": 0.46,
+          "y": 0.51,
+          "size": 175,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Penemuan Belum Cukup"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 25250,
+      "endMs": 29150,
+      "narration": "Fleming kesulitan memurnikan dan memproduksinya dalam jumlah besar.",
+      "background": "lab",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "shrug",
+          "face": "worried",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fleming",
+          "pose": "shrug",
+          "fromPose": "think",
+          "face": "worried",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "pillBottle",
+          "x": 0.45,
+          "y": 0.53,
+          "size": 160,
+          "enter": "slideUp",
+          "color": "teal"
+        },
+        {
+          "name": "gear",
+          "x": 0.54,
+          "y": 0.38,
+          "size": 120,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Sulit Diproduksi"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 29150,
+      "endMs": 32450,
+      "narration": "Bertahun-tahun kemudian, Howard Florey, Ernst Chain,",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "happy",
+          "x": 0.18,
+          "scale": 0.92,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "florey",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.45,
+          "scale": 0.92,
+          "accessories": ["labCoat"]
+        },
+        {
+          "type": "stickman",
+          "id": "chain",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.72,
+          "scale": 0.92,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "pillBottle",
+          "x": 0.32,
+          "y": 0.44,
+          "size": 125,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "book",
+          "x": 0.59,
+          "y": 0.44,
+          "size": 115,
+          "enter": "slideUp",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Tim Peneliti Baru"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "startMs": 32450,
+      "endMs": 37400,
+      "narration": "dan tim mereka mengembangkan cara untuk memurnikan serta memproduksi penisilin.",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.18,
+          "scale": 0.92,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "florey",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.45,
+          "scale": 0.92,
+          "accessories": ["labCoat"]
+        },
+        {
+          "type": "stickman",
+          "id": "chain",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.72,
+          "scale": 0.92,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "pillBottle",
+          "x": 0.32,
+          "y": 0.43,
+          "size": 125,
+          "enter": "slideUp",
+          "color": "teal"
+        },
+        {
+          "name": "gear",
+          "x": 0.59,
+          "y": 0.43,
+          "size": 125,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Produksi Mulai Berkembang"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "startMs": 37400,
+      "endMs": 42000,
+      "narration": "Pada Perang Dunia II, antibiotik ini mulai diproduksi massal.",
+      "background": "industrial",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "point",
+          "face": "determined",
+          "x": 0.21,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "worker",
+          "pose": "carry",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.69,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["cap"]
+        }
+      ],
+      "props": [
+        {
+          "name": "pillBottle",
+          "x": 0.45,
+          "y": 0.45,
+          "size": 155,
+          "enter": "slideUp",
+          "color": "amber"
+        },
+        {
+          "name": "crate",
+          "x": 0.45,
+          "y": 0.62,
+          "size": 150,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 6
+        }
+      ],
+      "text": ["Produksi Massal"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": ["speedLines"],
+      "transitionOut": "inkSwipe",
+      "gag": null
+    },
+    {
+      "id": "s13",
+      "startMs": 42000,
+      "endMs": 44250,
+      "narration": "Sesuatu yang awalnya dianggap kontaminasi",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "petriDish",
+          "x": 0.56,
+          "y": 0.53,
+          "size": 175,
+          "enter": "slideUp",
+          "color": "amber"
+        },
+        {
+          "name": "fungus",
+          "x": 0.45,
+          "y": 0.37,
+          "size": 115,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Awalnya Hanya Kontaminasi"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s14",
+      "startMs": 44250,
+      "endMs": 47808,
+      "narration": "ternyata membuka era baru pengobatan infeksi bakteri.",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "think",
+          "face": "happy",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "pillBottle",
+          "x": 0.56,
+          "y": 0.52,
+          "size": 185,
+          "enter": "popIn",
+          "color": "teal"
+        },
+        {
+          "name": "book",
+          "x": 0.44,
+          "y": 0.37,
+          "size": 110,
+          "enter": "slideUp",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Era Baru Antibiotik"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

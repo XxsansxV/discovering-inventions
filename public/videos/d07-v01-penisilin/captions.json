@@ -1,0 +1,653 @@
+[
+  {
+    "text": "Bagaimana",
+    "startMs": 60,
+    "endMs": 540,
+    "timestampMs": 520,
+    "confidence": 0.991847
+  },
+  {
+    "text": "jamur",
+    "startMs": 540,
+    "endMs": 840,
+    "timestampMs": 1060,
+    "confidence": 0.987952
+  },
+  {
+    "text": "kecil",
+    "startMs": 840,
+    "endMs": 1140,
+    "timestampMs": 1340,
+    "confidence": 0.999903
+  },
+  {
+    "text": "bisa",
+    "startMs": 1140,
+    "endMs": 1400,
+    "timestampMs": 1720,
+    "confidence": 0.999834
+  },
+  {
+    "text": "menyelamatkan",
+    "startMs": 1400,
+    "endMs": 2170,
+    "timestampMs": 1900,
+    "confidence": 0.793097
+  },
+  {
+    "text": "jutaan",
+    "startMs": 2170,
+    "endMs": 2560,
+    "timestampMs": 2500,
+    "confidence": 0.959631
+  },
+  {
+    "text": "nyawa?",
+    "startMs": 2560,
+    "endMs": 3080,
+    "timestampMs": 2900,
+    "confidence": 0.990647
+  },
+  {
+    "text": "Pada",
+    "startMs": 3080,
+    "endMs": 3690,
+    "timestampMs": 3740,
+    "confidence": 0.999199
+  },
+  {
+    "text": "1928,",
+    "startMs": 3690,
+    "endMs": 4570,
+    "timestampMs": 4160,
+    "confidence": 0.997455
+  },
+  {
+    "text": "Alexander",
+    "startMs": 4570,
+    "endMs": 5370,
+    "timestampMs": 5980,
+    "confidence": 0.991753
+  },
+  {
+    "text": "Fleming",
+    "startMs": 5370,
+    "endMs": 5900,
+    "timestampMs": 6260,
+    "confidence": 0.987038
+  },
+  {
+    "text": "sedang",
+    "startMs": 5900,
+    "endMs": 6400,
+    "timestampMs": 6680,
+    "confidence": 0.999403
+  },
+  {
+    "text": "meneliti",
+    "startMs": 6400,
+    "endMs": 7060,
+    "timestampMs": 6960,
+    "confidence": 0.999821
+  },
+  {
+    "text": "bakteri",
+    "startMs": 7060,
+    "endMs": 7720,
+    "timestampMs": 7480,
+    "confidence": 0.999544
+  },
+  {
+    "text": "ketika",
+    "startMs": 7720,
+    "endMs": 8140,
+    "timestampMs": 8260,
+    "confidence": 0.932254
+  },
+  {
+    "text": "menemukan",
+    "startMs": 8140,
+    "endMs": 8770,
+    "timestampMs": 8780,
+    "confidence": 0.99927
+  },
+  {
+    "text": "sesuatu",
+    "startMs": 8770,
+    "endMs": 9260,
+    "timestampMs": 9240,
+    "confidence": 0.999561
+  },
+  {
+    "text": "yang",
+    "startMs": 9260,
+    "endMs": 9540,
+    "timestampMs": 9580,
+    "confidence": 0.999979
+  },
+  {
+    "text": "aneh",
+    "startMs": 9540,
+    "endMs": 9820,
+    "timestampMs": 9800,
+    "confidence": 0.999081
+  },
+  {
+    "text": "di",
+    "startMs": 9820,
+    "endMs": 9960,
+    "timestampMs": 10000,
+    "confidence": 0.999912
+  },
+  {
+    "text": "laboratoriumnya.",
+    "startMs": 9960,
+    "endMs": 11040,
+    "timestampMs": 10220,
+    "confidence": 0.998513
+  },
+  {
+    "text": "Sebuah",
+    "startMs": 11040,
+    "endMs": 11490,
+    "timestampMs": 11860,
+    "confidence": 0.999907
+  },
+  {
+    "text": "cawan",
+    "startMs": 11490,
+    "endMs": 11780,
+    "timestampMs": 12220,
+    "confidence": 0.989455
+  },
+  {
+    "text": "kultur",
+    "startMs": 11780,
+    "endMs": 12190,
+    "timestampMs": 12580,
+    "confidence": 0.998487
+  },
+  {
+    "text": "terkontaminasi",
+    "startMs": 12190,
+    "endMs": 13130,
+    "timestampMs": 12960,
+    "confidence": 0.998555
+  },
+  {
+    "text": "jamur,",
+    "startMs": 13130,
+    "endMs": 13600,
+    "timestampMs": 13920,
+    "confidence": 0.999878
+  },
+  {
+    "text": "tetapi",
+    "startMs": 13600,
+    "endMs": 14010,
+    "timestampMs": 14640,
+    "confidence": 0.988734
+  },
+  {
+    "text": "bakteri",
+    "startMs": 14010,
+    "endMs": 14510,
+    "timestampMs": 14980,
+    "confidence": 0.999895
+  },
+  {
+    "text": "di",
+    "startMs": 14510,
+    "endMs": 14630,
+    "timestampMs": 15320,
+    "confidence": 0.999306
+  },
+  {
+    "text": "sekitarnya",
+    "startMs": 14630,
+    "endMs": 15300,
+    "timestampMs": 15540,
+    "confidence": 0.999169
+  },
+  {
+    "text": "justru",
+    "startMs": 15300,
+    "endMs": 15710,
+    "timestampMs": 16020,
+    "confidence": 0.999415
+  },
+  {
+    "text": "tidak",
+    "startMs": 15710,
+    "endMs": 16060,
+    "timestampMs": 16420,
+    "confidence": 0.999973
+  },
+  {
+    "text": "tumbuh.",
+    "startMs": 16060,
+    "endMs": 16840,
+    "timestampMs": 16640,
+    "confidence": 0.99915
+  },
+  {
+    "text": "Fleming",
+    "startMs": 16840,
+    "endMs": 17490,
+    "timestampMs": 17600,
+    "confidence": 0.998797
+  },
+  {
+    "text": "menyelidikinya",
+    "startMs": 17490,
+    "endMs": 18140,
+    "timestampMs": 18000,
+    "confidence": 0.980383
+  },
+  {
+    "text": "dan",
+    "startMs": 18140,
+    "endMs": 18350,
+    "timestampMs": 18780,
+    "confidence": 0.999863
+  },
+  {
+    "text": "mengidentifikasi",
+    "startMs": 18350,
+    "endMs": 19340,
+    "timestampMs": 18960,
+    "confidence": 0.972476
+  },
+  {
+    "text": "zat",
+    "startMs": 19340,
+    "endMs": 19530,
+    "timestampMs": 20040,
+    "confidence": 0.998887
+  },
+  {
+    "text": "antibakteri",
+    "startMs": 19530,
+    "endMs": 20240,
+    "timestampMs": 20340,
+    "confidence": 0.991068
+  },
+  {
+    "text": "yang",
+    "startMs": 20240,
+    "endMs": 20530,
+    "timestampMs": 20780,
+    "confidence": 0.999989
+  },
+  {
+    "text": "kemudian",
+    "startMs": 20530,
+    "endMs": 20980,
+    "timestampMs": 20940,
+    "confidence": 0.999962
+  },
+  {
+    "text": "dinamai",
+    "startMs": 20980,
+    "endMs": 21410,
+    "timestampMs": 21380,
+    "confidence": 0.99984
+  },
+  {
+    "text": "penisilin.",
+    "startMs": 21410,
+    "endMs": 22320,
+    "timestampMs": 21940,
+    "confidence": 0.570108
+  },
+  {
+    "text": "Namun,",
+    "startMs": 22320,
+    "endMs": 23030,
+    "timestampMs": 23180,
+    "confidence": 0.999859
+  },
+  {
+    "text": "penuhan",
+    "startMs": 23030,
+    "endMs": 23660,
+    "timestampMs": 23780,
+    "confidence": 0.993798
+  },
+  {
+    "text": "saja",
+    "startMs": 23660,
+    "endMs": 23760,
+    "timestampMs": 24260,
+    "confidence": 0.999174
+  },
+  {
+    "text": "belum",
+    "startMs": 23760,
+    "endMs": 24160,
+    "timestampMs": 24480,
+    "confidence": 0.999931
+  },
+  {
+    "text": "cukup.",
+    "startMs": 24160,
+    "endMs": 24820,
+    "timestampMs": 24660,
+    "confidence": 0.999964
+  },
+  {
+    "text": "Fleming",
+    "startMs": 24820,
+    "endMs": 25300,
+    "timestampMs": 25380,
+    "confidence": 0.999495
+  },
+  {
+    "text": "kesulitan",
+    "startMs": 25300,
+    "endMs": 25720,
+    "timestampMs": 25760,
+    "confidence": 0.999216
+  },
+  {
+    "text": "memurnikan",
+    "startMs": 25720,
+    "endMs": 26300,
+    "timestampMs": 26320,
+    "confidence": 0.998593
+  },
+  {
+    "text": "demam",
+    "startMs": 26300,
+    "endMs": 26620,
+    "timestampMs": 26880,
+    "confidence": 0.885344
+  },
+  {
+    "text": "produksinya",
+    "startMs": 26620,
+    "endMs": 27210,
+    "timestampMs": 27200,
+    "confidence": 0.999438
+  },
+  {
+    "text": "dalam",
+    "startMs": 27210,
+    "endMs": 27500,
+    "timestampMs": 27720,
+    "confidence": 0.99995
+  },
+  {
+    "text": "jumlah",
+    "startMs": 27500,
+    "endMs": 27850,
+    "timestampMs": 27900,
+    "confidence": 0.999834
+  },
+  {
+    "text": "besar.",
+    "startMs": 27850,
+    "endMs": 28380,
+    "timestampMs": 28380,
+    "confidence": 0.999895
+  },
+  {
+    "text": "Bertahun-tahun",
+    "startMs": 28790,
+    "endMs": 29740,
+    "timestampMs": 29280,
+    "confidence": 0.948179
+  },
+  {
+    "text": "kemudian,",
+    "startMs": 29740,
+    "endMs": 30570,
+    "timestampMs": 29800,
+    "confidence": 0.999979
+  },
+  {
+    "text": "Howard",
+    "startMs": 30570,
+    "endMs": 30970,
+    "timestampMs": 30800,
+    "confidence": 0.998872
+  },
+  {
+    "text": "Fleury,",
+    "startMs": 30970,
+    "endMs": 31630,
+    "timestampMs": 31060,
+    "confidence": 0.593273
+  },
+  {
+    "text": "Ernst",
+    "startMs": 31630,
+    "endMs": 31770,
+    "timestampMs": 31780,
+    "confidence": 0.994846
+  },
+  {
+    "text": "Chain,",
+    "startMs": 31770,
+    "endMs": 32260,
+    "timestampMs": 32180,
+    "confidence": 0.622472
+  },
+  {
+    "text": "dan",
+    "startMs": 32260,
+    "endMs": 32470,
+    "timestampMs": 32560,
+    "confidence": 0.999674
+  },
+  {
+    "text": "tim",
+    "startMs": 32470,
+    "endMs": 32680,
+    "timestampMs": 32740,
+    "confidence": 0.998927
+  },
+  {
+    "text": "mereka",
+    "startMs": 32680,
+    "endMs": 33120,
+    "timestampMs": 33100,
+    "confidence": 0.99988
+  },
+  {
+    "text": "mengembangkan",
+    "startMs": 33120,
+    "endMs": 33900,
+    "timestampMs": 33580,
+    "confidence": 0.501996
+  },
+  {
+    "text": "cara",
+    "startMs": 33900,
+    "endMs": 34140,
+    "timestampMs": 34320,
+    "confidence": 0.998485
+  },
+  {
+    "text": "untuk",
+    "startMs": 34140,
+    "endMs": 34440,
+    "timestampMs": 34560,
+    "confidence": 0.995283
+  },
+  {
+    "text": "memurnikan",
+    "startMs": 34440,
+    "endMs": 35040,
+    "timestampMs": 34760,
+    "confidence": 0.983083
+  },
+  {
+    "text": "serta",
+    "startMs": 35040,
+    "endMs": 35360,
+    "timestampMs": 35360,
+    "confidence": 0.998546
+  },
+  {
+    "text": "memproduksi",
+    "startMs": 35360,
+    "endMs": 36000,
+    "timestampMs": 35660,
+    "confidence": 0.999872
+  },
+  {
+    "text": "penisilin.",
+    "startMs": 36000,
+    "endMs": 36740,
+    "timestampMs": 36380,
+    "confidence": 0.962094
+  },
+  {
+    "text": "Pada",
+    "startMs": 36740,
+    "endMs": 37060,
+    "timestampMs": 37540,
+    "confidence": 0.99984
+  },
+  {
+    "text": "Perang",
+    "startMs": 37060,
+    "endMs": 37540,
+    "timestampMs": 37800,
+    "confidence": 0.959152
+  },
+  {
+    "text": "Dunia",
+    "startMs": 37540,
+    "endMs": 37940,
+    "timestampMs": 38040,
+    "confidence": 0.998473
+  },
+  {
+    "text": "II,",
+    "startMs": 37940,
+    "endMs": 38260,
+    "timestampMs": 38360,
+    "confidence": 0.985325
+  },
+  {
+    "text": "antibiotik",
+    "startMs": 38260,
+    "endMs": 39320,
+    "timestampMs": 39700,
+    "confidence": 0.997607
+  },
+  {
+    "text": "ini",
+    "startMs": 39320,
+    "endMs": 39330,
+    "timestampMs": 40100,
+    "confidence": 0.999916
+  },
+  {
+    "text": "mulai",
+    "startMs": 39330,
+    "endMs": 39720,
+    "timestampMs": 40320,
+    "confidence": 0.999649
+  },
+  {
+    "text": "diproduksi",
+    "startMs": 39720,
+    "endMs": 40530,
+    "timestampMs": 40580,
+    "confidence": 0.997107
+  },
+  {
+    "text": "massal.",
+    "startMs": 40530,
+    "endMs": 41380,
+    "timestampMs": 41220,
+    "confidence": 0.735016
+  },
+  {
+    "text": "Sesuatu",
+    "startMs": 41380,
+    "endMs": 41990,
+    "timestampMs": 42140,
+    "confidence": 0.999007
+  },
+  {
+    "text": "yang",
+    "startMs": 41990,
+    "endMs": 42110,
+    "timestampMs": 42460,
+    "confidence": 0.999998
+  },
+  {
+    "text": "awalnya",
+    "startMs": 42110,
+    "endMs": 42580,
+    "timestampMs": 42680,
+    "confidence": 0.99976
+  },
+  {
+    "text": "dianggap",
+    "startMs": 42580,
+    "endMs": 43100,
+    "timestampMs": 43020,
+    "confidence": 0.999939
+  },
+  {
+    "text": "kontaminasi",
+    "startMs": 43100,
+    "endMs": 43840,
+    "timestampMs": 43520,
+    "confidence": 0.999403
+  },
+  {
+    "text": "ternyata",
+    "startMs": 43840,
+    "endMs": 44360,
+    "timestampMs": 44400,
+    "confidence": 0.840116
+  },
+  {
+    "text": "membuka",
+    "startMs": 44360,
+    "endMs": 44830,
+    "timestampMs": 44860,
+    "confidence": 0.999104
+  },
+  {
+    "text": "era",
+    "startMs": 44830,
+    "endMs": 45030,
+    "timestampMs": 45220,
+    "confidence": 0.997994
+  },
+  {
+    "text": "baru",
+    "startMs": 45030,
+    "endMs": 45300,
+    "timestampMs": 45580,
+    "confidence": 0.999924
+  },
+  {
+    "text": "pengobatan",
+    "startMs": 45300,
+    "endMs": 45970,
+    "timestampMs": 45920,
+    "confidence": 0.94273
+  },
+  {
+    "text": "infeksi",
+    "startMs": 45970,
+    "endMs": 46430,
+    "timestampMs": 46600,
+    "confidence": 0.999548
+  },
+  {
+    "text": "bakteri.",
+    "startMs": 46430,
+    "endMs": 47260,
+    "timestampMs": 47060,
+    "confidence": 0.946929
+  }
+]
