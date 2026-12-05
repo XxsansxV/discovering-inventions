@@ -13,6 +13,7 @@ import {
   SpeechBubble,
   StickyNote,
 } from "./editorial";
+import { Bacteria, Fungus, PetriDish, PillBottle } from "./science";
 import type { DrawingProps, PropLayoutMeta, PropPlacement } from "./shared";
 import { Magnetron, Microwave, PaperClip, SafetyPin, Scissors, SpringScissors, Toothbrush } from "./tools";
 import { Axle, Gear, SolidWheel, SpokedCart, Wheel, WoodenCart } from "./vehicles";
@@ -61,7 +62,11 @@ export type PropName =
   | "toothbrush"
   | "safetyPin"
   | "microwave"
-  | "magnetron";
+  | "magnetron"
+  | "petriDish"
+  | "fungus"
+  | "bacteria"
+  | "pillBottle";
 
 export const PROP_NAMES: PropName[] = [
   "wheel",
@@ -96,6 +101,10 @@ export const PROP_NAMES: PropName[] = [
   "safetyPin",
   "microwave",
   "magnetron",
+  "petriDish",
+  "fungus",
+  "bacteria",
+  "pillBottle",
 ];
 
 export const PROP_META: Record<PropName, PropLayoutMeta> = {
@@ -131,6 +140,10 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   safetyPin: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
   microwave: { defaultPlacement: "grounded", heroBoost: 1.46, groundBottomFrac: 0.91, bodyHeightFrac: 0.72 },
   magnetron: { defaultPlacement: "floating", heroBoost: 1.4, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
+  petriDish: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
+  fungus: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
+  bacteria: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
+  pillBottle: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.9, bodyHeightFrac: 0.78 },
 };
 
 const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
@@ -166,6 +179,10 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   safetyPin: SafetyPin,
   microwave: Microwave,
   magnetron: Magnetron,
+  petriDish: PetriDish,
+  fungus: Fungus,
+  bacteria: Bacteria,
+  pillBottle: PillBottle,
 };
 
 /** Helper to compute the effective rendered pixel size of a prop (clamped nicely for phone framing). */

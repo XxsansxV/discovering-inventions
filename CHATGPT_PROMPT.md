@@ -85,7 +85,7 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
   axle, lightbulb, gear, crate, clayPot, stickyNote, questionMark, hammer, book,
   speechBubble, boulder, magnifyingGlass, zipper, claspLocker, buttonBoot, jacket,
   patentDoc, scissors, springScissors, paperClip, toothbrush, safetyPin, microwave,
-  magnetron
+  magnetron, petriDish, fungus, bacteria, pillBottle
 - enter (prop): popIn, slideUp, drawIn, none
 - accent / color: amber, teal, coral
 - camera: pushIn, pullOut, pan, static
