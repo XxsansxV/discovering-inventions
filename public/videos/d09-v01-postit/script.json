@@ -1,0 +1,755 @@
+{
+  "id": "d09-v01-postit",
+  "title": "Post-it: Catatan yang Lengket Karena Kesalahan",
+  "lang": "id",
+  "year": 1968,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-01",
+    "mood": "curious",
+    "file": "music/curious-01.mp3"
+  },
+  "facts": [
+    "Spencer Silver mengembangkan perekat berdaya rekat rendah di 3M pada 1968.",
+    "Perekat tersebut dapat menempel dan dilepas kembali tanpa meninggalkan banyak residu.",
+    "Art Fry mendapatkan ide menggunakan perekat itu untuk penanda buku.",
+    "Fry terinspirasi dari penanda halaman buku himne paduan suaranya.",
+    "Post-it Notes diluncurkan secara luas di Amerika Serikat pada 1980."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 4650,
+      "narration": "Pernah gagal membuat lem, lalu malah menciptakan produk terkenal?",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.56,
+          "y": 0.51,
+          "size": 175,
+          "enter": "popIn",
+          "color": "teal"
+        },
+        {
+          "name": "questionMark",
+          "x": 0.43,
+          "y": 0.36,
+          "size": 100,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 8
+        }
+      ],
+      "text": ["Gagal Membuat Lem?"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 4650,
+      "endMs": 8730,
+      "narration": "Pada 1968, ilmuwan Spencer Silver",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "surprised",
+          "face": "thinking",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "silver",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.45,
+          "y": 0.52,
+          "size": 160,
+          "enter": "slideUp",
+          "color": "amber"
+        },
+        {
+          "name": "gear",
+          "x": 0.54,
+          "y": 0.39,
+          "size": 115,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 8
+        }
+      ],
+      "text": ["Eksperimen di 3M"],
+      "callouts": [],
+      "yearStamp": 1968,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 8730,
+      "endMs": 13700,
+      "narration": "di perusahaan 3M mengembangkan perekat yang justru terlalu lemah untuk kebutuhan biasa.",
+      "background": "lab",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "point",
+          "face": "surprised",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "silver",
+          "pose": "build",
+          "fromPose": "build",
+          "face": "thinking",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.46,
+          "y": 0.53,
+          "size": 165,
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "text": ["Perekat Terlalu Lemah"],
+      "callouts": [
+        {
+          "text": "DAYA REKAT RENDAH",
+          "targetX": 0.46,
+          "targetY": 0.48,
+          "labelX": 0.44,
+          "labelY": 0.32,
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": "A tiny paper note slips off a surface, and the host gives the adhesive a disappointed look."
+    },
+    {
+      "id": "s4",
+      "startMs": 13700,
+      "endMs": 16600,
+      "narration": "Perekat itu bisa menempel, tetapi mudah dilepas",
+      "background": "lab",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "build",
+          "fromPose": "think",
+          "face": "thinking",
+          "x": 0.25,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "silver",
+          "pose": "point",
+          "fromPose": "build",
+          "face": "thinking",
+          "x": 0.66,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.46,
+          "y": 0.5,
+          "size": 170,
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "text": ["Menempel, Bisa Dilepas"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 16600,
+      "endMs": 18650,
+      "narration": "tanpa meninggalkan banyak residu.",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "build",
+          "face": "happy",
+          "x": 0.29,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.55,
+          "y": 0.5,
+          "size": 180,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Hampir Tanpa Bekas"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 18650,
+      "endMs": 22850,
+      "narration": "Selama beberapa tahun, penemuannya belum punya kegunaan jelas.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "silver",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.45,
+          "y": 0.52,
+          "size": 160,
+          "enter": "popIn",
+          "color": "teal"
+        },
+        {
+          "name": "questionMark",
+          "x": 0.54,
+          "y": 0.37,
+          "size": 100,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 8
+        }
+      ],
+      "text": ["Belum Ada Kegunaan"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 22850,
+      "endMs": 25550,
+      "narration": "Sampai rekannya, Art Fry, mendapat ide:",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "surprised",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fry",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "eureka",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "x": 0.45,
+          "y": 0.54,
+          "size": 150,
+          "enter": "slideUp",
+          "color": "coral"
+        },
+        {
+          "name": "stickyNote",
+          "x": 0.47,
+          "y": 0.37,
+          "size": 115,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 8
+        }
+      ],
+      "text": ["Ide dari Art Fry"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 25550,
+      "endMs": 28000,
+      "narration": "ia membutuhkan penanda buku yang tidak mudah jatuh",
+      "background": "home",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "look-up",
+          "face": "thinking",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fry",
+          "pose": "look-up",
+          "fromPose": "think",
+          "face": "worried",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "x": 0.46,
+          "y": 0.54,
+          "size": 155,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "stickyNote",
+          "x": 0.46,
+          "y": 0.37,
+          "size": 115,
+          "enter": "slideUp",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Penanda Buku yang Praktis"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 28000,
+      "endMs": 30150,
+      "narration": "dari halaman himne paduan suaranya.",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "point",
+          "face": "thinking",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fry",
+          "pose": "sit",
+          "fromPose": "look-up",
+          "face": "thinking",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "x": 0.46,
+          "y": 0.49,
+          "size": 165,
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "text": ["Buku Himne Paduan Suara"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 30150,
+      "endMs": 33250,
+      "narration": "Ia mencoba perekat Silver pada potongan kertas kecil.",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fry",
+          "pose": "build",
+          "fromPose": "idle",
+          "face": "determined",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.46,
+          "y": 0.4,
+          "size": 130,
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "book",
+          "x": 0.46,
+          "y": 0.56,
+          "size": 140,
+          "enter": "slideUp",
+          "color": "teal",
+          "delay": 6
+        }
+      ],
+      "text": ["Kertas Kecil, Ide Besar"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "startMs": 33250,
+      "endMs": 37750,
+      "narration": "Hasilnya praktis: bisa ditempel, dilepas, lalu ditempel lagi.",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "point",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "fry",
+          "pose": "point",
+          "fromPose": "build",
+          "face": "happy",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["bowler"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.46,
+          "y": 0.4,
+          "size": 135,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "book",
+          "x": 0.46,
+          "y": 0.56,
+          "size": 140,
+          "enter": "slideUp",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Tempel, Lepas, Ulangi"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "inkSwipe",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "startMs": 37750,
+      "endMs": 42740,
+      "narration": "Pada 1980, Post-it Notes mulai dipasarkan secara luas.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.21,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "worker",
+          "pose": "carry",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.69,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["apron"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.45,
+          "y": 0.43,
+          "size": 135,
+          "enter": "slideUp",
+          "color": "teal"
+        },
+        {
+          "name": "crate",
+          "x": 0.45,
+          "y": 0.62,
+          "size": 145,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 6
+        }
+      ],
+      "text": ["Post-it Hadir di Pasaran"],
+      "callouts": [],
+      "yearStamp": 1980,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s13",
+      "startMs": 42740,
+      "endMs": 45800,
+      "narration": "Kadang, solusi hebat bukan lem yang makin kuat,",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "celebrate",
+          "face": "thinking",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.56,
+          "y": 0.5,
+          "size": 175,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": ["Bukan Selalu Lebih Kuat"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s14",
+      "startMs": 45800,
+      "endMs": 48862,
+      "narration": "melainkan lem yang tahu kapan harus lepas.",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "smug",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "stickyNote",
+          "x": 0.56,
+          "y": 0.42,
+          "size": 145,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "book",
+          "x": 0.56,
+          "y": 0.57,
+          "size": 135,
+          "enter": "slideUp",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Lem yang Tahu Kapan Lepas"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "closeup",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+{
+  "id": "d09-v02-Velcro",
+  "title": "Velcro: Terinspirasi dari Biji yang Menempel",
+  "lang": "id",
+  "year": 1941,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-02",
+    "mood": "curious",
+    "file": "music/curious-02.mp3"
+  },
+  "facts": [
+    "George de Mestral adalah insinyur Swiss yang mengembangkan sistem pengikat Velcro.",
+    "Ide awalnya muncul setelah ia menemukan biji burdock menempel pada pakaian dan bulu anjingnya.",
+    "Ia mengamati kait-kait kecil pada biji menggunakan mikroskop.",
+    "Sistem Velcro menggunakan dua permukaan: kait kecil dan lingkaran serat.",
+    "De Mestral memperoleh paten Swiss untuk sistem pengikatnya pada 1955.",
+    "Nama Velcro berasal dari kata Prancis velours dan crochet."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "startMs": 0,
+      "endMs": 4600,
+      "narration": "Pernah kesal karena biji tanaman menempel di pakaian?",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "fromPose": "idle",
+          "face": "worried",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.56,
+          "y": 0.51,
+          "size": 175,
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "questionMark",
+          "x": 0.43,
+          "y": 0.36,
+          "size": 100,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 8
+        }
+      ],
+      "text": ["Biji Menempel di Pakaian?"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["impactBurst"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "startMs": 4600,
+      "endMs": 8900,
+      "narration": "Pada 1941, insinyur Swiss George de Mestral",
+      "background": "field",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "shrug",
+          "face": "thinking",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "walk",
+          "fromPose": "idle",
+          "face": "neutral",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["cap"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.45,
+          "y": 0.52,
+          "size": 165,
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": ["Seorang Insinyur Swiss"],
+      "callouts": [],
+      "yearStamp": 1941,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "startMs": 8900,
+      "endMs": 11000,
+      "narration": "pulang dari berburu bersama anjingnya",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "fromPose": "point",
+          "face": "happy",
+          "x": 0.23,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "walk",
+          "fromPose": "walk",
+          "face": "neutral",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["cap"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.45,
+          "y": 0.52,
+          "size": 160,
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "text": ["Sepulang Berburu"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["dust"],
+      "transitionOut": "cut",
+      "gag": "A small dog trots beside the hunter, with several burrs stuck to its fur."
+    },
+    {
+      "id": "s4",
+      "startMs": 11000,
+      "endMs": 15200,
+      "narration": "dan menemukan banyak biji burdock menempel pada pakaian serta bulu anjingnya.",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "walk",
+          "face": "surprised",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "look-up",
+          "fromPose": "walk",
+          "face": "surprised",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["cap"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.46,
+          "y": 0.51,
+          "size": 175,
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": ["Biji Menempel di Mana-Mana"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "iris",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "startMs": 15200,
+      "endMs": 19150,
+      "narration": "Rasa penasaran membuatnya mengamati biji itu menggunakan mikroskop.",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "thinking",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.45,
+          "y": 0.53,
+          "size": 165,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "magnifyingGlass",
+          "x": 0.53,
+          "y": 0.39,
+          "size": 120,
+          "enter": "slideUp",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Diamati Lebih Dekat"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "startMs": 19150,
+      "endMs": 21950,
+      "narration": "Ternyata, permukaannya memiliki kait-kait kecil",
+      "background": "lab",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "think",
+          "face": "surprised",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "look-up",
+          "fromPose": "look-up",
+          "face": "eureka",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["labCoat"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 175,
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "text": ["Kait-Kait Kecil"],
+      "callouts": [
+        {
+          "text": "KAIT ALAMI",
+          "targetX": 0.47,
+          "targetY": 0.44,
+          "labelX": 0.44,
+          "labelY": 0.31,
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "startMs": 21950,
+      "endMs": 24000,
+      "narration": "yang tersangkut pada serat kain.",
+      "background": "lab",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "point",
+          "face": "thinking",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.56,
+          "y": 0.4,
+          "size": 140,
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "fabricLoop",
+          "x": 0.56,
+          "y": 0.56,
+          "size": 150,
+          "enter": "slideUp",
+          "color": "teal",
+          "delay": 6
+        }
+      ],
+      "text": ["Kait Bertemu Serat"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "startMs": 24000,
+      "endMs": 26900,
+      "narration": "Dari situ, ia mendapat ide membuat pengikat",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.23,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "think",
+          "fromPose": "idle",
+          "face": "eureka",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["toolbelt"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.45,
+          "y": 0.39,
+          "size": 125,
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "hookLoopFastener",
+          "x": 0.45,
+          "y": 0.55,
+          "size": 160,
+          "enter": "drawIn",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Meniru Mekanisme Alam"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["eureka"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "startMs": 26900,
+      "endMs": 29100,
+      "narration": "yang meniru mekanisme alam tersebut.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "look-up",
+          "face": "happy",
+          "x": 0.24,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "build",
+          "fromPose": "think",
+          "face": "determined",
+          "x": 0.67,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["toolbelt"]
+        }
+      ],
+      "props": [
+        {
+          "name": "hookLoopFastener",
+          "x": 0.46,
+          "y": 0.52,
+          "size": 175,
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "text": ["Terinspirasi dari Alam"],
+      "callouts": [
+        {
+          "text": "HOOK AND LOOP",
+          "targetX": 0.46,
+          "targetY": 0.46,
+          "labelX": 0.44,
+          "labelY": 0.31,
+          "color": "coral"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "startMs": 29100,
+      "endMs": 31800,
+      "narration": "Setelah bertahun-tahun mengembangkan bahan dan desainnya,",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "fromPose": "point",
+          "face": "thinking",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "build",
+          "fromPose": "build",
+          "face": "determined",
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["toolbelt"]
+        }
+      ],
+      "props": [
+        {
+          "name": "hookLoopFastener",
+          "x": 0.45,
+          "y": 0.54,
+          "size": 165,
+          "enter": "slideUp",
+          "color": "amber"
+        },
+        {
+          "name": "gear",
+          "x": 0.54,
+          "y": 0.39,
+          "size": 115,
+          "enter": "popIn",
+          "color": "teal",
+          "delay": 6
+        }
+      ],
+      "text": ["Bertahun-Tahun Pengembangan"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "paperTear",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "startMs": 31800,
+      "endMs": 35750,
+      "narration": "ia mematenkan sistem pengikat ini pada 1955.",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.22,
+          "scale": 0.95,
+          "accessories": ["glasses"]
+        },
+        {
+          "type": "stickman",
+          "id": "mestral",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.69,
+          "scale": 0.95,
+          "flip": true,
+          "accessories": ["toolbelt"]
+        }
+      ],
+      "props": [
+        {
+          "name": "patentDoc",
+          "x": 0.45,
+          "y": 0.54,
+          "size": 150,
+          "enter": "slideUp",
+          "color": "amber"
+        },
+        {
+          "name": "hookLoopFastener",
+          "x": 0.45,
+          "y": 0.39,
+          "size": 125,
+          "enter": "popIn",
+          "color": "coral",
+          "delay": 6
+        }
+      ],
+      "text": ["Paten pada 1955"],
+      "callouts": [],
+      "yearStamp": 1955,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "startMs": 35750,
+      "endMs": 40150,
+      "narration": "Namanya Velcro, gabungan kata Prancis untuk beludru dan kait.",
+      "background": "office",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "point",
+          "face": "smug",
+          "x": 0.26,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "hookLoopFastener",
+          "x": 0.54,
+          "y": 0.52,
+          "size": 185,
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "text": ["Velours + Crochet"],
+      "callouts": [
+        {
+          "text": "BELUDRU",
+          "targetX": 0.54,
+          "targetY": 0.46,
+          "labelX": 0.31,
+          "labelY": 0.32,
+          "color": "coral"
+        },
+        {
+          "text": "KAIT",
+          "targetX": 0.54,
+          "targetY": 0.57,
+          "labelX": 0.62,
+          "labelY": 0.34,
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "inkSwipe",
+      "gag": null
+    },
+    {
+      "id": "s13",
+      "startMs": 40150,
+      "endMs": 42650,
+      "narration": "Jadi, pengikat praktis yang kita kenal sekarang",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.28,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "hookLoopFastener",
+          "x": 0.56,
+          "y": 0.51,
+          "size": 180,
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "text": ["Pengikat Praktis"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s14",
+      "startMs": 42650,
+      "endMs": 45611,
+      "narration": "ternyata terinspirasi dari tanaman liar!",
+      "background": "field",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "fromPose": "idle",
+          "face": "happy",
+          "x": 0.26,
+          "scale": 0.98,
+          "accessories": ["glasses"]
+        }
+      ],
+      "props": [
+        {
+          "name": "burdockBurr",
+          "x": 0.55,
+          "y": 0.39,
+          "size": 140,
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "hookLoopFastener",
+          "x": 0.55,
+          "y": 0.56,
+          "size": 155,
+          "enter": "popIn",
+          "color": "amber",
+          "delay": 6
+        }
+      ],
+      "text": ["Alam Jadi Inspirasi"],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": ["sparkle"],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}
