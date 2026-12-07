@@ -288,3 +288,91 @@ export const PillBottle: React.FC<DrawingProps> = ({ accent, sw, showHalo }) => 
     </g>
   );
 };
+
+/**
+ * Burdock seed burr pod with 12 radially arranged curved natural hooks and overlapping bract scales
+ * (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const BurdockBurr: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  const tilt = Math.sin(time * 2.0) * 2.5;
+  const hooks = Array.from({ length: 12 }, (_, i) => i * 30);
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={90} />}
+
+      {/* Subtle flat offset shadow */}
+      <circle cx={105} cy={107} r={42} fill={COLORS.ink} opacity={0.13} />
+
+      <g transform={`rotate(${tilt} 100 100)`}>
+        {/* 12 radially arranged hooked spines */}
+        {hooks.map((deg) => (
+          <g key={deg} transform={`rotate(${deg} 100 100)`}>
+            {/* Curved stem extending to J-hook */}
+            <path
+              d="M 100 62 L 100 41 Q 100 31 110 33 Q 114 35 111 40"
+              fill="none"
+              stroke={COLORS.ink}
+              strokeWidth={sw * 0.92}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Tiny hooked barb accent tip */}
+            <circle cx={110} cy={38} r={2.8} fill={accent} stroke={COLORS.ink} strokeWidth={sw * 0.45} />
+          </g>
+        ))}
+
+        {/* Central spherical burr pod */}
+        <circle cx={100} cy={100} r={40} fill={accent} {...s} />
+
+        {/* Overlapping bract scale arcs for organic seed-pod texture */}
+        <path
+          d="M 74 92 Q 86 80 98 92"
+          fill={TONES.paperWarm}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.65}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 102 88 Q 114 76 126 88"
+          fill={TONES.paperDeep}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.65}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 86 112 Q 100 99 114 112"
+          fill={TONES.paperWarm}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.65}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 72 118 Q 84 109 94 120"
+          fill={TONES.paperDeep}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.6}
+          strokeLinecap="round"
+        />
+        <path
+          d="M 106 120 Q 116 109 128 118"
+          fill={TONES.paperWarm}
+          stroke={COLORS.ink}
+          strokeWidth={sw * 0.6}
+          strokeLinecap="round"
+        />
+
+        {/* Crisp paper highlight arc */}
+        <path
+          d="M 75 74 Q 88 64 102 66"
+          fill="none"
+          stroke={TONES.paperLight}
+          strokeWidth={sw * 0.55}
+          strokeLinecap="round"
+          opacity={0.8}
+        />
+      </g>
+    </g>
+  );
+};

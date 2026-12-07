@@ -266,3 +266,129 @@ export const Jacket: React.FC<DrawingProps> = ({ accent, sw, time }) => {
     </g>
   );
 };
+
+/**
+ * Magnified woven fabric band with arched fiber loops along the upper surface
+ * (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const FabricLoop: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  const sway = Math.sin(time * 2.2) * 1.5;
+  const loopXs = [45, 67, 89, 111, 133, 155];
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={88} />}
+
+      {/* Subtle flat offset shadow */}
+      <rect x={39} y={125} width={132} height={36} rx={8} fill={COLORS.ink} opacity={0.13} />
+
+      {/* 6 soft arched fiber loops rising from the woven band */}
+      {loopXs.map((lx, idx) => {
+        const tipShift = sway * (idx % 2 === 0 ? 1 : -0.7);
+        return (
+          <g key={lx}>
+            <path
+              d={`M ${lx - 9} 120 C ${lx - 13} 74, ${lx + 13 + tipShift} 74, ${lx + 9} 120`}
+              fill="none"
+              stroke={COLORS.ink}
+              strokeWidth={sw * 1.45}
+              strokeLinecap="round"
+            />
+            <path
+              d={`M ${lx - 9} 120 C ${lx - 13} 74, ${lx + 13 + tipShift} 74, ${lx + 9} 120`}
+              fill="none"
+              stroke={TONES.paperLight}
+              strokeWidth={sw * 0.68}
+              strokeLinecap="round"
+            />
+          </g>
+        );
+      })}
+
+      {/* Magnified woven fabric backing band */}
+      <rect x={34} y={118} width={132} height={36} rx={8} fill={accent} {...s} />
+      {/* Subtle lower depth band */}
+      <path d="M 38 144 L 162 144 L 162 150 Q 162 152 156 152 L 44 152 Q 38 152 38 150 Z" fill={COLORS.ink} opacity={0.12} />
+
+      {/* Cross-weave stitch texture lines */}
+      <line x1={46} y1={131} x2={154} y2={131} stroke={TONES.paperWarm} strokeWidth={sw * 0.55} strokeDasharray="8 7" strokeLinecap="round" />
+      <line x1={52} y1={141} x2={148} y2={141} stroke={TONES.paperWarm} strokeWidth={sw * 0.5} strokeDasharray="6 8" strokeLinecap="round" />
+      {[56, 80, 104, 128, 148].map((wx) => (
+        <line key={wx} x1={wx} y1={123} x2={wx} y2={149} stroke={COLORS.ink} strokeWidth={sw * 0.45} opacity={0.35} strokeLinecap="round" />
+      ))}
+    </g>
+  );
+};
+
+/**
+ * Side-profile hook-and-loop (Velcro) fastener cross-section showing upper velours
+ * fabric loops engaging lower crochet J-hooks (flat 2D editorial craft, 200x200 viewBox).
+ */
+export const HookLoopFastener: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+  const s = mkStroke(sw);
+  const gap = Math.sin(time * 2.1) * 2.0;
+  const cols = [52, 76, 100, 124, 148];
+
+  return (
+    <g>
+      {showHalo && <DiagramHalo r={90} />}
+
+      {/* Subtle flat offset shadows */}
+      <g opacity={0.13} transform="translate(5 7)">
+        <rect x={32} y={44 - gap} width={136} height={26} rx={7} fill={COLORS.ink} />
+        <rect x={32} y={128 + gap} width={136} height={28} rx={7} fill={COLORS.ink} />
+      </g>
+
+      {/* Top strip: Velours / Loop side */}
+      <g transform={`translate(0 ${-gap})`}>
+        {/* Soft downward-hanging fabric loops */}
+        {cols.map((cx) => (
+          <g key={cx}>
+            <path
+              d={`M ${cx - 8} 68 C ${cx - 12} 106, ${cx + 12} 106, ${cx + 8} 68`}
+              fill="none"
+              stroke={COLORS.ink}
+              strokeWidth={sw * 1.35}
+              strokeLinecap="round"
+            />
+            <path
+              d={`M ${cx - 8} 68 C ${cx - 12} 106, ${cx + 12} 106, ${cx + 8} 68`}
+              fill="none"
+              stroke={TONES.paperLight}
+              strokeWidth={sw * 0.6}
+              strokeLinecap="round"
+            />
+          </g>
+        ))}
+
+        {/* Top woven velours backing strip */}
+        <rect x={32} y={44} width={136} height={26} rx={7} fill={COLORS.coral} {...s} />
+        <line x1={42} y1={57} x2={158} y2={57} stroke={TONES.paperLight} strokeWidth={sw * 0.5} strokeDasharray="7 6" strokeLinecap="round" opacity={0.8} />
+      </g>
+
+      {/* Bottom strip: Crochet / Hook side */}
+      <g transform={`translate(0 ${gap})`}>
+        {/* Sturdy upward-reaching J-hook stems engaging upper loops */}
+        {cols.map((cx) => (
+          <g key={cx}>
+            <path
+              d={`M ${cx - 1} 130 L ${cx - 1} 98 Q ${cx - 1} 88 ${cx + 8} 90 Q ${cx + 13} 93 ${cx + 9} 98`}
+              fill="none"
+              stroke={COLORS.ink}
+              strokeWidth={sw * 1.15}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx={cx + 8} cy={95} r={2.5} fill={COLORS.amber} stroke={COLORS.ink} strokeWidth={sw * 0.42} />
+          </g>
+        ))}
+
+        {/* Bottom molded crochet backing strip */}
+        <rect x={32} y={128} width={136} height={28} rx={7} fill={accent} {...s} />
+        <path d="M 36 147 L 164 147 L 164 152 Q 164 154 158 154 L 42 154 Q 36 154 36 152 Z" fill={COLORS.ink} opacity={0.12} />
+        <line x1={44} y1={140} x2={156} y2={140} stroke={TONES.paperLight} strokeWidth={sw * 0.5} strokeLinecap="round" opacity={0.6} />
+      </g>
+    </g>
+  );
+};

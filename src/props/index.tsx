@@ -13,11 +13,11 @@ import {
   SpeechBubble,
   StickyNote,
 } from "./editorial";
-import { Bacteria, Fungus, PetriDish, PillBottle } from "./science";
+import { Bacteria, BurdockBurr, Fungus, PetriDish, PillBottle } from "./science";
 import type { DrawingProps, PropLayoutMeta, PropPlacement } from "./shared";
 import { Magnetron, Microwave, PaperClip, SafetyPin, Scissors, SpringScissors, Toothbrush } from "./tools";
 import { Axle, Gear, SolidWheel, SpokedCart, Wheel, WoodenCart } from "./vehicles";
-import { ButtonBoot, ClaspLocker, Jacket, Zipper } from "./wearables";
+import { ButtonBoot, ClaspLocker, FabricLoop, HookLoopFastener, Jacket, Zipper } from "./wearables";
 import {
   Boulder,
   ClayLump,
@@ -66,7 +66,10 @@ export type PropName =
   | "petriDish"
   | "fungus"
   | "bacteria"
-  | "pillBottle";
+  | "pillBottle"
+  | "burdockBurr"
+  | "fabricLoop"
+  | "hookLoopFastener";
 
 export const PROP_NAMES: PropName[] = [
   "wheel",
@@ -105,6 +108,9 @@ export const PROP_NAMES: PropName[] = [
   "fungus",
   "bacteria",
   "pillBottle",
+  "burdockBurr",
+  "fabricLoop",
+  "hookLoopFastener",
 ];
 
 export const PROP_META: Record<PropName, PropLayoutMeta> = {
@@ -144,6 +150,9 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   fungus: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
   bacteria: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
   pillBottle: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.9, bodyHeightFrac: 0.78 },
+  burdockBurr: { defaultPlacement: "floating", heroBoost: 1.38, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
+  fabricLoop: { defaultPlacement: "floating", heroBoost: 1.32, groundBottomFrac: 0.88, bodyHeightFrac: 0.72, diagramHalo: true },
+  hookLoopFastener: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.9, bodyHeightFrac: 0.82, diagramHalo: true },
 };
 
 const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
@@ -183,6 +192,9 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   fungus: Fungus,
   bacteria: Bacteria,
   pillBottle: PillBottle,
+  burdockBurr: BurdockBurr,
+  fabricLoop: FabricLoop,
+  hookLoopFastener: HookLoopFastener,
 };
 
 /** Helper to compute the effective rendered pixel size of a prop (clamped nicely for phone framing). */
