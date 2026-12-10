@@ -86,3 +86,14 @@ test("camera: snapZoom jumps at cameraAtMs, whipTo settles on the focus", () => 
   const w1 = sceneCamera(whip, 1500, stageScene(whip), false);
   assert.ok(Math.abs(w0.translateX) > Math.abs(w1.translateX));
 });
+
+test("audit: a headline inside a chapter is a warning", async () => {
+  const fs = await import("node:fs");
+  const { auditScript } = await import("../src/schema.ts");
+  const script = JSON.parse(fs.readFileSync("public/videos/d12-v03-rempengamanlift/script.json", "utf8"));
+  const clean = auditScript(script, { folderId: "d12-v03-rempengamanlift" });
+  assert.ok(!clean.issues.some((i) => i.message.startsWith("headline inside")));
+  script.scenes.find((s: Obj) => s.id === "s3").text = ["Kabel Putus"];
+  const flagged = auditScript(script, { folderId: "d12-v03-rempengamanlift" });
+  assert.ok(flagged.issues.some((i) => i.path === "scenes[s3].text" && i.level === "warning"));
+});

@@ -685,6 +685,11 @@ export const auditScript = (data: unknown, opts: { folderId?: string } = {}): Au
     scene.callouts?.forEach((c) => {
       if (wordCount(c.text) > 4) push("warning", `${sp}.callouts`, `"${c.text}" exceeds 4 words`);
     });
+    // V8: in converted episodes a headline belongs on a chapter start (new beat or new year stamp).
+    const prev = script.scenes[idx - 1];
+    if (prev && scene.beat && scene.text?.length && scene.beat === prev.beat && !scene.yearStamp && !scene.id.endsWith("b")) {
+      push("warning", `${sp}.text`, `headline inside the "${scene.beat}" chapter (chapter cards belong on its first scene; remove the text override or start a new beat)`);
+    }
     if (scene.characters && scene.characters.length > 0) charMs += Math.max(0, dur);
     const tr = scene.transitionOut ?? "cut";
     if (idx > 0 && tr !== "cut" && tr === prevTransition) push("warning", sp, `repeats transition "${tr}" twice in a row`);
