@@ -83,8 +83,8 @@ Check briefly each upload day (5 minutes), decide every weekend. Rules of thumb,
 
 | Week | Theme | 5 Videos |
 |---|---|---|
-| **Week 1** | Benda sehari-hari | roda *(done: `d01-v02-roda`)*, resleting/zipper *(done: `d01-v03-zipper`)*, klip kertas, peniti, kancing |
-| **Week 2** | Penemuan tak sengaja | microwave, penisilin, Post-it, Velcro, keripik kentang |
+| **Week 1** | Benda sehari-hari | roda *(done: `d01-v02-roda`)*, resleting/zipper *(done: `d01-v03-zipper`)*, klip kertas *(done `d03-v01-paperclip`)*, peniti *(done `d04-v01-peniti`)*, kancing |
+| **Week 2** | Penemuan tak sengaja | microwave *(done)*, penisilin, Post-it, Velcro, keripik kentang |
 | **Week 3** | Ide yang dulu diremehkan | payung, garpu, sepeda, pesawat terbang, rem pengaman lift |
 | **Week 4** | Penemuan kuno & pemenang | kertas, mesin cetak, kompas, jam mekanik, *1 permintaan penonton / kompilasi terbaik* |
 

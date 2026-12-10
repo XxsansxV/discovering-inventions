@@ -161,7 +161,7 @@
     "confidence": 0.999912
   },
   {
-    "text": "Insignor",
+    "text": "insinyur",
     "startMs": 10280,
     "endMs": 10850,
     "timestampMs": 11020,
@@ -385,18 +385,11 @@
     "confidence": 0.999693
   },
   {
-    "text": "Raythe",
+    "text": "Radarange",
     "startMs": 25730,
-    "endMs": 26170,
+    "endMs": 26700,
     "timestampMs": 26720,
     "confidence": 0.319286
-  },
-  {
-    "text": "Range,",
-    "startMs": 26170,
-    "endMs": 26700,
-    "timestampMs": 27160,
-    "confidence": 0.58741
   },
   {
     "text": "oven",
@@ -518,7 +511,7 @@
     "confidence": 0.999542
   },
   {
-    "text": "dibekercil.",
+    "text": "diperkecil.",
     "startMs": 35410,
     "endMs": 36380,
     "timestampMs": 35840,

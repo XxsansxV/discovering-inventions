@@ -308,7 +308,7 @@
     "confidence": 0.999859
   },
   {
-    "text": "penuhan",
+    "text": "penemuan",
     "startMs": 23030,
     "endMs": 23660,
     "timestampMs": 23780,
@@ -357,14 +357,14 @@
     "confidence": 0.998593
   },
   {
-    "text": "demam",
+    "text": "dan",
     "startMs": 26300,
     "endMs": 26620,
     "timestampMs": 26880,
     "confidence": 0.885344
   },
   {
-    "text": "produksinya",
+    "text": "memproduksinya",
     "startMs": 26620,
     "endMs": 27210,
     "timestampMs": 27200,
@@ -413,7 +413,7 @@
     "confidence": 0.998872
   },
   {
-    "text": "Fleury,",
+    "text": "Florey,",
     "startMs": 30970,
     "endMs": 31630,
     "timestampMs": 31060,

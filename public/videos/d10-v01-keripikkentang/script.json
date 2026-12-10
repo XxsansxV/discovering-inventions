@@ -1,0 +1,823 @@
+{
+  "id": "d10-v01-keripikkentang",
+  "title": "Keripik Kentang: Lahir dari Komplain Pelanggan?",
+  "lang": "id",
+  "year": 1853,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-03",
+    "mood": "curious",
+    "file": "music/curious-03.mp3"
+  },
+  "facts": [
+    "Kisah populer keripik kentang dikaitkan dengan Saratoga Springs, New York, pada 1853.",
+    "George Crum bekerja sebagai koki di Moon's Lake House.",
+    "Cerita populer menyebut seorang pelanggan mengeluhkan kentang goreng yang terlalu tebal.",
+    "Crum konon mengiris kentang sangat tipis dan menggorengnya hingga renyah.",
+    "Hidangan tersebut dikenal sebagai Saratoga Chips.",
+    "Klaim bahwa Crum adalah pencipta pertama keripik kentang masih diperdebatkan."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Bagaimana makanan yang lahir dari komplain pelanggan bisa mendunia?",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.34,
+          "scale": 1,
+          "fromPose": "idle"
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "popIn",
+          "color": "teal",
+          "x": 0.6,
+          "y": 0.5,
+          "size": 200,
+          "delay": 4
+        },
+        {
+          "name": "questionMark",
+          "enter": "popIn",
+          "color": "coral",
+          "x": 0.66,
+          "y": 0.34,
+          "size": 120,
+          "delay": 10
+        }
+      ],
+      "text": [
+        "Komplain Jadi Camilan Dunia?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "impactBurst"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 0,
+      "endMs": 4600
+    },
+    {
+      "id": "s2",
+      "narration": "Kisah populernya bermula pada 1853,",
+      "background": "street",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.36,
+          "scale": 0.98,
+          "fromPose": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.68,
+          "y": 0.5,
+          "size": 190,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Tahun 1853"
+      ],
+      "callouts": [],
+      "yearStamp": 1853,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 4600,
+      "endMs": 8820
+    },
+    {
+      "id": "s3",
+      "narration": "di sebuah restoran di Saratoga Springs, New York.",
+      "background": "home",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "customer",
+          "pose": "sit",
+          "face": "neutral",
+          "accessories": [
+            "bowler"
+          ],
+          "x": 0.56,
+          "scale": 0.95
+        }
+      ],
+      "props": [
+        {
+          "name": "woodenCart",
+          "enter": "slideUp",
+          "color": "amber",
+          "x": 0.66,
+          "y": 0.56,
+          "size": 200,
+          "delay": 6
+        },
+        {
+          "name": "potatoChip",
+          "enter": "popIn",
+          "color": "coral",
+          "x": 0.46,
+          "y": 0.4,
+          "size": 160,
+          "delay": 3
+        }
+      ],
+      "text": [
+        "Restoran di Saratoga Springs"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 8820,
+      "endMs": 12280
+    },
+    {
+      "id": "s4",
+      "narration": "Koki George Crum menghadapi pelanggan yang terus mengeluh",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.22,
+          "scale": 0.98,
+          "fromPose": "look-up"
+        },
+        {
+          "type": "stickman",
+          "id": "crum",
+          "pose": "idle",
+          "face": "worried",
+          "accessories": [
+            "apron"
+          ],
+          "x": 0.44,
+          "scale": 0.95
+        },
+        {
+          "type": "stickman",
+          "id": "customer",
+          "pose": "point",
+          "face": "smug",
+          "accessories": [
+            "bowler"
+          ],
+          "x": 0.64,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "potato",
+          "enter": "popIn",
+          "color": "teal",
+          "x": 0.53,
+          "y": 0.42,
+          "size": 170,
+          "delay": 4
+        },
+        {
+          "name": "speechBubble",
+          "enter": "popIn",
+          "color": "coral",
+          "x": 0.64,
+          "y": 0.32,
+          "size": 150,
+          "delay": 8
+        }
+      ],
+      "text": [
+        "Pelanggan Tidak Puas"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 12280,
+      "endMs": 15440
+    },
+    {
+      "id": "s5",
+      "narration": "karena kentang gorengnya terlalu tebal.",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "think"
+        },
+        {
+          "type": "stickman",
+          "id": "crum",
+          "pose": "look-up",
+          "face": "worried",
+          "accessories": [
+            "apron"
+          ],
+          "x": 0.5,
+          "scale": 0.95
+        }
+      ],
+      "props": [
+        {
+          "name": "potato",
+          "enter": "slideUp",
+          "color": "amber",
+          "x": 0.42,
+          "y": 0.46,
+          "size": 180,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Kentangnya Terlalu Tebal"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "iris",
+      "gag": null,
+      "startMs": 15440,
+      "endMs": 17940
+    },
+    {
+      "id": "s6",
+      "narration": "Kesal dengan kritik itu, Crum mengiris kentang setipis mungkin,",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "look-up"
+        },
+        {
+          "type": "stickman",
+          "id": "crum",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ],
+          "x": 0.5,
+          "scale": 0.95
+        }
+      ],
+      "props": [
+        {
+          "name": "potato",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.4,
+          "y": 0.52,
+          "size": 170,
+          "delay": 4
+        },
+        {
+          "name": "knife",
+          "enter": "slideUp",
+          "color": "coral",
+          "x": 0.52,
+          "y": 0.42,
+          "size": 180,
+          "delay": 7
+        }
+      ],
+      "text": [
+        "Irisan Super Tipis"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": "The host holds up a comically thin potato slice and peers through it like a telescope.",
+      "startMs": 17940,
+      "endMs": 21600
+    },
+    {
+      "id": "s7",
+      "narration": "menggorengnya hingga renyah, lalu menyajikannya.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "look-up"
+        },
+        {
+          "type": "stickman",
+          "id": "crum",
+          "pose": "carry",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ],
+          "x": 0.5,
+          "scale": 0.95
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "popIn",
+          "color": "teal",
+          "x": 0.42,
+          "y": 0.4,
+          "size": 170,
+          "delay": 4
+        },
+        {
+          "name": "clayPot",
+          "enter": "slideUp",
+          "color": "coral",
+          "x": 0.62,
+          "y": 0.55,
+          "size": 150,
+          "delay": 8,
+          "placement": "grounded"
+        }
+      ],
+      "text": [
+        "Digoreng Hingga Renyah"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null,
+      "startMs": 21600,
+      "endMs": 24660
+    },
+    {
+      "id": "s8",
+      "narration": "Namun, bukannya protes, pelanggan justru menyukainya!",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "customer",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "bowler"
+          ],
+          "x": 0.58,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.44,
+          "y": 0.42,
+          "size": 170,
+          "delay": 4
+        },
+        {
+          "name": "speechBubble",
+          "enter": "popIn",
+          "color": "teal",
+          "x": 0.58,
+          "y": 0.32,
+          "size": 150,
+          "delay": 8
+        }
+      ],
+      "text": [
+        "Ternyata Disukai!"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 24660,
+      "endMs": 28120
+    },
+    {
+      "id": "s9",
+      "narration": "Hidangan itu kemudian dikenal sebagai Saratoga Chips",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "celebrate"
+        },
+        {
+          "type": "stickman",
+          "id": "customer",
+          "pose": "carry",
+          "face": "happy",
+          "accessories": [
+            "bowler"
+          ],
+          "x": 0.58,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "slideUp",
+          "color": "coral",
+          "x": 0.44,
+          "y": 0.42,
+          "size": 170,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Saratoga Chips"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 28120,
+      "endMs": 31060
+    },
+    {
+      "id": "s10",
+      "narration": "dan menjadi populer.",
+      "background": "street",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "customer",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "bowler"
+          ],
+          "x": 0.58,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "popIn",
+          "color": "teal",
+          "x": 0.44,
+          "y": 0.42,
+          "size": 170,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Camilan yang Makin Populer"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "paperTear",
+      "gag": null,
+      "startMs": 31060,
+      "endMs": 32680
+    },
+    {
+      "id": "s11",
+      "narration": "Meski kisah George Crum terkenal,",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.36,
+          "scale": 0.98,
+          "fromPose": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "enter": "slideUp",
+          "color": "amber",
+          "x": 0.62,
+          "y": 0.5,
+          "size": 170,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Tapi, Benarkah?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 32680,
+      "endMs": 34560
+    },
+    {
+      "id": "s12",
+      "narration": "sejarawan masih memperdebatkan apakah ia benar-benar pencipta pertama keripik kentang.",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.32,
+          "scale": 0.98,
+          "fromPose": "think"
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "enter": "popIn",
+          "color": "coral",
+          "x": 0.56,
+          "y": 0.52,
+          "size": 160,
+          "delay": 4
+        },
+        {
+          "name": "questionMark",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.64,
+          "y": 0.36,
+          "size": 120,
+          "delay": 8
+        }
+      ],
+      "text": [
+        "Asal-usulnya Masih Diperdebatkan"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 34560,
+      "endMs": 39120
+    },
+    {
+      "id": "s13",
+      "narration": "Yang jelas, camilan sederhana ini akhirnya berkembang",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.98,
+          "fromPose": "think"
+        },
+        {
+          "type": "stickman",
+          "id": "worker",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ],
+          "x": 0.54,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "slideUp",
+          "color": "teal",
+          "x": 0.4,
+          "y": 0.4,
+          "size": 160,
+          "delay": 4
+        },
+        {
+          "name": "crate",
+          "enter": "popIn",
+          "color": "coral",
+          "x": 0.68,
+          "y": 0.55,
+          "size": 220,
+          "delay": 7,
+          "placement": "grounded"
+        }
+      ],
+      "text": [
+        "Dari Restoran ke Industri"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 39120,
+      "endMs": 41980
+    },
+    {
+      "id": "s14",
+      "narration": "menjadi makanan ringan favorit di berbagai negara.",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.36,
+          "scale": 1,
+          "fromPose": "point"
+        }
+      ],
+      "props": [
+        {
+          "name": "potatoChip",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.62,
+          "y": 0.48,
+          "size": 200,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Favorit di Seluruh Dunia"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 41980,
+      "endMs": 44570
+    }
+  ]
+}
