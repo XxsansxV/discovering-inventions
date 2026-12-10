@@ -1,0 +1,801 @@
+{
+  "id": "d12-v02-pesawatterbang",
+  "title": "Pesawat Terbang: Mimpi Manusia Menaklukkan Langit",
+  "lang": "id",
+  "year": 1903,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-02",
+    "mood": "curious",
+    "file": "music/curious-02.mp3"
+  },
+  "facts": [
+    "Orville Wright dan Wilbur Wright mengembangkan pesawat Flyer.",
+    "Pada 17 Desember 1903, mereka melakukan penerbangan bermesin yang dikendalikan pilot di Kitty Hawk, Carolina Utara.",
+    "Flyer menggunakan mesin dan baling-baling untuk menghasilkan daya dorong.",
+    "Sistem kendali Wright bersaudara membantu pilot mengatur keseimbangan dan arah pesawat.",
+    "Penerbangan mereka menjadi tonggak penting dalam perkembangan pesawat bermesin modern.",
+    "Teknologi pesawat kemudian berkembang sehingga mampu terbang lebih jauh dan membawa lebih banyak penumpang."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Bagaimana manusia akhirnya bisa terbang seperti burung?",
+      "background": "space",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.3,
+          "scale": 1.0
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "popIn",
+          "color": "coral",
+          "x": 0.6,
+          "y": 0.46,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Manusia Bisa Terbang?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "impactBurst"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 0,
+      "endMs": 3800
+    },
+    {
+      "id": "s2",
+      "narration": "Selama berabad-abad, manusia hanya bisa membayangkannya.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.22,
+          "scale": 0.95,
+          "fromPose": "look-up"
+        },
+        {
+          "type": "stickman",
+          "id": "dreamer",
+          "pose": "look-up",
+          "face": "happy",
+          "accessories": [],
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "questionMark",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 130,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Mimpi Sejak Dahulu"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "paperTear",
+      "gag": null,
+      "startMs": 3800,
+      "endMs": 7060
+    },
+    {
+      "id": "s3",
+      "narration": "Banyak penemu mencoba membuat mesin terbang,",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.22,
+          "scale": 0.95,
+          "fromPose": "think"
+        },
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "toolbelt"
+          ],
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "slideUp",
+          "color": "amber",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Mencoba Terbang"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 7060,
+      "endMs": 9320
+    },
+    {
+      "id": "s4",
+      "narration": "tetapi menjaga keseimbangan dan menghasilkan daya angkat",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.22,
+          "scale": 0.95,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "fail",
+          "face": "worried",
+          "accessories": [
+            "toolbelt"
+          ],
+          "x": 0.5,
+          "scale": 0.95,
+          "flip": true,
+          "fromPose": "build"
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "popIn",
+          "color": "coral",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Tantangan Besar"
+      ],
+      "callouts": [
+        {
+          "text": "DAYA ANGKAT",
+          "color": "amber",
+          "targetX": 0.45,
+          "targetY": 0.465,
+          "labelX": 0.43,
+          "labelY": 0.32
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "dust"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 9320,
+      "endMs": 12160
+    },
+    {
+      "id": "s5",
+      "narration": "bukan perkara mudah. Terobosan besar datang",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "eureka",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.3,
+          "scale": 1.0,
+          "fromPose": "think"
+        }
+      ],
+      "props": [
+        {
+          "name": "lightbulb",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.62,
+          "y": 0.34,
+          "size": 130,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Terobosan Besar"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [
+        "eureka"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 12160,
+      "endMs": 14740
+    },
+    {
+      "id": "s6",
+      "narration": "dari Orville dan Wilbur Wright.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.16,
+          "scale": 0.88,
+          "fromPose": "surprised"
+        },
+        {
+          "type": "stickman",
+          "id": "orville",
+          "pose": "idle",
+          "face": "determined",
+          "accessories": [
+            "cap"
+          ],
+          "x": 0.42,
+          "scale": 0.88
+        },
+        {
+          "type": "stickman",
+          "id": "wilbur",
+          "pose": "idle",
+          "face": "determined",
+          "accessories": [
+            "cap"
+          ],
+          "x": 0.66,
+          "scale": 0.88,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "wrightFlyer",
+          "enter": "slideUp",
+          "color": "amber",
+          "x": 0.42,
+          "y": 0.38,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Wright Bersaudara"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 14740,
+      "endMs": 16680
+    },
+    {
+      "id": "s7",
+      "narration": "Pada 17 Desember 1903, mereka berhasil",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.16,
+          "scale": 0.88,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "orville",
+          "pose": "point",
+          "face": "determined",
+          "accessories": [
+            "cap"
+          ],
+          "x": 0.42,
+          "scale": 0.88,
+          "fromPose": "idle"
+        },
+        {
+          "type": "stickman",
+          "id": "wilbur",
+          "pose": "point",
+          "face": "determined",
+          "accessories": [
+            "cap"
+          ],
+          "x": 0.66,
+          "scale": 0.88,
+          "flip": true,
+          "fromPose": "idle"
+        }
+      ],
+      "props": [
+        {
+          "name": "wrightFlyer",
+          "enter": "popIn",
+          "color": "teal",
+          "x": 0.42,
+          "y": 0.38,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "17 Desember 1903"
+      ],
+      "callouts": [],
+      "yearStamp": 1903,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 16680,
+      "endMs": 19900
+    },
+    {
+      "id": "s8",
+      "narration": "menerbangkan Flyer di Kitty Hawk, Amerika Serikat.",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.16,
+          "scale": 0.88,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "orville",
+          "pose": "point",
+          "face": "determined",
+          "accessories": [
+            "cap"
+          ],
+          "x": 0.42,
+          "scale": 0.88,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "wilbur",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "cap"
+          ],
+          "x": 0.66,
+          "scale": 0.88,
+          "flip": true,
+          "fromPose": "point"
+        }
+      ],
+      "props": [],
+      "images": [
+        {
+          "file": "assets/wright-first-flight-1903.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.5,
+          "y": 0.38,
+          "width": 380,
+          "rotation": -2,
+          "caption": "Penerbangan pertama Wright bersaudara, 1903"
+        }
+      ],
+      "text": [
+        "Kitty Hawk, Amerika Serikat"
+      ],
+      "callouts": [],
+      "yearStamp": 1903,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 19900,
+      "endMs": 23000
+    },
+    {
+      "id": "s9",
+      "narration": "Penerbangan itu singkat, tetapi menjadi tonggak penting",
+      "background": "field",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.22,
+          "scale": 0.95,
+          "fromPose": "look-up"
+        },
+        {
+          "type": "stickman",
+          "id": "orville",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "cap"
+          ],
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true,
+          "fromPose": "point"
+        }
+      ],
+      "props": [
+        {
+          "name": "wrightFlyer",
+          "enter": "popIn",
+          "color": "amber",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Tonggak Sejarah"
+      ],
+      "callouts": [],
+      "yearStamp": 1903,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "whipWipe",
+      "gag": null,
+      "startMs": 23000,
+      "endMs": 25940
+    },
+    {
+      "id": "s10",
+      "narration": "dalam sejarah penerbangan bermesin yang dikendalikan pilot.",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "determined",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.3,
+          "scale": 1.0,
+          "fromPose": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "slideUp",
+          "color": "teal",
+          "x": 0.6,
+          "y": 0.46,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Penerbangan Bermesin"
+      ],
+      "callouts": [
+        {
+          "text": "KENDALI PILOT",
+          "color": "amber",
+          "targetX": 0.6,
+          "targetY": 0.425,
+          "labelX": 0.56,
+          "labelY": 0.32
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [
+        "speedLines"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 25940,
+      "endMs": 29680
+    },
+    {
+      "id": "s11",
+      "narration": "Setelahnya, desain pesawat terus berkembang, menjadi lebih kuat,",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.22,
+          "scale": 0.95,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "engineer",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "toolbelt"
+          ],
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "drawIn",
+          "color": "coral",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Desain Terus Berkembang"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "slide",
+      "gag": null,
+      "startMs": 29680,
+      "endMs": 33160
+    },
+    {
+      "id": "s12",
+      "narration": "cepat, dan mampu membawa banyak penumpang.",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.22,
+          "scale": 0.95,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "passenger",
+          "pose": "sit",
+          "face": "happy",
+          "accessories": [],
+          "x": 0.68,
+          "scale": 0.95,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "slideUp",
+          "color": "amber",
+          "x": 0.45,
+          "y": 0.5,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Mengangkut Banyak Orang"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 33160,
+      "endMs": 35900
+    },
+    {
+      "id": "s13",
+      "narration": "Kini, perjalanan lintas benua yang dahulu terasa mustahil",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.3,
+          "scale": 1.0,
+          "fromPose": "look-up"
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "popIn",
+          "color": "teal",
+          "x": 0.6,
+          "y": 0.46,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Lintas Benua"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [
+        "speedLines"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 35900,
+      "endMs": 39300
+    },
+    {
+      "id": "s14",
+      "narration": "bisa ditempuh dalam hitungan jam.",
+      "background": "street",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.3,
+          "scale": 1.0,
+          "fromPose": "point"
+        }
+      ],
+      "props": [
+        {
+          "name": "airplane",
+          "enter": "slideUp",
+          "color": "coral",
+          "x": 0.6,
+          "y": 0.46,
+          "size": 240,
+          "delay": 4
+        }
+      ],
+      "text": [
+        "Dari Mimpi Menjadi Nyata"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "startMs": 39300,
+      "endMs": 41173
+    }
+  ]
+}
