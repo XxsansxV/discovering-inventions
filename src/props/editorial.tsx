@@ -1,12 +1,16 @@
 import React from "react";
 import { COLORS, FONTS, TONES } from "../theme";
-import { mkStroke, type DrawingProps } from "./shared";
+import { mkStroke, stateMix, type DrawingProps } from "./shared";
 
-export const Lightbulb: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+export const Lightbulb: React.FC<DrawingProps> = ({ accent, sw, time, state, fromState, stateT }) => {
   const s = mkStroke(sw);
   const pulse = 0.5 + 0.5 * Math.sin(time * 4.2);
+  // on/off state: the glow, rays and warm glass fade together (with a quick flicker when switching on).
+  const flicker = state === "on" && stateT !== undefined && stateT < 0.6 ? (Math.sin(stateT * 40) > 0 ? 1 : 0.35) : 1;
+  const on = stateMix("on", state, fromState, stateT) * flicker;
   return (
     <g>
+      <g opacity={on}>
       <circle cx={100} cy={82} r={66 + pulse * 10} fill={TONES.amberSoft} opacity={0.55} />
       {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
         const rad = (angle * Math.PI) / 180;
@@ -25,9 +29,16 @@ export const Lightbulb: React.FC<DrawingProps> = ({ accent, sw, time }) => {
           />
         );
       })}
+      </g>
+      <path
+        d="M 100 22 Q 154 22 154 80 Q 154 116 122 140 L 122 160 L 78 160 L 78 140 Q 46 116 46 80 Q 46 22 100 22 Z"
+        fill={TONES.paperLight}
+        {...s}
+      />
       <path
         d="M 100 22 Q 154 22 154 80 Q 154 116 122 140 L 122 160 L 78 160 L 78 140 Q 46 116 46 80 Q 46 22 100 22 Z"
         fill={accent}
+        opacity={on}
         {...s}
       />
       <path d="M 68 64 Q 74 44 94 40" fill="none" stroke={TONES.paperLight} strokeWidth={sw * 0.9} strokeLinecap="round" opacity={0.85} />

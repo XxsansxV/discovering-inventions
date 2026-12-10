@@ -1,6 +1,6 @@
 import React from "react";
 import { COLORS, TONES } from "../theme";
-import { DiagramHalo, mkStroke, type DrawingProps } from "./shared";
+import { DiagramHalo, mkStroke, stateMix, type DrawingProps } from "./shared";
 
 /** Toothed guide rail helper (vertical ratchet rail). */
 const GuideRail: React.FC<{ x: number; top: number; bottom: number; sw: number; side: 1 | -1 }> = ({
@@ -28,11 +28,19 @@ const GuideRail: React.FC<{ x: number; top: number; bottom: number; sw: number; 
  * crossbeam with a pulley sheave, the hoisting rope, and a railed wooden platform
  * that rides gently between the rails (flat 2D editorial craft, 200x200 viewBox, grounded).
  */
-export const ElevatorPlatform: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+export const ElevatorPlatform: React.FC<DrawingProps> = ({ accent, sw, time, state, stateAge }) => {
   const s = mkStroke(sw);
-  // Platform rides calmly up and down a few px (~0.35 Hz) — never a jitter.
-  const ride = Math.sin(time * 2.2) * 3;
-  const deckY = 128 + ride;
+  // "cut": the hoisting rope snaps, the platform drops, and the safety pawls bite the rails (Otis, 1854).
+  const cut = state === "cut";
+  const age = cut ? stateAge ?? 999 : 0;
+  const FALL = 9;
+  const fall = cut ? Math.min(1, age / FALL) ** 2 * 30 : 0;
+  const bounce = cut && age > FALL && age < FALL + 10 ? -Math.sin(((age - FALL) / 10) * Math.PI) * 5 * Math.exp(-(age - FALL) * 0.15) : 0;
+  const caught = cut && age >= FALL;
+  // Platform rides calmly up and down a few px (~0.35 Hz) — never a jitter — until the rope is cut.
+  const ride = cut ? 0 : Math.sin(time * 2.2) * 3;
+  const deckY = 128 + ride + fall + bounce;
+  const pawlReach = caught ? 10 : 0;
 
   return (
     <g>
@@ -48,9 +56,28 @@ export const ElevatorPlatform: React.FC<DrawingProps> = ({ accent, sw, time }) =
       <circle cx={100} cy={36} r={4} fill={COLORS.ink} />
       <path d="M 100 28 L 100 23" fill="none" {...s} strokeWidth={sw * 0.8} />
 
-      {/* Hoisting rope down to the wagon spring */}
-      <path d={`M 100 49 L 100 ${deckY - 52}`} fill="none" stroke={COLORS.ink} strokeWidth={sw * 1.2} strokeLinecap="round" />
-      <path d={`M 100 49 L 100 ${deckY - 52}`} fill="none" stroke={TONES.paperDeep} strokeWidth={sw * 0.45} strokeDasharray="4 4" />
+      {/* Hoisting rope down to the wagon spring (snapped and recoiling when cut) */}
+      {cut ? (
+        <g fill="none" stroke={COLORS.ink} strokeWidth={sw * 1.2} strokeLinecap="round">
+          <path d={`M 100 49 Q ${104 + Math.min(age, 8)} 58 100 ${66 - Math.min(age, 8)}`} />
+          <path d={`M 100 ${deckY - 52} Q ${96 - Math.min(age, 6)} ${deckY - 62} 100 ${deckY - 70}`} />
+        </g>
+      ) : (
+        <>
+          <path d={`M 100 49 L 100 ${deckY - 52}`} fill="none" stroke={COLORS.ink} strokeWidth={sw * 1.2} strokeLinecap="round" />
+          <path d={`M 100 49 L 100 ${deckY - 52}`} fill="none" stroke={TONES.paperDeep} strokeWidth={sw * 0.45} strokeDasharray="4 4" />
+        </>
+      )}
+
+      {/* Safety pawls at the spring ends: tucked in, then biting the rail teeth when caught */}
+      <path d={`M 46 ${deckY - 40} L ${40 - pawlReach * 0.6} ${deckY - 34}`} fill="none" {...s} strokeWidth={sw * 1.3} />
+      <path d={`M 154 ${deckY - 40} L ${160 + pawlReach * 0.6} ${deckY - 34}`} fill="none" {...s} strokeWidth={sw * 1.3} />
+      {caught && age < FALL + 14 && (
+        <g stroke={accent} strokeWidth={sw * 0.8} strokeLinecap="round">
+          <path d={`M 30 ${deckY - 48} L 22 ${deckY - 56} M 30 ${deckY - 36} L 20 ${deckY - 36}`} />
+          <path d={`M 170 ${deckY - 48} L 178 ${deckY - 56} M 170 ${deckY - 36} L 180 ${deckY - 36}`} />
+        </g>
+      )}
 
       {/* Wagon-spring crosshead (accent) */}
       <path
@@ -95,10 +122,15 @@ export const ElevatorPlatform: React.FC<DrawingProps> = ({ accent, sw, time }) =
  * ends snap outward into the toothed guide rails (flat 2D editorial diagram, 200x200).
  * Animates once: spring snaps from "taut rope" to "rope cut" catching the teeth.
  */
-export const SafetyBrake: React.FC<DrawingProps> = ({ accent, sw, localFrame, showHalo }) => {
+export const SafetyBrake: React.FC<DrawingProps> = ({ accent, sw, localFrame, showHalo, state, fromState, stateAge }) => {
   const s = mkStroke(sw);
-  // One deliberate snap beat after entry: 0 = rope taut (pawls retracted), 1 = pawls engaged.
-  const t = Math.max(0, Math.min(1, (localFrame - 16) / 6));
+  // 0 = rope taut (pawls retracted), 1 = pawls engaged. Default: one snap beat after entry;
+  // with an explicit state ("idle" / "engaged") the snap happens on the state change.
+  const snap = Math.max(0, Math.min(1, (stateAge ?? 99) / 6));
+  const t =
+    state === undefined
+      ? Math.max(0, Math.min(1, (localFrame - 16) / 6))
+      : stateMix("engaged", state, fromState, snap, 0);
   const bow = 16 * (1 - t);
   const reach = 10 + 10 * t; // pawl tip x-reach outward
 

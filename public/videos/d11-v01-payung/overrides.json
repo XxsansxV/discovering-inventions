@@ -1,7 +1,8 @@
 {
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
-    "Draft s11 uses pose 'open', which does not exist; host points instead."
+    "Draft s11 uses pose 'open', which does not exist; host points instead.",
+    "Phase 4: characters hold the umbrella by its handle; it folds on 'dilipat' (s7) and opens on 'buka' (s11)."
   ],
   "script": {
     "id": "d11-v01-payung"
@@ -15,7 +16,8 @@
     "s2": {
       "characters": {
         "ancientUser": {
-          "pose": "idle"
+          "pose": "idle",
+          "holds": "umbrella"
         }
       }
     },
@@ -23,7 +25,12 @@
       "fx": [
         "sparkle"
       ],
-      "transitionOut": "paperTear"
+      "transitionOut": "paperTear",
+      "characters": {
+        "ancientRuler": {
+          "holds": "umbrella"
+        }
+      }
     },
     "s6": {
       "fx": [
@@ -33,29 +40,79 @@
     "s7": {
       "characters": {
         "host": {
-          "pose": "celebrate"
+          "pose": "idle",
+          "holds": "umbrella"
         }
       },
       "fx": [
         "sparkle"
       ],
-      "transitionOut": "whipWipe"
+      "transitionOut": "whipWipe",
+      "actions": [
+        {
+          "at": "word:dilipat",
+          "do": "state",
+          "prop": "umbrella",
+          "state": "closed"
+        }
+      ]
     },
     "s10": {
-      "transitionOut": "iris"
+      "transitionOut": "iris",
+      "characters": {
+        "passerby": {
+          "holds": "umbrella"
+        }
+      }
     },
     "s11": {
       "characters": {
         "host": {
-          "pose": "point"
+          "pose": "idle",
+          "holds": "umbrella"
         }
-      }
+      },
+      "props": {
+        "umbrella": {
+          "state": "closed"
+        }
+      },
+      "actions": [
+        {
+          "at": "word:buka",
+          "do": "state",
+          "prop": "umbrella",
+          "state": "open"
+        }
+      ]
     },
     "s12": {
       "characters": {
         "host": {
           "pose": "shrug",
-          "face": "surprised"
+          "face": "surprised",
+          "holds": "umbrella"
+        }
+      }
+    },
+    "s4": {
+      "characters": {
+        "ancientRuler": {
+          "holds": "umbrella"
+        }
+      }
+    },
+    "s8": {
+      "characters": {
+        "europeanUser": {
+          "holds": "umbrella"
+        }
+      }
+    },
+    "s9": {
+      "characters": {
+        "europeanUser": {
+          "holds": "umbrella"
         }
       }
     }

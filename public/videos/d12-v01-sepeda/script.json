@@ -89,6 +89,7 @@
           "accessories": [
             "topHat"
           ],
+          "figure": "drais",
           "x": 0.7,
           "scale": 0.95,
           "flip": true
@@ -144,6 +145,7 @@
           "accessories": [
             "topHat"
           ],
+          "figure": "drais",
           "x": 0.67,
           "scale": 0.798,
           "flip": true,
@@ -197,10 +199,10 @@
         {
           "type": "stickman",
           "id": "rider",
-          "pose": "walk",
+          "pose": "idle",
           "face": "determined",
           "accessories": [],
-          "x": 0.7,
+          "x": 0.64,
           "scale": 0.95,
           "flip": true
         }
@@ -237,6 +239,15 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 249,
+          "do": "ride",
+          "who": "rider",
+          "prop": "draisine",
+          "toX": 0.6
+        }
+      ],
       "startMs": 11760,
       "endMs": 14460
     },
@@ -264,10 +275,11 @@
           "pose": "surprised",
           "face": "worried",
           "accessories": [],
-          "x": 0.64,
-          "scale": 0.722,
+          "rides": "draisine",
+          "x": 0.7,
+          "scale": 0.95,
           "flip": true,
-          "fromPose": "walk"
+          "fromPose": "idle"
         }
       ],
       "props": [
@@ -291,6 +303,14 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 2164,
+          "do": "pose",
+          "who": "rider",
+          "face": "surprised"
+        }
+      ],
       "startMs": 14460,
       "endMs": 17460
     },
@@ -315,11 +335,12 @@
         {
           "type": "stickman",
           "id": "rider",
-          "pose": "run",
+          "pose": "idle",
           "face": "determined",
           "accessories": [],
+          "rides": "draisine",
           "x": 0.7,
-          "scale": 0.722,
+          "scale": 0.95,
           "flip": true,
           "fromPose": "surprised"
         }
@@ -347,6 +368,16 @@
       ],
       "transitionOut": "paperTear",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 1561,
+          "do": "ride",
+          "who": "rider",
+          "prop": "draisine",
+          "toX": 0.62,
+          "durMs": 700
+        }
+      ],
       "startMs": 17460,
       "endMs": 19920
     },
@@ -489,13 +520,14 @@
         {
           "type": "stickman",
           "id": "rider",
-          "pose": "surprised",
+          "pose": "idle",
           "face": "worried",
           "accessories": [],
-          "x": 0.64,
-          "scale": 0.722,
+          "rides": "bicycle",
+          "x": 0.7,
+          "scale": 0.95,
           "flip": true,
-          "fromPose": "run"
+          "fromPose": "idle"
         }
       ],
       "props": [
@@ -521,6 +553,16 @@
       ],
       "transitionOut": "cut",
       "gag": "The rider's entire body comically vibrates while crossing a bumpy road.",
+      "actions": [
+        {
+          "atMs": 482,
+          "do": "ride",
+          "who": "rider",
+          "prop": "bicycle",
+          "toX": 0.55,
+          "durMs": 1800
+        }
+      ],
       "startMs": 25120,
       "endMs": 27980
     },
@@ -711,15 +753,16 @@
         {
           "type": "stickman",
           "id": "rider",
-          "pose": "walk",
+          "pose": "idle",
           "face": "happy",
           "accessories": [
             "cap"
           ],
+          "rides": "bicycle",
           "x": 0.7,
           "scale": 0.95,
           "flip": true,
-          "fromPose": "surprised"
+          "fromPose": "idle"
         }
       ],
       "props": [
@@ -743,6 +786,15 @@
       "fx": [],
       "transitionOut": "iris",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 1222,
+          "do": "ride",
+          "who": "rider",
+          "prop": "bicycle",
+          "toX": 0.62
+        }
+      ],
       "startMs": 37980,
       "endMs": 41020
     },

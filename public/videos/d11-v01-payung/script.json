@@ -78,7 +78,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 0.95,
           "fromPose": "surprised"
         },
@@ -90,6 +90,7 @@
           "accessories": [
             "scarf"
           ],
+          "holds": "umbrella",
           "x": 0.68,
           "scale": 0.95,
           "flip": true
@@ -176,7 +177,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 0.95,
           "fromPose": "look-up"
         },
@@ -188,6 +189,8 @@
           "accessories": [
             "crown"
           ],
+          "holds": "umbrella",
+          "figure": "ancientRuler",
           "x": 0.68,
           "scale": 0.95,
           "flip": true
@@ -243,8 +246,10 @@
           "accessories": [
             "crown"
           ],
+          "holds": "umbrella",
+          "figure": "ancientRuler",
           "x": 0.65,
-          "scale": 0.95,
+          "scale": 0.874,
           "flip": true,
           "fromPose": "idle"
         }
@@ -338,11 +343,12 @@
         {
           "type": "stickman",
           "id": "host",
-          "pose": "celebrate",
+          "pose": "idle",
           "face": "happy",
           "accessories": [
             "glasses"
           ],
+          "holds": "umbrella",
           "x": 0.3,
           "scale": 1,
           "fromPose": "build"
@@ -371,6 +377,14 @@
       ],
       "transitionOut": "whipWipe",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 1671,
+          "do": "state",
+          "prop": "umbrella",
+          "state": "closed"
+        }
+      ],
       "startMs": 18580,
       "endMs": 21340
     },
@@ -390,7 +404,7 @@
           ],
           "x": 0.22,
           "scale": 0.95,
-          "fromPose": "celebrate"
+          "fromPose": "idle"
         },
         {
           "type": "stickman",
@@ -400,6 +414,7 @@
           "accessories": [
             "wig"
           ],
+          "holds": "umbrella",
           "x": 0.68,
           "scale": 0.95,
           "flip": true
@@ -443,7 +458,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 0.95,
           "fromPose": "walk"
         },
@@ -455,6 +470,7 @@
           "accessories": [
             "wig"
           ],
+          "holds": "umbrella",
           "x": 0.68,
           "scale": 0.95,
           "flip": true,
@@ -511,6 +527,7 @@
           "accessories": [
             "cap"
           ],
+          "holds": "umbrella",
           "x": 0.68,
           "scale": 0.95,
           "flip": true
@@ -549,11 +566,12 @@
         {
           "type": "stickman",
           "id": "host",
-          "pose": "point",
+          "pose": "idle",
           "face": "happy",
           "accessories": [
             "glasses"
           ],
+          "holds": "umbrella",
           "x": 0.3,
           "scale": 1,
           "fromPose": "walk"
@@ -564,6 +582,7 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "coral",
+          "state": "closed",
           "x": 0.62,
           "y": 0.54,
           "size": 185,
@@ -580,6 +599,14 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 1409,
+          "do": "state",
+          "prop": "umbrella",
+          "state": "open"
+        }
+      ],
       "startMs": 31600,
       "endMs": 33840
     },
@@ -597,9 +624,10 @@
           "accessories": [
             "glasses"
           ],
+          "holds": "umbrella",
           "x": 0.3,
           "scale": 1,
-          "fromPose": "point"
+          "fromPose": "idle"
         }
       ],
       "props": [

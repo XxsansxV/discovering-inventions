@@ -1,7 +1,8 @@
 {
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
-    "Draft stamps 1852; facts say 1850-an. The Otis demonstration image was dropped (licence could not be verified)."
+    "Draft stamps 1852; facts say 1850-an. The Otis demonstration image was dropped (licence could not be verified).",
+    "Phase 4: s7 the pawls engage on 'kehilangan'; s9 the demo rope is cut on 'pameran' and the platform is caught."
   ],
   "script": {
     "id": "d12-v03-rempengamanlift"
@@ -29,7 +30,20 @@
       ]
     },
     "s7": {
-      "transitionOut": "slide"
+      "transitionOut": "slide",
+      "props": {
+        "safetyBrake": {
+          "state": "idle"
+        }
+      },
+      "actions": [
+        {
+          "at": "word:kehilangan",
+          "do": "state",
+          "prop": "safetyBrake",
+          "state": "engaged"
+        }
+      ]
     },
     "s8": {
       "fx": [
@@ -37,7 +51,15 @@
       ]
     },
     "s9": {
-      "images": []
+      "images": [],
+      "actions": [
+        {
+          "at": "word:pameran",
+          "do": "state",
+          "prop": "elevatorPlatform",
+          "state": "cut"
+        }
+      ]
     },
     "s10": {
       "fx": [

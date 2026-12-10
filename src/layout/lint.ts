@@ -7,7 +7,12 @@
  * the converter report, and as the cost function of the layout engine.
  */
 import type { PoseName } from "../catalog.ts";
+import { PROP_META, propDisplaySize } from "../props/meta.ts";
+import { actionEndMs, stageScene, type StageScene } from "../scene/staging.ts";
 import {
+  characterPoint,
+  poseExtent,
+  rect,
   calloutLabelBox,
   calloutLabelCenter,
   cameraAt,
@@ -29,12 +34,11 @@ import {
 
 export type LayoutIssue = { sceneId: string; a: string; b: string; px: number; message: string };
 
-type SceneLike = {
+type SceneLike = StageScene & {
   id: string;
   camera?: "pushIn" | "pullOut" | "pan" | "static";
   shot?: "wide" | "medium" | "closeup";
-  characters?: Array<{ id: string; x: number; y?: number; scale?: number; flip?: boolean; pose?: PoseName; accessories?: string[]; faceless?: boolean }>;
-  props?: Array<{ name: string; x: number; y: number; size?: number; placement?: "grounded" | "floating" | "held" }>;
+  characters?: Array<StageScene["characters"] extends Array<infer C> | undefined ? C & { accessories?: readonly string[] } : never>;
   images?: Array<{ file: string; x: number; y: number; width?: number; caption?: string }>;
   callouts?: Array<{ text: string; targetX: number; targetY: number; labelX?: number; labelY?: number }>;
 };
@@ -47,6 +51,9 @@ const INTERACTING_POSES = new Set<PoseName>(["carry", "pull", "build"]);
 
 type Item = { label: string; box: Rect; kind: "character" | "prop" | "image" | "label"; owner?: string };
 
+const easeInOutQuad = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+const TALL_HAIR = new Set(["bun", "periwig", "curly", "long"]);
+
 export const lintScene = (scene: SceneLike): LayoutIssue[] => {
   const worst = new Map<string, LayoutIssue>();
   const report = (a: string, b: string, px: number, message: string) => {
@@ -57,19 +64,70 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
   };
 
   const chars = scene.characters ?? [];
-  const props = (scene.props ?? []).filter((p) => p.name !== "rope");
+  const allProps = scene.props ?? [];
   const lead = pickLead(chars);
-  const leadInteracts = lead ? INTERACTING_POSES.has(lead.pose ?? "idle") : false;
-  const focus = cameraFocusX(lead, scene.props?.[0]);
+  const focus = cameraFocusX(lead, allProps[0]);
   const shot = scene.shot ?? "wide";
+  const staging = stageScene(scene);
+  const durMs = Math.max(1, (scene.endMs ?? 0) - (scene.startMs ?? 0));
 
-  for (const progress of SAMPLES) {
-    const cam = cameraAt(scene.camera ?? "pushIn", shot, progress, focus);
+  // Start, middle, end, plus the start and end of every beat (where things have moved).
+  const times = new Set<number>(SAMPLES.map((p) => p * durMs));
+  for (const a of scene.actions ?? []) {
+    times.add(Math.min(durMs, a.atMs));
+    times.add(Math.min(durMs, actionEndMs(scene, a)));
+  }
+
+  for (const ms of [...times].sort((x, y) => x - y)) {
+    const progress = ms / durMs;
+    const cam = cameraAt(scene.camera ?? "pushIn", shot, easeInOutQuad(progress), focus);
+    const cs = chars.map((_, i) => staging.characterAt(i, ms));
+    const ps = allProps.map((_, i) => staging.propAt(i, ms));
+    const placed = cs.map((st, i) => ({
+      x: st.x,
+      y: st.y,
+      scale: st.scale,
+      flip: st.flip,
+      pose: st.pose,
+      accessories: [...(chars[i].accessories ?? []), ...st.look.accessories, ...(TALL_HAIR.has(st.look.hair) ? ["tallHair"] : [])],
+    }));
+    const leadIdx = lead ? chars.indexOf(lead) : -1;
+    const leadInteracts = leadIdx >= 0 && INTERACTING_POSES.has(cs[leadIdx].pose);
+
+    // Exempt pairs where touching is the point: holder/held, rider/ridden, puller/tethered.
+    const exempt = new Set<string>();
+    ps.forEach((p, i) => {
+      const label = `prop ${allProps[i].name}`;
+      for (const who of [p.holder, p.rider, p.handoff?.from]) if (who) exempt.add(`${who}|${label}`);
+    });
+    if (staging.tether) exempt.add(`${staging.tether.puller}|prop ${allProps[staging.tether.target].name}`);
+    const isExempt = (a: Item, b: Item) => exempt.has(`${a.label}|${b.label}`) || exempt.has(`${b.label}|${a.label}`);
+
+    const propItems: Item[] = [];
+    allProps.forEach((p, i) => {
+      const meta = PROP_META[p.name as keyof typeof PROP_META];
+      if (meta?.tether) return;
+      const st = ps[i];
+      const holder = st.holder ? chars.findIndex((c) => c.id === st.holder) : -1;
+      if (holder >= 0 && meta?.holdable) {
+        const c = placed[holder];
+        const e = poseExtent(c.pose, false);
+        const handLocal = meta.holdable.hands === 2 ? { x: (e.nearHand.x + e.farHand.x) / 2, y: (e.nearHand.y + e.farHand.y) / 2 } : e.nearHand;
+        const hand = characterPoint(c, handLocal);
+        const d = propDisplaySize(p.name, p.size ?? 220) * (meta.holdable.scale ?? 1);
+        const dir = c.flip ? -1 : 1;
+        const cx = hand.x - (meta.holdable.grip.x - 0.5) * d * dir;
+        const cy = hand.y - (meta.holdable.grip.y - 0.5) * d;
+        propItems.push({ label: `prop ${p.name}`, box: projectRect(cam, rect(cx, cy, d * 0.82, d * meta.bodyHeightFrac)), kind: "prop" });
+        return;
+      }
+      if (holder < 0 && propPlacement(p) === "held" && lead?.pose === "carry") return; // legacy held placement
+      propItems.push({ label: `prop ${p.name}`, box: projectRect(cam, propBox({ ...p, x: st.x, y: st.y, placement: st.placement })), kind: "prop" });
+    });
+
     const world: Item[] = [
-      ...chars.map((c) => ({ label: c.id, box: projectRect(cam, characterBox(c)), kind: "character" as const })),
-      ...props
-        .filter((p) => !(propPlacement(p) === "held" && lead?.pose === "carry"))
-        .map((p) => ({ label: `prop ${p.name}`, box: projectRect(cam, propBox(p)), kind: "prop" as const })),
+      ...placed.map((c, i) => ({ label: chars[i].id, box: projectRect(cam, characterBox(c)), kind: "character" as const })),
+      ...propItems,
       ...(scene.images ?? []).map((img) => ({ label: `image ${img.file}`, box: projectRect(cam, imageBox(img)), kind: "image" as const })),
     ];
     const labels: Item[] = (scene.callouts ?? []).map((c) => {
@@ -78,10 +136,13 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
     });
 
     // Stage bounds: nothing may rise into the HUD band or leave the safe area.
+    // Characters walking/riding in from off-screen are only checked once they have arrived.
+    const entering = new Set(cs.filter((st, i) => st.x !== chars[i].x && (st.x < 0.03 || st.x > 0.85)).map((st) => st.id));
     for (const it of world) {
       const at = ` (${shot}, ${Math.round(progress * 100)}% through)`;
       report(it.label, "HUD band", HUD.stageTop * H - it.box.y0, `${it.label} rises into the caption/headline band${at}`);
       report(it.label, "bottom safe zone", it.box.y1 - SAFE.bottom, `${it.label} enters the bottom 20% platform UI${at}`);
+      if (entering.has(it.label)) continue;
       report(it.label, "right safe zone", it.box.x1 - SAFE.right, `${it.label} enters the right 15% platform UI${at}`);
       report(it.label, "left edge", SAFE.left - it.box.x0, `${it.label} leaves the frame on the left${at}`);
     }
@@ -92,6 +153,7 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
         const a = world[i];
         const b = world[j];
         if (a.kind === "character" && b.kind === "character") continue; // reported below with a looser rule
+        if (isExempt(a, b)) continue;
         if (leadInteracts && lead && ((a.label === lead.id && b.kind === "prop") || (b.label === lead.id && a.kind === "prop"))) continue;
         const d = overlapDepth(a.box, b.box);
         const allowance = a.kind === "character" || b.kind === "character" ? 24 : 0; // arms brushing a prop is fine

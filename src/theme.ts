@@ -77,15 +77,6 @@ export const TONES = {
   nightLight: "#3F5178",
 } as const;
 
-/** Flat-vector skin tones (only used by FlatPerson, never by Stickman). */
-export const SKIN_TONES = [
-  "#F2C9A8",
-  "#E8B48C",
-  "#C98D62",
-  "#9C6644",
-  "#6F4530",
-] as const;
-
 export const FONTS = {
   /** Heavy rounded geometric sans for emphasis text, labels, years, captions. */
   display: "'Poppins', sans-serif",
@@ -160,7 +151,6 @@ export const MOTION = {
 export const theme = {
   colors: COLORS,
   tones: TONES,
-  skinTones: SKIN_TONES,
   fonts: FONTS,
   strokes: STROKES,
   springs: SPRINGS,

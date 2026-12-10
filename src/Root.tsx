@@ -1,10 +1,10 @@
 import { Composition } from "remotion";
 import { calculateVideoMetadata, VideoComposition } from "./VideoComposition";
+import { FiguresSheet } from "./kit/FiguresSheet";
 import { AccessoriesSheet } from "./kit/AccessoriesSheet";
 import { BackgroundsSheet } from "./kit/BackgroundsSheet";
 import { CalloutSheet, CaptionSheet, YearStampSheet } from "./kit/ComponentsSheets";
 import { ContactSheet } from "./kit/ContactSheet";
-import { FlatPersonSheet } from "./kit/FlatPersonSheet";
 import { FXSheet } from "./kit/FXSheet";
 import { calculatePropsSheetMetadata, PropsSheet } from "./kit/PropsSheet";
 import { StickmanSheet } from "./kit/StickmanSheet";
@@ -50,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={1}
         {...SHEET}
       />
+      <Composition id="Kit-Figures" component={FiguresSheet} durationInFrames={1} {...SHEET} />
       <Composition
         id="Kit-Accessories"
         component={AccessoriesSheet}
@@ -69,12 +70,6 @@ export const RemotionRoot: React.FC = () => {
         {...SHEET}
       />
       <Composition id="Kit-FX" component={FXSheet} durationInFrames={1} {...SHEET} />
-      <Composition
-        id="Kit-FlatPerson"
-        component={FlatPersonSheet}
-        durationInFrames={1}
-        {...SHEET}
-      />
       <Composition
         id="Kit-Caption"
         component={CaptionSheet}

@@ -18,6 +18,9 @@ export const ACCESSORY_LABELS: Record<AccessoryName, string> = {
   glasses: "Glasses",
   wig: "Wig",
   apron: "Apron",
+  flatCap: "Flat cap",
+  aviatorCap: "Aviator cap",
+  bonnet: "Bonnet",
 };
 
 type HeadProps = { lineColor: string; sway: number };
@@ -113,6 +116,49 @@ const Crown: React.FC<HeadProps> = ({ lineColor }) => (
   </g>
 );
 
+/** Low newsboy cap with a short brim: workers, early aviators. */
+const FlatCap: React.FC<HeadProps> = ({ lineColor }) => (
+  <g>
+    <path
+      d="M -46 -22 Q -50 -58 -4 -62 Q 42 -62 48 -34 Q 50 -24 44 -22 Z"
+      fill={TONES.inkSoft}
+      stroke={lineColor}
+      strokeWidth={4}
+      strokeLinejoin="round"
+    />
+    <path d="M 18 -24 Q 50 -26 66 -16 Q 44 -10 16 -16 Z" fill={TONES.inkSoft} stroke={lineColor} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -36 -40 Q 0 -50 36 -40" fill="none" stroke={TONES.inkMuted} strokeWidth={3} strokeLinecap="round" />
+  </g>
+);
+
+/** Leather flying helmet with ear flaps (pair with goggles). */
+const AviatorCap: React.FC<HeadProps> = ({ lineColor }) => (
+  <g>
+    <path
+      d="M -48 6 Q -54 -56 0 -60 Q 54 -56 48 6 L 40 26 Q 34 10 36 -14 Q 0 -30 -36 -14 Q -34 10 -40 26 Z"
+      fill={COLORS.amber}
+      stroke={lineColor}
+      strokeWidth={4}
+      strokeLinejoin="round"
+    />
+    <path d="M 0 -60 L 0 -30" stroke={lineColor} strokeWidth={3} strokeLinecap="round" />
+  </g>
+);
+
+/** Wide-brimmed bonnet tied under the chin. */
+const Bonnet: React.FC<HeadProps> = ({ lineColor }) => (
+  <g>
+    <path
+      d="M -56 4 Q -60 -66 0 -68 Q 60 -66 56 4 Q 46 -40 0 -44 Q -46 -40 -56 4 Z"
+      fill={COLORS.coral}
+      stroke={lineColor}
+      strokeWidth={4}
+      strokeLinejoin="round"
+    />
+    <path d="M -40 20 Q 0 52 40 20" fill="none" stroke={COLORS.coral} strokeWidth={5} strokeLinecap="round" />
+  </g>
+);
+
 /** Iconic host signature: crisp round amber glasses with subtle lens glint. */
 const Glasses: React.FC<HeadProps> = () => (
   <g fill="none" stroke={COLORS.amber} strokeWidth={4.6} strokeLinecap="round">
@@ -137,6 +183,9 @@ const HEAD_ACCESSORIES: Record<
   cap: Cap,
   crown: Crown,
   glasses: Glasses,
+  flatCap: FlatCap,
+  aviatorCap: AviatorCap,
+  bonnet: Bonnet,
 };
 
 /** Sculpted baroque powdered wig drawn behind the head circle. */
@@ -154,6 +203,9 @@ export const BehindHeadAccessory: React.FC<{ items: AccessoryName[]; lineColor: 
   );
 };
 
+/** Headwear (sways with the head's secondary motion). */
+export const HAT_NAMES = new Set<AccessoryName>(["topHat", "bowler", "cap", "crown", "flatCap", "aviatorCap", "bonnet"]);
+
 /** Rendered inside the head group, after the face. */
 export const HeadAccessories: React.FC<{ items: AccessoryName[]; lineColor: string; sway: number }> = ({
   items,
@@ -167,7 +219,7 @@ export const HeadAccessories: React.FC<{ items: AccessoryName[]; lineColor: stri
           return null;
         }
         const Component = HEAD_ACCESSORIES[name];
-        const isHat = name === "topHat" || name === "bowler" || name === "cap" || name === "crown";
+        const isHat = HAT_NAMES.has(name);
         return (
           <g key={name} transform={isHat ? `rotate(${sway * 0.65} 0 -38)` : undefined}>
             <Component lineColor={lineColor} sway={sway} />

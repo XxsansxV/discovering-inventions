@@ -20,6 +20,18 @@ const PROP_ACCENT: Partial<Record<PropName, ColorName>> = {
   springScissors: "coral",
 };
 
+/** Short capability tags shown under each tile (W6). */
+const capabilityTags = (meta: (typeof PROP_META)[PropName]): string => {
+  const tags: string[] = [];
+  if (meta.holdable) tags.push(meta.holdable.hands === 2 ? "hold ×2" : "hold");
+  if (meta.rideable) tags.push("ride");
+  if (meta.workstation) tags.push("work");
+  if (meta.pullable) tags.push("pull");
+  if (meta.tether) tags.push("tether");
+  if (meta.states) tags.push(meta.states.join("/"));
+  return tags.length ? ` · ${tags.join(" · ")}` : "";
+};
+
 const COLS = 5;
 const TILE_W = 256;
 const TILE_H = 266;
@@ -178,7 +190,7 @@ export const PropsSheet: React.FC = () => {
                   marginTop: 2,
                 }}
               >
-                boost {meta.heroBoost.toFixed(2)}×{meta.ringOffset ? " · rope ring" : ""}
+                boost {meta.heroBoost.toFixed(2)}×{capabilityTags(meta)}
               </div>
             </div>
           </div>

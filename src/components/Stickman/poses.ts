@@ -252,6 +252,36 @@ export const POSES: Record<PoseName, Pose> = {
     gaze: [3, 0],
     activity: "idle",
   },
+  /** One hand raised forward at shoulder height, gripping a handle (umbrella, magnifier, tool). */
+  hold: {
+    pelvis: [0, 4],
+    torso: 1,
+    spineBend: 3,
+    head: -2,
+    armFar: [-18, -6],
+    armNear: [62, 150],
+    legFar: [-11, -7],
+    legNear: [12, 8],
+    footFar: null,
+    footNear: null,
+    gaze: [2, -1],
+    activity: "talk",
+  },
+  /** Seated astride a saddle, leaning to the bar; hands and feet are IK-pinned by the rig. */
+  ride: {
+    pelvis: [0, 0],
+    torso: 22,
+    spineBend: 10,
+    head: -14,
+    armFar: [70, 96],
+    armNear: [64, 92],
+    legFar: [62, 4],
+    legNear: [70, 10],
+    footFar: 90,
+    footNear: 90,
+    gaze: [5, 0],
+    activity: "idle",
+  },
 };
 
 
@@ -270,6 +300,8 @@ export const POSE_LABELS: Record<PoseName, string> = {
   build: "Build",
   "look-up": "Look up",
   sit: "Sit",
+  hold: "Hold",
+  ride: "Ride",
 };
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

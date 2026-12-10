@@ -10,6 +10,23 @@ export type DrawingProps = {
   localFrame: number;
   shudder?: boolean;
   showHalo?: boolean;
+  /** Explicit state (see PROP_META.states); undefined = the drawing's default behaviour. */
+  state?: string;
+  fromState?: string;
+  /** 0..1 spring progress of the latest state change (1 = settled). */
+  stateT?: number;
+  /** Frames since the latest state change (undefined = settled from the start). */
+  stateAge?: number;
+  /** Signed distance travelled in viewBox units (drives wheel spin, pedals). */
+  travel?: number;
+};
+
+/** Blend 0..1 between two named states: 1 when fully in `on`. */
+export const stateMix = (on: string, state: string | undefined, fromState: string | undefined, t = 1, fallback = 1): number => {
+  if (state === undefined) return fallback;
+  const to = state === on ? 1 : 0;
+  const from = fromState === undefined ? to : fromState === on ? 1 : 0;
+  return from + (to - from) * Math.max(0, Math.min(1.1, t));
 };
 
 export const mkStroke = (sw: number) => ({

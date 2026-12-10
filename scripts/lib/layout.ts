@@ -9,6 +9,7 @@
  * 3. If a zoomed shot still collides, try the next wider shot.
  */
 import { lintScene } from "../../src/layout/lint.ts";
+import { PROP_META } from "../../src/props/meta.ts";
 import { H, HUD, W, calloutLabelSize, propCenter, propPlacement } from "../../src/layout/stage.ts";
 
 type Obj = any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -74,7 +75,7 @@ const seedProps = (props: Obj[], nChars: number, zoom: boolean) => {
 
 /** Callout arrow target: the hero prop's upper body, in world fractions. */
 const calloutTarget = (sc: Obj, k: number, count: number) => {
-  const hero = (sc.props ?? []).find((p: Obj) => p.name !== "rope");
+  const hero = (sc.props ?? []).find((p: Obj) => !PROP_META[p.name as keyof typeof PROP_META]?.tether);
   let tx = 0.5;
   let ty = 0.55;
   if (hero) {
@@ -113,7 +114,7 @@ const overlapCost = (sc: Obj) => lintScene(sc as never).reduce((s, i) => s + i.p
 
 const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
   const chars: Obj[] = sc.characters ?? [];
-  const props: Obj[] = (sc.props ?? []).filter((p: Obj) => p.name !== "rope");
+  const props: Obj[] = (sc.props ?? []).filter((p: Obj) => !PROP_META[p.name as keyof typeof PROP_META]?.tether);
   const images: Obj[] = (sc.images ?? []).filter((_: Obj, i: number) => !pinnedImages.has(i));
   const callouts: Obj[] = sc.callouts ?? [];
   const pref = new Map<Obj, Obj>();

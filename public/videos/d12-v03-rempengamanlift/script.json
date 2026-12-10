@@ -188,6 +188,7 @@
           "accessories": [
             "topHat"
           ],
+          "figure": "otis",
           "x": 0.68,
           "scale": 0.95,
           "flip": true
@@ -245,6 +246,7 @@
           "accessories": [
             "topHat"
           ],
+          "figure": "otis",
           "x": 0.71,
           "scale": 0.874,
           "flip": true,
@@ -364,6 +366,7 @@
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "teal",
+          "state": "idle",
           "x": 0.62,
           "y": 0.54,
           "size": 200,
@@ -389,6 +392,14 @@
       "fx": [],
       "transitionOut": "slide",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 879,
+          "do": "state",
+          "prop": "safetyBrake",
+          "state": "engaged"
+        }
+      ],
       "startMs": 19520,
       "endMs": 21780
     },
@@ -418,6 +429,7 @@
           "accessories": [
             "topHat"
           ],
+          "figure": "otis",
           "x": 0.7,
           "scale": 0.95,
           "flip": true,
@@ -502,6 +514,14 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 382,
+          "do": "state",
+          "prop": "elevatorPlatform",
+          "state": "cut"
+        }
+      ],
       "startMs": 25820,
       "endMs": 27560
     },

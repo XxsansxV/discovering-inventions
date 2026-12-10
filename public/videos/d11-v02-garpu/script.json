@@ -78,7 +78,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 0.95,
           "fromPose": "think"
         },
@@ -90,6 +90,7 @@
           "accessories": [
             "scarf"
           ],
+          "holds": "fork",
           "x": 0.68,
           "scale": 0.95,
           "flip": true
@@ -232,7 +233,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -244,6 +245,7 @@
           "accessories": [
             "apron"
           ],
+          "holds": "fork",
           "x": 0.68,
           "scale": 0.95,
           "flip": true,
@@ -297,7 +299,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -309,6 +311,7 @@
           "accessories": [
             "crown"
           ],
+          "holds": "fork",
           "x": 0.68,
           "scale": 0.95,
           "flip": true
@@ -475,8 +478,9 @@
           "accessories": [
             "wig"
           ],
-          "x": 0.65,
-          "scale": 0.874,
+          "holds": "fork",
+          "x": 0.62,
+          "scale": 0.95,
           "flip": true,
           "fromPose": "think"
         }
@@ -609,6 +613,7 @@
           "accessories": [
             "glasses"
           ],
+          "holds": "fork",
           "x": 0.3,
           "scale": 1,
           "fromPose": "celebrate"

@@ -1,6 +1,6 @@
 import React from "react";
 import { COLORS, TONES } from "../theme";
-import { DiagramHalo, mkStroke, type DrawingProps } from "./shared";
+import { DiagramHalo, mkStroke, stateMix, type DrawingProps } from "./shared";
 
 /**
  * Four-hole sew-through clothing button with a raised rim, thread cross-stitch
@@ -66,10 +66,13 @@ export const Button: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) =
  * Open umbrella with a scalloped eight-panel canopy, ribs, ferrule tip, wooden
  * shaft and a curved J-handle (flat 2D editorial craft, 200x200 viewBox).
  */
-export const Umbrella: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+export const Umbrella: React.FC<DrawingProps> = ({ accent, sw, time, state, fromState, stateT }) => {
   const s = mkStroke(sw);
   // Gentle sway (~0.35 Hz) around the handle.
   const sway = Math.sin(time * 2.2) * 2.4;
+  // open/closed state: the canopy furls around the shaft.
+  const open = stateMix("open", state, fromState, stateT);
+  const furl = `translate(100 24) scale(${(0.16 + 0.84 * open).toFixed(3)} ${(1 + 0.5 * (1 - open)).toFixed(3)}) translate(-100 -24)`;
 
   // Canopy scallop edge points
   const edgeY = 92;
@@ -77,6 +80,7 @@ export const Umbrella: React.FC<DrawingProps> = ({ accent, sw, time }) => {
 
   return (
     <g transform={`rotate(${sway.toFixed(2)} 100 170)`}>
+      <g transform={furl}>
       {/* Canopy */}
       <path
         d={`M 22 ${edgeY} C 26 48 62 24 100 24 C 138 24 174 48 178 ${edgeY}
@@ -116,6 +120,7 @@ export const Umbrella: React.FC<DrawingProps> = ({ accent, sw, time }) => {
         strokeLinecap="round"
         opacity={0.85}
       />
+      </g>
       {/* Ferrule */}
       <path d="M 100 24 L 100 10" fill="none" {...s} />
       <circle cx={100} cy={9} r={4} fill={COLORS.ink} />

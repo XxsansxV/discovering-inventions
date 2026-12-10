@@ -1,7 +1,8 @@
 {
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
-    "Draft s5 stamps -2000; narration says 'sekitar tahun dua ribu SM', so it is a circa stamp."
+    "Draft s5 stamps -2000; narration says 'sekitar tahun dua ribu SM', so it is a circa stamp.",
+    "Phase 4: the host wrestles the cloth (s2) and shows the button in hand (s11)."
   ],
   "script": {
     "id": "d05-v01-kancing"
@@ -16,7 +17,8 @@
       "characters": {
         "host": {
           "pose": "shrug",
-          "face": "worried"
+          "face": "worried",
+          "holds": "jacket"
         }
       }
     },
@@ -37,6 +39,14 @@
     },
     "s10": {
       "transitionOut": "inkSwipe"
+    },
+    "s11": {
+      "characters": {
+        "host": {
+          "pose": "idle",
+          "holds": "button"
+        }
+      }
     }
   }
 }

@@ -2,7 +2,9 @@
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
     "Draft s7 uses 'determined' (a face) as a pose; Orville points instead.",
-    "s8 swaps the prop for the 1903 first-flight photo (credits.json)."
+    "s8 swaps the prop for the 1903 first-flight photo (credits.json).",
+    "Phase 4: Orville no longer 'carries' an empty hand in s8.",
+    "Phase 4: the airliner climbs across s1 and s14; the Flyer hops up on 'singkat' (s9)."
   ],
   "script": {
     "id": "d12-v02-pesawatterbang"
@@ -11,6 +13,16 @@
     "s1": {
       "fx": [
         "impactBurst"
+      ],
+      "actions": [
+        {
+          "at": 0,
+          "do": "move",
+          "prop": "airplane",
+          "x": 0.66,
+          "y": 0.47,
+          "durMs": 3600
+        }
       ]
     },
     "s2": {
@@ -50,7 +62,16 @@
       "fx": [
         "sparkle"
       ],
-      "transitionOut": "whipWipe"
+      "transitionOut": "whipWipe",
+      "actions": [
+        {
+          "at": "word:singkat",
+          "do": "move",
+          "prop": "wrightFlyer",
+          "y": 0.5,
+          "durMs": 900
+        }
+      ]
     },
     "s10": {
       "background": "field",
@@ -74,6 +95,16 @@
       "background": "street",
       "fx": [
         "sparkle"
+      ],
+      "actions": [
+        {
+          "at": 0,
+          "do": "move",
+          "prop": "airplane",
+          "x": 0.68,
+          "y": 0.48,
+          "durMs": 1800
+        }
       ]
     }
   }

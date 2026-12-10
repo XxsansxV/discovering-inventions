@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as C from "../src/catalog.ts";
+import { PROP_META } from "../src/props/meta.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -91,6 +92,19 @@ function buildCatalogBlock() {
     formatLine("transitionOut", transitionItems),
     formatLine("fx", fx),
     formatLine("music mood", moodItems),
+    formatLine("figure (tokoh)", [...C.FIGURE_PRESETS]),
+    formatLine("hair", [...C.HAIR_STYLES]),
+    formatLine("facialHair", [...C.FACIAL_HAIR]),
+    formatLine("build", [...C.BUILDS]),
+    formatLine("height", [...C.HEIGHTS]),
+    formatLine("outfit", [...C.OUTFITS]),
+    formatLine("holds (prop bisa dipegang)", props.filter((p) => PROP_META[p]?.holdable)),
+    formatLine("rides (prop bisa dinaiki)", props.filter((p) => PROP_META[p]?.rideable)),
+    formatLine(
+      "state (prop: nilai)",
+      props.filter((p) => PROP_META[p]?.states).map((p) => `${p}: ${PROP_META[p].states.join("/")}`),
+    ),
+    formatLine("actions.do", [...C.ACTION_KINDS]),
   ].join("\n");
 }
 

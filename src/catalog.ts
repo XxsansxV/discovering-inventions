@@ -38,6 +38,8 @@ export const POSE_NAMES = [
   "build",
   "look-up",
   "sit",
+  "hold",
+  "ride",
 ] as const;
 export type PoseName = (typeof POSE_NAMES)[number];
 
@@ -65,6 +67,9 @@ export const ACCESSORY_NAMES = [
   "glasses",
   "wig",
   "apron",
+  "flatCap",
+  "aviatorCap",
+  "bonnet",
 ] as const;
 export type AccessoryName = (typeof ACCESSORY_NAMES)[number];
 
@@ -137,7 +142,6 @@ export type CatalogColorName = (typeof COLOR_NAMES)[number];
 export const ACCENT_NAMES = ["amber", "teal", "coral"] as const;
 export type AccentName = (typeof ACCENT_NAMES)[number];
 
-export const CHARACTER_TYPES = ["stickman", "flatPerson"] as const;
 export const CHARACTER_COLORS = ["ink", "paper"] as const;
 
 export const CAMERA_MOVES = ["pushIn", "pullOut", "pan", "static"] as const;
@@ -160,19 +164,55 @@ export type ScriptLang = (typeof SCRIPT_LANGS)[number];
 export const MUSIC_MOODS = ["curious", "tension", "warm"] as const;
 export type MusicMood = (typeof MUSIC_MOODS)[number];
 
-/* FlatPerson modules (slated for deprecation, see REFACTOR_NOTES.md V15). */
-export const FLAT_HEAD_SHAPES = ["oval", "round", "square"] as const;
-export type FlatHeadShape = (typeof FLAT_HEAD_SHAPES)[number];
-export const FLAT_HAIR_STYLES = ["none", "short", "parted", "curly", "long", "bun"] as const;
-export type FlatHairStyle = (typeof FLAT_HAIR_STYLES)[number];
-export const FLAT_FACIAL_HAIR = ["none", "mustache", "beard", "goatee"] as const;
-export type FlatFacialHair = (typeof FLAT_FACIAL_HAIR)[number];
-export const FLAT_CLOTHING_STYLES = ["coat", "tunic", "dress", "suit", "robe"] as const;
-export type FlatClothingStyle = (typeof FLAT_CLOTHING_STYLES)[number];
-export const FLAT_ACCESSORIES = ["none", "glasses", "hat", "scarf", "apron"] as const;
-export type FlatAccessory = (typeof FLAT_ACCESSORIES)[number];
-export const FLAT_POSE_NAMES = ["idle", "point", "think", "present", "celebrate"] as const;
-export type FlatPoseName = (typeof FLAT_POSE_NAMES)[number];
-export const FLAT_FACE_NAMES = ["neutral", "happy", "surprised", "thinking"] as const;
-export type FlatFaceName = (typeof FLAT_FACE_NAMES)[number];
-export const FLAT_HAIR_COLORS = ["ink", "paper", "amber"] as const;
+/* Stickman silhouette modules (REFACTOR_NOTES V15): what makes a named figure recognisable. */
+export const HAIR_STYLES = ["none", "bald", "short", "parted", "curly", "long", "bun", "periwig"] as const;
+export type HairStyle = (typeof HAIR_STYLES)[number];
+export const FACIAL_HAIR = ["none", "beard", "moustache", "sideburns", "goatee"] as const;
+export type FacialHair = (typeof FACIAL_HAIR)[number];
+export const BUILDS = ["regular", "broad", "round"] as const;
+export type Build = (typeof BUILDS)[number];
+export const HEIGHTS = ["short", "regular", "tall"] as const;
+export type FigureHeight = (typeof HEIGHTS)[number];
+export const OUTFITS = ["none", "frockCoat", "vest", "dress", "robe", "overalls", "flightJacket"] as const;
+export type Outfit = (typeof OUTFITS)[number];
+
+/** Recurring named or archetypal people; each expands to silhouette modules (src/figures.ts). */
+export const FIGURE_PRESETS = [
+  "wilbur",
+  "orville",
+  "otis",
+  "drais",
+  "fleming",
+  "florey",
+  "spencer",
+  "fry",
+  "silver",
+  "mestral",
+  "crum",
+  "walterHunt",
+  "judson",
+  "sundback",
+  "ancientRuler",
+  "ancientCommoner",
+  "ancientScholar",
+  "medievalTailor",
+  "victorianGentleman",
+  "victorianLady",
+  "factoryWorker",
+  "chef",
+  "scientist",
+  "pilot",
+  "noble",
+] as const;
+export type FigurePreset = (typeof FIGURE_PRESETS)[number];
+
+/** Character rig types. FlatPerson was removed in phase 4 (V15): everyone is a stickman. */
+export const CHARACTER_TYPES = ["stickman"] as const;
+
+/* Scene beat timeline (REFACTOR_NOTES V3). */
+export const ACTION_KINDS = ["pose", "walkTo", "pickUp", "handTo", "putDown", "ride", "state", "move"] as const;
+export type ActionKind = (typeof ACTION_KINDS)[number];
+
+/** Prop states (REFACTOR_NOTES V5); each prop lists the ones it draws in src/props/meta.ts. */
+export const PROP_STATES = ["open", "closed", "on", "off", "idle", "engaged", "cut"] as const;
+export type PropState = (typeof PROP_STATES)[number];

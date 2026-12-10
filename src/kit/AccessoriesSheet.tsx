@@ -8,18 +8,18 @@ import {
 import { COLORS, FONTS } from "../theme";
 import { Sheet } from "./Sheet";
 
-const CELL_W = 250;
+const CELL_W = 200;
 const CELL_H = 290;
 
 export const AccessoriesSheet: React.FC = () => {
   return (
     <Sheet
       title="ACCESSORIES"
-      subtitle="11 small SVG pieces attached to the head, torso or waist · host uses amber glasses"
+      subtitle={`${ACCESSORY_NAMES.length} small SVG pieces attached to the head, torso or waist · host uses amber glasses`}
     >
       {ACCESSORY_NAMES.map((accessory, index) => {
-        const col = index % 4;
-        const row = Math.floor(index / 4);
+        const col = index % 5;
+        const row = Math.floor(index / 5);
         return (
           <div
             key={accessory}
@@ -60,7 +60,7 @@ export const AccessoriesSheet: React.FC = () => {
                 pose={accessory === "toolbelt" ? "build" : accessory === "scarf" ? "walk" : "idle"}
                 face={accessory === "crown" ? "smug" : "neutral"}
                 accessories={[accessory]}
-                height={215}
+                height={200}
                 shadow={false}
               />
             </div>

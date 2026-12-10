@@ -1,7 +1,8 @@
 {
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
-    "Facts only say 1860-an / 1880-an, so those stamps are decades; draft s11 year 1885 is not in the facts."
+    "Facts only say 1860-an / 1880-an, so those stamps are decades; draft s11 year 1885 is not in the facts.",
+    "Phase 4: the rider mounts and pushes the draisine off on 'digerakkan' (s4), speeds up on 'lebih' (s6), and rides the bicycle (s9, s13)."
   ],
   "script": {
     "id": "d12-v01-sepeda"
@@ -20,13 +21,43 @@
     "s4": {
       "fx": [
         "dust"
+      ],
+      "characters": {
+        "rider": {
+          "pose": "idle"
+        }
+      },
+      "actions": [
+        {
+          "at": "word:digerakkan",
+          "do": "ride",
+          "who": "rider",
+          "prop": "draisine",
+          "toX": 0.6
+        }
       ]
     },
     "s6": {
       "fx": [
         "speedLines"
       ],
-      "transitionOut": "paperTear"
+      "transitionOut": "paperTear",
+      "characters": {
+        "rider": {
+          "pose": "idle",
+          "rides": "draisine"
+        }
+      },
+      "actions": [
+        {
+          "at": "word:lebih",
+          "do": "ride",
+          "who": "rider",
+          "prop": "draisine",
+          "toX": 0.62,
+          "durMs": 700
+        }
+      ]
     },
     "s7": {
       "yearStamp": {
@@ -36,11 +67,22 @@
     "s9": {
       "characters": {
         "rider": {
-          "pose": "surprised"
+          "pose": "idle",
+          "rides": "bicycle"
         }
       },
       "fx": [
         "dust"
+      ],
+      "actions": [
+        {
+          "at": "word:velocipede",
+          "do": "ride",
+          "who": "rider",
+          "prop": "bicycle",
+          "toX": 0.55,
+          "durMs": 1800
+        }
       ]
     },
     "s10": {
@@ -62,10 +104,35 @@
     "s13": {
       "characters": {
         "rider": {
-          "pose": "walk"
+          "pose": "idle",
+          "rides": "bicycle"
         }
       },
-      "transitionOut": "iris"
+      "transitionOut": "iris",
+      "actions": [
+        {
+          "at": "word:praktis",
+          "do": "ride",
+          "who": "rider",
+          "prop": "bicycle",
+          "toX": 0.62
+        }
+      ]
+    },
+    "s5": {
+      "characters": {
+        "rider": {
+          "rides": "draisine"
+        }
+      },
+      "actions": [
+        {
+          "at": "word:meluncur",
+          "do": "pose",
+          "who": "rider",
+          "face": "surprised"
+        }
+      ]
     }
   }
 }

@@ -137,7 +137,7 @@ export const computePropScreenBox = (
   const tug = prop.shudder ? comedicTugCurve(time) : 0;
   const scrapeX = prop.shudder ? -Math.max(0, (tug - 0.4) / 0.6) * 7 : 0;
 
-  const ring = meta.ringOffset ?? { x: 0.14, y: 0.62 };
+  const ring = meta.pullable?.ring ?? { x: 0.14, y: 0.62 };
   const ringScreen = {
     x: centerX + scrapeX + (ring.x - 0.5) * displaySize,
     y: centerY + (ring.y - 0.5) * displaySize,
@@ -261,6 +261,16 @@ export type PropProps = {
   stackOffsetPx?: number;
   /** Comedic heavy-tug scrape synced with Stickman pull/carry. */
   shudder?: boolean;
+  /** Explicit state (PROP_META.states) and when it started (scene-local frame). */
+  state?: string;
+  fromState?: string;
+  stateFrame?: number;
+  /** Signed distance travelled in px (wheel spin, pedals). */
+  travelPx?: number;
+  /** Mirror horizontally (faces left). */
+  flip?: boolean;
+  /** Multiplier on the display size (held props shrink to hand scale). */
+  sizeFactor?: number;
 };
 
 export const Prop: React.FC<PropProps> = ({
@@ -276,6 +286,12 @@ export const Prop: React.FC<PropProps> = ({
   screenCenterOverride,
   stackOffsetPx = 0,
   shudder = false,
+  state,
+  fromState,
+  stateFrame,
+  travelPx = 0,
+  flip = false,
+  sizeFactor = 1,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -361,7 +377,12 @@ export const Prop: React.FC<PropProps> = ({
 
   const finalX = screenCenterOverride ? screenCenterOverride.x : box.centerX;
   const finalY = screenCenterOverride ? screenCenterOverride.y : box.centerY;
-  const displaySize = box.displaySize;
+  const displaySize = box.displaySize * sizeFactor;
+  const stateAge = stateFrame === undefined ? undefined : Math.max(0, frame - stateFrame);
+  const stateT =
+    stateFrame === undefined
+      ? 1
+      : spring({ frame: frame - stateFrame, fps, config: SPRINGS.snappy, durationInFrames: 12 });
 
   const isGrounded = box.placement === "grounded" && !screenCenterOverride;
   const baseRot = rotation ?? (isGrounded ? 0 : (hashString(name) % 7) - 3);
@@ -385,14 +406,21 @@ export const Prop: React.FC<PropProps> = ({
       }}
     >
       <svg width="100%" height="100%" viewBox="0 0 200 200" style={{ overflow: "visible" }}>
-        <Drawing
-          accent={COLORS[color]}
-          sw={normalizedSw}
-          time={time}
-          localFrame={Math.max(0, localFrame)}
-          shudder={shudder}
-          showHalo={!isGrounded && !screenCenterOverride && Boolean(meta.diagramHalo)}
-        />
+        <g transform={flip ? "translate(200 0) scale(-1 1)" : undefined}>
+          <Drawing
+            accent={COLORS[color]}
+            sw={normalizedSw}
+            time={time}
+            localFrame={Math.max(0, localFrame)}
+            shudder={shudder}
+            showHalo={!isGrounded && !screenCenterOverride && Boolean(meta.diagramHalo)}
+            state={state}
+            fromState={fromState}
+            stateT={stateT}
+            stateAge={stateAge}
+            travel={(travelPx * 200) / Math.max(1, displaySize) * (flip ? -1 : 1)}
+          />
+        </g>
       </svg>
     </div>
   );

@@ -212,7 +212,8 @@ const THIGH = 95;
 const SHIN = 95;
 const HEAD_OFFSET = 53;
 const HEAD_RADIUS = 46;
-const HATS = new Set(["topHat", "crown", "bowler", "cap", "wig"]);
+/** Headwear and tall hair add height above the head circle. */
+const HATS = new Set(["topHat", "crown", "bowler", "cap", "wig", "flatCap", "aviatorCap", "bonnet", "tallHair"]);
 /** Extra headroom (rig units) for reaction hops and breathing. */
 const ANIMATION_MARGIN = 22;
 
@@ -254,6 +255,7 @@ export const poseExtent = (pose: PoseName, hat: boolean) => {
     y1: Math.max(0, Math.max(...ys)) + 4,
     head: { x: head.x, y: head.y, r: HEAD_RADIUS + (hat ? 21 : 0) },
     nearHand: hands[1],
+    farHand: hands[0],
   };
 };
 
@@ -265,6 +267,9 @@ export type CharacterLike = {
   pose?: PoseName;
   accessories?: readonly string[];
 };
+
+/** Rig-local point -> world px for a placed character. */
+export const characterPoint = (c: CharacterLike, pt: { x: number; y: number }) => toScreen(c, pt);
 
 const toScreen = (c: CharacterLike, pt: { x: number; y: number }) => {
   const s = RIG_SCALE * (c.scale ?? 1);

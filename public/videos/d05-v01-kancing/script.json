@@ -87,6 +87,7 @@
           "accessories": [
             "glasses"
           ],
+          "holds": "jacket",
           "x": 0.22,
           "scale": 0.95,
           "fromPose": "shrug"
@@ -144,6 +145,7 @@
           "accessories": [
             "glasses"
           ],
+          "holds": "jacket",
           "x": 0.22,
           "scale": 0.95,
           "fromPose": "shrug"
@@ -157,7 +159,7 @@
             "scarf"
           ],
           "x": 0.68,
-          "scale": 0.874,
+          "scale": 0.95,
           "flip": true,
           "fromPose": "build"
         }
@@ -269,6 +271,7 @@
           "accessories": [
             "crown"
           ],
+          "figure": "noble",
           "x": 0.62,
           "scale": 0.798,
           "flip": true
@@ -619,8 +622,9 @@
           "accessories": [
             "apron"
           ],
+          "figure": "medievalTailor",
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 0.874,
           "flip": true
         }
       ],
@@ -734,11 +738,12 @@
         {
           "type": "stickman",
           "id": "host",
-          "pose": "point",
+          "pose": "idle",
           "face": "smug",
           "accessories": [
             "glasses"
           ],
+          "holds": "button",
           "x": 0.3,
           "scale": 1,
           "fromPose": "celebrate"
@@ -784,7 +789,7 @@
           ],
           "x": 0.22,
           "scale": 0.95,
-          "fromPose": "point"
+          "fromPose": "idle"
         },
         {
           "type": "stickman",

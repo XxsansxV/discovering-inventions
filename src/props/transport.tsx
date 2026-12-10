@@ -53,9 +53,13 @@ const useRollIn = (localFrame: number) =>
  * chain drive from a front chainring to the rear hub, pedals, saddle and handlebar
  * (flat 2D editorial craft, 200x200 viewBox, grounded).
  */
-export const Bicycle: React.FC<DrawingProps> = ({ accent, sw, localFrame }) => {
+export const Bicycle: React.FC<DrawingProps> = ({ accent, sw, localFrame, travel = 0 }) => {
   const s = mkStroke(sw);
-  const spin = useRollIn(localFrame);
+  // Wheels roll with distance travelled; the crank turns at half the wheel rate (matches staging.ts pedals).
+  const wheelRad = travel / 35;
+  const spin = useRollIn(localFrame) + (wheelRad * 180) / Math.PI;
+  const crankA = wheelRad * 0.5;
+  const pedalR = 17;
   const rear = { x: 50, y: 146 };
   const front = { x: 150, y: 146 };
   const crank = { x: 96, y: 146 };
@@ -125,9 +129,19 @@ export const Bicycle: React.FC<DrawingProps> = ({ accent, sw, localFrame }) => {
       {/* Chainring + crank + pedals */}
       <circle cx={crank.x} cy={crank.y} r={11} fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
       <circle cx={crank.x} cy={crank.y} r={4} fill={COLORS.ink} />
-      <path d={`M ${crank.x - 12} ${crank.y + 14} L ${crank.x + 12} ${crank.y - 14}`} fill="none" {...s} strokeWidth={sw * 0.8} />
-      <rect x={crank.x + 6} y={crank.y - 19} width={14} height={6} rx={2} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.55} />
-      <rect x={crank.x - 20} y={crank.y + 12} width={14} height={6} rx={2} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.55} />
+      {(() => {
+        const nx = crank.x + Math.cos(crankA) * pedalR;
+        const ny = crank.y + Math.sin(crankA) * pedalR;
+        const fx = crank.x - Math.cos(crankA) * pedalR;
+        const fy = crank.y - Math.sin(crankA) * pedalR;
+        return (
+          <g>
+            <path d={`M ${fx} ${fy} L ${nx} ${ny}`} fill="none" {...s} strokeWidth={sw * 0.8} />
+            <rect x={nx - 7} y={ny - 3} width={14} height={6} rx={2} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.55} />
+            <rect x={fx - 7} y={fy - 3} width={14} height={6} rx={2} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.55} />
+          </g>
+        );
+      })()}
     </g>
   );
 };
@@ -137,9 +151,9 @@ export const Bicycle: React.FC<DrawingProps> = ({ accent, sw, localFrame }) => {
  * iron tyres, a padded saddle, steering post with a tiller bar and NO pedals
  * (flat 2D editorial craft, 200x200 viewBox, grounded).
  */
-export const Draisine: React.FC<DrawingProps> = ({ accent, sw, localFrame }) => {
+export const Draisine: React.FC<DrawingProps> = ({ accent, sw, localFrame, travel = 0 }) => {
   const s = mkStroke(sw);
-  const spin = useRollIn(localFrame);
+  const spin = useRollIn(localFrame) + (travel / 33) * (180 / Math.PI);
   const rear = { x: 48, y: 148 };
   const front = { x: 152, y: 148 };
 

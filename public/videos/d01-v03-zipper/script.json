@@ -100,18 +100,13 @@
       "accent": "amber",
       "characters": [
         {
-          "type": "flatPerson",
+          "type": "stickman",
           "id": "whitcomb-judson",
           "x": 0.64,
           "scale": 0.96,
-          "skinTone": 1,
-          "headShape": "oval",
-          "hair": "short",
-          "facialHair": "mustache",
-          "clothing": "coat",
-          "clothingColor": "teal",
-          "flatPose": "present",
-          "flatFace": "happy"
+          "figure": "judson",
+          "pose": "point",
+          "face": "happy"
         }
       ],
       "images": [
@@ -205,18 +200,13 @@
       "accent": "teal",
       "characters": [
         {
-          "type": "flatPerson",
+          "type": "stickman",
           "id": "gideon-sundback",
           "x": 0.63,
           "scale": 0.96,
-          "skinTone": 0,
-          "headShape": "square",
-          "hair": "short",
-          "facialHair": "mustache",
-          "clothing": "suit",
-          "clothingColor": "amber",
-          "flatPose": "think",
-          "flatFace": "thinking"
+          "figure": "sundback",
+          "pose": "think",
+          "face": "thinking"
         }
       ],
       "images": [

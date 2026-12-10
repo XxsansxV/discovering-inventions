@@ -3,6 +3,8 @@ import { Easing, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, LAYOUT, MOTION, SPRINGS, STROKES } from "../../theme";
 import { BodyAccessories, BehindHeadAccessory, HeadAccessories, type AccessoryName } from "./accessories";
 import { Face, HEAD_RADIUS, type FaceName } from "./faces";
+import { BuildShape, FacialHairBack, FacialHairFront, HairBack, HairFront, OutfitShape } from "./silhouette";
+import type { Build, FacialHair, HairStyle, Outfit } from "../../catalog";
 import { lerpPose, POSES, type Pose, type PoseName } from "./poses";
 
 /** Rig units -> screen px at scale 1. The default character is ~510 px tall. */
@@ -18,6 +20,8 @@ const SHIN = 95;
 const HEAD_OFFSET = 53;
 const HIP_OFFSET = 9;
 const FOOT_LENGTH = 22;
+/** Rig units per full walk cycle (shared with src/scene/staging.ts). */
+const STRIDE_UNITS = 260;
 
 const deg = (d: number) => (d * Math.PI) / 180;
 const vec = (angle: number) => ({ x: Math.sin(deg(angle)), y: Math.cos(deg(angle)) });
@@ -85,6 +89,8 @@ const solveLegIK = (
 const solveArmIK = (
   shoulder: { x: number; y: number },
   target: { x: number; y: number },
+  /** Elbow forward/up instead of gravity-down (riders resting on a bar). */
+  elbowForward = false,
 ) => {
   const dx = target.x - shoulder.x;
   const dy = target.y - shoulder.y;
@@ -103,7 +109,7 @@ const solveArmIK = (
   );
   const alpha = Math.acos(cosAlpha);
   // Natural gravity-assisted downward elbow bend
-  const bendDir: -1 | 1 = dx >= 0 ? 1 : -1;
+  const bendDir: -1 | 1 = (dx >= 0) !== elbowForward ? 1 : -1;
   const upperAngle = baseAngle + bendDir * alpha;
 
   const elbow = {
@@ -163,6 +169,11 @@ export type LookTarget = {
 };
 
 export type StickmanRigProps = {
+  /** Silhouette modules (see silhouette.tsx / src/figures.ts presets). */
+  hair?: HairStyle;
+  facialHair?: FacialHair;
+  build?: Build;
+  outfit?: Outfit;
   pose?: PoseName;
   fromPose?: PoseName;
   face?: FaceName;
@@ -192,6 +203,12 @@ export type StickmanRigProps = {
   stageWidth?: number;
   stageHeight?: number;
   flip?: boolean;
+  /** Distance walked (world px): when set, the gait phase follows it so feet don't slide. */
+  gaitPx?: number;
+  /** World-px IK target for both hands (e.g. a handlebar). */
+  handTargetPx?: { x: number; y: number };
+  /** World-px IK targets for the feet (pedals, or the ground while kicking a draisine). */
+  footTargetsPx?: { near: { x: number; y: number }; far: { x: number; y: number } };
 };
 
 type RigProps = StickmanRigProps & { frame: number; fps: number };
@@ -209,6 +226,9 @@ const solveStickmanSkeleton = ({
   accentFrame,
   lookTarget,
   reachTarget,
+  gaitPx,
+  handTargetPx,
+  footTargetsPx,
   screenX = 0.5,
   screenY = LAYOUT.groundY,
   rigScale = RIG_SCALE,
@@ -383,7 +403,10 @@ const solveStickmanSkeleton = ({
     const isRun = p.cycle === "run";
     const amp = isRun ? 30 : 20;
     const freq = isRun ? 2.25 : 1.7;
-    const theta = time * Math.PI * 2 * freq + (seedNum % 10);
+    const theta =
+      gaitPx !== undefined
+        ? (gaitPx / (STRIDE_UNITS * rigScale)) * Math.PI * 2
+        : time * Math.PI * 2 * freq + (seedNum % 10);
     const phase = Math.sin(theta);
     const bob = Math.abs(Math.cos(theta));
 
@@ -523,6 +546,33 @@ const solveStickmanSkeleton = ({
     }
   }
 
+  // World-px IK targets (riding): hands to the bar, feet to pedals / ground.
+  if (handTargetPx || footTargetsPx) {
+    const sx = flip ? -rigScale : rigScale;
+    const toLocal = (pt: { x: number; y: number }) => ({
+      x: (pt.x - screenX * stageWidth) / (sx * squashX),
+      y: (pt.y - screenY * stageHeight) / (rigScale * squashY),
+    });
+    const blend = Math.max(0, Math.min(1, progress));
+    const lerpPt = (a: { x: number; y: number }, b: { x: number; y: number }, w: number) => ({
+      x: a.x + (b.x - a.x) * w,
+      y: a.y + (b.y - a.y) * w,
+    });
+    if (handTargetPx) {
+      const target = toLocal(handTargetPx);
+      const ikNear = solveArmIK(shoulder, target, true);
+      const ikFar = solveArmIK(shoulder, { x: target.x - 10, y: target.y + 4 }, true);
+      nearArm = { elbow: lerpPt(nearArm.elbow, ikNear.elbow, blend), hand: lerpPt(nearArm.hand, ikNear.hand, blend) };
+      farArm = { elbow: lerpPt(farArm.elbow, ikFar.elbow, blend), hand: lerpPt(farArm.hand, ikFar.hand, blend) };
+    }
+    if (footTargetsPx) {
+      const n = solveLegIK(nearLeg.hip, toLocal(footTargetsPx.near), -1);
+      const f = solveLegIK(farLeg.hip, toLocal(footTargetsPx.far), -1);
+      nearLeg = { hip: n.hip, knee: lerpPt(nearLeg.knee, n.knee, blend), ankle: lerpPt(nearLeg.ankle, n.ankle, blend) };
+      farLeg = { hip: f.hip, knee: lerpPt(farLeg.knee, f.knee, blend), ankle: lerpPt(farLeg.ankle, f.ankle, blend) };
+    }
+  }
+
   const lagDelta = (progress - lagProgress) * 14;
   const sway = animate ? Math.sin(time * 1.6 + seedNum) * 1.6 - lagDelta : 0;
 
@@ -633,6 +683,10 @@ const Rig: React.FC<RigProps> = (rigProps) => {
     faceless = false,
     shadow = true,
     opacity = 1,
+    hair = "none",
+    facialHair = "none",
+    build = "regular",
+    outfit = "none",
   } = rigProps;
 
   const {
@@ -719,6 +773,8 @@ const Rig: React.FC<RigProps> = (rigProps) => {
           {...strokeProps}
         />
         <g transform={`translate(${pelvis.x} ${pelvis.y}) rotate(${p.torso})`}>
+          <BuildShape build={build} lineColor={color} sway={sway} spineBend={p.spineBend} />
+          <OutfitShape outfit={outfit} lineColor={color} sway={sway} spineBend={p.spineBend} />
           <BodyAccessories
             items={accessories}
             lineColor={color}
@@ -749,6 +805,8 @@ const Rig: React.FC<RigProps> = (rigProps) => {
         {/* Head */}
         <g transform={`translate(${head.x} ${head.y}) rotate(${p.head})`}>
           <BehindHeadAccessory items={accessories} lineColor={color} />
+          <HairBack hair={hair} lineColor={color} faceColor={faceColor} sway={sway} />
+          <FacialHairBack facialHair={facialHair} lineColor={color} faceColor={faceColor} sway={sway} />
           <circle cx={0} cy={0} r={HEAD_RADIUS} fill={color} />
           {!faceless && (
             <Face
@@ -761,6 +819,10 @@ const Rig: React.FC<RigProps> = (rigProps) => {
               talkPulse={talkPulse}
               browLift={browLift}
             />
+          )}
+          {!faceless && <HairFront hair={hair} lineColor={color} faceColor={faceColor} sway={sway} />}
+          {!faceless && (
+            <FacialHairFront facialHair={facialHair} lineColor={color} faceColor={faceColor} sway={sway} />
           )}
           {!faceless && (
             <HeadAccessories items={accessories} lineColor={color} sway={sway} />

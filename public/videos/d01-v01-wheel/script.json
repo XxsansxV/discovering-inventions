@@ -88,19 +88,14 @@
       "accent": "amber",
       "characters": [
         {
-          "type": "flatPerson",
+          "type": "stickman",
           "id": "mesopotamian-potter",
           "x": 0.64,
           "scale": 0.96,
-          "skinTone": 2,
-          "headShape": "oval",
-          "hair": "curly",
-          "facialHair": "beard",
-          "clothing": "tunic",
-          "clothingColor": "amber",
-          "flatAccessory": "apron",
-          "flatPose": "present",
-          "flatFace": "happy"
+          "figure": "ancientCommoner",
+          "accessories": ["apron"],
+          "pose": "point",
+          "face": "happy"
         }
       ],
       "images": [

@@ -34,7 +34,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
+          "x": 0.36,
           "scale": 1
         }
       ],
@@ -43,9 +43,9 @@
           "name": "airplane",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.62,
+          "x": 0.66,
           "y": 0.54,
-          "size": 240,
+          "size": 216,
           "delay": 4
         }
       ],
@@ -61,6 +61,16 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 0,
+          "do": "move",
+          "prop": "airplane",
+          "x": 0.66,
+          "y": 0.47,
+          "durMs": 3600
+        }
+      ],
       "startMs": 0,
       "endMs": 3800
     },
@@ -310,6 +320,7 @@
           "accessories": [
             "cap"
           ],
+          "figure": "orville",
           "x": 0.42,
           "scale": 0.669
         },
@@ -321,6 +332,7 @@
           "accessories": [
             "cap"
           ],
+          "figure": "wilbur",
           "x": 0.66,
           "scale": 0.88,
           "flip": true
@@ -376,6 +388,7 @@
           "accessories": [
             "cap"
           ],
+          "figure": "orville",
           "x": 0.42,
           "scale": 0.669,
           "fromPose": "idle"
@@ -388,6 +401,7 @@
           "accessories": [
             "cap"
           ],
+          "figure": "wilbur",
           "x": 0.72,
           "scale": 0.88,
           "flip": true,
@@ -444,7 +458,8 @@
           "accessories": [
             "cap"
           ],
-          "x": 0.28,
+          "figure": "orville",
+          "x": 0.42,
           "scale": 0.669,
           "fromPose": "point"
         },
@@ -456,8 +471,9 @@
           "accessories": [
             "cap"
           ],
+          "figure": "wilbur",
           "x": 0.72,
-          "scale": 0.669,
+          "scale": 0.81,
           "flip": true,
           "fromPose": "point"
         }
@@ -469,9 +485,9 @@
           "rotation": -2,
           "caption": "Penerbangan pertama Wright bersaudara, 1903",
           "file": "assets/wright-first-flight-1903.jpg",
-          "x": 0.5,
-          "y": 0.54,
-          "width": 230
+          "x": 0.44,
+          "y": 0.46,
+          "width": 260
         }
       ],
       "text": [
@@ -513,6 +529,7 @@
           "accessories": [
             "cap"
           ],
+          "figure": "orville",
           "x": 0.68,
           "scale": 0.722,
           "flip": true,
@@ -542,6 +559,15 @@
       ],
       "transitionOut": "whipWipe",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 997,
+          "do": "move",
+          "prop": "wrightFlyer",
+          "y": 0.5,
+          "durMs": 900
+        }
+      ],
       "startMs": 23000,
       "endMs": 25940
     },
@@ -794,6 +820,16 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 0,
+          "do": "move",
+          "prop": "airplane",
+          "x": 0.68,
+          "y": 0.48,
+          "durMs": 1800
+        }
+      ],
       "startMs": 39300,
       "endMs": 41173
     }

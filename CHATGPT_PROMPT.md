@@ -75,6 +75,23 @@ ATURAN ADEGAN
 - Gunakan prop dari katalog. Kalau penemuan utamanya belum ada propnya, tulis di ASET BARU
   (maks. 2 per video). Jangan mengarang nama prop di dalam JSON selain yang ada di katalog
   atau yang kamu daftarkan di ASET BARU.
+- Tokoh nyata yang ada di daftar "figure" ditulis dengan "figure" (mis. { "id": "otis",
+  "figure": "otis" }) supaya siluetnya khas. Tokoh lain boleh memakai hair, facialHair,
+  build, height, outfit, dan accessories sesuai zaman dan peran; jangan buat dua tokoh dalam
+  satu adegan dengan siluet yang sama.
+- Karakter bisa memegang prop ("holds": "umbrella") atau menaikinya ("rides": "draisine"),
+  hanya untuk prop di daftar "holds" / "rides". Jangan pakai pose "carry" tanpa benda untuk
+  dibawa.
+- "speaker": id karakter yang sedang berbicara/menjelaskan di adegan itu (default host).
+- "actions" (opsional, maks. 2 per adegan): aksi yang terjadi tepat saat satu kata narasi
+  diucapkan, ditulis "at": "word:<kata dari narasi adegan itu>". Contoh:
+  { "at": "word:buka", "do": "state", "prop": "umbrella", "state": "open" },
+  { "at": "word:mendorong", "do": "ride", "who": "rider", "prop": "draisine" },
+  { "at": "word:mengambil", "do": "pickUp", "who": "host", "prop": "fork" },
+  { "at": "word:memberikan", "do": "handTo", "who": "host", "to": "tailor" },
+  { "at": "word:terkejut", "do": "pose", "who": "host", "pose": "surprised", "face": "surprised" }.
+  Pakai actions untuk memperlihatkan cara kerja benda (membuka, menyalakan, mengunci,
+  dinaiki), bukan sekadar hiasan. "state" awal sebuah prop boleh ditulis di prop-nya.
 - Gambar arsip ("images") hanya untuk dokumen, paten, atau potret sejarah nyata, maks. 3
   per video. Tulis hint pencarian (English) untuk sumber domain publik (Wikimedia
   Commons, Library of Congress, Smithsonian). Jangan mengaku gambarnya pasti ada.
@@ -84,10 +101,10 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
 - background: workshop, street, field, sea, lab, space (malam), home, ancient, industrial,
   office
 - pose: idle, walk, run, point, think, shrug, surprised, celebrate, fail, carry, pull,
-  build, look-up, sit
+  build, look-up, sit, hold, ride
 - face: neutral, happy, surprised, worried, thinking, smug, determined, eureka
 - accessories: glasses (khusus host), topHat, bowler, goggles, labCoat, cap, crown,
-  toolbelt, scarf, wig, apron
+  toolbelt, scarf, wig, apron, flatCap, aviatorCap, bonnet
 - props: wheel, solidWheel, pottersWheel, clayLump, sack, rope, woodenCart, spokedCart,
   axle, lightbulb, gear, crate, clayPot, stickyNote, questionMark, hammer, book,
   speechBubble, boulder, magnifyingGlass, zipper, claspLocker, buttonBoot, jacket,
@@ -102,6 +119,22 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
 - transitionOut: cut (default), slide, whipWipe, paperTear, iris, inkSwipe
 - fx: impactBurst, sparkle, dust, speedLines, eureka
 - music mood: curious (pembuka/penasaran), tension (masalah/kegagalan), warm (penyelesaian)
+- figure (tokoh): wilbur, orville, otis, drais, fleming, florey, spencer, fry, silver,
+  mestral, crum, walterHunt, judson, sundback, ancientRuler, ancientCommoner,
+  ancientScholar, medievalTailor, victorianGentleman, victorianLady, factoryWorker, chef,
+  scientist, pilot, noble
+- hair: none, bald, short, parted, curly, long, bun, periwig
+- facialHair: none, beard, moustache, sideburns, goatee
+- build: regular, broad, round
+- height: short, regular, tall
+- outfit: none, frockCoat, vest, dress, robe, overalls, flightJacket
+- holds (prop bisa dipegang): wheel, solidWheel, lightbulb, crate, clayPot, stickyNote,
+  hammer, book, magnifyingGlass, jacket, patentDoc, scissors, springScissors, toothbrush,
+  petriDish, pillBottle, potato, potatoChip, button, umbrella, fork
+- rides (prop bisa dinaiki): bicycle, draisine
+- state (prop: nilai): lightbulb: on/off, umbrella: open/closed, elevatorPlatform: idle/cut,
+  safetyBrake: idle/engaged
+- actions.do: pose, walkTo, pickUp, handTo, putDown, ride, state, move
 <!-- CATALOG:END -->
 
 FORMAT OUTPUT (persis, untuk tiap video)
@@ -126,9 +159,15 @@ FORMAT OUTPUT (persis, untuk tiap video)
          "accent": "coral",
          "characters": [
            { "type": "stickman", "id": "host", "pose": "think", "face": "thinking",
-             "accessories": ["glasses"] }
+             "accessories": ["glasses"] },
+           { "type": "stickman", "id": "judson", "figure": "judson", "pose": "point",
+             "holds": "patentDoc" }
          ],
-         "props": [ { "name": "buttonBoot", "enter": "popIn", "color": "amber" } ],
+         "props": [ { "name": "buttonBoot", "enter": "popIn", "color": "amber" },
+                    { "name": "patentDoc" } ],
+         "speaker": "host",
+         "actions": [ { "at": "word:memperkenalkan", "do": "pose", "who": "judson",
+                        "pose": "celebrate" } ],
          "images": [ { "search": "(English) hint pencarian", "caption": "(Indonesia)" } ],
          "text": ["Kenapa butuh puluhan tahun?"],
          "callouts": [ { "text": "KAIT & PENGGESER", "color": "amber" } ],
@@ -141,7 +180,8 @@ FORMAT OUTPUT (persis, untuk tiap video)
        }
      ]
    }
-   Bagian "images", "callouts", dan "newAssets" boleh dihilangkan bila tidak ada.
+   Bagian "images", "callouts", "actions", "speaker", dan "newAssets" boleh dihilangkan bila
+   tidak ada.
 5. ASET BARU (jika ada): prop yang belum ada di katalog, ditulis di "newAssets" dalam JSON
    (nama camelCase + deskripsi visual satu baris, English).
 ```

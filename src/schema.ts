@@ -9,6 +9,7 @@
  * Pure module: no fs, no React, no Remotion. Imported by Node scripts via native
  * TypeScript type stripping, so keep to erasable syntax and `import type` for types.
  */
+import { PROP_META } from "./props/meta.ts";
 import { z } from "zod";
 import {
   ACCENT_NAMES,
@@ -17,16 +18,14 @@ import {
   CAMERA_MOVES,
   CHARACTER_COLORS,
   CHARACTER_TYPES,
-  COLOR_NAMES,
   FACE_NAMES,
-  FLAT_ACCESSORIES,
-  FLAT_CLOTHING_STYLES,
-  FLAT_FACE_NAMES,
-  FLAT_FACIAL_HAIR,
-  FLAT_HAIR_COLORS,
-  FLAT_HAIR_STYLES,
-  FLAT_HEAD_SHAPES,
-  FLAT_POSE_NAMES,
+  BUILDS,
+  FACIAL_HAIR,
+  FIGURE_PRESETS,
+  HAIR_STYLES,
+  PROP_STATES,
+  HEIGHTS,
+  OUTFITS,
   FX_NAMES,
   IMAGE_TREATMENTS,
   MUSIC_MOODS,
@@ -59,18 +58,41 @@ export const YearStampSchema = z.union([
 ]);
 export type YearStampValue = z.infer<typeof YearStampSchema>;
 
-const flatPersonFields = {
-  skinTone: z.number().int().min(0).max(4).optional(),
-  headShape: z.enum(FLAT_HEAD_SHAPES).optional(),
-  hair: z.enum(FLAT_HAIR_STYLES).optional(),
-  hairColor: z.enum(FLAT_HAIR_COLORS).optional(),
-  facialHair: z.enum(FLAT_FACIAL_HAIR).optional(),
-  clothing: z.enum(FLAT_CLOTHING_STYLES).optional(),
-  clothingColor: z.enum(COLOR_NAMES).optional(),
-  flatAccessory: z.enum(FLAT_ACCESSORIES).optional(),
-  flatPose: z.enum(FLAT_POSE_NAMES).optional(),
-  flatFace: z.enum(FLAT_FACE_NAMES).optional(),
+/** Silhouette modules; `figure` names a preset from src/figures.ts, explicit fields win. */
+const figureFields = {
+  figure: z.enum(FIGURE_PRESETS).optional(),
+  hair: z.enum(HAIR_STYLES).optional(),
+  facialHair: z.enum(FACIAL_HAIR).optional(),
+  build: z.enum(BUILDS).optional(),
+  height: z.enum(HEIGHTS).optional(),
+  outfit: z.enum(OUTFITS).optional(),
 };
+
+/** A prop reference: name (first match), "name#2" for the second one, or an index. */
+const propRef = z.union([z.string().min(1), z.number().int().min(0)]);
+
+/**
+ * Beat timeline (REFACTOR_NOTES V3). `timing` is `atMs` (scene-relative) in script.json and `at`
+ * in drafts, where "word:kata" anchors the beat to a narration word (resolved by the converter).
+ */
+const actionVariants = <T extends z.ZodRawShape>(timing: T) =>
+  z.discriminatedUnion("do", [
+    z.strictObject({ ...timing, do: z.literal("pose"), who: z.string(), pose: z.enum(POSE_NAMES).optional(), face: z.enum(FACE_NAMES).optional() }),
+    z.strictObject({ ...timing, do: z.literal("walkTo"), who: z.string(), x: frac, durMs: z.number().int().positive().optional(), pose: z.enum(POSE_NAMES).optional() }),
+    z.strictObject({ ...timing, do: z.literal("pickUp"), who: z.string(), prop: propRef }),
+    z.strictObject({ ...timing, do: z.literal("handTo"), who: z.string(), to: z.string() }),
+    z.strictObject({ ...timing, do: z.literal("putDown"), who: z.string(), x: frac.optional() }),
+    z.strictObject({ ...timing, do: z.literal("ride"), who: z.string(), prop: propRef, toX: frac.optional(), durMs: z.number().int().positive().optional() }),
+    z.strictObject({ ...timing, do: z.literal("state"), prop: propRef, state: z.enum(PROP_STATES) }),
+    z.strictObject({ ...timing, do: z.literal("move"), prop: propRef, x: frac.optional(), y: frac.optional(), durMs: z.number().int().positive().optional() }),
+  ]);
+
+export const ScriptActionSchema = actionVariants({ atMs: z.number().int().min(0) });
+export const DraftActionSchema = actionVariants({
+  at: z.union([z.number().int().min(0), z.string().regex(/^word:\S+$/, 'use "word:<narration word>" or ms')]),
+});
+export type ScriptAction = z.infer<typeof ScriptActionSchema>;
+export type DraftAction = z.infer<typeof DraftActionSchema>;
 
 const characterBase = {
   type: z.enum(CHARACTER_TYPES),
@@ -79,7 +101,11 @@ const characterBase = {
   face: z.enum(FACE_NAMES).optional(),
   accessories: z.array(z.enum(ACCESSORY_NAMES)).optional(),
   faceless: z.boolean().optional(),
-  ...flatPersonFields,
+  /** Holds this prop for the whole scene (by grip; one- or two-handed per the prop). */
+  holds: propRef.optional(),
+  /** Rides this prop (seat, handlebar, pedals). */
+  rides: propRef.optional(),
+  ...figureFields,
 };
 
 /* ------------------------------------------------------------------ */
@@ -107,6 +133,8 @@ export const ScriptPropSchema = z.strictObject({
   delay: z.number().int().min(0).optional(),
   color: z.enum(ACCENT_NAMES).optional(),
   placement: z.enum(PROP_PLACEMENTS).optional(),
+  state: z.enum(PROP_STATES).optional(),
+  flip: z.boolean().optional(),
 });
 
 export const ScriptImageSchema = z.strictObject({
@@ -146,6 +174,9 @@ export const ScriptSceneSchema = z.strictObject({
   transitionOut: z.enum(TRANSITION_NAMES).optional(),
   gag: z.string().nullable().optional(),
   callouts: z.array(ScriptCalloutSchema).optional(),
+  /** Character id that gets the mouth pulse (default: host). */
+  speaker: z.string().optional(),
+  actions: z.array(ScriptActionSchema).optional(),
 });
 
 export const ScriptSchema = z.strictObject({
@@ -187,6 +218,7 @@ export const DraftPropSchema = z.strictObject({
   enter: z.enum(PROP_ENTERS).optional(),
   color: z.enum(ACCENT_NAMES).optional(),
   placement: z.enum(PROP_PLACEMENTS).optional(),
+  state: z.enum(PROP_STATES).optional(),
 });
 
 export const DraftImageSchema = z.strictObject({
@@ -215,6 +247,8 @@ export const DraftSceneSchema = z.strictObject({
   fx: z.array(z.enum(FX_NAMES)).optional(),
   transitionOut: z.enum(TRANSITION_NAMES).optional(),
   gag: z.string().nullable().optional(),
+  speaker: z.string().optional(),
+  actions: z.array(DraftActionSchema).optional(),
 });
 
 export const DraftNewAssetSchema = z.strictObject({
@@ -250,6 +284,7 @@ export type DraftScene = z.infer<typeof DraftSceneSchema>;
  *   Coordinates in a keyed patch (x, y, size, …) win over the automatic layout.
  * - `images` resolves the draft's image `search` hints: entries map by index onto the draft
  *   images and need at least `file`; missing layout fields get defaults. `[]` drops them.
+ * - `actions` replaces the beat timeline, with draft-style timing (`at`: ms or "word:kata").
  * - A patch for a split half (e.g. "s4b") is applied after layout.
  */
 export const SceneOverrideSchema = ScriptSceneSchema.omit({
@@ -259,6 +294,7 @@ export const SceneOverrideSchema = ScriptSceneSchema.omit({
   characters: true,
   props: true,
   images: true,
+  actions: true,
 })
   .partial()
   .extend({
@@ -269,6 +305,8 @@ export const SceneOverrideSchema = ScriptSceneSchema.omit({
       .union([z.array(ScriptPropSchema), z.partialRecord(z.enum(PROP_NAMES), ScriptPropSchema.omit({ name: true }).partial())])
       .optional(),
     images: z.array(ScriptImageSchema.partial().extend({ file: z.string().min(1) })).optional(),
+    /** Replaces the scene's actions; timing like drafts (`at`: ms or "word:kata"). */
+    actions: z.array(DraftActionSchema).optional(),
   });
 export type SceneOverride = z.infer<typeof SceneOverrideSchema>;
 
@@ -469,6 +507,77 @@ const auditId = (data: unknown, folderId: string | undefined, strictPattern: boo
 export type AuditResult = { issues: Issue[]; totalMs: number; charPct: number };
 
 /** Structural + rule audit of a script.json (pure). `folderId` = the episode folder name. */
+/* ------------------------------------------------------------------ */
+/* Staging references (actions, holds, rides, speaker, prop states)    */
+/* ------------------------------------------------------------------ */
+
+type StagingSceneLike = {
+  characters?: Array<{ id: string; holds?: string | number; rides?: string | number }>;
+  props?: Array<{ name: string; state?: string }>;
+  speaker?: string;
+  actions?: Array<Record<string, unknown> & { do: string }>;
+  narration?: string;
+};
+
+const normWord = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, "");
+
+/** Check that actions and staging fields point at things that exist and can do what is asked. */
+export const auditStaging = (scene: StagingSceneLike, sp: string, level: Issue["level"]): Issue[] => {
+  const out: Issue[] = [];
+  const push = (path: string, message: string) => out.push({ level, path, message });
+  const ids = new Set((scene.characters ?? []).map((c) => c.id));
+  const props = scene.props ?? [];
+  const resolve = (ref: unknown): { name: string; state?: string } | undefined => {
+    if (typeof ref === "number") return props[ref];
+    if (typeof ref !== "string") return undefined;
+    const [name, nth] = ref.split("#");
+    return props.filter((p) => p.name === name)[nth ? Number(nth) - 1 : 0];
+  };
+  const metaOf = (name: string) => PROP_META[name as keyof typeof PROP_META];
+  if (scene.speaker && !ids.has(scene.speaker)) push(`${sp}.speaker`, `speaker "${scene.speaker}" is not in this scene`);
+  for (const c of scene.characters ?? []) {
+    if (c.holds !== undefined) {
+      const p = resolve(c.holds);
+      if (!p) push(`${sp}.characters[${c.id}].holds`, `holds "${c.holds}" but there is no such prop`);
+      else if (metaOf(p.name) && !metaOf(p.name).holdable) push(`${sp}.characters[${c.id}].holds`, `"${p.name}" cannot be held`);
+    }
+    if (c.rides !== undefined) {
+      const p = resolve(c.rides);
+      if (!p) push(`${sp}.characters[${c.id}].rides`, `rides "${c.rides}" but there is no such prop`);
+      else if (metaOf(p.name) && !metaOf(p.name).rideable) push(`${sp}.characters[${c.id}].rides`, `"${p.name}" cannot be ridden`);
+    }
+  }
+  for (const p of props) {
+    const states = metaOf(p.name)?.states;
+    if (p.state && !states?.includes(p.state as never)) {
+      push(`${sp}.props[${p.name}].state`, `"${p.name}" has no state "${p.state}"` + (states ? ` (has ${states.join(", ")})` : " (it has no states)"));
+    }
+  }
+  const words = new Set((scene.narration ?? "").split(/\s+/).map(normWord).filter(Boolean));
+  (scene.actions ?? []).forEach((a, i) => {
+    const ap = `${sp}.actions[${i}]`;
+    for (const key of ["who", "to"] as const) {
+      const id = a[key];
+      if (typeof id === "string" && !ids.has(id)) push(ap, `${key} "${id}" is not a character in this scene`);
+    }
+    if ("prop" in a) {
+      const p = resolve(a.prop);
+      const m = p ? metaOf(p.name) : undefined;
+      if (!p) push(ap, `prop "${String(a.prop)}" is not in this scene`);
+      else if (m && a.do === "pickUp" && !m.holdable) push(ap, `"${p.name}" cannot be picked up`);
+      else if (m && a.do === "ride" && !m.rideable) push(ap, `"${p.name}" cannot be ridden`);
+      else if (m && a.do === "state" && !m.states?.includes(a.state as never)) {
+        push(ap, `"${p.name}" has no state "${String(a.state)}"` + (m.states ? ` (has ${m.states.join(", ")})` : " (it has no states)"));
+      }
+    }
+    if (typeof a.at === "string" && scene.narration !== undefined) {
+      const w = normWord(a.at.slice(5).split("#")[0]);
+      if (!words.has(w)) push(ap, `anchor "${a.at}" is not a word of this scene's narration`);
+    }
+  });
+  return out;
+};
+
 export const auditScript = (data: unknown, opts: { folderId?: string } = {}): AuditResult => {
   const idIssues = auditId(data, opts.folderId, false);
   const parsed = ScriptSchema.safeParse(data);
@@ -510,6 +619,10 @@ export const auditScript = (data: unknown, opts: { folderId?: string } = {}): Au
     if (scene.gag) gagCount++;
     const ys = auditYearStamp(scene.id, scene.yearStamp, corpus, "warning");
     if (ys) issues.push(ys);
+    issues.push(...auditStaging({ ...scene, narration: undefined }, sp, "error"));
+    scene.actions?.forEach((a, i) => {
+      if (a.atMs > dur) push("warning", `${sp}.actions[${i}]`, `starts at ${a.atMs} ms, after the scene ends (${dur} ms)`);
+    });
     prevEnd = scene.endMs;
     prevTransition = tr;
   });
@@ -574,6 +687,7 @@ export const auditDraft = (
     if (scene.gag) gagCount++;
     const ys = auditYearStamp(scene.id, scene.yearStamp, corpus, "error");
     if (ys) issues.push(ys);
+    issues.push(...auditStaging(scene as StagingSceneLike, sp, "error"));
   });
   if (!draft.scenes.some((s) => s.characters.some((c) => c.id === "host"))) {
     push("error", "scenes", 'the host (id "host") must appear in at least one scene');

@@ -22,7 +22,6 @@ import {
 } from "./components/Caption/Caption";
 import { Background } from "./components/Backgrounds";
 import { Callout } from "./components/Callout/Callout";
-import { FlatPerson, type FlatFaceName, type FlatPoseName } from "./components/FlatPerson";
 import { FXLayer, PaperGrain } from "./components/FX";
 import { ImageFrame } from "./components/ImageFrame/ImageFrame";
 import {
@@ -33,8 +32,9 @@ import {
 import {
   Stickman,
   computeStickmanScreenHands,
+  type FaceName,
   type LookTarget,
-  type PoseName,
+  type StickmanProps,
 } from "./components/Stickman";
 import { YearStamp } from "./components/YearStamp/YearStamp";
 import {
@@ -45,6 +45,8 @@ import {
   getPropDisplaySize,
   type PropName,
 } from "./props";
+import type { PropLayoutMeta } from "./props/meta";
+import { stageScene } from "./scene/staging";
 import {
   msToFrames,
   resolveAssetPath,
@@ -55,7 +57,7 @@ import {
   type VideoProps,
 } from "./script";
 import { CARD_SHADOW, COLORS, FONTS, LAYOUT, SPRINGS, TONES, type ColorName } from "./theme";
-import { cameraAt, cameraCss, cameraFocusX, HUD, keyTextTopFrac, projectPoint } from "./layout/stage";
+import { cameraAt, cameraCss, cameraFocusX, HUD, keyTextTopFrac, pickLead, projectPoint } from "./layout/stage";
 
 export const useCaptions = (script: Script, skip = false): CaptionToken[] | null => {
   const [captions, setCaptions] = useState<CaptionToken[] | null>(null);
@@ -261,20 +263,6 @@ const KeyText: React.FC<{
   );
 };
 
-const mapFlatPose = (pose?: string): FlatPoseName => {
-  if (pose === "point" || pose === "think" || pose === "present" || pose === "celebrate") {
-    return pose;
-  }
-  return "idle";
-};
-
-const mapFlatFace = (face?: string): FlatFaceName => {
-  if (face === "happy" || face === "surprised" || face === "thinking") {
-    return face;
-  }
-  return "neutral";
-};
-
 /** True word-onset mouth cadence (0..1) directly from captions.json timestamps. */
 const computeWordPulse = (captions: CaptionToken[] | null, globalTimeMs: number): number => {
   if (!captions || captions.length === 0) return 0;
@@ -315,6 +303,28 @@ const pickAccentFrame = (
     }
   }
   return Math.round(((durMs * 0.52) / 1000) * fps);
+};
+
+/**
+ * A listener's reaction beat: a different spoken word per listener (never the speaker's accent word),
+ * so secondary characters nod/react on the narration instead of standing frozen (W7, V4).
+ */
+const pickReactionFrame = (
+  captions: CaptionToken[] | null,
+  sceneStartMs: number,
+  sceneEndMs: number,
+  fps: number,
+  k: number,
+  avoidFrame: number | undefined,
+): number | undefined => {
+  const durMs = sceneEndMs - sceneStartMs;
+  if (durMs < 1500 || k < 0) return undefined;
+  const words = (captions ?? []).filter((t) => t.startMs >= sceneStartMs + 500 && t.startMs <= sceneEndMs - 400);
+  const frames = words
+    .map((w) => Math.round(((w.startMs - sceneStartMs) / 1000) * fps))
+    .filter((f) => avoidFrame === undefined || Math.abs(f - avoidFrame) > 8);
+  if (frames.length > 0) return frames[Math.floor(frames.length * (0.3 + 0.27 * k)) % frames.length];
+  return Math.round(((durMs * (0.3 + 0.2 * (k % 3))) / 1000) * fps);
 };
 
 const SceneRenderer: React.FC<{
@@ -387,38 +397,35 @@ const SceneRenderer: React.FC<{
 
   const sceneTime = frame / fps;
 
-  // Smart focal anchors & physical coupling between characters and props
-  const leadChar =
-    scene.characters?.find((c) => c.id === "host") ??
-    scene.characters?.find((c) => !c.faceless) ??
-    scene.characters?.[0];
+  // Staging (src/scene/staging.ts): poses, positions, holding/riding and prop states right now.
+  // Behaviour comes from prop capabilities (PROP_META), never from prop names.
+  const staging = React.useMemo(() => stageScene(scene), [scene]);
+  const sceneMs = (frame / fps) * 1000;
+  const sceneChars = scene.characters ?? [];
   const sceneProps = scene.props ?? [];
-  const hasRope = sceneProps.some((p) => p.name === "rope");
-  const ropeTargetProp = hasRope
-    ? sceneProps.find((p) => p.name === "crate" || p.name === "sack")
-    : undefined;
-
-  // Resolve lead character's effective pose (auto-upgrades carry + rope -> braced pull stance!)
-  const resolveCharPose = (charPose?: PoseName): PoseName => {
-    if (hasRope && charPose === "carry") return "pull";
-    return charPose ?? "idle";
-  };
+  const charStages = sceneChars.map((_, i) => staging.characterAt(i, sceneMs));
+  const propStages = sceneProps.map((_, i) => staging.propAt(i, sceneMs));
+  const metaOf = (i: number): PropLayoutMeta | undefined => PROP_META[sceneProps[i]?.name as PropName];
+  const leadChar = pickLead(sceneChars);
+  const speakerId = staging.speaker;
+  const speakerIdx = sceneChars.findIndex((c) => c.id === speakerId);
+  const toSceneFrame = (ms: number) => Math.round((ms / 1000) * fps);
 
   // Compute smart vertical stack offsets when multiple grounded props share a tight horizontal column
   const stackOffsets: number[] = sceneProps.map((prop, idx) => {
-    const meta = PROP_META[prop.name as PropName];
+    const meta = metaOf(idx);
     if (!meta) return 0;
-    const placement = prop.placement ?? meta.defaultPlacement;
-    if (placement !== "grounded") return 0;
+    const placement = propStages[idx].placement ?? meta.defaultPlacement;
+    if (placement !== "grounded" || propStages[idx].holder) return 0;
     let offset = 0;
     for (let j = 0; j < sceneProps.length; j++) {
       if (j === idx) continue;
       const other = sceneProps[j];
-      const otherMeta = PROP_META[other.name as PropName];
-      if (!otherMeta) continue;
-      const otherPlacement = other.placement ?? otherMeta.defaultPlacement;
+      const otherMeta = metaOf(j);
+      if (!otherMeta || propStages[j].holder) continue;
+      const otherPlacement = propStages[j].placement ?? otherMeta.defaultPlacement;
       if (otherPlacement !== "grounded") continue;
-      if (Math.abs(other.x - prop.x) < 0.11 && other.y > prop.y + 0.04) {
+      if (Math.abs(propStages[j].x - propStages[idx].x) < 0.11 && other.y > prop.y + 0.04) {
         const otherSize = getPropDisplaySize(other.name, other.size ?? 220);
         offset = Math.max(offset, Math.round(otherSize * otherMeta.bodyHeightFrac * 0.58));
       }
@@ -426,18 +433,16 @@ const SceneRenderer: React.FC<{
     return offset;
   });
 
-  // Pre-compute grounded/screen positions of every prop for auto-gaze, Arm IK, FX targeting, and rope tethering
+  // Screen boxes of every prop (gaze, Arm IK, FX focus, tethers).
   const propBoxes = sceneProps.map((prop, idx) =>
     computePropScreenBox(
       {
         name: prop.name,
-        x: prop.x,
-        y: prop.y,
+        x: propStages[idx].x,
+        y: propStages[idx].y,
         size: prop.size,
-        placement: prop.placement,
-        shudder:
-          Boolean(scene.gag) &&
-          (prop.name === "crate" || prop.name === "sack" || prop.name === "claspLocker"),
+        placement: propStages[idx].placement,
+        shudder: Boolean(scene.gag) && Boolean(metaOf(idx)?.shudderOnGag),
         stackOffsetPx: stackOffsets[idx],
       },
       LAYOUT.width,
@@ -467,102 +472,101 @@ const SceneRenderer: React.FC<{
           ? 0.35 - 0.7 * cameraProgress
           : 0;
 
-  // True word-onset speaking pulse & mid-scene accent frame from captions.json
+  // Speaking pulse goes to the speaker; everyone else gets gaze and a reaction beat (W7).
   const globalTimeMs = sceneStartMs + (frame / fps) * 1000;
   const wordPulse = computeWordPulse(captions, globalTimeMs);
-  const accentFrame = pickAccentFrame(captions, scene.startMs, scene.endMs, fps);
+  const speakerAccent = pickAccentFrame(captions, scene.startMs, scene.endMs, fps);
+  const listeners = sceneChars.map((_, i) => i).filter((i) => i !== speakerIdx);
+  const accentFor = (i: number): number | undefined =>
+    i === speakerIdx || speakerIdx < 0
+      ? speakerAccent
+      : pickReactionFrame(captions, scene.startMs, scene.endMs, fps, listeners.indexOf(i), speakerAccent);
 
-  // Auto-compute Arm IK reach target when a crafting (`build`) stickman stands beside a workstation prop
-  let leadReachTarget: { x: number; y: number } | undefined;
-  if (leadChar?.type === "stickman" && resolveCharPose(leadChar.pose) === "build") {
-    const workIdx = sceneProps.findIndex(
-      (p) => p.name === "pottersWheel" || p.name === "clayLump",
-    );
-    if (workIdx >= 0) {
-      const box = propBoxes[workIdx];
-      const propName = sceneProps[workIdx].name;
-      // Aim directly at the clay vessel/mound working surface on the turntable or stool
-      const offsetX = leadChar.x < sceneProps[workIdx].x ? -box.displaySize * 0.1 : box.displaySize * 0.1;
-      const offsetY = propName === "pottersWheel" ? -box.displaySize * 0.16 : -box.displaySize * 0.18;
-      leadReachTarget = {
-        x: (box.centerX + offsetX) / LAYOUT.width,
-        y: (box.centerY + offsetY) / LAYOUT.height,
-      };
-    }
-  }
+  // Workstations: a character in the build pose reaches for the nearest one beside them.
+  const reachFor = (i: number): { x: number; y: number } | undefined => {
+    const st = charStages[i];
+    if (st.pose !== "build") return undefined;
+    let best = -1;
+    sceneProps.forEach((_, j) => {
+      if (!metaOf(j)?.workstation) return;
+      const d = Math.abs(propStages[j].x - st.x);
+      if (d < 0.35 && (best < 0 || d < Math.abs(propStages[best].x - st.x))) best = j;
+    });
+    if (best < 0) return undefined;
+    const box = propBoxes[best];
+    const reach = metaOf(best)!.workstation!.reach;
+    const side = st.x < propStages[best].x ? -1 : 1;
+    return {
+      x: (box.centerX + (reach.x - 0.5) * box.displaySize + side * box.displaySize * 0.1) / LAYOUT.width,
+      y: (box.centerY + (reach.y - 0.5) * box.displaySize) / LAYOUT.height,
+    };
+  };
 
-  const bulbIdx = sceneProps.findIndex((p) => p.name === "lightbulb");
-  const primaryPropIdx =
-    bulbIdx >= 0
-      ? bulbIdx
-      : sceneProps.findIndex((p) => p.name !== "rope");
-  const primaryProp = primaryPropIdx >= 0 ? sceneProps[primaryPropIdx] : undefined;
+  const focusIdx = sceneProps.findIndex((_, i) => metaOf(i)?.focus);
+  const primaryPropIdx = focusIdx >= 0 ? focusIdx : sceneProps.findIndex((_, i) => !metaOf(i)?.tether);
   const primaryBox = primaryPropIdx >= 0 ? propBoxes[primaryPropIdx] : undefined;
 
-  // Auto-gaze aims at the prop's actual grounded/rendered screen coordinates
-  const delayedIdx = sceneProps.findIndex((p) => (p.delay ?? 0) > 2 && p.name !== "rope");
+  // Gaze: a prop popping in grabs everyone; otherwise listeners watch the speaker, the speaker the subject.
+  const delayedIdx = sceneProps.findIndex((p, i) => (p.delay ?? 0) > 2 && !metaOf(i)?.tether);
   const firstImage = scene.images?.[0];
-  let lookTarget: LookTarget | undefined;
-  if (delayedIdx >= 0 && frame >= (sceneProps[delayedIdx].delay ?? 0) - 1) {
-    lookTarget = {
-      x: propBoxes[delayedIdx].centerX / LAYOUT.width,
-      y: propBoxes[delayedIdx].centerY / LAYOUT.height,
-      enterFrame: sceneProps[delayedIdx].delay,
+  const propLook = (i: number, enterFrame?: number): LookTarget => ({
+    x: propBoxes[i].centerX / LAYOUT.width,
+    y: propBoxes[i].centerY / LAYOUT.height,
+    enterFrame: enterFrame ?? sceneProps[i].delay ?? 2,
+  });
+  const lookFor = (i: number): LookTarget | undefined => {
+    if (delayedIdx >= 0 && frame >= (sceneProps[delayedIdx].delay ?? 0) - 1) return propLook(delayedIdx, sceneProps[delayedIdx].delay);
+    if (i !== speakerIdx && speakerIdx >= 0 && !sceneChars[speakerIdx].faceless) {
+      const sp = charStages[speakerIdx];
+      return { x: sp.x, y: sp.y - 0.24 * sp.scale, enterFrame: 4 + listeners.indexOf(i) * 3 };
+    }
+    if (primaryPropIdx >= 0) return propLook(primaryPropIdx);
+    if (firstImage) return { x: firstImage.x, y: firstImage.y, enterFrame: 2 };
+    return undefined;
+  };
+
+  const rigs = sceneChars.map((c, i): StickmanProps => {
+    const st = charStages[i];
+    const look = st.look;
+    const moves =
+      c.rides !== undefined || (scene.actions ?? []).some((a) => (a.do === "walkTo" || a.do === "ride") && a.who === c.id);
+    return {
+      pose: st.pose,
+      fromPose: st.fromPose,
+      face: (st.face ?? "neutral") as FaceName,
+      x: st.x,
+      fromX: moves ? undefined : prevCharXMap[c.id],
+      y: st.y,
+      scale: st.scale,
+      flip: st.flip,
+      accessories: look.accessories,
+      hair: look.hair,
+      facialHair: look.facialHair,
+      build: look.build,
+      outfit: look.outfit,
+      delay: st.poseStartMs > 0 ? toSceneFrame(st.poseStartMs) : c.delay ?? 1,
+      seed: c.id ?? `character-${i}`,
+      faceless: c.faceless,
+      wordPulse: c.id === speakerId && !c.faceless ? wordPulse : 0,
+      accentFrame: c.faceless ? undefined : accentFor(i),
+      lookTarget: c.faceless ? undefined : lookFor(i),
+      reachTarget: reachFor(i),
+      gaitPx: st.gaitPx,
+      handTargetPx: st.handTarget,
+      footTargetsPx: st.footTargets,
+      shadow: st.riding === undefined,
     };
-  } else if (primaryProp && primaryBox) {
-    lookTarget = {
-      x: primaryBox.centerX / LAYOUT.width,
-      y: primaryBox.centerY / LAYOUT.height,
-      enterFrame: primaryProp.delay ?? 2,
-    };
-  } else if (firstImage) {
-    lookTarget = { x: firstImage.x, y: firstImage.y, enterFrame: 2 };
-  }
+  });
 
-  // Compute exact live screen-space hand coordinates for the lead Stickman (for rope & held props)
-  const leadHands =
-    leadChar && leadChar.type === "stickman"
-      ? computeStickmanScreenHands(
-          {
-            pose: resolveCharPose(leadChar.pose),
-            fromPose: leadChar.fromPose ?? "idle",
-            face: leadChar.face ?? "neutral",
-            x: leadChar.x,
-            fromX: leadChar.id ? prevCharXMap[leadChar.id] : undefined,
-            y: leadChar.y ?? LAYOUT.groundY,
-            scale: leadChar.scale ?? 1,
-            flip: leadChar.flip,
-            delay: leadChar.delay ?? 1,
-            seed: leadChar.id ?? "character-0",
-            faceless: leadChar.faceless,
-            wordPulse,
-            accentFrame,
-            lookTarget,
-            reachTarget: leadReachTarget,
-          },
-          frame,
-          fps,
-          LAYOUT.width,
-          LAYOUT.height,
-        )
-      : undefined;
-
-  // Identify a held prop when a carry character (without a rope) directly grips a wheel/object
-  const isDirectCarry =
-    !hasRope &&
-    leadChar?.type === "stickman" &&
-    leadChar.pose === "carry" &&
-    Boolean(leadHands);
-  const heldPropIdx = isDirectCarry
-    ? sceneProps.findIndex(
-        (p) =>
-          p.placement === "held" ||
-          p.name === "solidWheel" ||
-          p.name === "wheel",
-      )
-    : -1;
-
-  const ropeTargetIdx = ropeTargetProp ? sceneProps.indexOf(ropeTargetProp) : -1;
+  // Live screen-space hands (ropes and held props lock to the animated rig).
+  const handsCache = new Map<string, ReturnType<typeof computeStickmanScreenHands> | undefined>();
+  const handsOf = (id: string) => {
+    if (!handsCache.has(id)) {
+      const i = sceneChars.findIndex((c) => c.id === id);
+      handsCache.set(id, i >= 0 ? computeStickmanScreenHands(rigs[i], frame, fps, LAYOUT.width, LAYOUT.height) : undefined);
+    }
+    return handsCache.get(id);
+  };
 
   const focalX =
     primaryBox
@@ -654,111 +658,96 @@ const SceneRenderer: React.FC<{
           ))}
 
           {sceneProps.map((prop, index) => {
-            // Physically tether rope directly from the stickman's live hands to the heavy prop's iron ring
-            if (prop.name === "rope" && leadHands && ropeTargetIdx >= 0) {
-              return (
-                <TetheredRope
-                  key={`tethered-rope-${index}`}
-                  from={leadHands.grip}
-                  to={propBoxes[ropeTargetIdx].ringScreen}
-                  enter={prop.enter}
-                  delay={prop.delay}
-                  color={prop.color}
-                />
-              );
+            const ps = propStages[index];
+            const m = metaOf(index);
+            // Tethered rope: from the puller's live hands to the pullable prop's ring.
+            if (m?.tether && staging.tether?.rope === index) {
+              const hands = handsOf(staging.tether.puller);
+              if (hands) {
+                return (
+                  <TetheredRope
+                    key={`tethered-rope-${index}`}
+                    from={hands.grip}
+                    to={propBoxes[staging.tether.target].ringScreen}
+                    enter={prop.enter}
+                    delay={prop.delay}
+                    color={prop.color}
+                  />
+                );
+              }
             }
 
-            // Physically seat directly carried prop into the character's animated hands
+            // Held props align their grip point with the holder's hand(s); hand-overs arc between hands.
             let screenCenterOverride: { x: number; y: number } | undefined;
-            if (index === heldPropIdx && leadHands) {
-              const dir = leadChar?.flip ? -1 : 1;
-              const dSize = propBoxes[index].displaySize;
-              screenCenterOverride = {
-                x: leadHands.grip.x + dir * dSize * 0.24,
-                y: leadHands.grip.y - dSize * 0.08,
+            let sizeFactor = 1;
+            let rotation = prop.rotation;
+            let flip = ps.flip;
+            const holdable = m?.holdable;
+            if (ps.holder && holdable) {
+              const anchor = (id: string) => {
+                const hands = handsOf(id);
+                const st = charStages[sceneChars.findIndex((c) => c.id === id)];
+                if (!hands || !st) return undefined;
+                return { hand: holdable.hands === 2 ? hands.grip : hands.nearHand, dir: st.flip ? -1 : 1 };
               };
+              const to = anchor(ps.holder);
+              if (to) {
+                sizeFactor = holdable.scale ?? 1;
+                const dSize = propBoxes[index].displaySize * sizeFactor;
+                const place = (a: { hand: { x: number; y: number }; dir: number }) => {
+                  const ang = ((holdable.angle ?? 0) * a.dir * Math.PI) / 180;
+                  const ox = -(holdable.grip.x - 0.5) * dSize * a.dir;
+                  const oy = -(holdable.grip.y - 0.5) * dSize;
+                  return {
+                    x: a.hand.x + ox * Math.cos(ang) - oy * Math.sin(ang),
+                    y: a.hand.y + ox * Math.sin(ang) + oy * Math.cos(ang),
+                  };
+                };
+                let centre = place(to);
+                const from = ps.handoff ? anchor(ps.handoff.from) : undefined;
+                if (ps.handoff && from) {
+                  const a = place(from);
+                  const u = ps.handoff.t;
+                  centre = { x: a.x + (centre.x - a.x) * u, y: a.y + (centre.y - a.y) * u - Math.sin(Math.PI * u) * 60 };
+                }
+                screenCenterOverride = centre;
+                rotation = (holdable.angle ?? 0) * to.dir;
+                flip = to.dir < 0;
+              }
             }
 
             return (
               <Prop
                 key={`${prop.name}-${index}`}
                 name={prop.name}
-                x={prop.x}
-                y={prop.y}
+                x={ps.x}
+                y={ps.y}
                 size={prop.size}
-                rotation={prop.rotation}
+                rotation={rotation}
                 enter={prop.enter}
                 delay={prop.delay}
                 color={prop.color}
-                placement={prop.placement}
+                placement={ps.placement}
                 screenCenterOverride={screenCenterOverride}
                 stackOffsetPx={stackOffsets[index]}
-                shudder={
-                  Boolean(scene.gag) &&
-                  (prop.name === "crate" || prop.name === "sack" || prop.name === "claspLocker")
-                }
+                shudder={Boolean(scene.gag) && Boolean(m?.shudderOnGag)}
+                state={ps.state}
+                fromState={ps.fromState}
+                stateFrame={ps.stateStartMs !== undefined ? toSceneFrame(ps.stateStartMs) : undefined}
+                travelPx={ps.travelPx}
+                flip={flip}
+                sizeFactor={sizeFactor}
               />
             );
           })}
 
-          {scene.characters?.map((character, index) => {
-            const isLead = character.id === leadChar?.id && !character.faceless;
-            return character.type === "flatPerson" ? (
-              <FlatPerson
-                key={character.id ?? index}
-                x={character.x}
-                y={character.y ?? LAYOUT.groundY}
-                scale={character.scale ?? 1}
-                flip={character.flip}
-                skinTone={character.skinTone}
-                headShape={character.headShape}
-                hair={character.hair}
-                hairColor={character.hairColor}
-                facialHair={character.facialHair}
-                clothing={character.clothing}
-                clothingColor={character.clothingColor}
-                accessory={character.flatAccessory}
-                pose={character.flatPose ?? mapFlatPose(character.pose)}
-                face={character.flatFace ?? mapFlatFace(character.face)}
-                outlineColor={
-                  character.color
-                    ? COLORS[character.color]
-                    : onNight
-                      ? COLORS.paper
-                      : COLORS.ink
-                }
-                delay={character.delay ?? 1}
-                seed={character.id ?? `character-${index}`}
-              />
-            ) : (
-              <Stickman
-                key={character.id ?? index}
-                pose={isLead ? resolveCharPose(character.pose) : character.pose ?? "idle"}
-                fromPose={character.fromPose ?? "idle"}
-                face={character.face ?? "neutral"}
-                x={character.x}
-                fromX={character.id ? prevCharXMap[character.id] : undefined}
-                y={character.y ?? LAYOUT.groundY}
-                scale={character.scale ?? 1}
-                flip={character.flip}
-                accessories={character.accessories ?? []}
-                color={
-                  character.color
-                    ? COLORS[character.color]
-                    : onNight
-                      ? COLORS.paper
-                      : COLORS.ink
-                }
-                delay={character.delay ?? 1}
-                seed={character.id ?? `character-${index}`}
-                faceless={character.faceless}
-                wordPulse={isLead ? wordPulse : 0}
-                accentFrame={isLead ? accentFrame : undefined}
-                lookTarget={isLead ? lookTarget : undefined}
-                reachTarget={isLead ? leadReachTarget : undefined}
-              />
-            );
-          })}
+          {sceneChars.map((character, index) => (
+            <Stickman
+              key={character.id ?? index}
+              {...rigs[index]}
+              color={character.color ? COLORS[character.color] : onNight ? COLORS.paper : COLORS.ink}
+            />
+          ))}
 
           <FXLayer
             items={scene.fx ?? []}
@@ -851,12 +840,12 @@ const SfxLayer: React.FC<{ script: Script }> = ({ script }) => {
         const hasYearStamp = scene.yearStamp !== null && scene.yearStamp !== undefined;
         const hasCallout = Boolean(scene.callouts && scene.callouts.length > 0);
         const delayedProps = (scene.props ?? [])
-          .filter((p) => (p.delay ?? 0) >= 3 && p.name !== "rope" && p.enter !== "none")
+          .filter((p) => (p.delay ?? 0) >= 3 && !PROP_META[p.name as PropName]?.tether && p.enter !== "none")
           .slice(0, 2);
         const hasDragGag =
           Boolean(scene.gag) &&
-          (scene.props?.some((p) => p.name === "rope") ?? false) &&
-          (scene.props?.some((p) => p.name === "crate" || p.name === "sack") ?? false);
+          (scene.props?.some((p) => PROP_META[p.name as PropName]?.tether) ?? false) &&
+          (scene.props?.some((p) => PROP_META[p.name as PropName]?.pullable) ?? false);
 
         return (
           <React.Fragment key={`sfx-${scene.id}`}>

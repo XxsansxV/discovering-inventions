@@ -87,7 +87,8 @@ npx remotion still Kit-Props out/kit/props-sheet.png
 
 - `src/theme.ts` — Core `COLORS`, derived `TONES`, self-hosted fonts (`public/fonts/` Poppins + Inter), strokes, safe zones (`groundY: 0.735`), shadows, and spring presets.
 - `src/components/Stickman/` — Curved-spine SVG rig, 14 poses (incl. `pull`), 8 faces, 11 accessories, Foot-Lock Leg IK, 2-bone crafting Arm IK (`reachTarget`), and live `computeStickmanScreenHands(...)`.
-- `src/components/FlatPerson/` — Modular flat vector character for named historical figures.
+- `src/figures.ts` + `src/components/Stickman/silhouette.tsx` — figure presets and silhouette modules for named historical figures.
+- `src/scene/staging.ts` — beat timeline, holding/riding and prop states (shared by renderer and lint).
 - `src/components/Backgrounds/` — 10 reusable 3-plane parallax sets (`workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`, `ancient`, `industrial`, `office`).
 - `src/props/` — Modular ground-aware `200×200` hero invention props (`vehicles.tsx`, `workstations.tsx`, `editorial.tsx`, `wearables.tsx`, `shared.tsx`, `index.tsx` registry + `PROP_META` + live `TetheredRope`).
 - `src/components/{Caption,YearStamp,Callout,ImageFrame,FX,SceneTransition}/` — Editorial HUD, duotone archival photos, transient targeted FX, tiled cotton paper grain, and topic-change transitions.

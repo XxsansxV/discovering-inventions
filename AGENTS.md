@@ -39,7 +39,6 @@ src/
   theme.ts                 <- single source of truth: COLORS, TONES, self-hosted fonts, strokes, layout, springs
   components/
     Stickman/              <- curved-spine SVG rig, 14 poses, 8 faces, 11 accessories, Foot-Lock Leg IK + Arm IK, Host
-    FlatPerson/            <- modular flat vector person for named historical figures (section 5)
     Caption/               <- word-by-word editorial captions with amber highlight badge
     YearStamp/             <- tactile split-flap year counter
     Callout/               <- editorial label + evolvePath draw-on arrow
@@ -109,20 +108,18 @@ Built as a **curved-spine, joint-based rig** in SVG (`src/components/Stickman/`)
   - Mouth: distinct silhouettes (curve, wide D-smile, O-mouth, worried wobble + teal sweat drop, lopsided smirk). Subtle animated cadence when voiceover is speaking.
   - No nose, no ears, no hair on the base character.
   - Named face states: `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka`.
-- **Pose library** (14 presets with `spineBend` and Pose → Hold → Accent Beat acting): `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull` (braced lean-back tug, auto-activated when `carry` is paired with a `rope`), `build`, `look-up`, `sit`. Add new poses to `poses.ts`; never hand-keyframe a one-off pose inside a scene.
+- **Pose library** (16 presets with `spineBend` and Pose → Hold → Accent Beat acting): `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull` (braced lean-back tug, auto-activated when `carry` is paired with a `rope`), `build`, `look-up`, `sit`, `hold` (one hand raised gripping a handle; automatic when holding a one-handed prop), `ride` (seated, hands and feet IK-pinned to the vehicle). Add new poses to `poses.ts`; never hand-keyframe a one-off pose inside a scene.
 - **Live hand-coordinate coupling & Arm IK:** `Stickman.tsx` exports `computeStickmanScreenHands(...)` using the exact same skeleton solver as rendering so ropes (`TetheredRope`) and carried objects stay mathematically locked to the character's animated fists on every frame. Crafting (`build`) poses automatically engage **2-bone analytical Arm IK** (`reachTarget`) to physically touch and shape adjacent grounded workstations (`pottersWheel`, `clayLump`) with a deliberate 2-tap rhythm instead of gesturing in empty air.
-- **Accessories** attach to head or torso groups with true delayed-spring secondary sway: `topHat`, `bowler`, `goggles` (see-through amber rims so eyes remain expressive), `labCoat` (contoured to spine), `cap`, `crown`, `toolbelt`, `scarf`, `glasses`, `wig` (sculpted baroque silhouette), `apron` (contoured with upper pocket clear of legs).
+- **Accessories** attach to head or torso groups with true delayed-spring secondary sway: `topHat`, `bowler`, `goggles` (see-through amber rims so eyes remain expressive), `labCoat` (contoured to spine), `cap`, `crown`, `toolbelt`, `scarf`, `glasses`, `wig` (sculpted baroque silhouette), `apron` (contoured with upper pocket clear of legs), `flatCap`, `aviatorCap`, `bonnet`.
+- **Silhouette modules** (`src/components/Stickman/silhouette.tsx`): what makes named people recognisable at phone size, drawn as ink shapes that extend the head and torso outline. `hair` (`bald`, `short`, `parted`, `curly`, `long`, `bun`, `periwig`), `facialHair` (`beard`, `moustache`, `sideburns`, `goatee`), `build` (`regular`, `broad`, `round`), `height` (`short` 0.9×, `regular`, `tall` 1.08×), `outfit` (`frockCoat`, `vest`, `dress`, `robe`, `overalls`, `flightJacket`).
+- **Figure presets** (`src/figures.ts`, sheet `Kit-Figures`): recurring people as module bundles, e.g. `"figure": "otis"` (beard, broad, frock coat, top hat), `wilbur`/`orville`, `drais`, `fleming`, plus archetypes (`ancientRuler`, `victorianLady`, `factoryWorker`, …). Explicit modules on the character win over the preset; accessories merge. The converter assigns a preset automatically when a character's `id` is a preset name. Two characters in one scene should never share a silhouette.
 - **The host / recurring character:** stickman with crisp round amber glasses + subtle paper lens glint. Appears in at least one scene of every video as the audience stand-in.
 - **Crowds:** background stickmen drawn smaller (`~0.55x`), flat ink with `faceless: true`, animating on simple loops.
+- **Everyone is alive:** the declared `speaker` (default host) gets the mouth pulse and the main accent beat; every other character watches the speaker (or a prop as it pops in) and gets its own reaction beat on a different spoken word. Anyone can hold, carry, pull or ride.
 
-### 5.2 Flat vector person (secondary; use sparingly)
+### 5.2 Flat vector person (removed)
 
-Use only when a recognizable historical or named figure needs a silhouette that a stickman can't carry (a beard, hairstyle, hat, dress).
-
-- Modular SVG kit (`src/components/FlatPerson/`): head shape + hair + facial hair + curved-shoulder clothing + accessory + relaxed stance legs + ground contact shadow.
-- Same `4px` ink outline, same palette, same `1:5` head-to-body ratio (`~448` rig units) as the stickman.
-- Faces: two dot eyes and a small mouth only. Flat warm skin tones from `SKIN_TONES` in `theme.ts`.
-- Treat real people respectfully; no caricature. Prefer stickmen; host is always the stickman.
+`FlatPerson` was removed in refactor phase 4: everyone is a stickman, and named figures get distinct silhouettes from the modules and presets above. Its three uses (wheel s3a, zipper s3a and s5) were migrated to `figure` presets.
 
 ### 5.3 Props & Backgrounds Craft Standard (For Building New Assets)
 
@@ -134,7 +131,8 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
     - `defaultPlacement`: `"grounded"` for physical heavy objects/vehicles/workstations (wheels, carts, crates, machines, benches) or `"floating"` for conceptual/diagram overlays (`lightbulb`, `questionMark`, `axle`, `gear`, `stickyNote`).
     - `heroBoost`: `1.22–1.56` for hero inventions/vehicles/workstations so they carry real visual weight (~280–360 px on stage); `1.08–1.15` for small accent icons.
     - `groundBottomFrac` & `bodyHeightFrac`: exact bottom-touch fraction (`~0.90–0.92`) so grounded bases/wheels seat precisely on `LAYOUT.groundY = 0.735` with a crisp vector floor contact shadow ellipse, and stacked grounded props stack cleanly without overlap.
-    - `ringOffset` (for pullable/draggable props) so `TetheredRope` hooks directly into a visible anchor ring.
+    - **Capabilities** (the composition reads these, never prop names): `holdable` (`grip` point in viewBox fractions, 1 or 2 `hands`, optional `angle`/`scale`; two-handed grips sit on the near edge), `rideable` (`seat`, `bar`, optional pedal `crank`, `wheelR`), `workstation` (`reach` point for `build` Arm IK), `pullable` (`ring` for `TetheredRope`), `tether` (draws as the rope), `shudderOnGag`, `focus` (preferred camera/FX focal point), `states` (first = default).
+    - If the prop has `states`, its drawing reads `state` / `fromState` / `stateT` / `stateAge` from `DrawingProps` (use `stateMix`) and animates the change; wheeled props read `travel` so wheels and pedals turn with the distance moved.
     - `diagramHalo: true` on floating conceptual/technical diagrams so the viewer instantly reads *"diagram"* vs. *"physical object on stage"*.
   - **No levitating physical objects & no treadmill motion:** workstations (e.g. `pottersWheel`, `clayLump` on a wooden stool) reach down to `LAYOUT.groundY` so their working surface sits at character hand height. Wheeled props rotate strictly in proportion to horizontal roll-in distance and brake cleanly with a slight tilt.
 - **Backgrounds (`src/components/Backgrounds/index.tsx`):**
@@ -150,8 +148,9 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 - **Springs:** only use the three presets in `theme.ts` (`soft`, `snappy`, `bouncy`).
 - **Anticipation, squash-and-stretch & Foot-Lock IK:** energetic poses (`surprised`, `celebrate`, `fail`, `eureka`) pull back with a 3-frame anticipation crouch, volume-preserving squash-and-stretch (max `12%`), and a single crisp reaction hop with knee-bend landing cushion. Grounded poses use **2-bone analytical Leg IK** (Law of Cosines) so feet remain 100% locked to the floor without sliding or clipping. Hats, scarves, and garments lag behind body motion via a delayed soft spring.
 - **Pose → Hold → Accent Beat choreography (no frantic fidgeting):** after snapping into a pose, characters hold with calm slow breathing (`~0.35 Hz`, `< 0.5°` torso sway) and fire **one deliberate spring-eased emphasis beat** synced to a key mid-scene word from `captions.json` (plus deliberate 2-tap crafting on `build` and synced pull-hold-recover on `carry`). Avoid high-frequency continuous sine loops on torso, head, or limbs.
-- **True word-onset cadence & smart auto-gaze:** mouth cadence pulses cleanly from `captions.json` word timestamps (resting between words). The lead character's eyes and subtle head turn automatically track the active prop/image and glance toward delayed props on arrival.
-- **Grounded stage physics, physical coupling & hero props:** heavy physical props (`woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump`) auto-seat cleanly on `LAYOUT.groundY` with ground contact shadows and hero presence (`1.22x–1.56x` display boost, optional `placement: "grounded" | "floating" | "held"` override in `script.json`). Floating diagram props (`axle`, `gear`, `wheel`, `solidWheel`) carry a subtle flat blueprint halo. When a scene pairs a `rope` with a character and heavy prop, `TetheredRope` dynamically connects the stickman's live animated hands (`computeStickmanScreenHands`) directly to the crate's iron pull-ring (pulling taut on `comedicTugCurve` peaks while scraping the crate with friction dust). Direct `carry` scenes without a rope seat held objects right in the character's animated hands. Rolling props (`woodenCart`, `spokedCart`, `solidWheel`, `wheel`) roll smoothly into place with wheel rotation locked to actual horizontal travel and brake cleanly.
+- **True word-onset cadence & smart auto-gaze:** mouth cadence pulses cleanly from `captions.json` word timestamps (resting between words) on the scene's `speaker`. The speaker's eyes track the active prop/image; listeners watch the speaker; everyone glances toward delayed props on arrival.
+- **Beat timeline (`actions`):** characters act on narration words instead of holding one pose: `pose`, `walkTo` (gait phase follows distance, so feet don't slide), `pickUp`, `handTo` (arc between hands), `putDown`, `ride` (hop onto the saddle, then travel with spinning wheels and turning pedals), `state` (umbrella opens, bulb switches on, brake pawls engage, elevator rope is cut and the platform caught), `move` (a plane flies). Staging is resolved in `src/scene/staging.ts`, shared by the renderer and the lint.
+- **Grounded stage physics, physical coupling & hero props:** heavy physical props (`woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump`) auto-seat cleanly on `LAYOUT.groundY` with ground contact shadows and hero presence (`1.22x–1.56x` display boost, optional `placement: "grounded" | "floating" | "held"` override in `script.json`). Floating diagram props (`axle`, `gear`, `wheel`, `solidWheel`) carry a subtle flat blueprint halo. When a scene pairs a `rope` with a character and heavy prop, `TetheredRope` dynamically connects the puller's live animated hands (`computeStickmanScreenHands`) directly to the crate's iron pull-ring (pulling taut on `comedicTugCurve` peaks while scraping the crate with friction dust). Held props (`holds`, `pickUp`, or a `carry` pose next to a `held`/auto-carry prop) align their grip point with the holder's hand(s). Rolling props (`woodenCart`, `spokedCart`, `solidWheel`, `wheel`) roll smoothly into place with wheel rotation locked to actual horizontal travel and brake cleanly.
 - **Reaction beats:** on `surprised` or `eureka` beats, the host performs an unmistakable 10–14 frame recoil/hop + eyebrow lift, then cushions cleanly onto grounded feet.
 
 **Camera, editorial shot framing, parallax & scene changes**
@@ -230,11 +229,15 @@ The authoritative schema is `src/schema.ts` (zod; `ScriptSchema`, `DraftSchema`,
       "callouts": [ { "text": "PEREKAT LEMAH", "targetX": 0.68, "targetY": 0.5, "color": "amber" } ],
       "fx": ["impactBurst"],
       "transitionOut": "cut",
-      "gag": null
+      "gag": null,
+      "speaker": "host",
+      "actions": [ { "atMs": 1400, "do": "pickUp", "who": "host", "prop": "stickyNote" } ]
     }
   ]
 }
 ```
+
+Staging fields (all optional): characters take `figure` / `hair` / `facialHair` / `build` / `height` / `outfit`, `holds` and `rides` (a prop name, `"name#2"`, or an index); props take `state` and `flip`; scenes take `speaker` and `actions` (`atMs` is scene-relative; drafts and overrides write `"at": "word:<kata>"` and the converter resolves it to the word's onset). `npm run validate` checks every reference: the prop exists, can be held/ridden, has that state, and the anchor word is in the narration.
 
 If the script has a scene breakdown but missing fields, make sensible choices following this file and note them. Scene timings come from the voiceover (use `captions.json` word timings to align cuts), not from guesswork. Keep any future schema additions strictly optional for backward compatibility.
 
