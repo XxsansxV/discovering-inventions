@@ -44,8 +44,8 @@ Use the canonical ChatGPT scriptwriting prompt in **[CHATGPT_PROMPT.md](./CHATGP
 3. **Hand to the production agent (on a short-lived branch):**
    - `npm run transcribe -- <video-id>` (auto-converts non-WAV audio to `voice.wav`, transcribes in Indonesian with Whisper `large-v3-turbo` + DTW `timestampMs`, and diffs against `script.json` narration; use `--align-script` for safe isolated ASR typo fixes if needed).
    - Build any missing reusable props in `src/props/` (check `Kit-Props` first to avoid duplicates) and author `script.json` (`"lang": "id"`, exact Indonesian script fidelity) + `credits.json`.
-   - Run `npm run lint` and `npm run produce -- <video-id> --qa` to validate scripts/credits/loudness and inspect the single-image QA storyboard (`out/<date>/<slug>-qa.png` with safe-zone overlays).
-   - Once every tile passes, render locally with `npm run produce -- <video-id> --normalize --render` (`-14 LUFS`, `-1.5 dBTP` limiter, offline via generic `Video` composition — see [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)).
+   - Run `npm run lint` and `npm run produce -- <video-id> --qa` to validate scripts/credits/loudness and inspect the single-image QA storyboard (`out/<id>/<slug>-qa.png` with safe-zone overlays).
+   - Once every tile passes, render locally with `npm run produce -- <video-id> --render` (`-14 LUFS`, `-1.5 dBTP` limiter, offline via generic `Video` composition — see [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)).
 4. **Review (~2 min/video):** watch each render at full speed on a phone using the QC checklist below. Merge the episode branch (`script.json`, `captions.json`, `credits.json`, small `assets/`, `EPISODES.md`, any new reusable props) to `main` — GitHub Actions CI automatically verifies lint & validation.
 5. **Post (Mon–Fri):** upload the clean master natively to TikTok, Instagram Reels, and YouTube Shorts (no cross-platform watermarks) with a concise Indonesian caption + 3–5 relevant hashtags.
 
@@ -74,7 +74,7 @@ Check briefly each upload day (5 minutes), decide every weekend. Rules of thumb,
 - **Copyright:** use only images and music with verified commercial-reuse licenses (public domain / CC0 first: Wikimedia Commons, Library of Congress, Smithsonian Open Access, NASA, Pixabay; CC-BY with attribution). Log every image in `credits.json` and every shared track in `public/music/licenses.md`.
 - **Repetition flags:** vary hooks, era backgrounds, visual gags, and rotating music tracks (never repeat a track consecutively in `EPISODES.md`).
 - **Consistency / buffer:** at 5/week across two teammates, keep a **3–5 video buffer** scripted/voiced ahead so travel, sick days, or busy weeks never break the schedule.
-- **Audio consistency across mics:** always run `--normalize` (`-14 LUFS`, `-1.5 dBTP` limiter) so episodes recorded on different days or mics sound equally punchy on phone speakers.
+- **Audio consistency across mics:** every render normalises the voice (`-14 LUFS`, `-1.5 dBTP` limiter, on a cached mix) so episodes recorded on different days or mics sound equally punchy on phone speakers.
 - **Accuracy & Indonesian quality:** follow the fact-check rule and review `caption-diff` warnings so historical names and Indonesian phrasing are never mangled on screen.
 
 ## 9. Month-One Launch Slate & Topic Backlog

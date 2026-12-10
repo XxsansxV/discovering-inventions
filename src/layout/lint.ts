@@ -52,12 +52,20 @@ const SAMPLES = [0, 0.5, 1];
 /** Lead character + prop poses where touching the prop is the point. */
 const INTERACTING_POSES = new Set<PoseName>(["carry", "pull", "build"]);
 
-type Item = { label: string; box: Rect; kind: "character" | "prop" | "image" | "label"; owner?: string };
+export type LintItem = { label: string; box: Rect; kind: "character" | "prop" | "image" | "label"; owner?: string };
+type Item = LintItem;
+
+export type LintOptions = {
+  /** Sample these scene-relative times instead of the default set. */
+  times?: number[];
+  /** Receives every box the lint checks at each sample (QA `--boxes` overlay). */
+  onItems?: (ms: number, items: LintItem[]) => void;
+};
 
 const easeInOutQuad = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
 const TALL_HAIR = new Set(["bun", "periwig", "curly", "long"]);
 
-export const lintScene = (scene: SceneLike): LayoutIssue[] => {
+export const lintScene = (scene: SceneLike, opts: LintOptions = {}): LayoutIssue[] => {
   const worst = new Map<string, LayoutIssue>();
   const report = (a: string, b: string, px: number, message: string) => {
     if (px <= LINT_TOLERANCE_PX) return;
@@ -81,7 +89,7 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
     times.add(Math.min(durMs, actionEndMs(scene, a)));
   }
 
-  for (const ms of [...times].sort((x, y) => x - y)) {
+  for (const ms of opts.times ?? [...times].sort((x, y) => x - y)) {
     const progress = ms / durMs;
     const cam = cameraAt(scene.camera ?? "pushIn", shot, easeInOutQuad(progress), focus);
     const cs = chars.map((_, i) => staging.characterAt(i, ms));
@@ -142,6 +150,7 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
     if (scene.composition === "splitCompare" && scene.panels) {
       splitCaptionBoxes().forEach((box, i) => labels.push({ label: `panel caption ${i + 1}`, box, kind: "label" }));
     }
+    opts.onItems?.(ms, [...world, ...labels]);
     const cropped = new Set(cs.filter((st) => st.scale > CROP_SCALE).map((st) => st.id));
     const sequential = scene.composition !== undefined && SEQUENTIAL_IMAGES.has(scene.composition);
 
@@ -203,4 +212,36 @@ export const layoutIssues = (
   return scenes.flatMap((sc) =>
     lintScene(sc).map((i) => ({ level, path: `scenes[${sc.id}].layout`, message: `${i.message} by ${i.px} px` })),
   );
+};
+
+/** Boxes the lint checks at one moment of a scene (world px after the camera). */
+export const sceneBoxesAt = (scene: SceneLike, ms: number): LintItem[] => {
+  let out: LintItem[] = [];
+  lintScene(scene, { times: [ms], onItems: (_, items) => (out = items) });
+  return out;
+};
+
+/** Smallest on-screen size a prop may have before it stops reading on a phone (W12). */
+export const MIN_PROP_PX = 90;
+export const MIN_SCENE_MS = 1500;
+export const MAX_SCENE_MS = 5000;
+
+/**
+ * Readability checks for the QA sheet and validate (always warnings): props too small on screen,
+ * scenes too short or too long, headline lines long enough to drop to the smallest font.
+ */
+export const readabilityIssues = (scene: SceneLike & { text?: readonly string[] }): string[] => {
+  const out: string[] = [];
+  const dur = (scene.endMs ?? 0) - (scene.startMs ?? 0);
+  if (dur > 0 && dur < MIN_SCENE_MS) out.push(`scene lasts ${dur} ms (< ${MIN_SCENE_MS} ms; hard to read)`);
+  if (dur > MAX_SCENE_MS) out.push(`scene lasts ${dur} ms (> ${MAX_SCENE_MS} ms; split it)`);
+  for (const it of sceneBoxesAt(scene, dur / 2)) {
+    if (it.kind !== "prop") continue;
+    const size = Math.max(it.box.x1 - it.box.x0, it.box.y1 - it.box.y0);
+    if (size < MIN_PROP_PX) out.push(`${it.label} is only ${Math.round(size)} px on screen (< ${MIN_PROP_PX})`);
+  }
+  for (const line of scene.text ?? []) {
+    if (line.length > 30) out.push(`headline "${line}" is ${line.length} chars (> 30; drops to the smallest font)`);
+  }
+  return out;
 };

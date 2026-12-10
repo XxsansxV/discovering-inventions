@@ -695,8 +695,8 @@
           "accessories": [
             "crown"
           ],
-          "x": 0.78,
-          "scale": 0.462,
+          "x": 0.75,
+          "scale": 0.55,
           "fromPose": "point"
         }
       ],
@@ -708,7 +708,7 @@
           "delay": 0,
           "hero": true,
           "size": 373,
-          "x": 0.56,
+          "x": 0.52,
           "y": 0.54
         }
       ],

@@ -140,7 +140,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 0.941,
+          "scale": 1.03,
           "fromPose": "think"
         }
       ],
@@ -150,7 +150,7 @@
           "enter": "popIn",
           "color": "coral",
           "delay": 4,
-          "size": 240,
+          "size": 223,
           "x": 0.6,
           "y": 0.56
         }
@@ -446,7 +446,7 @@
           ],
           "figure": "otis",
           "x": 0.76,
-          "scale": 0.515,
+          "scale": 0.56,
           "flip": true,
           "fromPose": "build"
         }
@@ -459,7 +459,7 @@
           "delay": 4,
           "hero": true,
           "size": 346,
-          "x": 0.52,
+          "x": 0.48,
           "y": 0.55
         }
       ],

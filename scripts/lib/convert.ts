@@ -477,7 +477,24 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
   };
 };
 
-export const renderReport = (folderId: string, musicNote: string, report: ConvertReport, auditLines: string[]): string => {
+export type CaptionLogEntry = { kind: "fixed" | "kept"; reason: string; spoken: string; script: string; atMs: number; sceneId?: string; source?: string };
+
+const captionLogLines = (log: readonly CaptionLogEntry[]): string[] =>
+  log.length === 0
+    ? ["- captions match the narration word for word"]
+    : log.map(
+        (e) =>
+          `- ${e.kind === "fixed" ? "fixed" : "kept spoken"} ${e.sceneId ? `[${e.sceneId}] ` : ""}@${(e.atMs / 1000).toFixed(2)}s: ` +
+          `"${e.spoken}" ⇄ script "${e.script}" (${e.reason}${e.source === "manual" ? ", manual" : ""})`,
+      );
+
+export const renderReport = (
+  folderId: string,
+  musicNote: string,
+  report: ConvertReport,
+  auditLines: string[],
+  captionLog?: readonly CaptionLogEntry[],
+): string => {
   const lines = [
     `# Convert report: ${folderId}`,
     "",
@@ -491,6 +508,7 @@ export const renderReport = (folderId: string, musicNote: string, report: Conver
     "",
     ...(report.notes.length > 0 ? report.notes.map((n) => `- ${n}`) : ["- none"]),
     "",
+    ...(captionLog ? ["## Captions", "", ...captionLogLines(captionLog), ""] : []),
     "## Audit",
     "",
     ...(auditLines.length > 0 ? auditLines.map((l) => `- ${l}`) : ["- 0 errors, 0 warnings"]),

@@ -1,6 +1,7 @@
 {
   "id": "d01-v01-wheel",
   "title": "What if the wheel wasn't invented for transportation?",
+  "lang": "en",
   "year": -3500,
   "voiceFile": "voice.wav",
   "captionsFile": "captions.json",

@@ -9,7 +9,8 @@ import { alignWords, convertDraft, wordOnsets, type CaptionToken } from "../scri
 import { lintScene } from "../src/layout/lint.ts";
 import { HUD } from "../src/layout/stage.ts";
 import { effectiveDraft } from "../scripts/lib/overrides.ts";
-import { pickTrack, readMusicLedger } from "../scripts/convert.ts";
+import { pickTrack } from "../scripts/convert.ts";
+import { musicLedger, renderEpisodesMd, creditsText, creditIssues, episodeIds } from "../scripts/lib/episodes.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
@@ -163,13 +164,28 @@ test("effectiveDraft lets overrides fix a draft (id, invalid pose) without editi
 /* ---------------- music ---------------- */
 
 test("music rotation cycles per mood and never repeats the previous episode", () => {
-  const ledger = readMusicLedger(
-    "| `d01` | id | A | `curious-01.mp3` |\n| `d02` | id | B | `curious-02.mp3` |\n| `d03` | id | C | `tension-01.mp3` |",
-  );
+  const ledger = [
+    { id: "d01", track: "curious-01" },
+    { id: "d02", track: "curious-02" },
+    { id: "d03", track: "tension-01" },
+  ];
   const all = ["curious-01", "curious-02", "curious-03", "tension-01", "tension-02"];
   assert.equal(pickTrack("curious", ledger, all), "curious-03");
   assert.equal(pickTrack("tension", ledger, all), "tension-02");
   assert.equal(pickTrack("warm", [], ["warm-01"]), "warm-01");
+});
+
+test("bookkeeping is derived: ledger in id order, EPISODES.md current, credits complete", () => {
+  const ledger = musicLedger("d12-v03-rempengamanlift");
+  assert.ok(ledger.every((r, i) => i === 0 || ledger[i - 1].id < r.id), "id order");
+  assert.equal(ledger[ledger.length - 1].id, "d12-v02-pesawatterbang");
+  assert.equal(fs.readFileSync("EPISODES.md", "utf8"), renderEpisodesMd(), "run npm run episodes");
+  for (const id of episodeIds()) {
+    assert.deepEqual(creditIssues(id).filter((i) => i.level === "error"), [], id);
+  }
+  const text = creditsText("d12-v02-pesawatterbang");
+  assert.match(text, /Gambar: .*Daniels/);
+  assert.match(text, /Musik: "Sneaky Snitch.*Kevin MacLeod.*CC BY 3\.0/);
 });
 
 /* ---------------- golden: the 2026-12-10 batch ---------------- */

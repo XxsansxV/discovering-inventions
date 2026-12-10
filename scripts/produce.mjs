@@ -2,26 +2,21 @@
 /**
  * One-command production & QA CLI for Discovering Inventions.
  *
- * Usage:
- *   node scripts/produce.mjs <video-id-or-dir> [options]
- *
- * Options:
- *   --validate-only   Run script, credits, and voice audits without rendering
- *   --qa              Render single-image QA storyboard (default unless --validate-only)
- *   --render          Render final 1080x1920 30fps H.264 MP4 via generic `Video` composition
- *   --normalize       Apply 80Hz high-pass + -14 LUFS loudness normalization to voice.wav (backs up voice.raw.wav)
- *   --no-safe-zones   Hide dashed UI safe-zone overlay on QA storyboard
- *   --out <path>      Custom output path for MP4
- *   --qa-out <path>   Custom output path for QA storyboard PNG
+ * Usage: see HELP below (`npm run produce -- --help`).
  */
 
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { compareCaptionsToScript, formatMismatchLines } from "./caption-diff.mjs";
+import {
+  compareCaptionsToScript,
+  formatMismatchLines,
+} from "./caption-diff.mjs";
 import { ensureVoiceWav } from "./audio-utils.mjs";
+import { ensureVoiceMix, measureVoice, mixPublicPath } from "./lib/voice.mjs";
+import { creditIssues, creditsText, markRendered } from "./lib/episodes.ts";
 import { auditScript as schemaAuditScript } from "../src/schema.ts";
 import { layoutIssues } from "../src/layout/lint.ts";
 
@@ -32,83 +27,129 @@ const PUBLIC_DIR = path.join(REPO_ROOT, "public");
 
 const require = createRequire(path.join(REPO_ROOT, "package.json"));
 
+const HELP = `Usage: npm run produce -- <id...> | --all | --all-pending [options]
+
+  <id...>          One or more episode ids (folders under public/videos/)
+  --all            Every episode with a script.json
+  --all-pending    Episodes whose outputs are missing or older than script.json / voice.wav
+  --validate-only  Audits only (script, layout lint, captions, credits, voice)
+  --qa             QA storyboard PNG (default when nothing else is asked)
+  --boxes          QA storyboard with the layout engine's bounding boxes drawn on
+  --render         Final 1080x1920 30 fps H.264 MP4
+  --preview        Fast 540x960 MP4 for motion review
+  --concurrency N  Browser tabs per render (default: Remotion's choice)
+  --no-safe-zones  Hide the dashed safe-zone overlay on the QA storyboard
+  --out / --qa-out Custom output path (single id only)
+
+Outputs go to out/<id>/<id>.mp4, <id>-preview.mp4 and <id>-qa.png. The voice is always mixed
+through the loudness chain (80 Hz HPF, -14 LUFS, -1.5 dBTP; scripts/lib/voice.mjs) at render time.`;
+
 function parseArgs(argv) {
   const args = {
-    target: null,
+    targets: [],
+    all: false,
+    allPending: false,
     validateOnly: false,
     qa: false,
+    boxes: false,
     render: false,
-    normalize: false,
+    preview: false,
+    concurrency: null,
     showSafeZones: true,
     out: null,
     qaOut: null,
   };
-
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--validate-only") args.validateOnly = true;
     else if (a === "--qa") args.qa = true;
+    else if (a === "--boxes") args.qa = args.boxes = true;
     else if (a === "--render") args.render = true;
-    else if (a === "--normalize") args.normalize = true;
-    else if (a === "--no-safe-zones") args.showSafeZones = false;
+    else if (a === "--preview") args.preview = true;
+    else if (a === "--all") args.all = true;
+    else if (a === "--all-pending") args.allPending = true;
+    else if (a === "--normalize") {
+      console.log(
+        "[NOTE] --normalize is no longer needed: every render applies the loudness chain (W17).",
+      );
+    } else if (a === "--no-safe-zones") args.showSafeZones = false;
+    else if (a === "--concurrency" && argv[i + 1])
+      args.concurrency = Number(argv[++i]);
     else if (a === "--out" && argv[i + 1]) args.out = argv[++i];
     else if (a === "--qa-out" && argv[i + 1]) args.qaOut = argv[++i];
     else if (a === "--help" || a === "-h") {
-      console.log(
-        "Usage: node scripts/produce.mjs <video-id-or-dir> [--validate-only] [--qa] [--render] [--normalize] [--no-safe-zones] [--out <mp4>] [--qa-out <png>]",
-      );
+      console.log(HELP);
       process.exit(0);
-    } else if (!a.startsWith("-") && !args.target) {
-      args.target = a;
-    }
+    } else if (!a.startsWith("-")) args.targets.push(a);
+    else throw new Error(`Unknown option ${a}\n\n${HELP}`);
   }
-
-  if (!args.validateOnly && !args.qa && !args.render) {
+  if (!args.validateOnly && !args.qa && !args.render && !args.preview)
     args.qa = true;
-  }
   return args;
 }
 
 function resolveVideoDir(target) {
-  if (!target) {
-    throw new Error("Missing <video-id-or-dir>. Example: node scripts/produce.mjs d01-v01-wheel --qa");
-  }
   const candidates = [
     path.resolve(REPO_ROOT, target),
     path.join(PUBLIC_DIR, "videos", target),
-    path.join(REPO_ROOT, "src", "videos", target),
   ];
   for (const dir of candidates) {
-    if (fs.existsSync(path.join(dir, "script.json"))) {
-      return dir;
-    }
+    if (fs.existsSync(path.join(dir, "script.json"))) return dir;
   }
   throw new Error(
     `Could not find script.json for "${target}". Checked:\n  - ${candidates.join("\n  - ")}`,
   );
 }
 
+/** out/<id>/<id><suffix> — one folder per episode, named by the episode id (W11). */
+export const outputPath = (id, suffix) =>
+  path.join(REPO_ROOT, "out", id, `${id}${suffix}`);
+
+const mtime = (p) => (fs.existsSync(p) ? fs.statSync(p).mtimeMs : 0);
+
+/** Is any requested output missing or older than its inputs? */
+function isPending(dir, args) {
+  const id = path.basename(dir);
+  const newest = Math.max(
+    mtime(path.join(dir, "script.json")),
+    mtime(path.join(dir, "voice.wav")),
+    mtime(path.join(dir, "captions.json")),
+  );
+  const wanted = [];
+  if (args.qa) wanted.push("-qa.png");
+  if (args.render) wanted.push(".mp4");
+  if (args.preview) wanted.push("-preview.mp4");
+  if (wanted.length === 0) return true;
+  return wanted.some((s) => mtime(outputPath(id, s)) < newest);
+}
+
+function listTargets(args) {
+  const all = fs
+    .readdirSync(path.join(PUBLIC_DIR, "videos"))
+    .filter(
+      (d) =>
+        d !== "kit-demo" &&
+        fs.existsSync(path.join(PUBLIC_DIR, "videos", d, "script.json")),
+    )
+    .sort();
+  if (args.all) return all.map((d) => path.join(PUBLIC_DIR, "videos", d));
+  if (args.allPending)
+    return all
+      .map((d) => path.join(PUBLIC_DIR, "videos", d))
+      .filter((d) => isPending(d, args));
+  if (args.targets.length === 0)
+    throw new Error(`Missing episode id.\n\n${HELP}`);
+  return args.targets.map(resolveVideoDir);
+}
+
 function resolveAssetPublicPath(scriptId, file) {
   if (!file) return null;
   if (/^(https?:|data:|blob:)/.test(file)) return null;
   if (file.startsWith("/")) return path.join(PUBLIC_DIR, file.slice(1));
-  if (file.startsWith("assets/")) return path.join(PUBLIC_DIR, "videos", scriptId, file);
+  if (file.startsWith("assets/"))
+    return path.join(PUBLIC_DIR, "videos", scriptId, file);
   if (file.includes("/")) return path.join(PUBLIC_DIR, file);
   return path.join(PUBLIC_DIR, "videos", scriptId, file);
-}
-
-function deriveSlug(scriptId) {
-  // e.g. d01-v01-wheel -> 01-wheel
-  const m = scriptId.match(/^d\d+-v(\d+-.+)$/);
-  return m ? m[1] : scriptId;
-}
-
-function todayStr() {
-  const d = new Date();
-  const yyyy = d.getFullYear();
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const dd = String(d.getDate()).padStart(2, "0");
-  return `${yyyy}-${mm}-${dd}`;
 }
 
 function auditScript(script, { requireVoice = false, folderId } = {}) {
@@ -118,14 +159,20 @@ function auditScript(script, { requireVoice = false, folderId } = {}) {
   // Schema + rule audit lives in src/schema.ts (shared with `npm run validate`).
   const audit = schemaAuditScript(script, { folderId });
   for (const issue of audit.issues) {
-    (issue.level === "error" ? errors : warnings).push(`${issue.path}: ${issue.message}`);
+    (issue.level === "error" ? errors : warnings).push(
+      `${issue.path}: ${issue.message}`,
+    );
   }
   const { totalMs, charPct } = audit;
   // Collision / safe-zone lint (src/layout/lint.ts): errors when script.json is generated from a draft.
   if (errors.length === 0 && folderId) {
-    const generated = fs.existsSync(path.join(PUBLIC_DIR, "videos", folderId, "draft.json"));
+    const generated = fs.existsSync(
+      path.join(PUBLIC_DIR, "videos", folderId, "draft.json"),
+    );
     for (const issue of layoutIssues(script, generated ? "error" : "warning")) {
-      (issue.level === "error" ? errors : warnings).push(`${issue.path}: ${issue.message}`);
+      (issue.level === "error" ? errors : warnings).push(
+        `${issue.path}: ${issue.message}`,
+      );
     }
   }
   if (errors.length > 0 || !Array.isArray(script.scenes)) {
@@ -148,10 +195,14 @@ function auditScript(script, { requireVoice = false, folderId } = {}) {
     } else if (capPath) {
       try {
         const capData = JSON.parse(fs.readFileSync(capPath, "utf8"));
-        const tokens = Array.isArray(capData) ? capData : capData?.tokens ?? [];
+        const tokens = Array.isArray(capData)
+          ? capData
+          : (capData?.tokens ?? []);
         if (tokens.length > 0) {
           const withDtw = tokens.filter(
-            (t) => typeof t.timestampMs === "number" && Number.isFinite(t.timestampMs),
+            (t) =>
+              typeof t.timestampMs === "number" &&
+              Number.isFinite(t.timestampMs),
           ).length;
           if (withDtw < tokens.length * 0.5) {
             warnings.push(
@@ -170,7 +221,9 @@ function auditScript(script, { requireVoice = false, folderId } = {}) {
           }
         }
       } catch {
-        warnings.push(`Could not parse captions file: ${path.relative(REPO_ROOT, capPath)}`);
+        warnings.push(
+          `Could not parse captions file: ${path.relative(REPO_ROOT, capPath)}`,
+        );
       }
     }
   }
@@ -184,7 +237,9 @@ function auditScript(script, { requireVoice = false, folderId } = {}) {
     for (const img of scene.images ?? []) {
       const imgPath = resolveAssetPublicPath(script.id, img.file);
       if (imgPath && !fs.existsSync(imgPath)) {
-        errors.push(`Scene ${scene.id}: missing image ${path.relative(REPO_ROOT, imgPath)}`);
+        errors.push(
+          `Scene ${scene.id}: missing image ${path.relative(REPO_ROOT, imgPath)}`,
+        );
       }
     }
   }
@@ -192,256 +247,248 @@ function auditScript(script, { requireVoice = false, folderId } = {}) {
   return { errors, warnings, totalMs, charPct };
 }
 
-function auditCredits(script, videoDir) {
-  const warnings = [];
+/** Credits (shared with validate): images need credits.json entries, music comes from licenses.md. */
+function auditCredits(script) {
   const errors = [];
-
-  const requiredImages = new Set();
-  for (const scene of script.scenes ?? []) {
-    for (const img of scene.images ?? []) {
-      requiredImages.add(img.file);
-    }
-  }
-
-  if (requiredImages.size > 0) {
-    const creditCandidates = [
-      path.join(videoDir, "credits.json"),
-      path.join(PUBLIC_DIR, "videos", script.id, "credits.json"),
-      path.join(REPO_ROOT, "src", "videos", script.id, "credits.json"),
-    ];
-    const creditsPath = creditCandidates.find((p) => fs.existsSync(p));
-    if (!creditsPath) {
-      errors.push("Missing credits.json for scene images.");
-    } else {
-      const raw = JSON.parse(fs.readFileSync(creditsPath, "utf8"));
-      const entries = Array.isArray(raw) ? raw : raw.images ?? raw.credits ?? [];
-      const byFile = new Map(entries.map((e) => [e.file, e]));
-      for (const file of requiredImages) {
-        const entry = byFile.get(file);
-        if (!entry) {
-          errors.push(`Image "${file}" is not logged in credits.json.`);
-        } else if (!entry.sourceUrl || !entry.author || !entry.license) {
-          warnings.push(`Image "${file}" has incomplete fields in credits.json.`);
-        }
-      }
-    }
-  }
-
-  if (script.music?.file) {
-    const licensesPath = path.join(PUBLIC_DIR, "music", "licenses.md");
-    const baseName = path.basename(script.music.file);
-    if (!fs.existsSync(licensesPath)) {
-      warnings.push("Missing public/music/licenses.md.");
-    } else {
-      const text = fs.readFileSync(licensesPath, "utf8");
-      if (!text.includes(baseName)) {
-        warnings.push(`Music track "${baseName}" not found in public/music/licenses.md.`);
-      }
-    }
-  }
-
+  const warnings = [];
+  for (const i of creditIssues(script.id)) (i.level === "error" ? errors : warnings).push(`credits: ${i.message}`);
   return { errors, warnings };
 }
 
-function auditVoice(voicePath, normalize) {
-  const result = {
-    durationSec: null,
-    lufs: null,
-    truePeak: null,
-    longSilences: 0,
-    normalized: false,
-    warnings: [],
-  };
+/** Raw voice report: duration, loudness before the render chain, long silences. */
+function auditVoice(voicePath) {
+  const result = { durationSec: null, raw: null, warnings: [] };
   if (!voicePath || !fs.existsSync(voicePath)) return result;
-
   try {
-    const probe = execFileSync(
-      "ffprobe",
-      ["-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", voicePath],
-      { encoding: "utf8" },
-    ).trim();
-    result.durationSec = parseFloat(probe);
+    result.durationSec = parseFloat(
+      execFileSync(
+        "ffprobe",
+        [
+          "-v",
+          "error",
+          "-show_entries",
+          "format=duration",
+          "-of",
+          "default=noprint_wrappers=1:nokey=1",
+          voicePath,
+        ],
+        {
+          encoding: "utf8",
+        },
+      ).trim(),
+    );
   } catch {
-    result.warnings.push("ffprobe unavailable; skipped audio duration check.");
+    result.warnings.push("ffprobe unavailable; skipped audio checks.");
     return result;
   }
-
-  if (normalize) {
-    const rawBackup = voicePath.replace(/\.wav$/i, ".raw.wav");
-    if (!fs.existsSync(rawBackup)) {
-      fs.copyFileSync(voicePath, rawBackup);
-    }
-    const tmpOut = `${voicePath}.norm.wav`;
-    execFileSync(
-      "ffmpeg",
-      [
-        "-y",
-        "-i",
-        rawBackup,
-        "-af",
-        "highpass=f=80,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.84:attack=5:release=50:level=disabled",
-        "-ar",
-        "44100",
-        tmpOut,
-      ],
-      { stdio: "pipe" },
+  result.raw = measureVoice(voicePath);
+  if (result.raw?.longSilences)
+    result.warnings.push(
+      `Detected ${result.raw.longSilences} silence gap(s) > 1.5 s in voice.wav.`,
     );
-    fs.renameSync(tmpOut, voicePath);
-    result.normalized = true;
-  }
-
-  try {
-    const run = spawnSync(
-      "ffmpeg",
-      [
-        "-i",
-        voicePath,
-        "-af",
-        "ebur128=peak=true,silencedetect=noise=-40dB:d=1.5",
-        "-f",
-        "null",
-        "-",
-      ],
-      { encoding: "utf8" },
-    );
-    parseAudioLog(run.stderr || "", result);
-  } catch {
-    result.warnings.push("ffmpeg unavailable; skipped loudness/silence audit.");
-  }
-
   return result;
 }
 
-function parseAudioLog(log, result) {
-  const iMatches = [...log.matchAll(/I:\s*(-?\d+(?:\.\d+)?)\s*LUFS/g)];
-  if (iMatches.length > 0) {
-    result.lufs = parseFloat(iMatches[iMatches.length - 1][1]);
-  }
-  const tpMatches = [...log.matchAll(/Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS/g)];
-  if (tpMatches.length > 0) {
-    result.truePeak = parseFloat(tpMatches[tpMatches.length - 1][1]);
-  }
-  const silences = [...log.matchAll(/silence_duration:\s*(\d+(?:\.\d+)?)/g)];
-  result.longSilences = silences.length;
+const fmtLoud = (m) =>
+  m && m.lufs !== null
+    ? `${m.lufs.toFixed(1)} LUFS / ${m.truePeak?.toFixed(1)} dBTP`
+    : "n/a";
 
-  if (result.truePeak !== null && result.truePeak > -0.3) {
-    result.warnings.push(`Voice peaks near clipping (${result.truePeak.toFixed(1)} dBFS).`);
-  }
-  if (result.lufs !== null && (result.lufs < -22 || result.lufs > -10)) {
-    result.warnings.push(
-      `Voice loudness is ${result.lufs.toFixed(1)} LUFS (target ~-14 LUFS; run with --normalize to level).`,
-    );
-  }
-  if (result.longSilences > 0) {
-    result.warnings.push(`Detected ${result.longSilences} silence gap(s) > 1.5s in voice.wav.`);
-  }
-}
-
-async function main() {
-  const args = parseArgs(process.argv.slice(2));
-  const videoDir = resolveVideoDir(args.target);
-  const scriptPath = path.join(videoDir, "script.json");
-  const script = JSON.parse(fs.readFileSync(scriptPath, "utf8"));
-
-  // Auto-convert any dropped non-WAV voice file (e.g. .m4a, .opus, .ogg, .mp3) to voice.wav
+/** Audit one episode; returns { script, ok } and prints the report. */
+function auditEpisode(videoDir, args) {
+  const script = JSON.parse(
+    fs.readFileSync(path.join(videoDir, "script.json"), "utf8"),
+  );
   const voiceEnsure = ensureVoiceWav(videoDir, script.voiceFile || "voice.wav");
   if (voiceEnsure.convertedFrom) {
     console.log(
       `[AUDIO] Auto-converted "${voiceEnsure.convertedFrom}" -> voice.wav (48 kHz 16-bit PCM, original preserved)`,
     );
   }
-
+  const needVoice = args.render || args.preview;
   const scriptAudit = auditScript(script, {
-    requireVoice: args.render || args.normalize,
+    requireVoice: needVoice,
     folderId: path.basename(videoDir),
   });
-  const creditsAudit = auditCredits(script, videoDir);
-  const voicePath = voiceEnsure.voicePath ?? resolveAssetPublicPath(script.id, script.voiceFile);
-  const voiceAudit = auditVoice(voicePath, args.normalize);
-
-  const allErrors = [...scriptAudit.errors, ...creditsAudit.errors];
-  const allWarnings = [...scriptAudit.warnings, ...creditsAudit.warnings, ...voiceAudit.warnings];
-
-  console.log(`\n=== PRODUCE: ${script.id} [lang=${script.lang ?? "id"}] ("${script.title}") ===`);
+  const creditsAudit = auditCredits(script);
+  const voicePath =
+    voiceEnsure.voicePath ??
+    resolveAssetPublicPath(script.id, script.voiceFile);
+  const voiceAudit = auditVoice(voicePath);
+  const errors = [...scriptAudit.errors, ...creditsAudit.errors];
+  const warnings = [
+    ...scriptAudit.warnings,
+    ...creditsAudit.warnings,
+    ...voiceAudit.warnings,
+  ];
   console.log(
-    `Audit: ${script.scenes.length} scenes | ${(scriptAudit.totalMs / 1000).toFixed(2)}s | chars ${scriptAudit.charPct.toFixed(0)}% | ` +
-      `voice ${voiceAudit.lufs !== null ? `${voiceAudit.lufs.toFixed(1)} LUFS` : "n/a"}${voiceAudit.normalized ? " (normalized)" : ""}`,
+    `\n=== PRODUCE: ${script.id} [lang=${script.lang ?? "id"}] ("${script.title}") ===`,
   );
+  console.log(
+    `Audit: ${script.scenes.length} scenes | ${(scriptAudit.totalMs / 1000).toFixed(2)}s | chars ${scriptAudit.charPct.toFixed(0)}% | raw voice ${fmtLoud(voiceAudit.raw)}`,
+  );
+  for (const w of warnings) console.log(`  [WARN]  ${w}`);
+  for (const e of errors) console.error(`  [ERROR] ${e}`);
+  return { script, voicePath, errors, warnings };
+}
 
-  if (allWarnings.length > 0) {
-    for (const w of allWarnings) console.log(`  [WARN]  ${w}`);
-  }
-  if (allErrors.length > 0) {
-    for (const e of allErrors) console.error(`  [ERROR] ${e}`);
-    process.exitCode = 1;
-    if (args.validateOnly) return;
-    throw new Error(`Aborting render due to ${allErrors.length} audit error(s).`);
-  }
-
-  if (args.validateOnly) {
-    console.log("Validation passed with 0 errors.\n");
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const dirs = listTargets(args);
+  if (dirs.length === 0) {
+    console.log("Nothing pending.");
     return;
+  }
+  if (dirs.length > 1 && (args.out || args.qaOut))
+    throw new Error("--out / --qa-out work with a single episode only");
+
+  const audited = dirs.map((d) => auditEpisode(d, args));
+  const failed = audited.filter((a) => a.errors.length > 0);
+  if (failed.length > 0) process.exitCode = 1;
+  if (args.validateOnly) {
+    console.log(
+      `\n${audited.length - failed.length}/${audited.length} episode(s) pass validation.`,
+    );
+    return;
+  }
+  const todo = audited.filter((a) => a.errors.length === 0);
+  for (const f of failed)
+    console.error(
+      `Skipping ${f.script.id}: ${f.errors.length} audit error(s).`,
+    );
+  if (todo.length === 0) throw new Error("Nothing to render.");
+
+  // W17: build the voice mixes first; the bundle snapshots public/ when it is created.
+  const mixes = new Map();
+  if (args.render || args.preview) {
+    for (const { script, voicePath } of todo) {
+      if (!voicePath || !fs.existsSync(voicePath)) continue;
+      mixes.set(script.id, ensureVoiceMix(voicePath));
+    }
   }
 
   const { bundle } = require("@remotion/bundler");
-  const { selectComposition, renderStill, renderMedia } = require("@remotion/renderer");
+  const {
+    selectComposition,
+    renderStill,
+    renderMedia,
+  } = require("@remotion/renderer");
 
+  // One bundle per invocation, kept on disk under out/ (not the small /tmp tmpfs) and always removed.
+  const bundleDir = path.join(REPO_ROOT, "out", `.bundle-${process.pid}`);
   const t0 = Date.now();
-  const serveUrl = await bundle({
-    entryPoint: path.join(REPO_ROOT, "src", "index.ts"),
-    publicDir: PUBLIC_DIR,
-  });
-
-  const slug = deriveSlug(script.id);
-  const outDir = path.join(REPO_ROOT, "out", todayStr());
-  fs.mkdirSync(outDir, { recursive: true });
-
-  let qaPath = null;
-  let mp4Path = null;
-
-  if (args.qa) {
-    qaPath = args.qaOut ? path.resolve(REPO_ROOT, args.qaOut) : path.join(outDir, `${slug}-qa.png`);
-    fs.mkdirSync(path.dirname(qaPath), { recursive: true });
-    const qaComp = await selectComposition({
-      serveUrl,
-      id: "Video-QASheet",
-      inputProps: { script, showSafeZones: args.showSafeZones },
+  let serveUrl;
+  try {
+    serveUrl = await bundle({
+      entryPoint: path.join(REPO_ROOT, "src", "index.ts"),
+      publicDir: PUBLIC_DIR,
+      outDir: bundleDir,
     });
-    await renderStill({
-      composition: qaComp,
-      serveUrl,
-      output: qaPath,
-      frame: 0,
-      inputProps: { script, showSafeZones: args.showSafeZones },
-    });
-    console.log(`QA Sheet: ${path.relative(REPO_ROOT, qaPath)} (${qaComp.width}x${qaComp.height})`);
+    console.log(`\nBundled once in ${((Date.now() - t0) / 1000).toFixed(1)}s.`);
+
+    let broken = 0;
+    for (const { script, warnings } of todo) {
+      const t1 = Date.now();
+      try {
+        const done = [];
+        fs.mkdirSync(path.join(REPO_ROOT, "out", script.id), {
+          recursive: true,
+        });
+
+        if (args.qa) {
+          const qaPath = args.qaOut
+            ? path.resolve(REPO_ROOT, args.qaOut)
+            : outputPath(script.id, "-qa.png");
+          fs.mkdirSync(path.dirname(qaPath), { recursive: true });
+          const inputProps = {
+            script,
+            showSafeZones: args.showSafeZones,
+            showBoxes: args.boxes,
+          };
+          const comp = await selectComposition({
+            serveUrl,
+            id: "Video-QASheet",
+            inputProps,
+          });
+          await renderStill({
+            composition: comp,
+            serveUrl,
+            output: qaPath,
+            frame: 0,
+            inputProps,
+          });
+          done.push(
+            `QA ${path.relative(REPO_ROOT, qaPath)} (${comp.width}x${comp.height})`,
+          );
+        }
+
+        if (args.render || args.preview) {
+          // W17: the voice always goes through the loudness chain; voice.wav itself is untouched.
+          let mixed = script;
+          const mix = mixes.get(script.id);
+          if (mix) {
+            mixed = { ...script, voiceFile: mixPublicPath(script.id) };
+            done.push(
+              `voice mix ${fmtLoud(mix.measured)}${mix.rebuilt ? " (rebuilt)" : " (cached)"}`,
+            );
+          }
+          const comp = await selectComposition({
+            serveUrl,
+            id: "Video",
+            inputProps: { script: mixed },
+          });
+          const jobs = [];
+          if (args.render)
+            jobs.push({ suffix: ".mp4", scale: 1, crf: null, out: args.out });
+          if (args.preview)
+            jobs.push({
+              suffix: "-preview.mp4",
+              scale: 0.5,
+              crf: 28,
+              out: null,
+            });
+          for (const job of jobs) {
+            const file = job.out
+              ? path.resolve(REPO_ROOT, job.out)
+              : outputPath(script.id, job.suffix);
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            await renderMedia({
+              composition: comp,
+              serveUrl,
+              codec: "h264",
+              pixelFormat: "yuv420p",
+              outputLocation: file,
+              inputProps: { script: mixed },
+              scale: job.scale,
+              ...(job.crf ? { crf: job.crf } : {}),
+              ...(args.concurrency ? { concurrency: args.concurrency } : {}),
+            });
+            if (job.suffix === ".mp4" && !job.out) {
+            // W16: upload credits (images from credits.json, music from licenses.md) and the ledger.
+            fs.writeFileSync(outputPath(script.id, "-credits.txt"), creditsText(script.id));
+            markRendered(script.id, new Date().toISOString().slice(0, 10));
+          }
+          const mb = (fs.statSync(file).size / (1024 * 1024)).toFixed(2);
+            done.push(
+              `${path.relative(REPO_ROOT, file)} (${comp.durationInFrames}f, ${mb} MB)`,
+            );
+          }
+        }
+        console.log(
+          `✓ ${script.id} in ${((Date.now() - t1) / 1000).toFixed(1)}s · ${warnings.length} warning(s) · ${done.join(" · ")}`,
+        );
+      } catch (err) {
+        broken++;
+        process.exitCode = 1;
+        console.error(`✗ ${script.id}: ${err.message || err}`);
+      }
+    }
+    if (broken) console.error(`${broken} episode(s) failed to render.`);
+  } finally {
+    fs.rmSync(bundleDir, { recursive: true, force: true });
   }
-
-  if (args.render) {
-    mp4Path = args.out ? path.resolve(REPO_ROOT, args.out) : path.join(outDir, `${slug}.mp4`);
-    fs.mkdirSync(path.dirname(mp4Path), { recursive: true });
-    const videoComp = await selectComposition({
-      serveUrl,
-      id: "Video",
-      inputProps: { script },
-    });
-    await renderMedia({
-      composition: videoComp,
-      serveUrl,
-      codec: "h264",
-      pixelFormat: "yuv420p",
-      outputLocation: mp4Path,
-      inputProps: { script },
-    });
-    const sizeMb = (fs.statSync(mp4Path).size / (1024 * 1024)).toFixed(2);
-    console.log(
-      `Rendered: ${path.relative(REPO_ROOT, mp4Path)} (${videoComp.durationInFrames}f @ ${videoComp.fps}fps, ${sizeMb} MB)`,
-    );
-  }
-
-  const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
   console.log(
-    `Done in ${elapsed}s · 0 errors · ${allWarnings.length} warning(s)${qaPath ? ` · QA ready` : ""}${mp4Path ? ` · MP4 ready` : ""}.\n`,
+    `\nDone: ${todo.length} episode(s) in ${((Date.now() - t0) / 1000).toFixed(1)}s${failed.length ? `, ${failed.length} skipped` : ""}.`,
   );
 }
 

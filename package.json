@@ -39,8 +39,12 @@
     "validate": "node scripts/validate.ts",
     "convert": "node scripts/convert.ts",
     "transcribe": "node scripts/transcribe.mjs",
+    "captions:fix": "node scripts/captions-fix.ts",
+    "image:fetch": "node scripts/image-fetch.ts",
     "doctor": "node scripts/doctor.mjs",
     "catalog": "node scripts/chatgpt-catalog.mjs",
+    "props:measure": "node scripts/props-measure.ts",
+    "episodes": "node scripts/episodes.ts",
     "test": "node --test tests/*.test.ts"
   },
   "allowScripts": {

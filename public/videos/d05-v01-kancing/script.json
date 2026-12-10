@@ -280,7 +280,7 @@
           ],
           "figure": "noble",
           "x": 0.62,
-          "scale": 0.765,
+          "scale": 0.846,
           "flip": true
         }
       ],
@@ -299,9 +299,9 @@
           "enter": "none",
           "color": "teal",
           "delay": 8,
-          "x": 0.48,
-          "y": 0.49,
-          "size": 126
+          "x": 0.56,
+          "y": 0.46,
+          "size": 91
         }
       ],
       "text": [
@@ -551,7 +551,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 1.007,
           "fromPose": "look-up"
         },
@@ -563,7 +563,7 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.68,
+          "x": 0.65,
           "scale": 0.926,
           "flip": true,
           "fromPose": "build"
@@ -577,16 +577,16 @@
           "delay": 4,
           "x": 0.44,
           "y": 0.56,
-          "size": 165
+          "size": 107
         },
         {
           "name": "jacket",
           "enter": "none",
           "color": "amber",
           "delay": 8,
-          "x": 0.56,
-          "y": 0.46,
-          "size": 126
+          "x": 0.44,
+          "y": 0.49,
+          "size": 91
         }
       ],
       "text": [
@@ -597,14 +597,14 @@
           "text": "LUBANG KANCING",
           "color": "coral",
           "targetX": 0.44,
-          "targetY": 0.54,
-          "labelX": 0.2,
+          "targetY": 0.547,
+          "labelX": 0.64,
           "labelY": 0.41
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "closeup",
       "fx": [
         "sparkle"
       ],

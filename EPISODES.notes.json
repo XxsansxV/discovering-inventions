@@ -1,0 +1,78 @@
+{
+  "_about": "Hand-kept facts `npm run episodes` cannot derive: owner, rendered/posted, free-text notes. Everything else in EPISODES.md is generated.",
+  "episodes": {
+    "d01-v01-wheel": {
+      "rendered": true,
+      "notes": "Legacy English reference & regression fixture"
+    },
+    "d01-v02-roda": {
+      "rendered": true,
+      "notes": "First Indonesian episode"
+    },
+    "d01-v03-zipper": {
+      "rendered": true,
+      "notes": "Uses zipper, claspLocker, buttonBoot, jacket, patentDoc props"
+    },
+    "d02-v01-gunting": {
+      "rendered": true,
+      "notes": "Uses scissors & springScissors props; review voice-vs-script mismatches (draft s6 absent in voice, 3 Whisper small typos)"
+    },
+    "d03-v01-paperclip": {
+      "rendered": true,
+      "notes": "Adds paperClip prop; voice differs from original draft, so narration/text/callouts rewritten to match the recording (user-approved); voice peaks at 0 dBFS (not fixed)"
+    },
+    "d02-v02-sikatgigi": {
+      "rendered": true,
+      "notes": "Adds toothbrush prop; normalized voice (-18.3 to -14.1 LUFS); draft s10 absent in voiceover; review 2 Whisper mismatches (\"selera\" vs \"sudah ada\", \"ke-15\" vs \"kelima belas\")"
+    },
+    "d04-v01-peniti": {
+      "rendered": true,
+      "notes": "Adds safetyPin prop & 1849 US Patent 6,281 drawing; voice peaks near clipping (-0.1 dBFS, not modified); 1 Whisper numeric diff (\"400\" vs \"empat ratus\")"
+    },
+    "d05-v02-microwave": {
+      "rendered": true,
+      "notes": "Adds microwave & magnetron props; voice peaks near clipping (0.0 dBFS, not modified); review 3 Whisper mismatches (\"Insignor\" vs \"insinyur\", \"Raythe Range,\" vs \"Radarange,\", \"dibekercil.\" vs \"diperkecil.\")"
+    },
+    "d07-v01-penisilin": {
+      "rendered": true,
+      "notes": "Adds petriDish, fungus, bacteria, pillBottle props; normalized voice (-19.0 to -16.3 LUFS); review 3 Whisper mismatches (\"penuhan\" vs \"penemuan\", \"demam produksinya\" vs \"dan memproduksinya\", \"Fleury,\" vs \"Florey,\")"
+    },
+    "d09-v01-postit": {
+      "rendered": true,
+      "notes": "Uses stickyNote, questionMark, gear, book, crate props; voice -16.6 LUFS peaks near clipping (0.1 dBFS, not modified); 1 ASR typo aligned (\"Frye\" -> \"Fry\", 103/103 match)"
+    },
+    "d09-v02-Velcro": {
+      "rendered": true,
+      "notes": "Adds burdockBurr, fabricLoop, hookLoopFastener props; voice -17.5 LUFS (0 warnings); 5 ASR typos aligned (95/95 match)"
+    },
+    "d10-v01-keripikkentang": {
+      "owner": "opencode-agent",
+      "rendered": true,
+      "notes": "Adds potato, potatoChip, knife props; 14-scene draft timed from DTW captions; 4 ASR typos aligned (94/94 match); voice -16.9 LUFS, peaks 0.0 dBFS (flagged)"
+    },
+    "d05-v01-kancing": {
+      "rendered": true,
+      "notes": "Adds button prop; s2 split (>5 s); voice -17.7 LUFS; 2 ASR typos aligned + captions fixed (\"satupun\" -> \"satu pun\", \"sebelum asahi\" -> \"sebelum Masehi\"); voice says \"2000 sebelum Masehi\" vs script \"dua ribu SM\" (same meaning)"
+    },
+    "d11-v01-payung": {
+      "rendered": true,
+      "notes": "Adds umbrella prop; draft pose \"open\" -> point; voice -17.7 LUFS, peaks 0.0 dBFS (flagged); 1 ASR typo aligned (84/84 match)"
+    },
+    "d11-v02-garpu": {
+      "rendered": true,
+      "notes": "Adds fork prop; voice -17.8 LUFS (0 warnings); 2 ASR typos aligned (90/90 match)"
+    },
+    "d12-v01-sepeda": {
+      "rendered": true,
+      "notes": "Adds bicycle, draisine props; s11 yearStamp 1885 -> 1880 (facts say 1880-an); 5 ASR typos aligned + 5 proper-noun caption fixes (Drais, Laufmaschine, velocipede, dijuluki, boneshaker); voice -16.9 LUFS, peaks 0.0 dBFS (flagged)"
+    },
+    "d12-v02-pesawatterbang": {
+      "rendered": true,
+      "notes": "Adds airplane, wrightFlyer props + 1903 Daniels first-flight photo (PD, LOC); draft pose \"determined\" -> point; 2 ASR typos aligned (91/91 match); voice -17.4 LUFS, peaks 0.0 dBFS (flagged)"
+    },
+    "d12-v03-rempengamanlift": {
+      "rendered": true,
+      "notes": "Adds elevatorPlatform, safetyBrake props; s4/s5 yearStamp 1852 -> 1850 (facts say \"1850-an\"); Otis 1854 image dropped (signed modern painting, PD status unclear); voice says \"tersebut\" vs script \"itu\" (s5, captions keep voice); 1 ASR typo aligned; voice -17.7 LUFS, peaks -0.1 dBFS (flagged)"
+    }
+  }
+}

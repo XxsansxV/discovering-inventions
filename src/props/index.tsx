@@ -434,7 +434,9 @@ export const PropPreview: React.FC<{
   size?: number;
   color?: ColorName;
   localFrame?: number;
-}> = ({ name, size = 148, color = "amber", localFrame = 28 }) => {
+  /** Measurement mode: no diagram halo. */
+  noHalo?: boolean;
+}> = ({ name, size = 148, color = "amber", localFrame = 28, noHalo = false }) => {
   const Drawing = DRAWINGS[name];
   const meta = PROP_META[name];
   if (!Drawing) return null;
@@ -447,7 +449,7 @@ export const PropPreview: React.FC<{
         time={localFrame / LAYOUT.fps}
         localFrame={localFrame}
         shudder={false}
-        showHalo={Boolean(meta.diagramHalo)}
+        showHalo={!noHalo && Boolean(meta.diagramHalo)}
       />
     </svg>
   );

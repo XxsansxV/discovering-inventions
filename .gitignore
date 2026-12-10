@@ -26,3 +26,5 @@ public/videos/**/*.wma
 **/*.raw.wav
 **/*.norm.wav
 **/*.converting.wav
+# Derived render mix (scripts/lib/voice.mjs)
+public/videos/**/.cache/

@@ -10,6 +10,8 @@ import { calculatePropsSheetMetadata, PropsSheet } from "./kit/PropsSheet";
 import { StickmanSheet } from "./kit/StickmanSheet";
 import { TransitionsSheet } from "./kit/TransitionsSheet";
 import { calculateQASheetMetadata, VideoQASheet } from "./kit/VideoQASheet";
+import { boundsSheetSize, PropBoundsSheet } from "./kit/PropBoundsSheet";
+import { calculatePropScaleMetadata, PropScaleSheet } from "./kit/PropScaleSheet";
 import type { Script } from "./script";
 import { LAYOUT } from "./theme";
 import demoScriptJson from "../public/videos/kit-demo/script.json";
@@ -34,6 +36,22 @@ export const RemotionRoot: React.FC = () => {
         fps={LAYOUT.fps}
         width={1470}
         height={2490}
+      />
+      <Composition
+        id="Kit-PropScale"
+        component={PropScaleSheet}
+        durationInFrames={1}
+        fps={LAYOUT.fps}
+        width={2000}
+        height={2000}
+        calculateMetadata={calculatePropScaleMetadata}
+      />
+      <Composition
+        id="Kit-PropBounds"
+        component={PropBoundsSheet}
+        durationInFrames={1}
+        fps={LAYOUT.fps}
+        {...boundsSheetSize()}
       />
       <Composition
         id="Kit-Props"

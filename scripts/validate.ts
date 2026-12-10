@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 import { auditDraft, auditScript, OverridesSchema, zodIssues, type Issue, type Overrides } from "../src/schema.ts";
 import { effectiveDraft } from "./lib/overrides.ts";
 import { layoutIssues } from "../src/layout/lint.ts";
+import { creditIssues } from "./lib/episodes.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VIDEOS_DIR = path.join(REPO_ROOT, "public", "videos");
@@ -72,6 +73,8 @@ export const validateFolder = (dir: string): Record<string, Issue[]> => {
       const layout = audit.some((i) => i.level === "error") ? [] : layoutIssues(data, generated ? "error" : "warning");
       results["script.json"] = [...audit, ...layout];
     }
+    const credits = creditIssues(folderId).map((c) => ({ ...c, path: "credits" }));
+    if (credits.length) results["credits.json"] = credits;
   }
 
   if (Object.keys(results).length === 0) {

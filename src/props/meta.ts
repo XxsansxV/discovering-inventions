@@ -43,12 +43,12 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   solidWheel: { defaultPlacement: "floating", heroBoost: 1.38, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, holdable: { grip: { x: 0.26, y: 0.58 }, hands: 2, autoCarry: true } },
   pottersWheel: { defaultPlacement: "grounded", heroBoost: 1.48, groundBottomFrac: 0.92, bodyHeightFrac: 0.78, workstation: { reach: { x: 0.5, y: 0.34 } } },
   clayLump: { defaultPlacement: "grounded", heroBoost: 1.36, groundBottomFrac: 0.92, bodyHeightFrac: 0.68, workstation: { reach: { x: 0.5, y: 0.32 } } },
-  sack: { defaultPlacement: "grounded", heroBoost: 1.22, groundBottomFrac: 0.91, bodyHeightFrac: 0.66, pullable: { ring: { x: 0.2, y: 0.62 } }, shudderOnGag: true },
+  sack: { defaultPlacement: "grounded", heroBoost: 1.22, groundBottomFrac: 0.91, bodyHeightFrac: 0.79, pullable: { ring: { x: 0.2, y: 0.62 } }, shudderOnGag: true },
   rope: { defaultPlacement: "floating", heroBoost: 1.0, groundBottomFrac: 0.55, bodyHeightFrac: 0.2, tether: true },
   woodenCart: { defaultPlacement: "grounded", heroBoost: 1.54, groundBottomFrac: 0.9, bodyHeightFrac: 0.68 },
   spokedCart: { defaultPlacement: "grounded", heroBoost: 1.56, groundBottomFrac: 0.9, bodyHeightFrac: 0.72 },
   axle: { defaultPlacement: "floating", heroBoost: 1.38, groundBottomFrac: 0.85, bodyHeightFrac: 0.68, diagramHalo: true },
-  lightbulb: { defaultPlacement: "floating", heroBoost: 1.12, groundBottomFrac: 0.92, bodyHeightFrac: 0.82, holdable: { grip: { x: 0.5, y: 0.9 }, hands: 1, scale: 0.6 }, states: ["on", "off"], focus: true },
+  lightbulb: { defaultPlacement: "floating", heroBoost: 1.12, groundBottomFrac: 0.92, bodyHeightFrac: 1.0, holdable: { grip: { x: 0.5, y: 0.9 }, hands: 1, scale: 0.6 }, states: ["on", "off"], focus: true },
   gear: { defaultPlacement: "floating", heroBoost: 1.24, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
   crate: { defaultPlacement: "grounded", heroBoost: 1.22, groundBottomFrac: 0.91, bodyHeightFrac: 0.68, pullable: { ring: { x: 0.14, y: 0.63 } }, shudderOnGag: true, holdable: { grip: { x: 0.24, y: 0.56 }, hands: 2, scale: 0.75 } },
   clayPot: { defaultPlacement: "floating", heroBoost: 1.12, groundBottomFrac: 0.88, bodyHeightFrac: 0.7, holdable: { grip: { x: 0.3, y: 0.6 }, hands: 2, scale: 0.7 } },
@@ -62,22 +62,22 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   zipper: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.92, bodyHeightFrac: 0.84 },
   claspLocker: { defaultPlacement: "floating", heroBoost: 1.38, groundBottomFrac: 0.9, bodyHeightFrac: 0.82, shudderOnGag: true },
   buttonBoot: { defaultPlacement: "grounded", heroBoost: 1.36, groundBottomFrac: 0.91, bodyHeightFrac: 0.78 },
-  jacket: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, holdable: { grip: { x: 0.32, y: 0.3 }, hands: 2, scale: 0.75 } },
+  jacket: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.98, bodyHeightFrac: 0.8, holdable: { grip: { x: 0.32, y: 0.3 }, hands: 2, scale: 0.75 } },
   patentDoc: { defaultPlacement: "floating", heroBoost: 1.24, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, holdable: { grip: { x: 0.3, y: 0.6 }, hands: 2, scale: 0.7 } },
-  scissors: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.9, bodyHeightFrac: 0.78, holdable: { grip: { x: 0.28, y: 0.52 }, hands: 1, scale: 0.6 } },
-  springScissors: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.9, bodyHeightFrac: 0.76, holdable: { grip: { x: 0.28, y: 0.52 }, hands: 1, scale: 0.6 } },
+  scissors: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.78, bodyHeightFrac: 0.48, holdable: { grip: { x: 0.28, y: 0.52 }, hands: 1, scale: 0.6 } },
+  springScissors: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.76, bodyHeightFrac: 0.47, holdable: { grip: { x: 0.28, y: 0.52 }, hands: 1, scale: 0.6 } },
   paperClip: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.88, bodyHeightFrac: 0.78 },
-  toothbrush: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, holdable: { grip: { x: 0.24, y: 0.68 }, hands: 1, scale: 0.6 } },
-  safetyPin: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.88, bodyHeightFrac: 0.76 },
+  toothbrush: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.74, bodyHeightFrac: 0.55, holdable: { grip: { x: 0.24, y: 0.68 }, hands: 1, scale: 0.6 } },
+  safetyPin: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.77, bodyHeightFrac: 0.54 },
   microwave: { defaultPlacement: "grounded", heroBoost: 1.46, groundBottomFrac: 0.91, bodyHeightFrac: 0.72 },
-  magnetron: { defaultPlacement: "floating", heroBoost: 1.4, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
+  magnetron: { defaultPlacement: "floating", heroBoost: 1.4, groundBottomFrac: 0.82, bodyHeightFrac: 0.62, diagramHalo: true },
   petriDish: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, holdable: { grip: { x: 0.3, y: 0.6 }, hands: 2, scale: 0.6 } },
   fungus: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
-  bacteria: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.88, bodyHeightFrac: 0.76, diagramHalo: true },
+  bacteria: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.76, bodyHeightFrac: 0.47, diagramHalo: true },
   pillBottle: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.9, bodyHeightFrac: 0.78, holdable: { grip: { x: 0.5, y: 0.6 }, hands: 1, scale: 0.55 } },
   burdockBurr: { defaultPlacement: "floating", heroBoost: 1.38, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
-  fabricLoop: { defaultPlacement: "floating", heroBoost: 1.32, groundBottomFrac: 0.88, bodyHeightFrac: 0.72, diagramHalo: true },
-  hookLoopFastener: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.9, bodyHeightFrac: 0.82, diagramHalo: true },
+  fabricLoop: { defaultPlacement: "floating", heroBoost: 1.32, groundBottomFrac: 0.81, bodyHeightFrac: 0.4, diagramHalo: true },
+  hookLoopFastener: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.82, bodyHeightFrac: 0.63, diagramHalo: true },
   potato: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.84, bodyHeightFrac: 0.6, holdable: { grip: { x: 0.5, y: 0.55 }, hands: 1, scale: 0.55 } },
   potatoChip: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.82, bodyHeightFrac: 0.62, holdable: { grip: { x: 0.5, y: 0.6 }, hands: 1, scale: 0.5 } },
   knife: { defaultPlacement: "floating", heroBoost: 1.3, groundBottomFrac: 0.84, bodyHeightFrac: 0.44 },
@@ -93,7 +93,12 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
 };
 
 /** Largest on-screen prop size in px (see getPropDisplaySize). */
-export const PROP_DISPLAY_CAP = 370;
+/**
+ * Sanity cap on a normal prop's rendered size (W18). It used to be 370 px, which kept thin or wide
+ * art (Wright Flyer, airplane, bicycle) from ever reading big; the layout engine now decides the
+ * size and this only stops absurd values.
+ */
+export const PROP_DISPLAY_CAP = 480;
 /** Cap for a composition's hero prop (heroObjectCloseup, hook, diagramBoard): ~55 % of frame width. */
 export const HERO_DISPLAY_CAP = 600;
 

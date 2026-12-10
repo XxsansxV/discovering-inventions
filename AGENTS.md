@@ -47,12 +47,16 @@ src/
     ImageFrame/            <- SVG ink-to-paper duotone + deckle-edge torn archival photo frame
     FX/                    <- tiled paper grain, transient impactBurst, sparkle, dust, speedLines, eureka spotlight
   props/                   <- reusable 200×200 flat-vector hero props (PROP_META) + TetheredRope
-  kit/                     <- visual QA contact sheets (Kit-ContactSheet + Video-QASheet storyboard)
+  kit/                     <- visual QA sheets (Kit-ContactSheet, Kit-PropScale, Kit-PropBounds, Video-QASheet filmstrip)
   VideoComposition.tsx     <- generic composition (`Video`) driven by script.json via --props
 scripts/
-  transcribe.mjs           <- Whisper.cpp Indonesian (`id`) DTW transcription (`large-v3-turbo`) + script mismatch checker
-  caption-diff.mjs         <- word-level alignment comparing captions.json vs script narration (read-only flags + opt-in typo alignment)
-  produce.mjs              <- one-command validator, caption-vs-script auditor, audio auditor/normalizer, QA storyboard & MP4 renderer
+  transcribe.mjs           <- Whisper.cpp DTW transcription (parallel, temp-isolated) + spelling alignment to the script (lib/caption-align.ts)
+  captions-fix.ts          <- `npm run captions:fix`: one logged manual caption correction
+  caption-diff.mjs         <- read-only caption-vs-narration comparison used by produce
+  produce.mjs              <- batch validator + QA filmstrip + MP4/preview renderer (one bundle per batch, loudness mix at render)
+  image-fetch.ts           <- `npm run image:fetch`: Commons / LoC download + credits.json entry with review flags
+  episodes.ts              <- `npm run episodes`: generates EPISODES.md from the folders + EPISODES.notes.json
+  props-measure.ts         <- `npm run props:measure`: real prop art bounds → src/props/bounds.json + metadata report
   chatgpt-catalog.mjs      <- syncs/checks the KATALOG block in CHATGPT_PROMPT.md from source code (`npm run catalog`)
 public/
   fonts/                   <- self-hosted Poppins (700/800) & Inter (400-700) .woff2 fonts (100% offline renders)
@@ -60,10 +64,10 @@ public/
   videos/<video-id>/       <- single canonical folder per video (no src/videos duplication or Root.tsx edits needed)
     script.json            <- scene data (section 8)
     voice.wav              <- human voiceover
-    captions.json          <- generated from voice.wav
-    assets/                <- images downloaded for this video
-    credits.json           <- source + license for every image/music file
-out/<YYYY-MM-DD>/<NN>-<slug>.mp4
+    captions.json          <- generated from voice.wav (captions.log.json logs every spelling fix)
+    assets/                <- images downloaded for this video (npm run image:fetch)
+    credits.json           <- source + license for every image (music credits come from public/music/licenses.md)
+out/<id>/<id>.mp4          <- plus <id>-preview.mp4, <id>-qa.png, <id>-credits.txt
 ```
 
 **Efficiency rule:** the channel uploads **5 videos a week** across a two-person + multi-agent workflow. A new video must be **purely data** inside `public/videos/<video-id>/` (no `src/Root.tsx` registration or `src/videos/` duplication required — render via `npm run produce -- <video-id> --qa --render` using the generic `Video` composition). If you need a new prop or background, build it once as a reusable component in `props/` or `Backgrounds/`, and then reuse it. Do not hardcode colors, sizes or timing inside scenes; always take them from `theme.ts` or `script.json`.
@@ -246,17 +250,17 @@ If the script has a scene breakdown but missing fields, make sensible choices fo
 ## 9. Workflow for each video
 
 1. Place all video files in one canonical folder: `public/videos/<video-id>/` (`draft.json`, `narration.txt`, optional `overrides.json`, generated `script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`). No `src/Root.tsx` edits or `src/videos/` duplication needed.
-2. Transcribe `voice.wav` to `captions.json` via `npm run transcribe -- <video-id>` (uses Whisper language `"id"` by default, `large-v3-turbo` model, and **DTW `timestampMs` enabled**). Review all flagged caption-vs-script mismatches without silently editing script text, and align scene boundaries to sentence or clause breaks.
+2. Transcribe `voice.wav` to `captions.json` via `npm run transcribe -- <video-id>` (or `--all-pending`; Whisper language `"id"` by default, `large-v3-turbo` model, **DTW `timestampMs` enabled**). Captions show what is spoken, spelled as in the script: review the printed `KEPT` divergences, and fix a remaining mishearing with `npm run captions:fix` (never by hand).
 3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all 14 poses, 8 faces + Host, and 10 backgrounds). Build missing ones as reusable components first.
 4. Find and treat images (section 7), logging credits as you go, then generate `script.json` with `npm run convert -- <video-id>` (PRODUCTION_GUIDE.md "Converting a ChatGPT draft"). Fixes go in `overrides.json`, never in the generated `script.json`.
-5. **Validate & generate the single-image QA storyboard first:** run `npm run produce -- <video-id> --qa` (or add `--normalize` if voice audit flags loudness far from `-14 LUFS`). Inspect the generated `out/<YYYY-MM-DD>/<slug>-qa.png` storyboard (with dashed platform safe-zone guides) and verify:
+5. **Validate & generate the single-image QA storyboard first:** run `npm run produce -- <video-id> --qa` (`--boxes` draws the lint boxes). Inspect the generated `out/<id>/<id>-qa.png` filmstrip (one row per scene: start / beat / end, with the scene's issues beside it, plus hook and loop rows) and verify:
    - Zero character shaking/tremor, no frantic sine-wave fidgeting, and grounded feet locked cleanly to the floor (no sliding or floor clipping).
    - Physical props grounded solidly on `LAYOUT.groundY` with contact shadows (never levitating in mid-air), and hero invention props scaled prominently enough to read effortlessly on a phone.
    - Active physical interactions actually connected (ropes tethered from live animated hands to prop anchor rings; carried objects seated in hands; crafting `build` hands reaching grounded workstations via Arm IK).
    - Era-accurate backgrounds receding cleanly behind foreground ink, varied `shot` framing where appropriate, and deliberate `Callout` arrows with zero overlaps.
    - No overlapping elements, no text clipping, nothing inside UI safe zones (bottom 20%, right 15%, top 10%), nothing from the stage inside the teal caption slot, zero caption bleed across cuts.
    Fix any issues, then render the full video.
-6. Render to `out/<YYYY-MM-DD>/<NN>-<slug>.mp4` via `npm run produce -- <video-id> --render` (uses the generic `Video` composition with `h264` + `yuv420p`, 100% offline). Watch the rendered MP4 for motion & audio QA. When processing a batch, run videos in parallel within the machine's limits.
+6. Render to `out/<id>/<id>.mp4` via `npm run produce -- <video-id> --render` (generic `Video` composition, `h264` + `yuv420p`, 100% offline; loudness is normalised to −14 LUFS / −1.5 dBTP on a cached mix, `voice.wav` untouched). It also writes `<id>-credits.txt` and marks the episode rendered. Batches: pass several ids, `--all` or `--all-pending` to share one bundle. Watch the rendered MP4 for motion & audio QA.
 7. Write a short report per video (3-6 lines): duration, anything you changed or assumed, any asset-license doubts, any audio problems, anything the human should double-check.
 
 ## 10. Hard rules

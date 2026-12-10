@@ -10,32 +10,23 @@
  *
  * Voice duration comes from voice.wav (ffprobe). Without it (e.g. in CI, voice.wav is gitignored)
  * the end of the existing script.json is reused. Music: overrides.json script.music.track, else the
- * track logged for this episode in EPISODES.md, else the next one in rotation.
+ * track already in script.json, else the next one in rotation over earlier episodes.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { auditDraft, auditScript, DraftSchema, OverridesSchema, zodIssues, type Overrides } from "../src/schema.ts";
-import { convertDraft, renderReport, type CaptionToken } from "./lib/convert.ts";
+import { convertDraft, renderReport, type CaptionLogEntry, type CaptionToken } from "./lib/convert.ts";
 import { effectiveDraft } from "./lib/overrides.ts";
 import { layoutIssues } from "../src/layout/lint.ts";
+import { musicLedger } from "./lib/episodes.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VIDEOS_DIR = path.join(REPO_ROOT, "public", "videos");
 const MUSIC_DIR = path.join(REPO_ROOT, "public", "music");
 
 const readJson = (file: string): unknown => JSON.parse(fs.readFileSync(file, "utf8"));
-
-/** Episode → track rows from the EPISODES.md ledger, in table order. */
-export const readMusicLedger = (markdown: string): Array<{ id: string; track: string }> => {
-  const rows: Array<{ id: string; track: string }> = [];
-  for (const line of markdown.split("\n")) {
-    const m = line.match(/^\|\s*`([^`]+)`\s*\|.*?`([a-z]+-\d{2})\.mp3`/);
-    if (m) rows.push({ id: m[1], track: m[2] });
-  }
-  return rows;
-};
 
 /** Next track for a mood: cycles through that mood's tracks and never repeats the previous episode's. */
 export const pickTrack = (
@@ -107,19 +98,19 @@ export const convertFolder = (dir: string, opts: { check: boolean; durationMs?: 
     durationNote = "existing script.json (voice.wav missing)";
   }
 
+  // Music (W16): overrides win; an already converted episode keeps its track; otherwise the next
+  // track of the mood in rotation over earlier episodes (id order), never the previous one's.
   let track = overrides?.script?.music?.track;
   let musicNote = `${track} (overrides.json)`;
   if (!track) {
-    const ledgerPath = path.join(REPO_ROOT, "EPISODES.md");
-    const ledger = fs.existsSync(ledgerPath) ? readMusicLedger(fs.readFileSync(ledgerPath, "utf8")) : [];
-    const row = ledger.find((r) => r.id === folderId);
-    if (row) {
-      track = row.track;
-      musicNote = `${track} (logged in EPISODES.md)`;
+    const kept = (existing as { music?: { track?: string } } | null)?.music?.track;
+    if (kept) {
+      track = kept;
+      musicNote = `${track} (kept from script.json)`;
     } else {
       const available = fs.readdirSync(MUSIC_DIR).filter((f) => /^[a-z]+-\d{2}\.mp3$/.test(f)).map((f) => f.slice(0, -4));
-      track = pickTrack(draft.music?.mood ?? "curious", ledger, available);
-      musicNote = `${track} (rotation; log it in EPISODES.md)`;
+      track = pickTrack(draft.music?.mood ?? "curious", musicLedger(folderId), available);
+      musicNote = `${track} (rotation after ${musicLedger(folderId).slice(-1)[0]?.id ?? "no earlier episode"})`;
     }
   }
 
@@ -128,7 +119,9 @@ export const convertFolder = (dir: string, opts: { check: boolean; durationMs?: 
   audit.issues.push(...layoutIssues(script, "error"));
   const auditLines = audit.issues.map((i) => `${i.level === "error" ? "ERROR" : "warning"}: ${i.path}: ${i.message}`);
   // The report stays environment-independent (no duration source) so --check works without voice.wav.
-  const reportText = renderReport(folderId, musicNote, report, auditLines);
+  const logPath = path.join(dir, "captions.log.json");
+  const captionLog = fs.existsSync(logPath) ? (readJson(logPath) as CaptionLogEntry[]) : undefined;
+  const reportText = renderReport(folderId, musicNote, report, auditLines, captionLog);
   const scriptText = `${JSON.stringify(script, null, 2)}\n`;
   const reportPath = path.join(dir, "convert-report.md");
 

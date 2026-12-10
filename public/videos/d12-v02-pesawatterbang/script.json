@@ -47,7 +47,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 289,
+          "size": 299,
           "x": 0.6,
           "y": 0.54
         }
@@ -159,7 +159,7 @@
             "toolbelt"
           ],
           "x": 0.76,
-          "scale": 0.47,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -171,7 +171,7 @@
           "delay": 4,
           "hero": true,
           "size": 346,
-          "x": 0.52,
+          "x": 0.48,
           "y": 0.55
         }
       ],
@@ -229,7 +229,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 240
+          "size": 290
         }
       ],
       "text": [
@@ -240,7 +240,7 @@
           "text": "DAYA ANGKAT",
           "color": "amber",
           "targetX": 0.45,
-          "targetY": 0.505,
+          "targetY": 0.498,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -320,8 +320,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.13,
-          "scale": 0.933,
+          "x": 0.16,
+          "scale": 0.858,
           "fromPose": "surprised"
         },
         {
@@ -333,8 +333,8 @@
             "cap"
           ],
           "figure": "orville",
-          "x": 0.42,
-          "scale": 0.784
+          "x": 0.45,
+          "scale": 0.933
         },
         {
           "type": "stickman",
@@ -356,9 +356,9 @@
           "enter": "slideUp",
           "color": "amber",
           "delay": 4,
-          "x": 0.42,
+          "x": 0.3,
           "y": 0.47,
-          "size": 240
+          "size": 209
         }
       ],
       "text": [
@@ -389,8 +389,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.13,
-          "scale": 0.933,
+          "x": 0.16,
+          "scale": 0.858,
           "fromPose": "point"
         },
         {
@@ -402,7 +402,7 @@
             "cap"
           ],
           "figure": "orville",
-          "x": 0.42,
+          "x": 0.36,
           "scale": 0.784,
           "fromPose": "idle"
         },
@@ -415,7 +415,7 @@
             "cap"
           ],
           "figure": "wilbur",
-          "x": 0.72,
+          "x": 0.66,
           "scale": 0.933,
           "flip": true,
           "fromPose": "idle"
@@ -427,9 +427,9 @@
           "enter": "popIn",
           "color": "teal",
           "delay": 4,
-          "x": 0.42,
+          "x": 0.34,
           "y": 0.47,
-          "size": 240
+          "size": 270
         }
       ],
       "text": [
@@ -533,7 +533,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 1.007,
           "fromPose": "look-up"
         },
@@ -546,8 +546,8 @@
             "cap"
           ],
           "figure": "orville",
-          "x": 0.71,
-          "scale": 1.007,
+          "x": 0.65,
+          "scale": 0.846,
           "flip": true,
           "fromPose": "point"
         }
@@ -560,7 +560,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 240
+          "size": 209
         }
       ],
       "text": [
@@ -569,7 +569,7 @@
       "callouts": [],
       "yearStamp": 1903,
       "camera": "pushIn",
-      "shot": "wide",
+      "shot": "medium",
       "fx": [
         "sparkle"
       ],
@@ -724,7 +724,7 @@
           "pose": "sit",
           "face": "happy",
           "accessories": [],
-          "x": 0.68,
+          "x": 0.71,
           "scale": 1.007,
           "flip": true
         }
@@ -737,7 +737,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 240
+          "size": 290
         }
       ],
       "text": [
@@ -768,7 +768,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
+          "x": 0.4,
           "scale": 2.15,
           "y": 1.06,
           "flip": false,
@@ -782,7 +782,7 @@
           "color": "teal",
           "delay": 4,
           "x": 0.74,
-          "y": 0.47,
+          "y": 0.44,
           "size": 120,
           "placement": "floating"
         }
@@ -831,7 +831,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 289,
+          "size": 299,
           "x": 0.6,
           "y": 0.54
         }

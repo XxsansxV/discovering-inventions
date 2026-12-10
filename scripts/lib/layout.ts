@@ -17,7 +17,7 @@ type Obj = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 const SMALL_ACCENTS = new Set(["questionMark", "lightbulb", "gear", "book", "speechBubble"]);
 /** Props whose art is wide and flat, so they need the full display cap to read. */
-const WIDE_PROPS = new Set(["wrightFlyer", "airplane"]);
+const WIDE_PROPS = new Set(["wrightFlyer", "airplane", "bicycle", "draisine"]);
 /** Diagram heroes that should never shrink to accent size. */
 const HERO_DIAGRAMS = new Set(["safetyBrake"]);
 
@@ -61,7 +61,7 @@ const seedProps = (props: Obj[], nChars: number, zoom: boolean) => {
     } else {
       Object.assign(p, { x: 0.42, y: 0.5, size: small ? 120 : 170 });
     }
-    if (WIDE_PROPS.has(p.name) && place === "floating") p.size = 240;
+    if (WIDE_PROPS.has(p.name) && place === "floating") p.size = 290; // wide art needs width to read (W18)
     if (HERO_DIAGRAMS.has(p.name)) p.size = Math.max(p.size, 200);
     if (zoom) p.x = Math.min(p.x, 0.62);
     if (p.enter === undefined) p.enter = "popIn";
@@ -264,7 +264,7 @@ const pick = (apply: Candidate[], restore: () => void, cost: () => number): numb
 
 const overlapCost = (sc: Obj) => lintScene(sc as never).reduce((s, i) => s + i.px, 0) * OVERLAP_WEIGHT;
 
-const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
+const refine = (sc: Obj, pinnedImages: ReadonlySet<number>, propsFirst = false) => {
   const chars: Obj[] = sc.characters ?? [];
   const props: Obj[] = (sc.props ?? []).filter((p: Obj) => !PROP_META[p.name as keyof typeof PROP_META]?.tether);
   const images: Obj[] = (sc.images ?? []).filter((_: Obj, i: number) => !pinnedImages.has(i));
@@ -280,7 +280,8 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
       }
       if (typeof o.size === "number" && typeof p.size === "number") d += Math.max(0, p.size - o.size) * 0.4;
       if (typeof o.width === "number" && typeof p.width === "number") d += Math.max(0, p.width - o.width) * 0.2;
-      if (typeof o.scale === "number" && typeof p.scale === "number") d += Math.max(0, p.scale - o.scale) * 400;
+      // Shrinking a person reads as a height change next to the others: dearer than shrinking a prop.
+      if (typeof o.scale === "number" && typeof p.scale === "number") d += Math.max(0, p.scale - o.scale) * 1000;
     }
     return d;
   };
@@ -295,6 +296,22 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
   };
 
   for (let pass = 0; pass < 3; pass++) {
+    const refineProps = () => {
+      // Props: position + size.
+    for (const p of props) {
+      const place = propPlacement(p);
+      const base = pref.get(p)!;
+      const xs = range(base.x, [0, -0.04, 0.04, -0.08, 0.08, -0.12, 0.12]).filter((x) => (x >= 0.12 && x <= 0.74) || x === base.x);
+      const ys = place === "grounded" ? [base.y] : range(base.y, [0, 0.03, 0.06, 0.09, -0.03, 0.12]).filter((y) => y >= HUD.stageTop && y <= 0.7);
+      // Wide art starts big (W18) and may give some of it back before a person has to shrink.
+      const minSize = p.hero ? 0.7 : HERO_DIAGRAMS.has(p.name) ? 0.85 : WIDE_PROPS.has(p.name) ? 0.72 : 0.65;
+      const sizes = [1, 0.93, 0.86, 0.8, 0.72, 0.65, 0.6].filter((f) => f >= minSize).map((f) => Math.round(base.size * f));
+      const candidates: Candidate[] = [];
+      for (const size of sizes) for (const y of ys) for (const x of xs) candidates.push(() => Object.assign(p, { x, y, size }));
+      pick(candidates, snapshot(p), cost);
+    }
+    };
+    const refineChars = () => {
     // Characters: slide sideways, shrink a little only when the stage is crowded.
     chars.forEach((c, i) => {
       if (i === 0 && chars.length === 1 && overlapCost(sc) === 0) return;
@@ -305,17 +322,13 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
       for (const scale of scales) for (const x of xs) candidates.push(() => Object.assign(c, { x, scale }));
       pick(candidates, snapshot(c), cost);
     });
-    // Props: position + size.
-    for (const p of props) {
-      const place = propPlacement(p);
-      const base = pref.get(p)!;
-      const xs = range(base.x, [0, -0.04, 0.04, -0.08, 0.08, -0.12, 0.12]).filter((x) => (x >= 0.12 && x <= 0.74) || x === base.x);
-      const ys = place === "grounded" ? [base.y] : range(base.y, [0, 0.03, 0.06, 0.09, -0.03, 0.12]).filter((y) => y >= HUD.stageTop && y <= 0.7);
-      const minSize = p.hero ? 0.7 : HERO_DIAGRAMS.has(p.name) || WIDE_PROPS.has(p.name) ? 0.85 : 0.65;
-      const sizes = [1, 0.9, 0.8, 0.7, 0.6].filter((f) => f >= minSize).map((f) => Math.round(base.size * f));
-      const candidates: Candidate[] = [];
-      for (const size of sizes) for (const y of ys) for (const x of xs) candidates.push(() => Object.assign(p, { x, y, size }));
-      pick(candidates, snapshot(p), cost);
+    };
+    if (propsFirst) {
+      refineProps();
+      refineChars();
+    } else {
+      refineChars();
+      refineProps();
     }
     // Images: position + width.
     for (const img of images) {
@@ -352,7 +365,22 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
       pick(candidates, snapshot(c), () => overlapCost(sc) + arrowCost());
     });
   }
-  return overlapCost(sc) / OVERLAP_WEIGHT;
+  return { remaining: overlapCost(sc) / OVERLAP_WEIGHT, cost: cost() };
+};
+
+/**
+ * Coordinate descent is greedy: whoever is refined first gives way. Run both orders (people first,
+ * objects first) and keep the cheaper result, so a big prop and a person share the compromise (W18).
+ */
+const refineBest = (sc: Obj, pinnedImages: ReadonlySet<number>): number => {
+  const a = structuredClone(sc);
+  const ra = refine(a, pinnedImages, false);
+  const b = structuredClone(sc);
+  const rb = refine(b, pinnedImages, true);
+  const win = rb.cost < ra.cost - 1e-6 ? b : a;
+  for (const k of Object.keys(sc)) delete sc[k];
+  Object.assign(sc, win);
+  return (win === b ? rb : ra).remaining;
 };
 
 /* ---------------------------- entry ---------------------------- */
@@ -399,7 +427,7 @@ export const layoutScene = (sc: Obj): string[] => {
       img.rotation ??= -2;
     }
     (trial.callouts ?? []).forEach((c: Obj, k: number) => Object.assign(c, calloutTarget(trial, k, trial.callouts.length)));
-    const remaining = refine(trial, pinnedImages);
+    const remaining = refineBest(trial, pinnedImages);
     if (!best || remaining < best.remaining) best = { remaining, state: trial };
     if (remaining === 0 || !WIDER[shot]) break;
     shot = WIDER[shot]!;

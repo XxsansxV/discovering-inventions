@@ -59,24 +59,32 @@ npm run lint
 npm run catalog
 npm run catalog -- --check
 
-# Transcribe voice.wav in Indonesian (default) with Whisper large-v3-turbo + DTW & script-mismatch check
+# Transcribe (Whisper large-v3-turbo + DTW), aligning spelling to the script; parallel with --jobs
 npm run transcribe -- <video-id>
-# Optional: safely reconcile close ASR typos (edit distance <= 2) against script.json while preserving DTW timestamps
-npm run transcribe -- <video-id> --align-script
-# Or run typo alignment directly on an existing captions.json without re-running Whisper
-node scripts/caption-diff.mjs <video-id> --align-script
+npm run transcribe -- --all-pending
+# Correct one misheard caption phrase (timings kept, logged in captions.log.json)
+npm run captions:fix -- <video-id> "as heard" "correct"
 
-# Validate script.json, caption-vs-script diff, credits.json, and voice.wav loudness/clipping
+# Download an archival image and write its credits.json entry (Commons file or loc.gov item)
+npm run image:fetch -- <video-id> "File:First flight2.jpg"
+
+# Validate draft/script, layout, credits
 npm run validate -- <video-id>
 
-# Generate single-image QA storyboard with safe-zone overlays (fast, ~10s, 100% offline)
+# QA filmstrip (one row per scene: start / beat / end + issues) → out/<id>/<id>-qa.png
 npm run produce -- <video-id> --qa
 
-# Render finished 1080x1920 30fps H.264 MP4 via generic `Video` composition (no Root.tsx edits!)
+# Render out/<id>/<id>.mp4 (+ -credits.txt); loudness is normalised to -14 LUFS / -1.5 dBTP at render
 npm run produce -- <video-id> --qa --render
+# Batch with one shared bundle; fast half-res previews
+npm run produce -- --all-pending --render
+npm run produce -- <id> <id> --preview
 
-# Optional: normalize voice.wav to -14 LUFS (+ 80Hz high-pass + -1.5 dBTP limiter, backs up voice.raw.wav)
-npm run produce -- <video-id> --normalize --qa --render
+# EPISODES.md is generated from the folders + EPISODES.notes.json
+npm run episodes
+
+# Re-measure prop art after adding or redrawing a prop
+npm run props:measure
 
 # Render visual QA contact sheets (poses/faces/backgrounds + all 25 reusable props)
 npx remotion still Kit-ContactSheet out/kit/contact-sheet.png
@@ -93,9 +101,9 @@ npx remotion still Kit-Props out/kit/props-sheet.png
 - `src/props/` — Modular ground-aware `200×200` hero invention props (`vehicles.tsx`, `workstations.tsx`, `editorial.tsx`, `wearables.tsx`, `shared.tsx`, `index.tsx` registry + `PROP_META` + live `TetheredRope`).
 - `src/components/{Caption,YearStamp,Callout,ImageFrame,FX,SceneTransition}/` — Editorial HUD, duotone archival photos, transient targeted FX, tiled cotton paper grain, and topic-change transitions.
 - `src/VideoComposition.tsx` — Generic data-driven composition (`Video`) supporting `shot` framing, optional `tailSec` loop timing, event-synced micro-SFX, and Whisper `captions.json`.
-- `src/kit/` — Visual QA contact sheets (`Kit-ContactSheet`, `Kit-Props`, `Video-QASheet`, plus individual component sheets).
+- `src/kit/` — Visual QA contact sheets (`Kit-ContactSheet`, `Kit-Props`, `Kit-PropScale`, `Kit-PropBounds`, `Video-QASheet`, plus individual component sheets).
 - `.github/workflows/ci.yml` — Automated GitHub Actions CI running `npm run doctor`, `npm run lint`, and `npm run validate` across every shared episode on push/PR.
-- `scripts/produce.mjs` — One-command validator, audio auditor/normalizer, QA storyboard & MP4 renderer.
+- `scripts/produce.mjs` — Batch validator, QA filmstrip and MP4/preview renderer (one bundle per batch, loudness mix at render).
 - `public/fonts/` — Self-hosted `.woff2` Poppins & Inter fonts for 100% offline renders.
 - `public/music/` — 9 rotating licensed tracks (`curious`, `tension`, `warm`) + 8 procedural CC0 micro-SFX + `licenses.md`.
 - `public/videos/<video-id>/` — Single canonical per-video folder (`script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`).
