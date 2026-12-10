@@ -1,0 +1,895 @@
+{
+  "id": "d12-v04-kertas",
+  "title": "Kertas: Penemuan yang Mengubah Cara Manusia Menyimpan Pengetahuan",
+  "lang": "id",
+  "year": 105,
+  "voiceFile": "voice.wav",
+  "captionsFile": "captions.json",
+  "captionsOffsetMs": 0,
+  "music": {
+    "track": "curious-03",
+    "mood": "curious",
+    "file": "music/curious-03.mp3"
+  },
+  "facts": [
+    "Sebelum kertas, orang Tiongkok menggunakan bilah bambu dan sutra sebagai media tulis.",
+    "Bilah bambu berat, sedangkan sutra relatif mahal.",
+    "Cai Lun melaporkan metode pembuatan kertas kepada istana Dinasti Han pada tahun 105 Masehi.",
+    "Bahan yang digunakan mencakup kulit pohon, sisa rami, kain bekas, dan jaring ikan.",
+    "Fragmen kertas berupa peta ditemukan di makam Fangmatan dari awal abad kedua sebelum Masehi.",
+    "Kertas telah dikenal sebelum Cai Lun, sehingga ia lebih tepat dikaitkan dengan penyempurnaan proses pembuatannya.",
+    "Teknologi pembuatan kertas kemudian menyebar dari Tiongkok."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Bagaimana kalau seluruh pengetahuan manusia harus ditulis di atas bambu?",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.87,
+          "flip": false
+        }
+      ],
+      "props": [
+        {
+          "name": "bambooSlips",
+          "enter": "none",
+          "color": "teal",
+          "delay": 0,
+          "hero": true,
+          "size": 423,
+          "x": 0.6,
+          "y": 0.54
+        }
+      ],
+      "text": [
+        "Dunia Tanpa Kertas?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "fx": [
+        "impactBurst"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "composition": "hook",
+      "beat": "hook",
+      "mood": "full",
+      "startMs": 0,
+      "endMs": 4500
+    },
+    {
+      "id": "s2",
+      "narration": "Sebelum kertas, manusia menggunakan lempengan tanah",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.12,
+          "scale": 0.6,
+          "fromPose": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "name": "clayTablet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "hero": true,
+          "size": 420,
+          "x": 0.52,
+          "y": 0.55
+        },
+        {
+          "name": "papyrusScroll",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 8,
+          "x": 0.76,
+          "y": 0.45,
+          "size": 150
+        },
+        {
+          "name": "bambooSlips",
+          "color": "teal",
+          "enter": "popIn",
+          "delay": 12,
+          "x": 0.2,
+          "y": 0.45,
+          "size": 144
+        }
+      ],
+      "text": [
+        "Sebelum Ada Kertas"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "composition": "heroObjectCloseup",
+      "beat": "setup",
+      "mood": "neutral",
+      "startMs": 4500,
+      "endMs": 7080
+    },
+    {
+      "id": "s2b",
+      "narration": "liat, papirus, hingga bilah bambu.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.3,
+          "scale": 1,
+          "fromPose": "point"
+        }
+      ],
+      "props": [
+        {
+          "name": "clayTablet",
+          "color": "amber",
+          "enter": "none",
+          "delay": 4,
+          "x": 0.56,
+          "y": 0.65,
+          "size": 191
+        },
+        {
+          "name": "papyrusScroll",
+          "color": "amber",
+          "enter": "none",
+          "delay": 8,
+          "x": 0.66,
+          "y": 0.46,
+          "size": 160
+        },
+        {
+          "name": "bambooSlips",
+          "color": "teal",
+          "enter": "none",
+          "delay": 12,
+          "x": 0.62,
+          "y": 0.54,
+          "size": 154
+        }
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null,
+      "beat": "setup",
+      "mood": "neutral",
+      "startMs": 7080,
+      "endMs": 9600
+    },
+    {
+      "id": "s3",
+      "narration": "Semuanya punya keterbatasan: berat, sulit dibawa,",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "carry",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ],
+          "holds": "bambooSlips",
+          "x": 0.22,
+          "scale": 1.007,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "scribe",
+          "pose": "shrug",
+          "face": "worried",
+          "figure": "ancientScholar",
+          "accessories": [],
+          "x": 0.62,
+          "scale": 0.926,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "bambooSlips",
+          "color": "teal",
+          "enter": "popIn",
+          "delay": 4,
+          "x": 0.45,
+          "y": 0.54,
+          "size": 192
+        }
+      ],
+      "text": [
+        "Berat dan Repot"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "transitionOut": "cut",
+      "gag": null,
+      "actions": [
+        {
+          "atMs": 2001,
+          "do": "pose",
+          "who": "host",
+          "pose": "carry",
+          "face": "worried"
+        }
+      ],
+      "composition": "twoShot",
+      "beat": "problem",
+      "mood": "cool",
+      "startMs": 9600,
+      "endMs": 13060
+    },
+    {
+      "id": "s4",
+      "narration": "atau tidak praktis untuk ditulis panjang.",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "scribe",
+          "pose": "think",
+          "face": "thinking",
+          "figure": "ancientScholar",
+          "accessories": [],
+          "x": 0.76,
+          "scale": 0.56,
+          "flip": true,
+          "fromPose": "shrug"
+        },
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.15,
+          "scale": 0.6,
+          "fromPose": "carry"
+        }
+      ],
+      "props": [
+        {
+          "name": "bambooSlips",
+          "color": "teal",
+          "enter": "popIn",
+          "delay": 4,
+          "hero": true,
+          "size": 423,
+          "x": 0.52,
+          "y": 0.55
+        }
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "composition": "heroObjectCloseup",
+      "beat": "problem",
+      "mood": "cool",
+      "startMs": 13060,
+      "endMs": 15340
+    },
+    {
+      "id": "s5",
+      "narration": "Di Tiongkok kuno, pembuatan kertas berkembang",
+      "background": "hanCourt",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.52,
+          "fromPose": "shrug"
+        },
+        {
+          "type": "stickman",
+          "id": "papermaker",
+          "pose": "build",
+          "face": "determined",
+          "figure": "ancientCommoner",
+          "accessories": [],
+          "x": 0.46,
+          "scale": 0.52,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "enter": "drawIn",
+          "color": "amber",
+          "delay": 4,
+          "x": 0.62,
+          "y": 0.56,
+          "size": 131
+        }
+      ],
+      "text": [
+        "Lahir di Tiongkok"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "composition": "wideEstablishing",
+      "beat": "attempt",
+      "mood": "warning",
+      "startMs": 15340,
+      "endMs": 17480
+    },
+    {
+      "id": "s6",
+      "narration": "dari serat tumbuhan dan bahan bekas seperti kain.",
+      "background": "hanCourt",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.11,
+          "scale": 0.62,
+          "fromPose": "point"
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "hero": true,
+          "size": 362,
+          "x": 0.49,
+          "y": 0.555,
+          "placement": "floating"
+        },
+        {
+          "name": "rope",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 8,
+          "x": 0.72,
+          "y": 0.47,
+          "size": 137
+        },
+        {
+          "name": "sack",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 12,
+          "x": 0.72,
+          "y": 0.47,
+          "size": 135
+        }
+      ],
+      "callouts": [
+        {
+          "text": "SERAT TUMBUHAN",
+          "color": "teal",
+          "targetX": 0.46,
+          "targetY": 0.511,
+          "labelX": 0.6,
+          "labelY": 0.41
+        },
+        {
+          "text": "KAIN BEKAS",
+          "color": "coral",
+          "targetX": 0.52,
+          "targetY": 0.571,
+          "labelX": 0.24,
+          "labelY": 0.41
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "composition": "diagramBoard",
+      "beat": "attempt",
+      "mood": "warning",
+      "startMs": 17480,
+      "endMs": 20380
+    },
+    {
+      "id": "s7",
+      "narration": "Sekitar tahun seratus lima Masehi, Cai Lun melaporkan",
+      "background": "hanCourt",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "caiLun",
+          "pose": "walk",
+          "face": "determined",
+          "holds": "paperSheet",
+          "hair": "bun",
+          "build": "regular",
+          "height": "tall",
+          "outfit": "robe",
+          "accessories": [],
+          "x": 0.2,
+          "scale": 0.95
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "x": 0.46,
+          "y": 0.5,
+          "size": 201
+        }
+      ],
+      "text": [
+        "Cai Lun, 105 M"
+      ],
+      "callouts": [],
+      "yearStamp": 105,
+      "camera": "static",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "actions": [
+        {
+          "atMs": 2621,
+          "do": "walkTo",
+          "who": "caiLun",
+          "x": 0.7
+        }
+      ],
+      "composition": "walkAndTalk",
+      "beat": "attempt",
+      "mood": "warning",
+      "startMs": 20380,
+      "endMs": 24020
+    },
+    {
+      "id": "s8",
+      "narration": "penyempurnaan proses pembuatan kertas kepada istana Dinasti Han.",
+      "background": "hanCourt",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "caiLun",
+          "pose": "point",
+          "face": "eureka",
+          "holds": "paperSheet",
+          "hair": "bun",
+          "build": "regular",
+          "height": "tall",
+          "outfit": "robe",
+          "accessories": [],
+          "x": 0.22,
+          "scale": 0.926,
+          "fromPose": "walk"
+        },
+        {
+          "type": "stickman",
+          "id": "emperor",
+          "pose": "sit",
+          "face": "surprised",
+          "figure": "ancientRuler",
+          "accessories": [],
+          "x": 0.65,
+          "scale": 1.007,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "x": 0.45,
+          "y": 0.54,
+          "size": 201
+        }
+      ],
+      "callouts": [],
+      "yearStamp": 105,
+      "camera": "snapZoom",
+      "cameraAtMs": 2624,
+      "shot": "wide",
+      "fx": [
+        "eureka"
+      ],
+      "transitionOut": "cut",
+      "gag": null,
+      "actions": [
+        {
+          "atMs": 2624,
+          "do": "handTo",
+          "who": "caiLun",
+          "to": "emperor"
+        }
+      ],
+      "composition": "twoShot",
+      "beat": "breakthrough",
+      "mood": "spotlight",
+      "startMs": 24020,
+      "endMs": 28200
+    },
+    {
+      "id": "s9",
+      "narration": "Namun, bukti kertas yang lebih tua",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.52,
+          "fromPose": "point"
+        },
+        {
+          "type": "stickman",
+          "id": "archaeologist",
+          "pose": "hold",
+          "face": "thinking",
+          "accessories": [
+            "flatCap"
+          ],
+          "holds": "magnifyingGlass",
+          "hair": "short",
+          "outfit": "vest",
+          "x": 0.46,
+          "scale": 0.52,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "x": 0.62,
+          "y": 0.56,
+          "size": 131
+        },
+        {
+          "name": "magnifyingGlass",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 8,
+          "x": 0.48,
+          "y": 0.56,
+          "size": 140
+        }
+      ],
+      "text": [
+        "Kertas yang Lebih Tua"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": {
+        "type": "doubleTake",
+        "who": "host",
+        "prop": "paperSheet",
+        "atMs": 1721
+      },
+      "composition": "wideEstablishing",
+      "beat": "problem",
+      "mood": "cool",
+      "startMs": 28200,
+      "endMs": 30010
+    },
+    {
+      "id": "s10",
+      "narration": "menunjukkan bahwa prosesnya sudah dikenal sebelumnya.",
+      "background": "lab",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.12,
+          "scale": 0.6,
+          "fromPose": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "hero": true,
+          "size": 442,
+          "x": 0.52,
+          "y": 0.55
+        }
+      ],
+      "callouts": [
+        {
+          "text": "SEBELUM CAI LUN",
+          "color": "amber",
+          "targetX": 0.52,
+          "targetY": 0.496,
+          "labelX": 0.2,
+          "labelY": 0.41
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "composition": "heroObjectCloseup",
+      "beat": "problem",
+      "mood": "cool",
+      "startMs": 30010,
+      "endMs": 33000
+    },
+    {
+      "id": "s11",
+      "narration": "Dari Tiongkok, teknologi ini menyebar ke berbagai wilayah",
+      "background": "hanCourt",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.2,
+          "scale": 0.95,
+          "fromPose": "think"
+        },
+        {
+          "type": "stickman",
+          "id": "traveler",
+          "pose": "walk",
+          "face": "happy",
+          "accessories": [
+            "scarf"
+          ],
+          "holds": "paperSheet",
+          "hair": "long",
+          "outfit": "robe",
+          "x": 0.69,
+          "scale": 0.9,
+          "flip": true
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "x": 0.46,
+          "y": 0.5,
+          "size": 173
+        }
+      ],
+      "text": [
+        "Menyebar ke Dunia"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "trackWith",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "actions": [
+        {
+          "atMs": 250,
+          "do": "walkTo",
+          "who": "host",
+          "x": 0.48,
+          "durMs": 2120
+        },
+        {
+          "atMs": 1602,
+          "do": "walkTo",
+          "who": "traveler",
+          "x": 0.72
+        }
+      ],
+      "composition": "walkAndTalk",
+      "beat": "impact",
+      "mood": "full",
+      "variant": 1,
+      "startMs": 33000,
+      "endMs": 36020
+    },
+    {
+      "id": "s12",
+      "narration": "dan akhirnya membantu ilmu pengetahuan berkembang.",
+      "background": "office",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.28,
+          "scale": 0.52,
+          "fromPose": "walk"
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 4,
+          "x": 0.62,
+          "y": 0.56,
+          "size": 173
+        },
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 8,
+          "x": 0.48,
+          "y": 0.56,
+          "size": 131
+        }
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "composition": "wideEstablishing",
+      "beat": "impact",
+      "mood": "full",
+      "startMs": 36020,
+      "endMs": 38840
+    },
+    {
+      "id": "s13",
+      "narration": "Bayangkan dunia tanpa benda sederhana ini.",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ],
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.88,
+          "flip": false,
+          "fromPose": "celebrate"
+        }
+      ],
+      "props": [
+        {
+          "name": "bambooSlips",
+          "enter": "none",
+          "color": "teal",
+          "delay": 0,
+          "hero": true,
+          "size": 423,
+          "x": 0.56,
+          "y": 0.54
+        },
+        {
+          "name": "paperSheet",
+          "color": "amber",
+          "enter": "popIn",
+          "delay": 8,
+          "x": 0.78,
+          "y": 0.45,
+          "size": 130
+        }
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "transitionOut": "cut",
+      "gag": null,
+      "actions": [
+        {
+          "atMs": 2643,
+          "do": "pose",
+          "who": "host",
+          "pose": "surprised",
+          "face": "surprised"
+        }
+      ],
+      "composition": "loopEnd",
+      "beat": "loop",
+      "mood": "full",
+      "variant": 1,
+      "startMs": 38840,
+      "endMs": 42133
+    }
+  ]
+}

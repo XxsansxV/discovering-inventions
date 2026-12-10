@@ -3,7 +3,8 @@
     "Converted from the 2026-12-10 batch converter.",
     "Draft s5 stamps -2000; narration says 'sekitar tahun dua ribu SM', so it is a circa stamp.",
     "Phase 4: the host wrestles the cloth (s2) and shows the button in hand (s11).",
-    "Phase 5: s6 diagramBoard steps: KERANG on 'kerang', LUBANG JAHIT on 'lubang'."
+    "Phase 5: s6 diagramBoard steps: KERANG on 'kerang', LUBANG JAHIT on 'lubang'.",
+    "Item 3: s6 the button is sewn on 'menjahitnya'; s8 the coat buttons up on 'lubang'."
   ],
   "script": {
     "id": "d05-v01-kancing"
@@ -33,7 +34,20 @@
       "background": "workshop"
     },
     "s8": {
-      "transitionOut": "slide"
+      "transitionOut": "slide",
+      "props": {
+        "jacket": {
+          "state": "open"
+        }
+      },
+      "actions": [
+        {
+          "at": "word:lubang",
+          "do": "state",
+          "prop": "jacket",
+          "state": "buttoned"
+        }
+      ]
     },
     "s9": {
       "background": "workshop"
@@ -59,6 +73,19 @@
           "text": "LUBANG JAHIT",
           "color": "teal",
           "at": "word:lubang"
+        }
+      ],
+      "props": {
+        "button": {
+          "state": "loose"
+        }
+      },
+      "actions": [
+        {
+          "at": "word:menjahitnya",
+          "do": "state",
+          "prop": "button",
+          "state": "sewn"
         }
       ]
     }

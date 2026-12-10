@@ -47,7 +47,7 @@
           "color": "amber",
           "delay": 0,
           "hero": true,
-          "size": 321,
+          "size": 322,
           "x": 0.6,
           "y": 0.54
         }
@@ -108,7 +108,7 @@
           "color": "amber",
           "delay": 4,
           "hero": true,
-          "size": 346,
+          "size": 322,
           "x": 0.52,
           "y": 0.55
         }
@@ -143,7 +143,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
+          "x": 0.24,
           "scale": 1.03,
           "fromPose": "think"
         }
@@ -154,8 +154,8 @@
           "enter": "popIn",
           "color": "amber",
           "delay": 4,
-          "size": 223,
-          "x": 0.6,
+          "size": 248,
+          "x": 0.56,
           "y": 0.56
         }
       ],
@@ -210,7 +210,7 @@
           "color": "amber",
           "delay": 4,
           "hero": true,
-          "size": 347,
+          "size": 330,
           "x": 0.53,
           "y": 0.555,
           "placement": "floating"
@@ -262,7 +262,7 @@
           ],
           "figure": "otis",
           "x": 0.73,
-          "scale": 0.56,
+          "scale": 0.426,
           "flip": true,
           "fromPose": "think"
         }
@@ -274,8 +274,8 @@
           "color": "teal",
           "delay": 4,
           "hero": true,
-          "size": 380,
-          "x": 0.44,
+          "size": 419,
+          "x": 0.48,
           "y": 0.58
         }
       ],
@@ -287,8 +287,8 @@
           "text": "SAFETY BRAKE",
           "color": "amber",
           "atMs": 2050,
-          "targetX": 0.44,
-          "targetY": 0.529,
+          "targetX": 0.48,
+          "targetY": 0.524,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -333,7 +333,7 @@
           "enter": "slideUp",
           "color": "amber",
           "delay": 4,
-          "size": 240,
+          "size": 248,
           "x": 0.62,
           "y": 0.56
         },
@@ -344,7 +344,7 @@
           "delay": 8,
           "x": 0.68,
           "y": 0.5,
-          "size": 172
+          "size": 170
         }
       ],
       "callouts": [],
@@ -388,7 +388,7 @@
           "state": "idle",
           "delay": 4,
           "hero": true,
-          "size": 303,
+          "size": 343,
           "x": 0.53,
           "y": 0.555,
           "placement": "floating"
@@ -399,7 +399,7 @@
           "text": "REL PEMANDU",
           "color": "amber",
           "targetX": 0.53,
-          "targetY": 0.515,
+          "targetY": 0.509,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -452,7 +452,7 @@
             "topHat"
           ],
           "figure": "otis",
-          "x": 0.46,
+          "x": 0.43,
           "scale": 0.52,
           "flip": true,
           "fromPose": "build"
@@ -466,7 +466,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 229
         }
       ],
       "text": [
@@ -513,8 +513,8 @@
           "accessories": [
             "bowler"
           ],
-          "x": 0.76,
-          "scale": 0.426,
+          "x": 0.73,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -525,7 +525,7 @@
           "color": "amber",
           "delay": 4,
           "hero": true,
-          "size": 346,
+          "size": 322,
           "x": 0.52,
           "y": 0.55
         }
@@ -566,7 +566,7 @@
             "glasses"
           ],
           "x": 0.18,
-          "scale": 1.007,
+          "scale": 0.95,
           "fromPose": "look-up"
         },
         {
@@ -578,7 +578,7 @@
             "bowler"
           ],
           "x": 0.7,
-          "scale": 1.007,
+          "scale": 0.95,
           "flip": true,
           "fromPose": "surprised"
         }
@@ -589,7 +589,7 @@
           "enter": "slideUp",
           "color": "amber",
           "delay": 4,
-          "size": 240,
+          "size": 248,
           "x": 0.45,
           "y": 0.56
         },
@@ -600,7 +600,7 @@
           "delay": 8,
           "x": 0.45,
           "y": 0.5,
-          "size": 200
+          "size": 183
         }
       ],
       "callouts": [],
@@ -610,7 +610,7 @@
       "fx": [],
       "transitionOut": "iris",
       "gag": null,
-      "composition": "twoShot",
+      "composition": "crowd",
       "beat": "impact",
       "mood": "full",
       "startMs": 27560,
@@ -641,7 +641,7 @@
           "enter": "slideUp",
           "color": "amber",
           "delay": 4,
-          "size": 240,
+          "size": 381,
           "x": 0.62,
           "y": 0.56
         }
@@ -686,7 +686,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 229
         }
       ],
       "callouts": [],
@@ -728,7 +728,7 @@
           "color": "teal",
           "delay": 4,
           "hero": true,
-          "size": 303,
+          "size": 343,
           "x": 0.53,
           "y": 0.555,
           "placement": "floating"
@@ -776,7 +776,7 @@
           "color": "amber",
           "delay": 0,
           "hero": true,
-          "size": 321,
+          "size": 322,
           "x": 0.6,
           "y": 0.54
         },
@@ -785,9 +785,9 @@
           "enter": "popIn",
           "color": "teal",
           "delay": 8,
-          "x": 0.78,
+          "x": 0.74,
           "y": 0.45,
-          "size": 100
+          "size": 143
         }
       ],
       "callouts": [],

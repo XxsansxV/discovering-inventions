@@ -1,0 +1,12 @@
+{
+  "notes": [
+    "The supplied script.json was a ChatGPT draft (renamed draft.json) and its scenes did not match the recorded voice; the draft was rewritten scene by scene to narration.txt, which is what kertas.m4a says.",
+    "New props for this episode: clayTablet, papyrusScroll, bambooSlips, paperSheet; new set: hanCourt.",
+    "s9: the draft's Fangmatan map image was dropped (no clearly licensed source); the archaeologist with a magnifying glass carries the beat instead.",
+    "Captions: '105 Masehi' is kept as spoken digits for 'seratus lima Masehi'."
+  ],
+  "script": {
+    "id": "d12-v04-kertas"
+  },
+  "scenes": {}
+}

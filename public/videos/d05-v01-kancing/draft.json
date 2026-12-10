@@ -372,13 +372,8 @@
       ],
       "props": [
         {
-          "name": "button",
-          "enter": "popIn",
-          "color": "coral"
-        },
-        {
           "name": "jacket",
-          "enter": "none",
+          "enter": "popIn",
           "color": "amber"
         }
       ],

@@ -47,7 +47,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 373,
+          "size": 438,
           "x": 0.6,
           "y": 0.54
         }
@@ -110,7 +110,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 199
         }
       ],
       "text": [
@@ -155,7 +155,7 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 403,
+          "size": 438,
           "x": 0.52,
           "y": 0.55
         }
@@ -187,7 +187,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
+          "x": 0.22,
           "scale": 1.007,
           "fromPose": "think"
         },
@@ -213,7 +213,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 199
         }
       ],
       "callouts": [],
@@ -270,7 +270,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 199
         }
       ],
       "callouts": [
@@ -278,7 +278,7 @@
           "text": "PENYAJIAN",
           "color": "amber",
           "targetX": 0.45,
-          "targetY": 0.518,
+          "targetY": 0.515,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -335,7 +335,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 199
         }
       ],
       "callouts": [],
@@ -390,7 +390,7 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 403,
+          "size": 438,
           "x": 0.48,
           "y": 0.55
         }
@@ -447,7 +447,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 129
         }
       ],
       "text": [
@@ -507,7 +507,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 199
         }
       ],
       "callouts": [],
@@ -556,7 +556,7 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 403,
+          "size": 438,
           "x": 0.52,
           "y": 0.55
         }
@@ -605,7 +605,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.54,
-          "size": 185
+          "size": 199
         }
       ],
       "text": [
@@ -653,7 +653,7 @@
           "color": "coral",
           "placement": "held",
           "delay": 4,
-          "size": 150,
+          "size": 139,
           "x": 0.4,
           "y": 0.55
         }
@@ -700,7 +700,7 @@
             "crown"
           ],
           "x": 0.75,
-          "scale": 0.55,
+          "scale": 0.506,
           "fromPose": "point"
         }
       ],
@@ -711,7 +711,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 373,
+          "size": 438,
           "x": 0.52,
           "y": 0.54
         }

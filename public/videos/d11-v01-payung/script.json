@@ -47,7 +47,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 352,
+          "size": 339,
           "x": 0.6,
           "y": 0.54
         }
@@ -110,7 +110,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 231
         }
       ],
       "text": [
@@ -156,7 +156,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 139
         }
       ],
       "text": [
@@ -216,7 +216,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 231
         }
       ],
       "callouts": [],
@@ -275,7 +275,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 185
         }
       ],
       "callouts": [
@@ -283,7 +283,7 @@
           "text": "STATUS SOSIAL",
           "color": "amber",
           "targetX": 0.45,
-          "targetY": 0.517,
+          "targetY": 0.515,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -330,7 +330,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 139
         }
       ],
       "text": [
@@ -367,7 +367,7 @@
           ],
           "holds": "umbrella",
           "x": 0.3,
-          "scale": 0.941,
+          "scale": 1.12,
           "fromPose": "build"
         }
       ],
@@ -387,7 +387,8 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "tiltUp",
+      "camera": "snapZoom",
+      "cameraAtMs": 1671,
       "shot": "wide",
       "fx": [
         "sparkle"
@@ -448,7 +449,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 231
         }
       ],
       "text": [
@@ -508,7 +509,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 231
         }
       ],
       "callouts": [],
@@ -564,7 +565,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175
+          "size": 231
         }
       ],
       "callouts": [],
@@ -609,7 +610,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 139
         }
       ],
       "callouts": [],
@@ -662,7 +663,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 352,
+          "size": 339,
           "x": 0.6,
           "y": 0.54
         }

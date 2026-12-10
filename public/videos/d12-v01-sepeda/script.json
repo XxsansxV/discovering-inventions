@@ -46,7 +46,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 325,
+          "size": 317,
           "x": 0.6,
           "y": 0.54
         }
@@ -108,7 +108,7 @@
           "color": "teal",
           "delay": 4,
           "hero": true,
-          "size": 355,
+          "size": 322,
           "x": 0.52,
           "y": 0.55
         }
@@ -143,7 +143,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.15,
+          "x": 0.12,
           "scale": 1.007,
           "fromPose": "point"
         },
@@ -156,8 +156,8 @@
             "topHat"
           ],
           "figure": "drais",
-          "x": 0.67,
-          "scale": 0.765,
+          "x": 0.7,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "idle"
         }
@@ -168,7 +168,7 @@
           "enter": "popIn",
           "color": "teal",
           "delay": 4,
-          "size": 240,
+          "size": 247,
           "x": 0.45,
           "y": 0.56
         }
@@ -176,7 +176,7 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "sparkle"
       ],
@@ -212,8 +212,8 @@
           "pose": "idle",
           "face": "determined",
           "accessories": [],
-          "x": 0.64,
-          "scale": 0.846,
+          "x": 0.67,
+          "scale": 0.765,
           "flip": true
         }
       ],
@@ -223,7 +223,7 @@
           "enter": "slideUp",
           "color": "teal",
           "delay": 4,
-          "size": 240,
+          "size": 274,
           "x": 0.45,
           "y": 0.56
         }
@@ -233,8 +233,8 @@
           "text": "TANPA PEDAL",
           "color": "amber",
           "targetX": 0.45,
-          "targetY": 0.624,
-          "labelX": 0.32,
+          "targetY": 0.608,
+          "labelX": 0.24,
           "labelY": 0.41
         }
       ],
@@ -287,7 +287,7 @@
           "accessories": [],
           "rides": "draisine",
           "x": 0.7,
-          "scale": 0.926,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "idle"
         }
@@ -298,7 +298,7 @@
           "enter": "popIn",
           "color": "teal",
           "delay": 4,
-          "size": 240,
+          "size": 380,
           "x": 0.45,
           "y": 0.56
         }
@@ -364,8 +364,8 @@
           "enter": "slideUp",
           "color": "teal",
           "delay": 4,
-          "size": 240,
-          "x": 0.53,
+          "size": 380,
+          "x": 0.57,
           "y": 0.56
         }
       ],
@@ -422,7 +422,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 221
         },
         {
           "name": "gear",
@@ -431,7 +431,7 @@
           "delay": 8,
           "x": 0.48,
           "y": 0.56,
-          "size": 150
+          "size": 119
         }
       ],
       "text": [
@@ -443,9 +443,9 @@
           "color": "amber",
           "atMs": 2050,
           "targetX": 0.62,
-          "targetY": 0.664,
-          "labelX": 0.56,
-          "labelY": 0.46
+          "targetY": 0.631,
+          "labelX": 0.52,
+          "labelY": 0.435
         }
       ],
       "yearStamp": {
@@ -500,7 +500,7 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 351,
+          "size": 317,
           "x": 0.48,
           "y": 0.55
         }
@@ -555,7 +555,7 @@
           "enter": "popIn",
           "color": "coral",
           "delay": 4,
-          "size": 240,
+          "size": 368,
           "x": 0.53,
           "y": 0.56
         }
@@ -602,8 +602,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1.12,
+          "x": 0.27,
+          "scale": 0.92,
           "fromPose": "surprised"
         }
       ],
@@ -613,7 +613,7 @@
           "enter": "slideUp",
           "color": "coral",
           "delay": 4,
-          "size": 240,
+          "size": 368,
           "x": 0.62,
           "y": 0.56
         }
@@ -630,7 +630,7 @@
       "fx": [],
       "transitionOut": "whipWipe",
       "gag": null,
-      "composition": "presenter",
+      "composition": "timelineStrip",
       "beat": "attempt",
       "mood": "warning",
       "startMs": 27980,
@@ -675,7 +675,7 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 351,
+          "size": 317,
           "x": 0.44,
           "y": 0.55
         },
@@ -684,9 +684,9 @@
           "enter": "popIn",
           "color": "amber",
           "delay": 8,
-          "x": 0.72,
-          "y": 0.45,
-          "size": 93
+          "x": 0.68,
+          "y": 0.48,
+          "size": 137
         }
       ],
       "callouts": [
@@ -694,8 +694,8 @@
           "text": "RANTAI",
           "color": "amber",
           "targetX": 0.44,
-          "targetY": 0.569,
-          "labelX": 0.2,
+          "targetY": 0.585,
+          "labelX": 0.24,
           "labelY": 0.41
         }
       ],
@@ -738,7 +738,7 @@
           "enter": "popIn",
           "color": "coral",
           "delay": 4,
-          "size": 240,
+          "size": 368,
           "x": 0.62,
           "y": 0.56
         }
@@ -801,7 +801,7 @@
           "enter": "slideUp",
           "color": "coral",
           "delay": 4,
-          "size": 240,
+          "size": 368,
           "x": 0.57,
           "y": 0.56
         }
@@ -855,7 +855,7 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 351,
+          "size": 317,
           "x": 0.52,
           "y": 0.55
         }
@@ -902,7 +902,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 325,
+          "size": 317,
           "x": 0.52,
           "y": 0.54
         },
@@ -913,7 +913,7 @@
           "delay": 8,
           "x": 0.78,
           "y": 0.45,
-          "size": 93
+          "size": 88
         }
       ],
       "callouts": [],

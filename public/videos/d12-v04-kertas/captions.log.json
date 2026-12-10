@@ -1,0 +1,78 @@
+[
+  {
+    "kind": "fixed",
+    "reason": "spelling (0.89)",
+    "spoken": "bila",
+    "script": "bilah",
+    "atMs": 8480,
+    "sceneId": "s2",
+    "source": "transcribe"
+  },
+  {
+    "kind": "fixed",
+    "reason": "manual",
+    "spoken": "keterbatasan.",
+    "script": "keterbatasan:",
+    "atMs": 10100,
+    "source": "manual"
+  },
+  {
+    "kind": "fixed",
+    "reason": "manual",
+    "spoken": "Berat,",
+    "script": "berat,",
+    "atMs": 11020,
+    "source": "manual"
+  },
+  {
+    "kind": "kept",
+    "reason": "number read aloud",
+    "spoken": "105 Masihi,",
+    "script": "seratus lima Masehi,",
+    "atMs": 20560,
+    "sceneId": "s7",
+    "source": "transcribe"
+  },
+  {
+    "kind": "fixed",
+    "reason": "manual",
+    "spoken": "Masihi,",
+    "script": "Masehi,",
+    "atMs": 21260,
+    "source": "manual"
+  },
+  {
+    "kind": "fixed",
+    "reason": "manual",
+    "spoken": "dinasti",
+    "script": "Dinasti",
+    "atMs": 26590,
+    "source": "manual"
+  },
+  {
+    "kind": "fixed",
+    "reason": "spelling (0.88)",
+    "spoken": "mengebar",
+    "script": "menyebar",
+    "atMs": 34070,
+    "sceneId": "s11",
+    "source": "transcribe"
+  },
+  {
+    "kind": "fixed",
+    "reason": "manual",
+    "spoken": "Bayangkan,",
+    "script": "Bayangkan",
+    "atMs": 38300,
+    "source": "manual"
+  },
+  {
+    "kind": "fixed",
+    "reason": "spelling (0.80)",
+    "spoken": "bedah",
+    "script": "benda",
+    "atMs": 39850,
+    "sceneId": "s13",
+    "source": "transcribe"
+  }
+]

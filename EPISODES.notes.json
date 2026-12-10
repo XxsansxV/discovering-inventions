@@ -73,6 +73,10 @@
     "d12-v03-rempengamanlift": {
       "rendered": "2026-12-10",
       "notes": "Adds elevatorPlatform, safetyBrake props; s4/s5 yearStamp 1852 -> 1850 (facts say \"1850-an\"); Otis 1854 image dropped (signed modern painting, PD status unclear); voice says \"tersebut\" vs script \"itu\" (s5, captions keep voice); 1 ASR typo aligned; voice -17.7 LUFS, peaks -0.1 dBFS (flagged)"
+    },
+    "d12-v04-kertas": {
+      "rendered": "2026-12-10",
+      "notes": "Adds clayTablet, papyrusScroll, bambooSlips, paperSheet props and hanCourt set; supplied script.json was a draft not matching the voice, rewritten to narration.txt; Fangmatan map image dropped (licence unclear); '105' kept as spoken digits; voice mix -14.4 LUFS / -1.5 dBTP"
     }
   }
 }

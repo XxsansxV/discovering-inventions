@@ -47,7 +47,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 299,
+          "size": 255,
           "x": 0.6,
           "y": 0.54
         }
@@ -117,7 +117,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 146
         }
       ],
       "text": [
@@ -174,9 +174,9 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 346,
-          "x": 0.48,
-          "y": 0.55
+          "size": 319,
+          "x": 0.52,
+          "y": 0.52
         }
       ],
       "callouts": [],
@@ -232,7 +232,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 290
+          "size": 304
         }
       ],
       "text": [
@@ -244,7 +244,7 @@
           "color": "amber",
           "atMs": 2050,
           "targetX": 0.45,
-          "targetY": 0.498,
+          "targetY": 0.496,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -290,9 +290,9 @@
           "enter": "popIn",
           "color": "amber",
           "delay": 4,
-          "x": 0.74,
+          "x": 0.7,
           "y": 0.47,
-          "size": 120,
+          "size": 153,
           "placement": "floating"
         }
       ],
@@ -330,7 +330,7 @@
             "glasses"
           ],
           "x": 0.16,
-          "scale": 0.858,
+          "scale": 0.933,
           "fromPose": "surprised"
         },
         {
@@ -342,8 +342,8 @@
             "cap"
           ],
           "figure": "orville",
-          "x": 0.45,
-          "scale": 0.933
+          "x": 0.42,
+          "scale": 0.784
         },
         {
           "type": "stickman",
@@ -365,9 +365,9 @@
           "enter": "slideUp",
           "color": "amber",
           "delay": 4,
-          "x": 0.3,
+          "x": 0.46,
           "y": 0.47,
-          "size": 209
+          "size": 215
         }
       ],
       "text": [
@@ -440,7 +440,7 @@
           "delay": 4,
           "x": 0.34,
           "y": 0.47,
-          "size": 270
+          "size": 215
         }
       ],
       "text": [
@@ -572,7 +572,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 232
+          "size": 215
         }
       ],
       "callouts": [],
@@ -625,7 +625,7 @@
           "color": "coral",
           "delay": 4,
           "hero": true,
-          "size": 346,
+          "size": 319,
           "x": 0.52,
           "y": 0.55
         }
@@ -635,7 +635,7 @@
           "text": "KENDALI PILOT",
           "color": "amber",
           "targetX": 0.52,
-          "targetY": 0.499,
+          "targetY": 0.503,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -693,7 +693,7 @@
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "size": 150
+          "size": 183
         }
       ],
       "callouts": [],
@@ -733,7 +733,7 @@
           "pose": "sit",
           "face": "happy",
           "accessories": [],
-          "x": 0.71,
+          "x": 0.68,
           "scale": 1.007,
           "flip": true
         }
@@ -746,7 +746,7 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 290
+          "size": 219
         }
       ],
       "callouts": [],
@@ -791,7 +791,7 @@
           "delay": 4,
           "x": 0.74,
           "y": 0.44,
-          "size": 120,
+          "size": 123,
           "placement": "floating"
         }
       ],
@@ -839,7 +839,7 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 321,
+          "size": 274,
           "x": 0.6,
           "y": 0.54
         }

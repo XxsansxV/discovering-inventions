@@ -1,0 +1,511 @@
+{
+  "id": "d12-v04-kertas",
+  "title": "Kertas: Penemuan yang Mengubah Cara Manusia Menyimpan Pengetahuan",
+  "lang": "id",
+  "year": 105,
+  "music": {
+    "mood": "curious"
+  },
+  "facts": [
+    "Sebelum kertas, orang Tiongkok menggunakan bilah bambu dan sutra sebagai media tulis.",
+    "Bilah bambu berat, sedangkan sutra relatif mahal.",
+    "Cai Lun melaporkan metode pembuatan kertas kepada istana Dinasti Han pada tahun 105 Masehi.",
+    "Bahan yang digunakan mencakup kulit pohon, sisa rami, kain bekas, dan jaring ikan.",
+    "Fragmen kertas berupa peta ditemukan di makam Fangmatan dari awal abad kedua sebelum Masehi.",
+    "Kertas telah dikenal sebelum Cai Lun, sehingga ia lebih tepat dikaitkan dengan penyempurnaan proses pembuatannya.",
+    "Teknologi pembuatan kertas kemudian menyebar dari Tiongkok."
+  ],
+  "colors": {
+    "paperSheet": "amber",
+    "bambooSlips": "teal"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Bagaimana kalau seluruh pengetahuan manusia harus ditulis di atas bambu?",
+      "background": "ancient",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bambooSlips",
+          "enter": "popIn"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "text": [
+        "Dunia Tanpa Kertas?"
+      ],
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "impactBurst"
+      ]
+    },
+    {
+      "id": "s2",
+      "narration": "Sebelum kertas, manusia menggunakan lempengan tanah liat, papirus, hingga bilah bambu.",
+      "background": "ancient",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "clayTablet"
+        },
+        {
+          "name": "papyrusScroll"
+        },
+        {
+          "name": "bambooSlips"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "text": [
+        "Sebelum Ada Kertas"
+      ],
+      "shot": "wide"
+    },
+    {
+      "id": "s3",
+      "narration": "Semuanya punya keterbatasan: berat, sulit dibawa,",
+      "background": "ancient",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "carry",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ],
+          "holds": "bambooSlips"
+        },
+        {
+          "type": "stickman",
+          "id": "scribe",
+          "figure": "ancientScholar",
+          "pose": "shrug",
+          "face": "worried"
+        }
+      ],
+      "props": [
+        {
+          "name": "bambooSlips"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "text": [
+        "Berat dan Repot"
+      ],
+      "shot": "medium",
+      "actions": [
+        {
+          "at": "word:berat",
+          "do": "pose",
+          "who": "host",
+          "pose": "carry",
+          "face": "worried"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "narration": "atau tidak praktis untuk ditulis panjang.",
+      "background": "ancient",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "scribe",
+          "figure": "ancientScholar",
+          "pose": "think",
+          "face": "thinking"
+        },
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bambooSlips"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "shot": "medium"
+    },
+    {
+      "id": "s5",
+      "narration": "Di Tiongkok kuno, pembuatan kertas berkembang",
+      "background": "hanCourt",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "papermaker",
+          "figure": "ancientCommoner",
+          "pose": "build",
+          "face": "determined"
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet",
+          "enter": "drawIn"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "text": [
+        "Lahir di Tiongkok"
+      ],
+      "shot": "wide"
+    },
+    {
+      "id": "s6",
+      "narration": "dari serat tumbuhan dan bahan bekas seperti kain.",
+      "background": "hanCourt",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet"
+        },
+        {
+          "name": "rope"
+        },
+        {
+          "name": "sack"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "callouts": [
+        {
+          "text": "SERAT TUMBUHAN",
+          "color": "teal"
+        },
+        {
+          "text": "KAIN BEKAS",
+          "color": "coral"
+        }
+      ],
+      "shot": "medium"
+    },
+    {
+      "id": "s7",
+      "narration": "Sekitar tahun seratus lima Masehi, Cai Lun melaporkan",
+      "background": "hanCourt",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "caiLun",
+          "pose": "walk",
+          "face": "determined",
+          "hair": "bun",
+          "outfit": "robe",
+          "build": "regular",
+          "height": "tall",
+          "holds": "paperSheet"
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet"
+        }
+      ],
+      "yearStamp": 105,
+      "transitionOut": "cut",
+      "gag": null,
+      "text": [
+        "Cai Lun, 105 M"
+      ],
+      "shot": "wide",
+      "actions": [
+        {
+          "at": "word:Cai",
+          "do": "walkTo",
+          "who": "caiLun",
+          "x": 0.7
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "narration": "penyempurnaan proses pembuatan kertas kepada istana Dinasti Han.",
+      "background": "hanCourt",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "caiLun",
+          "pose": "point",
+          "face": "eureka",
+          "hair": "bun",
+          "outfit": "robe",
+          "build": "regular",
+          "height": "tall",
+          "holds": "paperSheet"
+        },
+        {
+          "type": "stickman",
+          "id": "emperor",
+          "figure": "ancientRuler",
+          "pose": "sit",
+          "face": "surprised"
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet"
+        }
+      ],
+      "yearStamp": 105,
+      "transitionOut": "cut",
+      "gag": null,
+      "shot": "medium",
+      "fx": [
+        "eureka"
+      ],
+      "actions": [
+        {
+          "at": "word:istana",
+          "do": "handTo",
+          "who": "caiLun",
+          "to": "emperor"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "narration": "Namun, bukti kertas yang lebih tua",
+      "background": "lab",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "archaeologist",
+          "pose": "hold",
+          "face": "thinking",
+          "hair": "short",
+          "outfit": "vest",
+          "accessories": [
+            "flatCap"
+          ],
+          "holds": "magnifyingGlass"
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet"
+        },
+        {
+          "name": "magnifyingGlass"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": {
+        "type": "doubleTake",
+        "who": "host",
+        "prop": "paperSheet",
+        "at": "word:tua"
+      },
+      "images": [],
+      "text": [
+        "Kertas yang Lebih Tua"
+      ],
+      "shot": "medium",
+      "beat": "problem"
+    },
+    {
+      "id": "s10",
+      "narration": "menunjukkan bahwa prosesnya sudah dikenal sebelumnya.",
+      "background": "lab",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "callouts": [
+        {
+          "text": "SEBELUM CAI LUN",
+          "color": "amber"
+        }
+      ],
+      "shot": "closeup"
+    },
+    {
+      "id": "s11",
+      "narration": "Dari Tiongkok, teknologi ini menyebar ke berbagai wilayah",
+      "background": "hanCourt",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "traveler",
+          "pose": "walk",
+          "face": "happy",
+          "hair": "long",
+          "outfit": "robe",
+          "accessories": [
+            "scarf"
+          ],
+          "holds": "paperSheet"
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "text": [
+        "Menyebar ke Dunia"
+      ],
+      "shot": "wide",
+      "actions": [
+        {
+          "at": "word:menyebar",
+          "do": "walkTo",
+          "who": "traveler",
+          "x": 0.72
+        }
+      ],
+      "beat": "impact"
+    },
+    {
+      "id": "s12",
+      "narration": "dan akhirnya membantu ilmu pengetahuan berkembang.",
+      "background": "office",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "book"
+        },
+        {
+          "name": "paperSheet"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "shot": "medium"
+    },
+    {
+      "id": "s13",
+      "narration": "Bayangkan dunia tanpa benda sederhana ini.",
+      "background": "ancient",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "paperSheet"
+        }
+      ],
+      "yearStamp": null,
+      "transitionOut": "cut",
+      "gag": null,
+      "shot": "closeup"
+    }
+  ]
+}
