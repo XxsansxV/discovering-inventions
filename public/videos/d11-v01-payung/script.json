@@ -34,19 +34,22 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.87,
+          "flip": false
         }
       ],
       "props": [
         {
           "name": "umbrella",
-          "enter": "popIn",
+          "enter": "none",
           "color": "coral",
-          "x": 0.62,
-          "y": 0.54,
-          "size": 185,
-          "delay": 4
+          "delay": 0,
+          "hero": true,
+          "size": 352,
+          "x": 0.6,
+          "y": 0.54
         }
       ],
       "text": [
@@ -55,12 +58,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "impactBurst"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "hook",
       "startMs": 0,
       "endMs": 4520
     },
@@ -79,7 +83,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "surprised"
         },
         {
@@ -92,7 +96,7 @@
           ],
           "holds": "umbrella",
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true
         }
       ],
@@ -101,10 +105,10 @@
           "name": "umbrella",
           "enter": "slideUp",
           "color": "amber",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "size": 175
         }
       ],
       "text": [
@@ -117,6 +121,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 4520,
       "endMs": 7740
     },
@@ -134,8 +139,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "point"
         }
       ],
@@ -144,10 +149,10 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "coral",
+          "delay": 4,
           "x": 0.62,
-          "y": 0.54,
-          "size": 185,
-          "delay": 4
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -156,10 +161,11 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "wideEstablishing",
       "startMs": 7740,
       "endMs": 10180
     },
@@ -178,7 +184,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "look-up"
         },
         {
@@ -192,7 +198,7 @@
           "holds": "umbrella",
           "figure": "ancientRuler",
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true
         }
       ],
@@ -201,10 +207,10 @@
           "name": "umbrella",
           "enter": "drawIn",
           "color": "amber",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "size": 175
         }
       ],
       "text": [
@@ -217,6 +223,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 10180,
       "endMs": 12780
     },
@@ -235,7 +242,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "point"
         },
         {
@@ -249,7 +256,7 @@
           "holds": "umbrella",
           "figure": "ancientRuler",
           "x": 0.65,
-          "scale": 0.874,
+          "scale": 0.846,
           "flip": true,
           "fromPose": "idle"
         }
@@ -259,10 +266,10 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "amber",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "size": 175
         }
       ],
       "text": [
@@ -286,6 +293,7 @@
       ],
       "transitionOut": "paperTear",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 12780,
       "endMs": 15740
     },
@@ -303,8 +311,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "think"
         }
       ],
@@ -313,10 +321,10 @@
           "name": "umbrella",
           "enter": "slideUp",
           "color": "coral",
+          "delay": 4,
           "x": 0.62,
-          "y": 0.54,
-          "size": 185,
-          "delay": 4
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -325,12 +333,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "dust"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "wideEstablishing",
       "startMs": 15740,
       "endMs": 18580
     },
@@ -350,7 +359,7 @@
           ],
           "holds": "umbrella",
           "x": 0.3,
-          "scale": 1,
+          "scale": 1.03,
           "fromPose": "build"
         }
       ],
@@ -359,10 +368,10 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "amber",
+          "delay": 4,
           "x": 0.62,
           "y": 0.54,
-          "size": 185,
-          "delay": 4
+          "size": 185
         }
       ],
       "text": [
@@ -385,6 +394,7 @@
           "state": "closed"
         }
       ],
+      "composition": "presenter",
       "startMs": 18580,
       "endMs": 21340
     },
@@ -403,7 +413,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "idle"
         },
         {
@@ -416,7 +426,7 @@
           ],
           "holds": "umbrella",
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true
         }
       ],
@@ -425,10 +435,10 @@
           "name": "umbrella",
           "enter": "slideUp",
           "color": "amber",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "size": 175
         }
       ],
       "text": [
@@ -441,6 +451,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 21340,
       "endMs": 23760
     },
@@ -459,7 +470,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "walk"
         },
         {
@@ -472,7 +483,7 @@
           ],
           "holds": "umbrella",
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "walk"
         }
@@ -482,10 +493,10 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "teal",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "size": 175
         }
       ],
       "text": [
@@ -498,6 +509,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 23760,
       "endMs": 27240
     },
@@ -516,7 +528,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "point"
         },
         {
@@ -529,7 +541,7 @@
           ],
           "holds": "umbrella",
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true
         }
       ],
@@ -538,10 +550,10 @@
           "name": "umbrella",
           "enter": "slideUp",
           "color": "coral",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "size": 175
         }
       ],
       "text": [
@@ -554,6 +566,7 @@
       "fx": [],
       "transitionOut": "iris",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 27240,
       "endMs": 31600
     },
@@ -572,8 +585,8 @@
             "glasses"
           ],
           "holds": "umbrella",
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "walk"
         }
       ],
@@ -583,10 +596,10 @@
           "enter": "popIn",
           "color": "coral",
           "state": "closed",
+          "delay": 4,
           "x": 0.62,
-          "y": 0.54,
-          "size": 185,
-          "delay": 4
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -595,7 +608,7 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
@@ -607,6 +620,7 @@
           "state": "open"
         }
       ],
+      "composition": "wideEstablishing",
       "startMs": 31600,
       "endMs": 33840
     },
@@ -625,20 +639,23 @@
             "glasses"
           ],
           "holds": "umbrella",
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.877,
+          "flip": false,
           "fromPose": "idle"
         }
       ],
       "props": [
         {
           "name": "umbrella",
-          "enter": "popIn",
-          "color": "amber",
-          "x": 0.62,
-          "y": 0.54,
-          "size": 185,
-          "delay": 4
+          "enter": "none",
+          "color": "coral",
+          "delay": 0,
+          "hero": true,
+          "size": 352,
+          "x": 0.6,
+          "y": 0.54
         }
       ],
       "text": [
@@ -650,7 +667,11 @@
       "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
-      "gag": "The host opens an umbrella under the blazing sun, then looks confused when no rain appears.",
+      "gag": {
+        "type": "slowTurnToCamera",
+        "atMs": 1777
+      },
+      "composition": "loopEnd",
       "startMs": 33840,
       "endMs": 36821
     }

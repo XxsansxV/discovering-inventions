@@ -21,6 +21,9 @@ import {
   type CaptionToken,
 } from "./components/Caption/Caption";
 import { Background } from "./components/Backgrounds";
+import { CompositionHud, CompositionWorld } from "./components/Composition/Composition";
+import { SEQUENTIAL_IMAGES } from "./layout/compositions";
+import { expandGag } from "./scene/gags";
 import { Callout } from "./components/Callout/Callout";
 import { FXLayer, PaperGrain } from "./components/FX";
 import { ImageFrame } from "./components/ImageFrame/ImageFrame";
@@ -359,6 +362,10 @@ const SceneRenderer: React.FC<{
   const yearStamp = resolveYearStamp(scene.yearStamp);
   const hasYearStamp = yearStamp !== null;
   const isHook = sceneIndex === 0;
+  const timelineYears = React.useMemo(
+    () => [...new Set(script.scenes.flatMap((s) => resolveYearStamp(s.yearStamp)?.year ?? []))].sort((a, b) => a - b),
+    [script],
+  );
   const accent: ColorName = scene.accent ?? "amber";
 
   const cameraProgress = interpolate(frame, [0, Math.max(1, sceneFrames)], [0, 1], {
@@ -438,12 +445,13 @@ const SceneRenderer: React.FC<{
     computePropScreenBox(
       {
         name: prop.name,
-        x: propStages[idx].x,
-        y: propStages[idx].y,
+        x: propStages[idx].x + (propStages[idx].shake?.x ?? 0) / LAYOUT.width,
+        y: propStages[idx].y + (propStages[idx].shake?.y ?? 0) / LAYOUT.height,
         size: prop.size,
         placement: propStages[idx].placement,
         shudder: Boolean(scene.gag) && Boolean(metaOf(idx)?.shudderOnGag),
         stackOffsetPx: stackOffsets[idx],
+        hero: prop.hero,
       },
       LAYOUT.width,
       LAYOUT.height,
@@ -515,6 +523,13 @@ const SceneRenderer: React.FC<{
     enterFrame: enterFrame ?? sceneProps[i].delay ?? 2,
   });
   const lookFor = (i: number): LookTarget | undefined => {
+    const forced = charStages[i].lookAt;
+    if (forced) {
+      const enterFrame = toSceneFrame(charStages[i].lookStartMs ?? 0);
+      return forced === "camera"
+        ? { x: 0, y: 0, camera: true, enterFrame }
+        : { x: forced.x / LAYOUT.width, y: forced.y / LAYOUT.height, enterFrame };
+    }
     if (delayedIdx >= 0 && frame >= (sceneProps[delayedIdx].delay ?? 0) - 1) return propLook(delayedIdx, sceneProps[delayedIdx].delay);
     if (i !== speakerIdx && speakerIdx >= 0 && !sceneChars[speakerIdx].faceless) {
       const sp = charStages[speakerIdx];
@@ -534,9 +549,9 @@ const SceneRenderer: React.FC<{
       pose: st.pose,
       fromPose: st.fromPose,
       face: (st.face ?? "neutral") as FaceName,
-      x: st.x,
+      x: st.x + (st.shake?.x ?? 0) / LAYOUT.width,
       fromX: moves ? undefined : prevCharXMap[c.id],
-      y: st.y,
+      y: st.y + (st.shake?.y ?? 0) / LAYOUT.height,
       scale: st.scale,
       flip: st.flip,
       accessories: look.accessories,
@@ -607,6 +622,7 @@ const SceneRenderer: React.FC<{
             }}
           >
           <Background name={scene.background} accent={accent} parallax={parallax} />
+          <CompositionWorld composition={scene.composition} seed={sceneIndex * 13 + 5} night={onNight} />
 
           {/* Pure flat-vector Night spotlight cutout behind characters/props on Eureka beats */}
           {hasEureka && !onNight && eurekaMaskP > 0.01 && (
@@ -643,19 +659,42 @@ const SceneRenderer: React.FC<{
             </svg>
           )}
 
-          {scene.images?.map((image, index) => (
-            <ImageFrame
-              key={`${image.file}-${index}`}
-              src={staticFile(resolveAssetPath(script.id, image.file))}
-              x={image.x}
-              y={image.y}
-              width={image.width}
-              rotation={image.rotation}
-              durationInFrames={sceneFrames}
-              caption={image.caption}
-              delay={2 + index * 3}
-            />
-          ))}
+          {scene.images?.map((image, index) => {
+            const frame_ = (
+              <ImageFrame
+                key={`${image.file}-${index}`}
+                src={staticFile(resolveAssetPath(script.id, image.file))}
+                x={image.x}
+                y={image.y}
+                width={image.width}
+                rotation={image.rotation}
+                durationInFrames={sceneFrames}
+                caption={image.caption}
+                delay={2 + index * 3}
+              />
+            );
+            if (!(scene.composition && SEQUENTIAL_IMAGES.has(scene.composition))) return frame_;
+            // archivalReveal (V12): photos one after another in the same spot, slow Ken Burns drift.
+            const n = scene.images!.length;
+            const seg = Math.max(1, Math.floor(sceneFrames / n));
+            const from = index * seg;
+            const to = index === n - 1 ? sceneFrames + 30 : from + seg + 6;
+            if (frame < from || frame >= to) return null;
+            const u = Math.min(1, (frame - from) / Math.max(1, to - from));
+            const drift = index % 2 === 0 ? 1 : -1;
+            return (
+              <Sequence key={`${image.file}-${index}`} from={from} layout="none">
+                <AbsoluteFill
+                  style={{
+                    transform: `translate(${(drift * 14 * u).toFixed(2)}px, ${(-8 * u).toFixed(2)}px) scale(${(1 + 0.07 * u).toFixed(4)})`,
+                    transformOrigin: `${(image.x * 100).toFixed(1)}% ${(image.y * 100).toFixed(1)}%`,
+                  }}
+                >
+                  {React.cloneElement(frame_, { delay: 1 })}
+                </AbsoluteFill>
+              </Sequence>
+            );
+          })}
 
           {sceneProps.map((prop, index) => {
             const ps = propStages[index];
@@ -720,8 +759,9 @@ const SceneRenderer: React.FC<{
               <Prop
                 key={`${prop.name}-${index}`}
                 name={prop.name}
-                x={ps.x}
-                y={ps.y}
+                x={ps.x + (ps.shake?.x ?? 0) / LAYOUT.width}
+                y={ps.y + (ps.shake?.y ?? 0) / LAYOUT.height}
+                hero={prop.hero}
                 size={prop.size}
                 rotation={rotation}
                 enter={prop.enter}
@@ -769,8 +809,16 @@ const SceneRenderer: React.FC<{
               labelX={callout.labelX}
               labelY={callout.labelY}
               color={callout.color}
+              delay={callout.atMs !== undefined ? toSceneFrame(callout.atMs) : 3}
+              step={scene.composition === "diagramBoard" && (scene.callouts?.length ?? 0) > 1 ? index + 1 : undefined}
             />
           ))}
+          <CompositionHud
+            composition={scene.composition}
+            panels={scene.panels}
+            years={timelineYears}
+            currentYear={yearStamp?.year ?? previousYear ?? undefined}
+          />
           {yearStamp && (
             <YearStamp year={yearStamp.year} kind={yearStamp.kind} from={previousYear} lang={script.lang} />
           )}
@@ -847,8 +895,15 @@ const SfxLayer: React.FC<{ script: Script }> = ({ script }) => {
           (scene.props?.some((p) => PROP_META[p.name as PropName]?.tether) ?? false) &&
           (scene.props?.some((p) => PROP_META[p.name as PropName]?.pullable) ?? false);
 
+        const gagSfx = expandGag(scene).sfx;
+
         return (
           <React.Fragment key={`sfx-${scene.id}`}>
+            {gagSfx.map((s, k) => (
+              <Sequence key={`gag-${k}`} from={startFrame + msToFrames(s.atMs, fps)} durationInFrames={16}>
+                <Audio src={staticFile(s.file)} volume={s.volume} />
+              </Sequence>
+            ))}
             {enterTransition !== "cut" && (
               <Sequence from={startFrame} durationInFrames={12}>
                 <Audio src={staticFile("music/sfx-whoosh.wav")} volume={0.18} />

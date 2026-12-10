@@ -239,6 +239,8 @@ The authoritative schema is `src/schema.ts` (zod; `ScriptSchema`, `DraftSchema`,
 
 Staging fields (all optional): characters take `figure` / `hair` / `facialHair` / `build` / `height` / `outfit`, `holds` and `rides` (a prop name, `"name#2"`, or an index); props take `state` and `flip`; scenes take `speaker` and `actions` (`atMs` is scene-relative; drafts and overrides write `"at": "word:<kata>"` and the converter resolves it to the word's onset). `npm run validate` checks every reference: the prop exists, can be held/ridden, has that state, and the anchor word is in the narration.
 
+Compositions and gags (optional): `composition` names the stage set-up (see `COMPOSITION_NAMES` in `src/catalog.ts`; the converter picks one when it is absent), `panels` gives splitCompare its two captions, `props[].hero` lets a composition's hero exceed the normal size cap, `callouts[].atMs` makes a diagramBoard callout appear as a numbered step, and `gag` is either `null` or `{ "type": "<GAG_NAMES>", "who"?, "prop"?, "atMs"? }`, which expands into staged beats plus SFX (`src/scene/gags.ts`). Scripts also accept the staging actions `lookAt` (`target`: `"camera"`, a character id or `"prop:<ref>"`) and `shake` (`who` or `prop`, `durMs`, `amp`).
+
 If the script has a scene breakdown but missing fields, make sensible choices following this file and note them. Scene timings come from the voiceover (use `captions.json` word timings to align cuts), not from guesswork. Keep any future schema additions strictly optional for backward compatibility.
 
 ## 9. Workflow for each video

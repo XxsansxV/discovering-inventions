@@ -2,7 +2,8 @@
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
     "Draft s5 stamps -2000; narration says 'sekitar tahun dua ribu SM', so it is a circa stamp.",
-    "Phase 4: the host wrestles the cloth (s2) and shows the button in hand (s11)."
+    "Phase 4: the host wrestles the cloth (s2) and shows the button in hand (s11).",
+    "Phase 5: s6 diagramBoard steps: KERANG on 'kerang', LUBANG JAHIT on 'lubang'."
   ],
   "script": {
     "id": "d05-v01-kancing"
@@ -47,6 +48,19 @@
           "holds": "button"
         }
       }
+    },
+    "s6": {
+      "callouts": [
+        {
+          "text": "KERANG",
+          "at": "word:kerang"
+        },
+        {
+          "text": "LUBANG JAHIT",
+          "color": "teal",
+          "at": "word:lubang"
+        }
+      ]
     }
   }
 }

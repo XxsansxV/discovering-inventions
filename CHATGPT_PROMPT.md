@@ -92,6 +92,18 @@ ATURAN ADEGAN
   { "at": "word:terkejut", "do": "pose", "who": "host", "pose": "surprised", "face": "surprised" }.
   Pakai actions untuk memperlihatkan cara kerja benda (membuka, menyalakan, mengunci,
   dinaiki), bukan sekadar hiasan. "state" awal sebuah prop boleh ditulis di prop-nya.
+- "gag" (opsional, maks. 2 per video): pilih SATU dari katalog "gag.type", bukan teks
+  bebas: { "type": "doubleTake", "who": "host", "prop": "lightbulb", "at": "word:<kata>" }.
+  doubleTake (menoleh, berpaling, menoleh lagi kaget), slowTurnToCamera (pelan menatap
+  penonton), propMalfunction (benda bergetar lalu gagal), squintSuspicious (memicingkan
+  mata ke benda), bumpyRide (pengendara bergetar di jalan berbatu), wrongTool (bekerja,
+  gagal, lemas), faceplantRecover (jatuh tersungkur lalu bangkit). Selain itu "gag": null.
+- "composition" (opsional): susunan panggung. Biarkan kosong kecuali kamu yakin; converter
+  memilih sendiri (hook di adegan pertama, loopEnd di adegan terakhir supaya video bisa
+  berulang). Petunjuk yang berguna: "diagramBoard" untuk menjelaskan bagian benda (2 sampai
+  3 callouts, tiap callout boleh punya "at": "word:<kata>" supaya muncul bertahap),
+  "splitCompare" untuk sebelum/sesudah (2 prop, plus "panels": ["DULU", "SEKARANG"]),
+  "timelineStrip" untuk lompatan tahun, "characterCloseup" untuk reaksi besar.
 - Gambar arsip ("images") hanya untuk dokumen, paten, atau potret sejarah nyata, maks. 3
   per video. Tulis hint pencarian (English) untuk sumber domain publik (Wikimedia
   Commons, Library of Congress, Smithsonian). Jangan mengaku gambarnya pasti ada.
@@ -134,7 +146,12 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
 - rides (prop bisa dinaiki): bicycle, draisine
 - state (prop: nilai): lightbulb: on/off, umbrella: open/closed, elevatorPlatform: idle/cut,
   safetyBrake: idle/engaged
-- actions.do: pose, walkTo, pickUp, handTo, putDown, ride, state, move
+- actions.do: pose, walkTo, pickUp, handTo, putDown, ride, state, move, lookAt, shake
+- composition: presenter, twoShot, overTheShoulder, heroObjectCloseup, characterCloseup,
+  wideEstablishing, splitCompare, diagramBoard, crowd, walkAndTalk, timelineStrip,
+  archivalReveal, hook, loopEnd
+- gag.type: doubleTake, slowTurnToCamera, propMalfunction, squintSuspicious, bumpyRide,
+  wrongTool, faceplantRecover
 <!-- CATALOG:END -->
 
 FORMAT OUTPUT (persis, untuk tiap video)

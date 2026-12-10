@@ -23,6 +23,8 @@ import {
   FACIAL_HAIR,
   FIGURE_PRESETS,
   HAIR_STYLES,
+  COMPOSITION_NAMES,
+  GAG_NAMES,
   PROP_STATES,
   HEIGHTS,
   OUTFITS,
@@ -85,7 +87,29 @@ const actionVariants = <T extends z.ZodRawShape>(timing: T) =>
     z.strictObject({ ...timing, do: z.literal("ride"), who: z.string(), prop: propRef, toX: frac.optional(), durMs: z.number().int().positive().optional() }),
     z.strictObject({ ...timing, do: z.literal("state"), prop: propRef, state: z.enum(PROP_STATES) }),
     z.strictObject({ ...timing, do: z.literal("move"), prop: propRef, x: frac.optional(), y: frac.optional(), durMs: z.number().int().positive().optional() }),
+    z.strictObject({ ...timing, do: z.literal("lookAt"), who: z.string(), target: z.string().min(1) }),
+    z.strictObject({
+      ...timing,
+      do: z.literal("shake"),
+      who: z.string().optional(),
+      prop: propRef.optional(),
+      durMs: z.number().int().positive().optional(),
+      amp: z.number().positive().max(20).optional(),
+    }),
   ]);
+
+/** A catalog gag (V6) or, in legacy scripts, a free-text note. */
+const gagVariants = <T extends z.ZodRawShape>(timing: T) =>
+  z
+    .union([
+      z.string(),
+      z.strictObject({ ...timing, type: z.enum(GAG_NAMES), who: z.string().optional(), prop: propRef.optional() }),
+    ])
+    .nullable()
+    .optional();
+
+/** Two short panel captions for the splitCompare composition (before / after). */
+const panels = z.tuple([z.string().min(1), z.string().min(1)]).optional();
 
 export const ScriptActionSchema = actionVariants({ atMs: z.number().int().min(0) });
 export const DraftActionSchema = actionVariants({
@@ -135,6 +159,8 @@ export const ScriptPropSchema = z.strictObject({
   placement: z.enum(PROP_PLACEMENTS).optional(),
   state: z.enum(PROP_STATES).optional(),
   flip: z.boolean().optional(),
+  /** Composition hero: may grow past the normal display cap (V11). */
+  hero: z.boolean().optional(),
 });
 
 export const ScriptImageSchema = z.strictObject({
@@ -154,6 +180,8 @@ export const ScriptCalloutSchema = z.strictObject({
   labelX: frac.optional(),
   labelY: frac.optional(),
   color: z.enum(ACCENT_NAMES).optional(),
+  /** Appears at this scene-relative ms (diagramBoard steps); default: with the scene. */
+  atMs: z.number().int().min(0).optional(),
 });
 
 export const ScriptSceneSchema = z.strictObject({
@@ -172,8 +200,10 @@ export const ScriptSceneSchema = z.strictObject({
   shot: z.enum(SHOT_NAMES).optional(),
   fx: z.array(z.enum(FX_NAMES)).optional(),
   transitionOut: z.enum(TRANSITION_NAMES).optional(),
-  gag: z.string().nullable().optional(),
+  gag: gagVariants({ atMs: z.number().int().min(0).optional() }),
   callouts: z.array(ScriptCalloutSchema).optional(),
+  composition: z.enum(COMPOSITION_NAMES).optional(),
+  panels,
   /** Character id that gets the mouth pulse (default: host). */
   speaker: z.string().optional(),
   actions: z.array(ScriptActionSchema).optional(),
@@ -229,6 +259,8 @@ export const DraftImageSchema = z.strictObject({
 export const DraftCalloutSchema = z.strictObject({
   text: z.string().min(1),
   color: z.enum(ACCENT_NAMES).optional(),
+  /** diagramBoard step: appear when this narration word is spoken. */
+  at: z.union([z.number().int().min(0), z.string().regex(/^word:\S+$/)]).optional(),
 });
 
 export const DraftSceneSchema = z.strictObject({
@@ -246,9 +278,11 @@ export const DraftSceneSchema = z.strictObject({
   shot: z.enum(SHOT_NAMES).optional(),
   fx: z.array(z.enum(FX_NAMES)).optional(),
   transitionOut: z.enum(TRANSITION_NAMES).optional(),
-  gag: z.string().nullable().optional(),
+  gag: gagVariants({ at: z.union([z.number().int().min(0), z.string().regex(/^word:\S+$/)]).optional() }),
   speaker: z.string().optional(),
   actions: z.array(DraftActionSchema).optional(),
+  composition: z.enum(COMPOSITION_NAMES).optional(),
+  panels,
 });
 
 export const DraftNewAssetSchema = z.strictObject({
@@ -295,9 +329,15 @@ export const SceneOverrideSchema = ScriptSceneSchema.omit({
   props: true,
   images: true,
   actions: true,
+  gag: true,
+  callouts: true,
 })
   .partial()
   .extend({
+    /** Draft form: `at` may be ms or "word:kata". */
+    gag: gagVariants({ at: z.union([z.number().int().min(0), z.string().regex(/^word:\S+$/)]).optional() }),
+    /** Replaces the scene's callouts; draft form (text, color, `at` step anchor), placed by the layout engine. */
+    callouts: z.array(DraftCalloutSchema).optional(),
     characters: z
       .union([z.array(ScriptCharacterSchema), z.record(z.string(), ScriptCharacterSchema.omit({ id: true }).partial())])
       .optional(),

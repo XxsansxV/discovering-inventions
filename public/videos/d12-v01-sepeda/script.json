@@ -33,19 +33,22 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.87,
+          "flip": false
         }
       ],
       "props": [
         {
           "name": "bicycle",
-          "enter": "popIn",
+          "enter": "none",
           "color": "coral",
-          "size": 240,
+          "delay": 0,
+          "hero": true,
+          "size": 325,
           "x": 0.6,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.54
         }
       ],
       "text": [
@@ -54,12 +57,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "impactBurst"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "hook",
       "startMs": 0,
       "endMs": 4520
     },
@@ -77,8 +81,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.15,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "surprised"
         },
         {
@@ -90,8 +94,8 @@
             "topHat"
           ],
           "figure": "drais",
-          "x": 0.7,
-          "scale": 0.95,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -100,10 +104,11 @@
           "name": "draisine",
           "enter": "slideUp",
           "color": "teal",
-          "size": 240,
-          "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 355,
+          "x": 0.52,
+          "y": 0.55
         }
       ],
       "text": [
@@ -116,6 +121,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 4520,
       "endMs": 8360
     },
@@ -134,7 +140,7 @@
             "glasses"
           ],
           "x": 0.15,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "point"
         },
         {
@@ -147,7 +153,7 @@
           ],
           "figure": "drais",
           "x": 0.67,
-          "scale": 0.798,
+          "scale": 0.765,
           "flip": true,
           "fromPose": "idle"
         }
@@ -157,10 +163,10 @@
           "name": "draisine",
           "enter": "popIn",
           "color": "amber",
+          "delay": 4,
           "size": 240,
           "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -175,6 +181,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 8360,
       "endMs": 11760
     },
@@ -193,7 +200,7 @@
             "glasses"
           ],
           "x": 0.18,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "point"
         },
         {
@@ -203,7 +210,7 @@
           "face": "determined",
           "accessories": [],
           "x": 0.64,
-          "scale": 0.95,
+          "scale": 0.926,
           "flip": true
         }
       ],
@@ -212,10 +219,10 @@
           "name": "draisine",
           "enter": "slideUp",
           "color": "teal",
+          "delay": 4,
           "size": 240,
           "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -248,6 +255,7 @@
           "toX": 0.6
         }
       ],
+      "composition": "twoShot",
       "startMs": 11760,
       "endMs": 14460
     },
@@ -266,7 +274,7 @@
             "glasses"
           ],
           "x": 0.18,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "think"
         },
         {
@@ -277,7 +285,7 @@
           "accessories": [],
           "rides": "draisine",
           "x": 0.7,
-          "scale": 0.95,
+          "scale": 0.926,
           "flip": true,
           "fromPose": "idle"
         }
@@ -287,10 +295,10 @@
           "name": "draisine",
           "enter": "popIn",
           "color": "coral",
+          "delay": 4,
           "size": 240,
           "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -311,6 +319,7 @@
           "face": "surprised"
         }
       ],
+      "composition": "twoShot",
       "startMs": 14460,
       "endMs": 17460
     },
@@ -329,7 +338,7 @@
             "glasses"
           ],
           "x": 0.15,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "look-up"
         },
         {
@@ -340,7 +349,7 @@
           "accessories": [],
           "rides": "draisine",
           "x": 0.7,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "surprised"
         }
@@ -350,10 +359,10 @@
           "name": "draisine",
           "enter": "slideUp",
           "color": "amber",
+          "delay": 4,
           "size": 240,
           "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -378,6 +387,7 @@
           "durMs": 700
         }
       ],
+      "composition": "twoShot",
       "startMs": 17460,
       "endMs": 19920
     },
@@ -395,8 +405,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 0.76,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "point"
         }
       ],
@@ -405,19 +415,19 @@
           "name": "bicycle",
           "enter": "drawIn",
           "color": "teal",
-          "size": 240,
-          "x": 0.6,
+          "delay": 4,
+          "x": 0.62,
           "y": 0.56,
-          "delay": 4
+          "size": 150
         },
         {
           "name": "gear",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.62,
-          "y": 0.5,
-          "size": 115,
-          "delay": 8
+          "delay": 8,
+          "x": 0.48,
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -427,20 +437,21 @@
         {
           "text": "PEDAL",
           "color": "amber",
-          "targetX": 0.6,
-          "targetY": 0.621,
-          "labelX": 0.6,
-          "labelY": 0.41
+          "targetX": 0.62,
+          "targetY": 0.664,
+          "labelX": 0.56,
+          "labelY": 0.46
         }
       ],
       "yearStamp": {
         "decade": 1860
       },
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "wideEstablishing",
       "startMs": 19920,
       "endMs": 22700
     },
@@ -458,8 +469,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.15,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "build"
         },
         {
@@ -470,8 +481,8 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.7,
-          "scale": 0.722,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -480,10 +491,11 @@
           "name": "bicycle",
           "enter": "slideUp",
           "color": "coral",
-          "size": 240,
-          "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 351,
+          "x": 0.48,
+          "y": 0.55
         }
       ],
       "text": [
@@ -492,10 +504,11 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 22700,
       "endMs": 25120
     },
@@ -514,7 +527,7 @@
             "glasses"
           ],
           "x": 0.24,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "point"
         },
         {
@@ -525,7 +538,7 @@
           "accessories": [],
           "rides": "bicycle",
           "x": 0.7,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "idle"
         }
@@ -535,10 +548,10 @@
           "name": "bicycle",
           "enter": "popIn",
           "color": "amber",
+          "delay": 4,
           "size": 240,
           "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -552,7 +565,10 @@
         "dust"
       ],
       "transitionOut": "cut",
-      "gag": "The rider's entire body comically vibrates while crossing a bumpy road.",
+      "gag": {
+        "type": "bumpyRide",
+        "atMs": 2062
+      },
       "actions": [
         {
           "atMs": 482,
@@ -563,6 +579,7 @@
           "durMs": 1800
         }
       ],
+      "composition": "twoShot",
       "startMs": 25120,
       "endMs": 27980
     },
@@ -581,7 +598,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1,
+          "scale": 1.12,
           "fromPose": "surprised"
         }
       ],
@@ -590,10 +607,10 @@
           "name": "bicycle",
           "enter": "slideUp",
           "color": "coral",
+          "delay": 4,
           "size": 240,
           "x": 0.62,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -608,6 +625,7 @@
       "fx": [],
       "transitionOut": "whipWipe",
       "gag": null,
+      "composition": "presenter",
       "startMs": 27980,
       "endMs": 32840
     },
@@ -625,8 +643,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.15,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "point"
         },
         {
@@ -637,8 +655,8 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.7,
-          "scale": 0.722,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true,
           "fromPose": "build"
         }
@@ -648,19 +666,20 @@
           "name": "bicycle",
           "enter": "drawIn",
           "color": "teal",
-          "size": 240,
-          "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 351,
+          "x": 0.48,
+          "y": 0.55
         },
         {
           "name": "gear",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.45,
-          "y": 0.5,
-          "size": 115,
-          "delay": 8
+          "delay": 8,
+          "x": 0.76,
+          "y": 0.45,
+          "size": 100
         }
       ],
       "text": [
@@ -670,9 +689,9 @@
         {
           "text": "RANTAI",
           "color": "amber",
-          "targetX": 0.45,
-          "targetY": 0.621,
-          "labelX": 0.4,
+          "targetX": 0.48,
+          "targetY": 0.569,
+          "labelX": 0.24,
           "labelY": 0.41
         }
       ],
@@ -680,10 +699,11 @@
         "decade": 1880
       },
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 32840,
       "endMs": 34960
     },
@@ -702,7 +722,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1,
+          "scale": 1.12,
           "fromPose": "point"
         }
       ],
@@ -711,10 +731,10 @@
           "name": "bicycle",
           "enter": "popIn",
           "color": "coral",
+          "delay": 4,
           "size": 240,
           "x": 0.62,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -729,6 +749,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "presenter",
       "startMs": 34960,
       "endMs": 37980
     },
@@ -747,7 +768,7 @@
             "glasses"
           ],
           "x": 0.18,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "celebrate"
         },
         {
@@ -760,7 +781,7 @@
           ],
           "rides": "bicycle",
           "x": 0.7,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "idle"
         }
@@ -770,10 +791,10 @@
           "name": "bicycle",
           "enter": "slideUp",
           "color": "teal",
+          "delay": 4,
           "size": 240,
           "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -795,6 +816,7 @@
           "toX": 0.62
         }
       ],
+      "composition": "twoShot",
       "startMs": 37980,
       "endMs": 41020
     },
@@ -812,8 +834,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "walk"
         }
       ],
@@ -822,10 +844,11 @@
           "name": "bicycle",
           "enter": "popIn",
           "color": "amber",
-          "size": 240,
-          "x": 0.6,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 351,
+          "x": 0.52,
+          "y": 0.55
         }
       ],
       "text": [
@@ -834,10 +857,11 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 41020,
       "endMs": 43080
     },
@@ -855,20 +879,32 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.887,
+          "flip": false,
           "fromPose": "point"
         }
       ],
       "props": [
         {
+          "name": "bicycle",
+          "enter": "none",
+          "color": "coral",
+          "delay": 0,
+          "hero": true,
+          "size": 325,
+          "x": 0.52,
+          "y": 0.54
+        },
+        {
           "name": "draisine",
           "enter": "popIn",
           "color": "coral",
-          "size": 240,
-          "x": 0.62,
-          "y": 0.56,
-          "delay": 4
+          "delay": 8,
+          "x": 0.78,
+          "y": 0.45,
+          "size": 90
         }
       ],
       "text": [
@@ -881,6 +917,16 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 1603,
+          "do": "pose",
+          "who": "host",
+          "pose": "surprised",
+          "face": "surprised"
+        }
+      ],
+      "composition": "loopEnd",
       "startMs": 43080,
       "endMs": 45333
     }

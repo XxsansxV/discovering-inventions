@@ -6,7 +6,8 @@
  * Reports the worst overlap per pair in px. Used by `npm run validate`, `produce`,
  * the converter report, and as the cost function of the layout engine.
  */
-import type { PoseName } from "../catalog.ts";
+import type { CompositionName, PoseName } from "../catalog.ts";
+import { CROP_SCALE, SEQUENTIAL_IMAGES, splitCaptionBoxes, timelineStripBox } from "./compositions.ts";
 import { PROP_META, propDisplaySize } from "../props/meta.ts";
 import { actionEndMs, stageScene, type StageScene } from "../scene/staging.ts";
 import {
@@ -41,6 +42,8 @@ type SceneLike = StageScene & {
   characters?: Array<StageScene["characters"] extends Array<infer C> | undefined ? C & { accessories?: readonly string[] } : never>;
   images?: Array<{ file: string; x: number; y: number; width?: number; caption?: string }>;
   callouts?: Array<{ text: string; targetX: number; targetY: number; labelX?: number; labelY?: number }>;
+  composition?: CompositionName;
+  panels?: readonly [string, string];
 };
 
 /** Ignore overlaps smaller than this (anti-aliasing, strokes, rough estimates). */
@@ -134,6 +137,13 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
       const target = projectPoint(cam, { x: c.targetX * W, y: c.targetY * H });
       return { label: `callout "${c.text}"`, box: calloutLabelBox(c.text, calloutLabelCenter(c.text, target, c.labelX, c.labelY)), kind: "label" as const };
     });
+    // Composition furniture that lives in the HUD and must stay clear.
+    if (scene.composition === "timelineStrip") labels.push({ label: "timeline strip", box: timelineStripBox(), kind: "label" });
+    if (scene.composition === "splitCompare" && scene.panels) {
+      splitCaptionBoxes().forEach((box, i) => labels.push({ label: `panel caption ${i + 1}`, box, kind: "label" }));
+    }
+    const cropped = new Set(cs.filter((st) => st.scale > CROP_SCALE).map((st) => st.id));
+    const sequential = scene.composition !== undefined && SEQUENTIAL_IMAGES.has(scene.composition);
 
     // Stage bounds: nothing may rise into the HUD band or leave the safe area.
     // Characters walking/riding in from off-screen are only checked once they have arrived.
@@ -141,10 +151,11 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
     for (const it of world) {
       const at = ` (${shot}, ${Math.round(progress * 100)}% through)`;
       report(it.label, "HUD band", HUD.stageTop * H - it.box.y0, `${it.label} rises into the caption/headline band${at}`);
-      report(it.label, "bottom safe zone", it.box.y1 - SAFE.bottom, `${it.label} enters the bottom 20% platform UI${at}`);
+      // Closeup characters are cropped by the frame edge on purpose (V2); their heads are still checked.
+      if (!cropped.has(it.label)) report(it.label, "bottom safe zone", it.box.y1 - SAFE.bottom, `${it.label} enters the bottom 20% platform UI${at}`);
       if (entering.has(it.label)) continue;
       report(it.label, "right safe zone", it.box.x1 - SAFE.right, `${it.label} enters the right 15% platform UI${at}`);
-      report(it.label, "left edge", SAFE.left - it.box.x0, `${it.label} leaves the frame on the left${at}`);
+      if (!cropped.has(it.label)) report(it.label, "left edge", SAFE.left - it.box.x0, `${it.label} leaves the frame on the left${at}`);
     }
 
     // World-world overlaps.
@@ -154,6 +165,9 @@ export const lintScene = (scene: SceneLike): LayoutIssue[] => {
         const b = world[j];
         if (a.kind === "character" && b.kind === "character") continue; // reported below with a looser rule
         if (isExempt(a, b)) continue;
+        if (sequential && a.kind === "image" && b.kind === "image") continue; // shown one after another
+        // archivalReveal: the photo is the backdrop; the small cast stands in front of its lower edge.
+        if (sequential && ((a.kind === "image" && b.kind === "character") || (a.kind === "character" && b.kind === "image"))) continue;
         if (leadInteracts && lead && ((a.label === lead.id && b.kind === "prop") || (b.label === lead.id && a.kind === "prop"))) continue;
         const d = overlapDepth(a.box, b.box);
         const allowance = a.kind === "character" || b.kind === "character" ? 24 : 0; // arms brushing a prop is fine

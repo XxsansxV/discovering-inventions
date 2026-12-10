@@ -210,9 +210,40 @@ export type FigurePreset = (typeof FIGURE_PRESETS)[number];
 export const CHARACTER_TYPES = ["stickman"] as const;
 
 /* Scene beat timeline (REFACTOR_NOTES V3). */
-export const ACTION_KINDS = ["pose", "walkTo", "pickUp", "handTo", "putDown", "ride", "state", "move"] as const;
+export const ACTION_KINDS = ["pose", "walkTo", "pickUp", "handTo", "putDown", "ride", "state", "move", "lookAt", "shake"] as const;
 export type ActionKind = (typeof ACTION_KINDS)[number];
 
 /** Prop states (REFACTOR_NOTES V5); each prop lists the ones it draws in src/props/meta.ts. */
 export const PROP_STATES = ["open", "closed", "on", "off", "idle", "engaged", "cut"] as const;
 export type PropState = (typeof PROP_STATES)[number];
+
+/** Named stage compositions (REFACTOR_NOTES V1, V2, V11, V12, V14); see src/layout/compositions.ts. */
+export const COMPOSITION_NAMES = [
+  "presenter",
+  "twoShot",
+  "overTheShoulder",
+  "heroObjectCloseup",
+  "characterCloseup",
+  "wideEstablishing",
+  "splitCompare",
+  "diagramBoard",
+  "crowd",
+  "walkAndTalk",
+  "timelineStrip",
+  "archivalReveal",
+  "hook",
+  "loopEnd",
+] as const;
+export type CompositionName = (typeof COMPOSITION_NAMES)[number];
+
+/** Gag catalog (REFACTOR_NOTES V6): each expands into staged beats + SFX (src/scene/gags.ts). */
+export const GAG_NAMES = [
+  "doubleTake",
+  "slowTurnToCamera",
+  "propMalfunction",
+  "squintSuspicious",
+  "bumpyRide",
+  "wrongTool",
+  "faceplantRecover",
+] as const;
+export type GagName = (typeof GAG_NAMES)[number];

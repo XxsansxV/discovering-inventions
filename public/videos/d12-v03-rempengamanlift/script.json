@@ -34,19 +34,22 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.88,
+          "flip": false
         }
       ],
       "props": [
         {
           "name": "elevatorPlatform",
-          "enter": "popIn",
+          "enter": "none",
           "color": "amber",
-          "size": 240,
+          "delay": 0,
+          "hero": true,
+          "size": 321,
           "x": 0.6,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.54
         }
       ],
       "text": [
@@ -55,12 +58,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "impactBurst"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "hook",
       "startMs": 0,
       "endMs": 4420
     },
@@ -78,8 +82,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "look-up"
         },
         {
@@ -90,8 +94,8 @@
           "accessories": [
             "cap"
           ],
-          "x": 0.7,
-          "scale": 0.95,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -100,10 +104,11 @@
           "name": "elevatorPlatform",
           "enter": "slideUp",
           "color": "teal",
-          "size": 240,
-          "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 346,
+          "x": 0.52,
+          "y": 0.55
         }
       ],
       "text": [
@@ -116,6 +121,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 4420,
       "endMs": 7160
     },
@@ -134,7 +140,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 0.92,
+          "scale": 0.941,
           "fromPose": "think"
         }
       ],
@@ -143,10 +149,10 @@
           "name": "elevatorPlatform",
           "enter": "popIn",
           "color": "coral",
+          "delay": 4,
           "size": 240,
           "x": 0.6,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         }
       ],
       "text": [
@@ -159,6 +165,7 @@
       "fx": [],
       "transitionOut": "paperTear",
       "gag": null,
+      "composition": "presenter",
       "startMs": 7160,
       "endMs": 9800
     },
@@ -176,8 +183,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.11,
+          "scale": 0.62,
           "fromPose": "point"
         },
         {
@@ -189,9 +196,8 @@
             "topHat"
           ],
           "figure": "otis",
-          "x": 0.68,
-          "scale": 0.95,
-          "flip": true
+          "x": 0.25,
+          "scale": 0.55
         }
       ],
       "props": [
@@ -199,10 +205,12 @@
           "name": "gear",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 130,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 347,
+          "x": 0.53,
+          "y": 0.555,
+          "placement": "floating"
         }
       ],
       "text": [
@@ -213,10 +221,11 @@
         "decade": 1850
       },
       "camera": "pullOut",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "diagramBoard",
       "startMs": 9800,
       "endMs": 13340
     },
@@ -234,8 +243,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "point"
         },
         {
@@ -247,8 +256,8 @@
             "topHat"
           ],
           "figure": "otis",
-          "x": 0.71,
-          "scale": 0.874,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true,
           "fromPose": "think"
         }
@@ -258,10 +267,11 @@
           "name": "safetyBrake",
           "enter": "drawIn",
           "color": "teal",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 200,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 380,
+          "x": 0.48,
+          "y": 0.55
         }
       ],
       "text": [
@@ -271,8 +281,8 @@
         {
           "text": "SAFETY BRAKE",
           "color": "amber",
-          "targetX": 0.45,
-          "targetY": 0.513,
+          "targetX": 0.48,
+          "targetY": 0.499,
           "labelX": 0.2,
           "labelY": 0.41
         }
@@ -281,12 +291,13 @@
         "decade": 1850
       },
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "sparkle"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 13340,
       "endMs": 16880
     },
@@ -304,8 +315,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.27,
+          "scale": 1.12,
           "fromPose": "point"
         }
       ],
@@ -314,19 +325,19 @@
           "name": "elevatorPlatform",
           "enter": "slideUp",
           "color": "coral",
+          "delay": 4,
           "size": 240,
           "x": 0.6,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         },
         {
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "amber",
+          "delay": 8,
           "x": 0.62,
           "y": 0.5,
-          "size": 200,
-          "delay": 8
+          "size": 200
         }
       ],
       "text": [
@@ -339,6 +350,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "presenter",
       "startMs": 16880,
       "endMs": 19520
     },
@@ -356,8 +368,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 0.92,
+          "x": 0.11,
+          "scale": 0.62,
           "fromPose": "point"
         }
       ],
@@ -367,10 +379,12 @@
           "enter": "popIn",
           "color": "teal",
           "state": "idle",
-          "x": 0.62,
-          "y": 0.54,
-          "size": 200,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 303,
+          "x": 0.53,
+          "y": 0.555,
+          "placement": "floating"
         }
       ],
       "text": [
@@ -380,15 +394,15 @@
         {
           "text": "REL PEMANDU",
           "color": "amber",
-          "targetX": 0.62,
-          "targetY": 0.513,
-          "labelX": 0.28,
+          "targetX": 0.53,
+          "targetY": 0.515,
+          "labelX": 0.2,
           "labelY": 0.41
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "slide",
       "gag": null,
@@ -400,6 +414,7 @@
           "state": "engaged"
         }
       ],
+      "composition": "diagramBoard",
       "startMs": 19520,
       "endMs": 21780
     },
@@ -417,8 +432,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.15,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "point"
         },
         {
@@ -430,8 +445,8 @@
             "topHat"
           ],
           "figure": "otis",
-          "x": 0.7,
-          "scale": 0.95,
+          "x": 0.76,
+          "scale": 0.515,
           "flip": true,
           "fromPose": "build"
         }
@@ -441,10 +456,11 @@
           "name": "elevatorPlatform",
           "enter": "slideUp",
           "color": "teal",
-          "size": 240,
-          "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 346,
+          "x": 0.52,
+          "y": 0.55
         }
       ],
       "text": [
@@ -459,6 +475,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 21780,
       "endMs": 25820
     },
@@ -476,8 +493,9 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
-          "scale": 0.95,
+          "x": 0.64,
+          "scale": 0.8,
+          "flip": true,
           "fromPose": "point"
         },
         {
@@ -488,9 +506,11 @@
           "accessories": [
             "bowler"
           ],
-          "x": 0.67,
-          "scale": 0.95,
-          "flip": true
+          "x": 0.06,
+          "scale": 1.65,
+          "y": 0.923,
+          "flip": false,
+          "faceless": true
         }
       ],
       "props": [
@@ -498,10 +518,10 @@
           "name": "elevatorPlatform",
           "enter": "popIn",
           "color": "amber",
-          "size": 240,
-          "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "x": 0.44,
+          "y": 0.5,
+          "size": 140
         }
       ],
       "text": [
@@ -522,6 +542,7 @@
           "state": "cut"
         }
       ],
+      "composition": "overTheShoulder",
       "startMs": 25820,
       "endMs": 27560
     },
@@ -540,7 +561,7 @@
             "glasses"
           ],
           "x": 0.18,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "look-up"
         },
         {
@@ -552,7 +573,7 @@
             "bowler"
           ],
           "x": 0.7,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "surprised"
         }
@@ -562,19 +583,19 @@
           "name": "elevatorPlatform",
           "enter": "slideUp",
           "color": "coral",
+          "delay": 4,
           "size": 240,
           "x": 0.45,
-          "y": 0.56,
-          "delay": 4
+          "y": 0.56
         },
         {
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "amber",
+          "delay": 8,
           "x": 0.45,
           "y": 0.5,
-          "size": 200,
-          "delay": 8
+          "size": 200
         }
       ],
       "text": [
@@ -589,6 +610,7 @@
       ],
       "transitionOut": "iris",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 27560,
       "endMs": 31960
     },
@@ -606,8 +628,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "celebrate"
         }
       ],
@@ -616,10 +638,11 @@
           "name": "elevatorPlatform",
           "enter": "slideUp",
           "color": "teal",
-          "size": 240,
-          "x": 0.62,
-          "y": 0.56,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 346,
+          "x": 0.52,
+          "y": 0.55
         }
       ],
       "text": [
@@ -632,6 +655,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 31960,
       "endMs": 35900
     },
@@ -649,8 +673,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "look-up"
         }
       ],
@@ -659,10 +683,10 @@
           "name": "elevatorPlatform",
           "enter": "popIn",
           "color": "amber",
-          "size": 240,
+          "delay": 4,
           "x": 0.62,
           "y": 0.56,
-          "delay": 4
+          "size": 150
         }
       ],
       "text": [
@@ -675,6 +699,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "wideEstablishing",
       "startMs": 35900,
       "endMs": 38320
     },
@@ -692,8 +717,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.11,
+          "scale": 0.62,
           "fromPose": "point"
         }
       ],
@@ -702,10 +727,12 @@
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.62,
-          "y": 0.54,
-          "size": 200,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 303,
+          "x": 0.53,
+          "y": 0.555,
+          "placement": "floating"
         }
       ],
       "text": [
@@ -714,10 +741,11 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "diagramBoard",
       "startMs": 38320,
       "endMs": 40400
     },
@@ -735,29 +763,32 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.887,
+          "flip": false,
           "fromPose": "think"
         }
       ],
       "props": [
         {
           "name": "elevatorPlatform",
-          "enter": "popIn",
-          "color": "teal",
-          "size": 240,
-          "x": 0.62,
-          "y": 0.56,
-          "delay": 4
+          "enter": "none",
+          "color": "amber",
+          "delay": 0,
+          "hero": true,
+          "size": 321,
+          "x": 0.6,
+          "y": 0.54
         },
         {
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.68,
-          "y": 0.5,
-          "size": 200,
-          "delay": 8
+          "delay": 8,
+          "x": 0.78,
+          "y": 0.45,
+          "size": 100
         }
       ],
       "text": [
@@ -772,6 +803,16 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 1275,
+          "do": "pose",
+          "who": "host",
+          "pose": "look-up",
+          "face": "worried"
+        }
+      ],
+      "composition": "loopEnd",
       "startMs": 40400,
       "endMs": 42325
     }

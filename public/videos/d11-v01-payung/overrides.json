@@ -2,7 +2,8 @@
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
     "Draft s11 uses pose 'open', which does not exist; host points instead.",
-    "Phase 4: characters hold the umbrella by its handle; it folds on 'dilipat' (s7) and opens on 'buka' (s11)."
+    "Phase 4: characters hold the umbrella by its handle; it folds on 'dilipat' (s7) and opens on 'buka' (s11).",
+    "Phase 5: s12 gag slowTurnToCamera on 'matahari' (umbrella up, no rain)."
   ],
   "script": {
     "id": "d11-v01-payung"
@@ -93,6 +94,10 @@
           "face": "surprised",
           "holds": "umbrella"
         }
+      },
+      "gag": {
+        "type": "slowTurnToCamera",
+        "at": "word:matahari"
       }
     },
     "s4": {

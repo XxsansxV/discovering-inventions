@@ -48,14 +48,15 @@ export const SAFE = {
  * Vertical HUD bands, top to bottom (fractions of frame height):
  *   0.000–0.100  platform UI (top safe zone)
  *   0.112–0.178  YearStamp (centred at 0.145)
- *   0.118 / 0.190 KeyText headline (lower when a YearStamp is shown), ≤ 2 lines
+ *   0.150 / 0.190 KeyText headline (lower when a YearStamp is shown), ≤ 2 lines; sits low so the
+ *                 band above the caption is never dead (V2)
  *   0.322–~0.375 Caption slot (fixed, so viewers' eyes never hunt for it)
  *   0.390–0.800  stage: characters, props, images, callout labels
  *   0.800–1.000  platform UI (bottom safe zone)
  */
 export const HUD = {
   yearStampCenterY: 0.145,
-  keyTextTop: 0.118,
+  keyTextTop: 0.15,
   keyTextTopWithYearStamp: 0.19,
   captionTop: 0.322,
   /** Nothing from the stage (after camera projection) may rise above this. */
@@ -166,6 +167,7 @@ export type PropLike = {
   y: number;
   size?: number;
   placement?: "grounded" | "floating" | "held";
+  hero?: boolean;
 };
 
 export const propPlacement = (p: PropLike) =>
@@ -174,7 +176,7 @@ export const propPlacement = (p: PropLike) =>
 /** Rendered centre + display size (mirrors computePropScreenBox without the shudder). */
 export const propCenter = (p: PropLike, stackOffsetPx = 0) => {
   const meta = PROP_META[p.name as keyof typeof PROP_META];
-  const displaySize = propDisplaySize(p.name, p.size ?? 220);
+  const displaySize = propDisplaySize(p.name, p.size ?? 220, p.hero);
   const placement = propPlacement(p);
   const rawX = p.x * W;
   const maxRightX = SAFE.right + 34;

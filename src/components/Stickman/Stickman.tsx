@@ -166,6 +166,8 @@ export type LookTarget = {
   y: number;
   /** Optional scene-local frame when this target appears (triggers a crisp glance). */
   enterFrame?: number;
+  /** Look straight out at the viewer (gags: slowTurnToCamera, doubleTake); x/y ignored. */
+  camera?: boolean;
 };
 
 export type StickmanRigProps = {
@@ -383,12 +385,21 @@ const solveStickmanSkeleton = ({
     });
     const gClamped = Math.max(0, Math.min(1, glanceP));
     const dirSign = flip ? -1 : 1;
-    const dx = (lookTarget.x - screenX) * dirSign;
+    if (lookTarget.camera) {
+      // Slow, deliberate turn to the lens: pupils centred, head square, brows up as it lands.
+      const turn = Math.max(0, Math.min(1, (frame - enterF) / 9));
+      const e = turn * turn * (3 - 2 * turn);
+      p.gaze = [p.gaze[0] * (1 - e), p.gaze[1] * (1 - e) + 1.2 * e];
+      p.head = p.head * (1 - e);
+      p.torso = p.torso * (1 - 0.5 * e);
+      browLift = Math.max(browLift, beatPulse(frame, enterF + 8, 12) * 2.5);
+    }
+    const dx = lookTarget.camera ? 0 : (lookTarget.x - screenX) * dirSign;
     const dy = lookTarget.y - (screenY - 0.24);
     const targetGazeX = Math.max(-5.5, Math.min(5.5, dx * 16));
     const targetGazeY = Math.max(-4.5, Math.min(4, dy * 14));
 
-    const weight = pose === "shrug" || pose === "celebrate" ? 0.35 : 0.72;
+    const weight = lookTarget.camera ? 0 : pose === "shrug" || pose === "celebrate" ? 0.35 : 0.72;
     p.gaze = [
       p.gaze[0] * (1 - weight * gClamped) + targetGazeX * (weight * gClamped),
       p.gaze[1] * (1 - weight * gClamped) + targetGazeY * (weight * gClamped),

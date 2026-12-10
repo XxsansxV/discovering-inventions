@@ -53,7 +53,9 @@ const buildQATiles = (script: Script, fps: number): { tiles: QATile[]; totalFram
     tiles.push({
       key: `scene-${scene.id}`,
       label: `${scene.id} · ${(scene.startMs / 1000).toFixed(1)}s–${(scene.endMs / 1000).toFixed(1)}s`,
-      meta: `${scene.background}${shotTag}${scene.gag ? " · gag" : ""}`,
+      meta: `${scene.background}${scene.composition ? ` · ${scene.composition}` : ""}${shotTag}${
+        scene.gag ? ` · ${typeof scene.gag === "object" ? `gag ${scene.gag.type}` : "gag"}` : ""
+      }`,
       frame: Math.max(0, Math.min(totalFrames - 1, midF)),
     });
   }

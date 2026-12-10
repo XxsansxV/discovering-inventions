@@ -18,7 +18,7 @@ import { Knife, Potato, PotatoChip } from "./food";
 import { Button, Fork, Umbrella } from "./household";
 import { ElevatorPlatform, SafetyBrake } from "./machines";
 import { Bacteria, BurdockBurr, Fungus, PetriDish, PillBottle } from "./science";
-import { PROP_META } from "./meta";
+import { PROP_META, propDisplaySize } from "./meta";
 import type { DrawingProps, PropPlacement } from "./shared";
 import { Magnetron, Microwave, PaperClip, SafetyPin, Scissors, SpringScissors, Toothbrush } from "./tools";
 import { Airplane, Bicycle, Draisine, WrightFlyer } from "./transport";
@@ -96,11 +96,8 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
 };
 
 /** Helper to compute the effective rendered pixel size of a prop (clamped nicely for phone framing). */
-export const getPropDisplaySize = (name: string, rawSize = 220): number => {
-  const meta = PROP_META[name as PropName];
-  if (!meta) return rawSize;
-  return Math.round(Math.min(370, rawSize * meta.heroBoost));
-};
+export const getPropDisplaySize = (name: string, rawSize = 220, hero = false): number =>
+  propDisplaySize(name, rawSize, hero);
 
 /** Compute the exact screen-space center & iron-ring anchor of a prop (for tethered ropes). */
 export const computePropScreenBox = (
@@ -112,13 +109,14 @@ export const computePropScreenBox = (
     placement?: PropPlacement;
     shudder?: boolean;
     stackOffsetPx?: number;
+    hero?: boolean;
   },
   stageWidth: number,
   stageHeight: number,
   time: number,
 ) => {
   const meta = PROP_META[prop.name as PropName] ?? PROP_META.crate;
-  const displaySize = getPropDisplaySize(prop.name, prop.size ?? 220);
+  const displaySize = getPropDisplaySize(prop.name, prop.size ?? 220, prop.hero);
   const placement = prop.placement ?? meta.defaultPlacement;
   const groundPx = LAYOUT.groundY * stageHeight;
 
@@ -271,6 +269,8 @@ export type PropProps = {
   flip?: boolean;
   /** Multiplier on the display size (held props shrink to hand scale). */
   sizeFactor?: number;
+  /** Composition hero: may exceed the normal display cap. */
+  hero?: boolean;
 };
 
 export const Prop: React.FC<PropProps> = ({
@@ -292,6 +292,7 @@ export const Prop: React.FC<PropProps> = ({
   travelPx = 0,
   flip = false,
   sizeFactor = 1,
+  hero = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -369,6 +370,7 @@ export const Prop: React.FC<PropProps> = ({
       placement: placementProp,
       shudder,
       stackOffsetPx,
+      hero,
     },
     width,
     height,

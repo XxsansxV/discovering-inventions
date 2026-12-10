@@ -34,28 +34,31 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.877,
+          "flip": false
         }
       ],
       "props": [
         {
           "name": "jacket",
-          "enter": "popIn",
+          "enter": "none",
           "color": "coral",
-          "x": 0.56,
-          "y": 0.56,
-          "size": 175,
-          "delay": 4
+          "delay": 0,
+          "hero": true,
+          "size": 373,
+          "x": 0.52,
+          "y": 0.54
         },
         {
           "name": "button",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.66,
-          "y": 0.46,
-          "size": 145,
-          "delay": 8
+          "delay": 8,
+          "x": 0.78,
+          "y": 0.45,
+          "size": 100
         }
       ],
       "text": [
@@ -64,12 +67,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "impactBurst"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "hook",
       "startMs": 0,
       "endMs": 3820
     },
@@ -88,8 +92,8 @@
             "glasses"
           ],
           "holds": "jacket",
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "shrug"
         },
         {
@@ -100,8 +104,8 @@
           "accessories": [
             "scarf"
           ],
-          "x": 0.68,
-          "scale": 0.95,
+          "x": 0.46,
+          "scale": 0.52,
           "flip": true
         }
       ],
@@ -110,10 +114,10 @@
           "name": "jacket",
           "enter": "slideUp",
           "color": "amber",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "delay": 4,
+          "x": 0.62,
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -128,6 +132,7 @@
       ],
       "transitionOut": "cut",
       "gag": "The host struggles to keep an oversized piece of cloth wrapped around himself.",
+      "composition": "wideEstablishing",
       "startMs": 3820,
       "endMs": 6060
     },
@@ -169,10 +174,10 @@
           "name": "jacket",
           "enter": "none",
           "color": "amber",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "size": 175
         }
       ],
       "text": [
@@ -202,8 +207,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "shrug"
         },
         {
@@ -214,8 +219,8 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.68,
-          "scale": 0.95,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -224,10 +229,11 @@
           "name": "button",
           "enter": "popIn",
           "color": "teal",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 415,
+          "x": 0.48,
+          "y": 0.55
         }
       ],
       "text": [
@@ -236,12 +242,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "sparkle"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 9000,
       "endMs": 12000
     },
@@ -260,7 +267,7 @@
             "glasses"
           ],
           "x": 0.19,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "look-up"
         },
         {
@@ -273,7 +280,7 @@
           ],
           "figure": "noble",
           "x": 0.62,
-          "scale": 0.798,
+          "scale": 0.765,
           "flip": true
         }
       ],
@@ -282,19 +289,19 @@
           "name": "button",
           "enter": "popIn",
           "color": "amber",
+          "delay": 4,
           "x": 0.44,
           "y": 0.56,
-          "size": 165,
-          "delay": 4
+          "size": 165
         },
         {
           "name": "jacket",
           "enter": "none",
           "color": "teal",
+          "delay": 8,
           "x": 0.48,
           "y": 0.49,
-          "size": 126,
-          "delay": 8
+          "size": 126
         }
       ],
       "text": [
@@ -306,8 +313,8 @@
           "color": "amber",
           "targetX": 0.44,
           "targetY": 0.54,
-          "labelX": 0.2,
-          "labelY": 0.41
+          "labelX": 0.48,
+          "labelY": 0.635
         }
       ],
       "yearStamp": null,
@@ -318,6 +325,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 12000,
       "endMs": 14960
     },
@@ -335,8 +343,9 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.64,
+          "scale": 0.8,
+          "flip": true,
           "fromPose": "point"
         },
         {
@@ -347,9 +356,11 @@
           "accessories": [
             "scarf"
           ],
-          "x": 0.68,
-          "scale": 0.95,
-          "flip": true
+          "x": 0.06,
+          "scale": 1.65,
+          "y": 0.935,
+          "flip": false,
+          "faceless": true
         }
       ],
       "props": [
@@ -357,10 +368,10 @@
           "name": "book",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 130,
-          "delay": 4
+          "delay": 4,
+          "x": 0.44,
+          "y": 0.5,
+          "size": 140
         }
       ],
       "text": [
@@ -377,6 +388,7 @@
       ],
       "transitionOut": "paperTear",
       "gag": null,
+      "composition": "overTheShoulder",
       "startMs": 14960,
       "endMs": 18240
     },
@@ -394,8 +406,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.19,
-          "scale": 0.95,
+          "x": 0.11,
+          "scale": 0.62,
           "fromPose": "point"
         },
         {
@@ -406,9 +418,8 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.65,
-          "scale": 0.722,
-          "flip": true
+          "x": 0.25,
+          "scale": 0.55
         }
       ],
       "props": [
@@ -416,10 +427,12 @@
           "name": "button",
           "enter": "drawIn",
           "color": "teal",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 175,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 331,
+          "x": 0.53,
+          "y": 0.555,
+          "placement": "floating"
         }
       ],
       "text": [
@@ -428,29 +441,31 @@
       "callouts": [
         {
           "text": "KERANG",
-          "color": "amber",
-          "targetX": 0.42,
-          "targetY": 0.519,
-          "labelX": 0.48,
+          "atMs": 1522,
+          "targetX": 0.5,
+          "targetY": 0.515,
+          "labelX": 0.56,
           "labelY": 0.41
         },
         {
           "text": "LUBANG JAHIT",
           "color": "teal",
-          "targetX": 0.48,
-          "targetY": 0.579,
-          "labelX": 0.2,
+          "atMs": 2522,
+          "targetX": 0.56,
+          "targetY": 0.575,
+          "labelX": 0.28,
           "labelY": 0.41
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "wide",
       "fx": [
         "sparkle"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "diagramBoard",
       "startMs": 18240,
       "endMs": 22140
     },
@@ -468,8 +483,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "point"
         },
         {
@@ -480,8 +495,8 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.68,
-          "scale": 0.874,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -490,19 +505,20 @@
           "name": "button",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.44,
-          "y": 0.56,
-          "size": 165,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 415,
+          "x": 0.48,
+          "y": 0.55
         },
         {
           "name": "jacket",
           "enter": "none",
           "color": "teal",
-          "x": 0.56,
-          "y": 0.46,
-          "size": 140,
-          "delay": 8
+          "delay": 8,
+          "x": 0.76,
+          "y": 0.45,
+          "size": 100
         }
       ],
       "text": [
@@ -511,12 +527,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "eureka"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 22140,
       "endMs": 24680
     },
@@ -535,7 +552,7 @@
             "glasses"
           ],
           "x": 0.19,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "look-up"
         },
         {
@@ -546,8 +563,8 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.65,
-          "scale": 0.798,
+          "x": 0.68,
+          "scale": 0.926,
           "flip": true,
           "fromPose": "build"
         }
@@ -557,19 +574,19 @@
           "name": "button",
           "enter": "popIn",
           "color": "coral",
+          "delay": 4,
           "x": 0.44,
           "y": 0.56,
-          "size": 165,
-          "delay": 4
+          "size": 165
         },
         {
           "name": "jacket",
           "enter": "none",
           "color": "amber",
-          "x": 0.6,
-          "y": 0.49,
-          "size": 140,
-          "delay": 8
+          "delay": 8,
+          "x": 0.56,
+          "y": 0.46,
+          "size": 126
         }
       ],
       "text": [
@@ -587,12 +604,13 @@
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "medium",
       "fx": [
         "sparkle"
       ],
       "transitionOut": "slide",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 24680,
       "endMs": 26240
     },
@@ -610,8 +628,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "point"
         },
         {
@@ -623,8 +641,8 @@
             "apron"
           ],
           "figure": "medievalTailor",
-          "x": 0.68,
-          "scale": 0.874,
+          "x": 0.76,
+          "scale": 0.56,
           "flip": true
         }
       ],
@@ -633,19 +651,20 @@
           "name": "jacket",
           "enter": "slideUp",
           "color": "amber",
-          "x": 0.44,
-          "y": 0.56,
-          "size": 165,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 403,
+          "x": 0.48,
+          "y": 0.55
         },
         {
           "name": "button",
           "enter": "popIn",
           "color": "teal",
-          "x": 0.56,
-          "y": 0.46,
-          "size": 140,
-          "delay": 8
+          "delay": 8,
+          "x": 0.76,
+          "y": 0.45,
+          "size": 100
         }
       ],
       "text": [
@@ -660,6 +679,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 26240,
       "endMs": 29320
     },
@@ -678,7 +698,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "look-up"
         },
         {
@@ -690,7 +710,7 @@
             "scarf"
           ],
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true
         }
       ],
@@ -699,19 +719,19 @@
           "name": "jacket",
           "enter": "popIn",
           "color": "teal",
+          "delay": 4,
           "x": 0.44,
           "y": 0.56,
-          "size": 165,
-          "delay": 4
+          "size": 165
         },
         {
           "name": "button",
           "enter": "none",
           "color": "amber",
+          "delay": 8,
           "x": 0.56,
           "y": 0.46,
-          "size": 140,
-          "delay": 8
+          "size": 140
         }
       ],
       "text": [
@@ -726,6 +746,7 @@
       ],
       "transitionOut": "inkSwipe",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 29320,
       "endMs": 31980
     },
@@ -744,8 +765,8 @@
             "glasses"
           ],
           "holds": "button",
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "celebrate"
         }
       ],
@@ -754,10 +775,10 @@
           "name": "button",
           "enter": "popIn",
           "color": "coral",
+          "delay": 4,
           "x": 0.62,
-          "y": 0.54,
-          "size": 185,
-          "delay": 4
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -766,10 +787,11 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "wideEstablishing",
       "startMs": 31980,
       "endMs": 34440
     },
@@ -787,8 +809,10 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.887,
+          "flip": false,
           "fromPose": "idle"
         },
         {
@@ -799,30 +823,30 @@
           "accessories": [
             "scarf"
           ],
-          "x": 0.68,
-          "scale": 0.95,
-          "flip": true,
+          "x": 0.78,
+          "scale": 0.55,
           "fromPose": "idle"
         }
       ],
       "props": [
         {
           "name": "jacket",
-          "enter": "popIn",
-          "color": "amber",
-          "x": 0.44,
-          "y": 0.56,
-          "size": 165,
-          "delay": 4
+          "enter": "none",
+          "color": "coral",
+          "delay": 0,
+          "hero": true,
+          "size": 373,
+          "x": 0.52,
+          "y": 0.54
         },
         {
           "name": "button",
           "enter": "popIn",
           "color": "teal",
-          "x": 0.56,
-          "y": 0.46,
-          "size": 140,
-          "delay": 8
+          "delay": 8,
+          "x": 0.78,
+          "y": 0.45,
+          "size": 100
         }
       ],
       "text": [
@@ -837,6 +861,16 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "actions": [
+        {
+          "atMs": 1646,
+          "do": "pose",
+          "who": "host",
+          "pose": "shrug",
+          "face": "surprised"
+        }
+      ],
+      "composition": "loopEnd",
       "startMs": 34440,
       "endMs": 36736
     }

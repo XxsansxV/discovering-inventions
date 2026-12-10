@@ -2,7 +2,8 @@
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
     "Facts only say 1860-an / 1880-an, so those stamps are decades; draft s11 year 1885 is not in the facts.",
-    "Phase 4: the rider mounts and pushes the draisine off on 'digerakkan' (s4), speeds up on 'lebih' (s6), and rides the bicycle (s9, s13)."
+    "Phase 4: the rider mounts and pushes the draisine off on 'digerakkan' (s4), speeds up on 'lebih' (s6), and rides the bicycle (s9, s13).",
+    "Phase 5: s9 gag bumpyRide on 'boneshaker'."
   ],
   "script": {
     "id": "d12-v01-sepeda"
@@ -83,7 +84,11 @@
           "toX": 0.55,
           "durMs": 1800
         }
-      ]
+      ],
+      "gag": {
+        "type": "bumpyRide",
+        "at": "word:boneshaker"
+      }
     },
     "s10": {
       "transitionOut": "whipWipe",

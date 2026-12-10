@@ -14,6 +14,8 @@ export type CalloutProps = {
   color?: ColorName;
   delay?: number;
   fontSize?: number;
+  /** diagramBoard step number: a badge on the label and a pulse ring on the part. */
+  step?: number;
 };
 
 /** A tactile editorial label + hand-drawn arrow that draws itself toward a target via evolvePath. */
@@ -25,6 +27,7 @@ export const Callout: React.FC<CalloutProps> = ({
   color = "coral",
   delay = 3,
   fontSize = 40,
+  step,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -134,6 +137,15 @@ export const Callout: React.FC<CalloutProps> = ({
             />
           </>
         )}
+        {step !== undefined && headProg > 0.5 && (() => {
+          const u = Math.min(1, Math.max(0, (frame - delay - 10) / 16));
+          return (
+            <>
+              <circle cx={endX} cy={endY} r={14 + 40 * u} fill="none" stroke={accent} strokeWidth={6 * (1 - u) + 1} opacity={1 - u * 0.8} />
+              <circle cx={endX} cy={endY} r={11} fill={accent} stroke={COLORS.ink} strokeWidth={3.5} />
+            </>
+          );
+        })()}
       </svg>
 
       {labelClamped > 0.01 && (
@@ -162,6 +174,24 @@ export const Callout: React.FC<CalloutProps> = ({
             pointerEvents: "none",
           }}
         >
+          {step !== undefined && (
+            <span
+              style={{
+                display: "inline-block",
+                minWidth: effectiveFontSize * 0.95,
+                marginRight: 10,
+                borderRadius: 999,
+                backgroundColor: accent,
+                color: COLORS.ink,
+                border: `3px solid ${COLORS.ink}`,
+                fontSize: effectiveFontSize * 0.7,
+                lineHeight: 1.25,
+                verticalAlign: "middle",
+              }}
+            >
+              {step}
+            </span>
+          )}
           {trimmedText}
         </div>
       )}

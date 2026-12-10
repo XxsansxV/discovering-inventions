@@ -115,6 +115,7 @@ test("callouts: arrow targets the hero prop, label sits in the stage band, nothi
 test("overrides: keyed patches change content before layout, coordinates win after it", () => {
   const words = "a b c d".split(" ");
   const draft = draftFor([{ id: "s1", narration: words.join(" ") }]);
+  draft.scenes[0].composition = "presenter"; // generic seed (a hook would size the gear as a hero)
   const overrides = OverridesSchema.parse({
     scenes: {
       s1: {

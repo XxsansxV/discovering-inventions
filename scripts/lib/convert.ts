@@ -39,7 +39,7 @@ const SHORT_SCENE_MS = 1500;
 
 const SCENE_KEY_ORDER = [
   "id", "narration", "background", "accent", "characters", "props", "images", "text", "callouts",
-  "yearStamp", "camera", "shot", "fx", "transitionOut", "gag", "speaker", "actions", "startMs", "endMs",
+  "yearStamp", "camera", "shot", "fx", "transitionOut", "gag", "speaker", "actions", "composition", "panels", "startMs", "endMs",
 ];
 
 const PRESET_BY_ID = new Map<string, string>(FIGURE_PRESETS.map((f) => [f.toLowerCase(), f]));
@@ -88,6 +88,103 @@ const settleActions = (sc: Obj, done: Obj[]) => {
       if (p && a.y !== undefined) p.y = a.y;
     }
   }
+};
+
+/* ---------------------------- compositions ---------------------------- */
+
+/** Poses that read from behind (overTheShoulder foreground). */
+const STANDING = new Set(["idle", "point", "think", "shrug", "look-up", "surprised", "hold"]);
+
+const isTrueDiagram = (name: string) => Boolean(PROP_META[name as keyof typeof PROP_META]?.diagramHalo);
+const heroOf = (sc: Obj): Obj | undefined =>
+  ((sc.props ?? []) as Obj[]).find((p) => !PROP_META[p.name as keyof typeof PROP_META]?.tether);
+
+/**
+ * Choose a composition per scene: the hook opens big, the last scene echoes it (loop), archive
+ * photos get a reveal, explained mechanisms a diagram board, new eras an establishing wide; the
+ * rest alternate so no named composition repeats back to back.
+ */
+export const pickCompositions = (scenes: Obj[]): string[] => {
+  const notes: string[] = [];
+  const hookHero = heroOf(scenes[0]);
+  const history: string[] = [];
+  scenes.forEach((sc, i) => {
+    const authored = sc.composition as string | undefined;
+    const chars = (sc.characters ?? []) as Obj[];
+    const hero = heroOf(sc);
+    const hasHost = chars.some((c) => c.id === "host");
+    const isLast = i === scenes.length - 1 && scenes.length > 2;
+    let pick: string | undefined = authored;
+    // The second half of a split scene is a camera beat on the same set-up: generic framing.
+    const continuation = i > 0 && sc.id === `${scenes[i - 1].id}b`;
+    if (!pick && !continuation) {
+      const visible = chars.filter((c) => !c.faceless);
+      const excited = visible.length === 1 && ["surprised", "eureka"].includes(visible[0].face) ;
+      const newEra =
+        i > 0 && sc.background !== scenes[i - 1].background && !sc.id.endsWith("b") && !scenes.slice(0, i).some((p) => p.background === sc.background);
+      const acts = (sc.actions ?? []) as Obj[];
+      const moving = chars.some((c) => c.rides !== undefined) || acts.some((a) => ["walkTo", "ride", "move", "handTo"].includes(a.do));
+      const heroIdx = hero ? ((sc.props ?? []) as Obj[]).indexOf(hero) : -1;
+      const heldHero =
+        hero !== undefined &&
+        (chars.some((c) => c.holds === hero.name || c.holds === heroIdx || c.rides === hero.name || c.rides === heroIdx) ||
+          acts.some((a) => a.do === "pickUp" && (a.prop === hero.name || a.prop === heroIdx)));
+      const options: string[] = [];
+      if (moving && i !== 0 && !isLast) {
+        if (acts.some((a) => a.do === "walkTo")) options.push("walkAndTalk");
+        options.push(visible.length === 1 ? "presenter" : "twoShot");
+      } else if (i === 0 && hero && hasHost && !heldHero) options.push("hook");
+      else if (isLast && hookHero && hasHost && history[0] === "hook") options.push("loopEnd");
+      else {
+        if ((sc.images ?? []).length > 0) options.push("archivalReveal");
+        if (hero && ((sc.callouts ?? []).length >= 2 || isTrueDiagram(hero.name))) options.push("diagramBoard");
+        if (newEra && visible.length <= 2) options.push("wideEstablishing");
+        if (excited) options.push("characterCloseup");
+        if (hero && !heldHero && visible.length <= 2) options.push("heroObjectCloseup");
+        const holding = chars.some((c) => c.holds !== undefined);
+        const standing = visible.every((c) => STANDING.has(c.pose ?? "idle"));
+        if (visible.length === 2 && !holding && standing) options.push("overTheShoulder");
+        if (visible.length === 2) options.push("twoShot");
+        if (visible.length === 1 && !hero) options.push("characterCloseup");
+        if (visible.length === 1) options.push("presenter");
+        if (visible.length >= 3) options.push("twoShot");
+        if (options.length === 0) options.push("presenter");
+      }
+      // Variety: avoid anything used in the last two scenes, then anything used last scene.
+      const recent = history.slice(-2);
+      pick =
+        options.find((o) => !recent.includes(o)) ??
+        options.find((o) => o !== history[history.length - 1]) ??
+        options[options.length - 1];
+    }
+    if (pick === "loopEnd" && hookHero) {
+      const props = (sc.props ?? []) as Obj[];
+      if (!props.some((p) => p.name === hookHero.name)) {
+        sc.props = [{ ...structuredClone(hookHero), enter: "popIn" }, ...props];
+        notes.push(`${sc.id}: loopEnd brings back the hook's ${hookHero.name}`);
+      }
+      // Match frame 0: same hero look, and the host settles into the hook's pose for the last beat.
+      const p = (sc.props as Obj[]).find((x) => x.name === hookHero.name);
+      if (p) {
+        for (const k of ["color", "state", "flip"]) {
+          if (hookHero[k] !== undefined) p[k] = hookHero[k];
+          else delete p[k];
+        }
+      }
+      const hookHost = ((scenes[0].characters ?? []) as Obj[]).find((c) => c.id === "host");
+      const dur = (sc.endMs ?? 0) - (sc.startMs ?? 0);
+      const hasGag = sc.gag !== null && typeof sc.gag === "object";
+      if (hookHost && dur > 1400 && !hasGag) {
+        sc.actions = [
+          ...((sc.actions ?? []) as Obj[]),
+          { atMs: dur - 650, do: "pose", who: "host", pose: hookHost.pose ?? "idle", face: hookHost.face ?? "neutral" },
+        ];
+      }
+    }
+    if (pick) sc.composition = pick;
+    history.push(pick ?? "");
+  });
+  return notes;
 };
 
 /* ---------------------------- timing ---------------------------- */
@@ -232,30 +329,52 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
   }
 
   // Beat timeline: "word:kata" anchors -> absolute ms (rebased per scene below).
+  // Actions, diagramBoard callout steps and catalog gags all use the same anchors.
   (src.scenes as Obj[]).forEach((sc, si) => {
-    if (!Array.isArray(sc.actions)) return;
     const local = String(sc.narration).split(/\s+/).filter(Boolean).map(normWord);
     const first = firstWord.get(si) ?? 0;
-    sc.actions = (sc.actions as Obj[]).flatMap((a) => {
-      const { at, ...rest } = a;
-      let abs: number;
-      if (typeof at === "number") {
-        abs = bounds[si] + at;
-      } else {
-        const [word, nth] = String(at).slice(5).split("#");
-        const want = normWord(word);
-        const hits = local.flatMap((w, i) => (w === want ? [i] : []));
-        const k = hits[(nth ? Number(nth) : 1) - 1];
-        if (k === undefined) {
-          notes.push(`${sc.id}: action anchor "${at}" not found in narration; action dropped`);
-          return [];
-        }
-        abs = Math.round(onsetOf(first + k));
+    const resolve = (at: unknown, what: string): number | undefined => {
+      if (typeof at === "number") return bounds[si] + at;
+      const [word, nth] = String(at).slice(5).split("#");
+      const want = normWord(word);
+      const hits = local.flatMap((w, i) => (w === want ? [i] : []));
+      const k = hits[(nth ? Number(nth) : 1) - 1];
+      if (k === undefined) {
+        notes.push(`${sc.id}: ${what} anchor "${at}" not found in narration; ${what === "action" ? "action dropped" : "anchor ignored"}`);
+        return undefined;
       }
-      return [{ ...rest, atMs: abs }];
-    });
+      return Math.round(onsetOf(first + k));
+    };
+    if (Array.isArray(sc.actions)) {
+      sc.actions = (sc.actions as Obj[]).flatMap((a) => {
+        const { at, ...rest } = a;
+        const abs = resolve(at, "action");
+        return abs === undefined ? [] : [{ ...rest, atMs: abs }];
+      });
+    }
+    for (const c of (sc.callouts ?? []) as Obj[]) {
+      if (c.at === undefined) continue;
+      const abs = resolve(c.at, "callout");
+      delete c.at;
+      if (abs !== undefined) c.atAbs = abs;
+    }
+    if (sc.gag && typeof sc.gag === "object" && sc.gag.at !== undefined) {
+      const abs = resolve(sc.gag.at, "gag");
+      delete sc.gag.at;
+      if (abs !== undefined) sc.gag.atAbs = abs;
+    }
   });
   const rebase = (sc: Obj) => {
+    const rel = (abs: number) => Math.max(0, Math.round(abs - (sc.startMs as number)));
+    for (const c of (sc.callouts ?? []) as Obj[]) {
+      if (c.atAbs === undefined) continue;
+      c.atMs = rel(c.atAbs);
+      delete c.atAbs;
+    }
+    if (sc.gag && typeof sc.gag === "object" && sc.gag.atAbs !== undefined) {
+      sc.gag.atMs = rel(sc.gag.atAbs);
+      delete sc.gag.atAbs;
+    }
     if (!Array.isArray(sc.actions)) return;
     sc.actions = (sc.actions as Obj[])
       .map((a) => ({ ...a, atMs: Math.max(0, Math.round((a.atMs as number) - (sc.startMs as number))) }))
@@ -306,6 +425,9 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
     }
     if (en - st < SHORT_SCENE_MS) notes.push(`${sc.id}: short scene (${en - st} ms), consider merging in the draft`);
   });
+
+  // 4a. Stage compositions (V1): authored hints win; otherwise pick for variety.
+  notes.push(...pickCompositions(scenes));
 
   // 4. Layout, then explicit coordinates from overrides win.
   for (const sc of scenes) {

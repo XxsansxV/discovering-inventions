@@ -34,19 +34,22 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.36,
-          "scale": 1
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.88,
+          "flip": false
         }
       ],
       "props": [
         {
           "name": "airplane",
-          "enter": "popIn",
+          "enter": "none",
           "color": "coral",
-          "x": 0.66,
-          "y": 0.54,
-          "size": 216,
-          "delay": 4
+          "delay": 0,
+          "hero": true,
+          "size": 289,
+          "x": 0.6,
+          "y": 0.54
         }
       ],
       "text": [
@@ -55,7 +58,7 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "impactBurst"
       ],
@@ -71,6 +74,7 @@
           "durMs": 3600
         }
       ],
+      "composition": "hook",
       "startMs": 0,
       "endMs": 3800
     },
@@ -88,8 +92,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "look-up"
         },
         {
@@ -98,8 +102,8 @@
           "pose": "look-up",
           "face": "happy",
           "accessories": [],
-          "x": 0.68,
-          "scale": 0.95,
+          "x": 0.46,
+          "scale": 0.52,
           "flip": true
         }
       ],
@@ -108,10 +112,10 @@
           "name": "questionMark",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 130,
-          "delay": 4
+          "delay": 4,
+          "x": 0.62,
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -124,6 +128,7 @@
       "fx": [],
       "transitionOut": "paperTear",
       "gag": null,
+      "composition": "wideEstablishing",
       "startMs": 3800,
       "endMs": 7060
     },
@@ -141,8 +146,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.16,
-          "scale": 0.95,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "think"
         },
         {
@@ -153,8 +158,8 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.74,
-          "scale": 0.95,
+          "x": 0.76,
+          "scale": 0.47,
           "flip": true
         }
       ],
@@ -163,10 +168,11 @@
           "name": "airplane",
           "enter": "slideUp",
           "color": "amber",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 346,
+          "x": 0.52,
+          "y": 0.55
         }
       ],
       "text": [
@@ -179,6 +185,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 7060,
       "endMs": 9320
     },
@@ -197,7 +204,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "point"
         },
         {
@@ -209,7 +216,7 @@
             "toolbelt"
           ],
           "x": 0.47,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "build"
         }
@@ -219,10 +226,10 @@
           "name": "airplane",
           "enter": "popIn",
           "color": "coral",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "size": 240
         }
       ],
       "text": [
@@ -246,6 +253,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 9320,
       "endMs": 12160
     },
@@ -263,8 +271,10 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.4,
+          "scale": 2.15,
+          "y": 1.044,
+          "flip": false,
           "fromPose": "think"
         }
       ],
@@ -273,10 +283,11 @@
           "name": "lightbulb",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.62,
-          "y": 0.5,
-          "size": 130,
-          "delay": 4
+          "delay": 4,
+          "x": 0.74,
+          "y": 0.47,
+          "size": 120,
+          "placement": "floating"
         }
       ],
       "text": [
@@ -285,12 +296,13 @@
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "wide",
       "fx": [
         "eureka"
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "characterCloseup",
       "startMs": 12160,
       "endMs": 14740
     },
@@ -309,7 +321,7 @@
             "glasses"
           ],
           "x": 0.13,
-          "scale": 0.88,
+          "scale": 0.933,
           "fromPose": "surprised"
         },
         {
@@ -322,7 +334,7 @@
           ],
           "figure": "orville",
           "x": 0.42,
-          "scale": 0.669
+          "scale": 0.784
         },
         {
           "type": "stickman",
@@ -334,7 +346,7 @@
           ],
           "figure": "wilbur",
           "x": 0.66,
-          "scale": 0.88,
+          "scale": 0.933,
           "flip": true
         }
       ],
@@ -343,10 +355,10 @@
           "name": "wrightFlyer",
           "enter": "slideUp",
           "color": "amber",
+          "delay": 4,
           "x": 0.42,
-          "y": 0.5,
-          "size": 240,
-          "delay": 4
+          "y": 0.47,
+          "size": 240
         }
       ],
       "text": [
@@ -359,6 +371,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 14740,
       "endMs": 16680
     },
@@ -377,7 +390,7 @@
             "glasses"
           ],
           "x": 0.13,
-          "scale": 0.88,
+          "scale": 0.933,
           "fromPose": "point"
         },
         {
@@ -390,7 +403,7 @@
           ],
           "figure": "orville",
           "x": 0.42,
-          "scale": 0.669,
+          "scale": 0.784,
           "fromPose": "idle"
         },
         {
@@ -403,7 +416,7 @@
           ],
           "figure": "wilbur",
           "x": 0.72,
-          "scale": 0.88,
+          "scale": 0.933,
           "flip": true,
           "fromPose": "idle"
         }
@@ -413,10 +426,10 @@
           "name": "wrightFlyer",
           "enter": "popIn",
           "color": "teal",
+          "delay": 4,
           "x": 0.42,
-          "y": 0.5,
-          "size": 240,
-          "delay": 4
+          "y": 0.47,
+          "size": 240
         }
       ],
       "text": [
@@ -429,6 +442,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 16680,
       "endMs": 19900
     },
@@ -446,8 +460,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.16,
-          "scale": 0.88,
+          "x": 0.13,
+          "scale": 0.6,
           "fromPose": "point"
         },
         {
@@ -459,8 +473,9 @@
             "cap"
           ],
           "figure": "orville",
-          "x": 0.42,
-          "scale": 0.669,
+          "x": 0.73,
+          "scale": 0.42,
+          "flip": true,
           "fromPose": "point"
         },
         {
@@ -472,8 +487,8 @@
             "cap"
           ],
           "figure": "wilbur",
-          "x": 0.72,
-          "scale": 0.81,
+          "x": 0.82,
+          "scale": 0.42,
           "flip": true,
           "fromPose": "point"
         }
@@ -482,12 +497,12 @@
       "images": [
         {
           "treatment": "duotone-torn",
-          "rotation": -2,
+          "rotation": -1.5,
           "caption": "Penerbangan pertama Wright bersaudara, 1903",
           "file": "assets/wright-first-flight-1903.jpg",
-          "x": 0.44,
-          "y": 0.46,
-          "width": 260
+          "x": 0.43,
+          "y": 0.53,
+          "width": 640
         }
       ],
       "text": [
@@ -495,11 +510,12 @@
       ],
       "callouts": [],
       "yearStamp": 1903,
-      "camera": "pullOut",
+      "camera": "static",
       "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "archivalReveal",
       "startMs": 19900,
       "endMs": 23000
     },
@@ -517,8 +533,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
-          "scale": 0.95,
+          "x": 0.19,
+          "scale": 1.007,
           "fromPose": "look-up"
         },
         {
@@ -530,8 +546,8 @@
             "cap"
           ],
           "figure": "orville",
-          "x": 0.68,
-          "scale": 0.722,
+          "x": 0.71,
+          "scale": 1.007,
           "flip": true,
           "fromPose": "point"
         }
@@ -541,10 +557,10 @@
           "name": "wrightFlyer",
           "enter": "popIn",
           "color": "amber",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "size": 240
         }
       ],
       "text": [
@@ -553,7 +569,7 @@
       "callouts": [],
       "yearStamp": 1903,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "wide",
       "fx": [
         "sparkle"
       ],
@@ -568,6 +584,7 @@
           "durMs": 900
         }
       ],
+      "composition": "twoShot",
       "startMs": 23000,
       "endMs": 25940
     },
@@ -585,8 +602,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.12,
+          "scale": 0.6,
           "fromPose": "celebrate"
         }
       ],
@@ -595,10 +612,11 @@
           "name": "airplane",
           "enter": "slideUp",
           "color": "teal",
-          "x": 0.62,
-          "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "delay": 4,
+          "hero": true,
+          "size": 346,
+          "x": 0.52,
+          "y": 0.55
         }
       ],
       "text": [
@@ -608,9 +626,9 @@
         {
           "text": "KENDALI PILOT",
           "color": "amber",
-          "targetX": 0.62,
-          "targetY": 0.505,
-          "labelX": 0.24,
+          "targetX": 0.52,
+          "targetY": 0.499,
+          "labelX": 0.2,
           "labelY": 0.41
         }
       ],
@@ -622,6 +640,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "heroObjectCloseup",
       "startMs": 25940,
       "endMs": 29680
     },
@@ -639,8 +658,8 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.16,
-          "scale": 0.95,
+          "x": 0.28,
+          "scale": 0.52,
           "fromPose": "point"
         },
         {
@@ -651,8 +670,8 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.74,
-          "scale": 0.95,
+          "x": 0.46,
+          "scale": 0.52,
           "flip": true
         }
       ],
@@ -661,10 +680,10 @@
           "name": "airplane",
           "enter": "drawIn",
           "color": "coral",
-          "x": 0.45,
-          "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "delay": 4,
+          "x": 0.62,
+          "y": 0.56,
+          "size": 150
         }
       ],
       "text": [
@@ -677,6 +696,7 @@
       "fx": [],
       "transitionOut": "slide",
       "gag": null,
+      "composition": "wideEstablishing",
       "startMs": 29680,
       "endMs": 33160
     },
@@ -695,7 +715,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 0.95,
+          "scale": 1.007,
           "fromPose": "point"
         },
         {
@@ -705,7 +725,7 @@
           "face": "happy",
           "accessories": [],
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 1.007,
           "flip": true
         }
       ],
@@ -714,10 +734,10 @@
           "name": "airplane",
           "enter": "slideUp",
           "color": "amber",
+          "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "size": 240
         }
       ],
       "text": [
@@ -730,6 +750,7 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "twoShot",
       "startMs": 33160,
       "endMs": 35900
     },
@@ -748,7 +769,9 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1,
+          "scale": 2.15,
+          "y": 1.06,
+          "flip": false,
           "fromPose": "look-up"
         }
       ],
@@ -757,10 +780,11 @@
           "name": "airplane",
           "enter": "popIn",
           "color": "teal",
-          "x": 0.62,
-          "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "delay": 4,
+          "x": 0.74,
+          "y": 0.47,
+          "size": 120,
+          "placement": "floating"
         }
       ],
       "text": [
@@ -775,6 +799,7 @@
       ],
       "transitionOut": "cut",
       "gag": null,
+      "composition": "characterCloseup",
       "startMs": 35900,
       "endMs": 39300
     },
@@ -792,20 +817,23 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.3,
-          "scale": 1,
+          "x": 0.16,
+          "scale": 1.4,
+          "y": 0.887,
+          "flip": false,
           "fromPose": "point"
         }
       ],
       "props": [
         {
           "name": "airplane",
-          "enter": "slideUp",
+          "enter": "none",
           "color": "coral",
-          "x": 0.62,
-          "y": 0.54,
-          "size": 240,
-          "delay": 4
+          "delay": 0,
+          "hero": true,
+          "size": 289,
+          "x": 0.6,
+          "y": 0.54
         }
       ],
       "text": [
@@ -828,8 +856,16 @@
           "x": 0.68,
           "y": 0.48,
           "durMs": 1800
+        },
+        {
+          "atMs": 1223,
+          "do": "pose",
+          "who": "host",
+          "pose": "look-up",
+          "face": "surprised"
         }
       ],
+      "composition": "loopEnd",
       "startMs": 39300,
       "endMs": 41173
     }

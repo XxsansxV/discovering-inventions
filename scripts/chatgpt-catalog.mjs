@@ -105,6 +105,8 @@ function buildCatalogBlock() {
       props.filter((p) => PROP_META[p]?.states).map((p) => `${p}: ${PROP_META[p].states.join("/")}`),
     ),
     formatLine("actions.do", [...C.ACTION_KINDS]),
+    formatLine("composition", [...C.COMPOSITION_NAMES]),
+    formatLine("gag.type", [...C.GAG_NAMES]),
   ].join("\n");
 }
 

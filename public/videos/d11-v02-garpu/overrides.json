@@ -1,7 +1,8 @@
 {
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
-    "Phase 4: secondary characters hold the fork (previously only the lead could)."
+    "Phase 4: secondary characters hold the fork (previously only the lead could).",
+    "Phase 5: s9 gag squintSuspicious, the European user eyes the fork."
   ],
   "script": {
     "id": "d11-v02-garpu"
@@ -41,6 +42,12 @@
         "europeanUser": {
           "holds": "fork"
         }
+      },
+      "gag": {
+        "type": "squintSuspicious",
+        "who": "europeanUser",
+        "prop": "fork",
+        "at": "word:dianggap"
       }
     },
     "s10": {

@@ -10,7 +10,8 @@
  */
 import { lintScene } from "../../src/layout/lint.ts";
 import { PROP_META } from "../../src/props/meta.ts";
-import { H, HUD, W, calloutLabelSize, propCenter, propPlacement } from "../../src/layout/stage.ts";
+import { H, HUD, W, calloutLabelSize, poseExtent, propCenter, propPlacement } from "../../src/layout/stage.ts";
+import { pickSpeaker } from "../../src/scene/staging.ts";
 
 type Obj = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -70,6 +71,157 @@ const seedProps = (props: Obj[], nChars: number, zoom: boolean) => {
   if (floats.length >= 2 && !groundedPresent) {
     Object.assign(floats[0], nChars === 1 ? { x: 0.56, y: 0.56, size: 175 } : { x: 0.44, y: 0.56, size: 165 });
     Object.assign(floats[1], nChars === 1 ? { x: 0.66, y: 0.46, size: 145 } : { x: 0.56, y: 0.46, size: 140 });
+  }
+};
+
+/* ---------------------------- compositions ---------------------------- */
+
+/** Compositions that are their own framing: no extra zoom on top. */
+const FRAMED = new Set([
+  "heroObjectCloseup", "characterCloseup", "overTheShoulder", "hook", "loopEnd",
+  "diagramBoard", "archivalReveal", "splitCompare", "wideEstablishing",
+]);
+
+const isTether = (p: Obj) => Boolean(PROP_META[p.name as keyof typeof PROP_META]?.tether);
+const heroBoost = (p: Obj) => PROP_META[p.name as keyof typeof PROP_META]?.heroBoost ?? 1.3;
+/** Raw `size` that renders at `px` on screen. */
+const sizeFor = (p: Obj, px: number) => Math.round(px / heroBoost(p));
+
+/** Ground `y` that puts a (scaled) character's head top at `topFrac` of the frame. */
+const yForHeadTop = (c: Obj, scale: number, topFrac: number) => {
+  const e = poseExtent(c.pose ?? "idle", true);
+  return r3((topFrac * H - e.y0 * 1.14 * scale) / H);
+};
+
+const placeSmall = (chars: Obj[], xs: number[], scale: number) =>
+  chars.forEach((c, i) => {
+    Object.assign(c, { x: xs[Math.min(i, xs.length - 1)] + (i >= xs.length ? 0.06 * (i - xs.length + 1) : 0), scale });
+    delete c.y;
+  });
+
+const setHero = (p: Obj | undefined, px: number, x: number, y: number) => {
+  if (!p) return;
+  Object.assign(p, { hero: true, size: sizeFor(p, px), x, y });
+};
+
+/**
+ * Seed a named composition. Returns false when the scene lacks what it needs, so the
+ * generic seed is used instead.
+ */
+const seedComposition = (sc: Obj): boolean => {
+  const comp: string | undefined = sc.composition;
+  const chars: Obj[] = sc.characters ?? [];
+  const props: Obj[] = (sc.props ?? []).filter((p: Obj) => !isTether(p));
+  const hero = props[0];
+  const rest = props.slice(1);
+  const speakerId = pickSpeaker(sc);
+  const speaker = chars.find((c) => c.id === speakerId) ?? chars[0];
+  const others = chars.filter((c) => c !== speaker);
+  const dur = (sc.endMs ?? 0) - (sc.startMs ?? 0);
+  props.forEach((p, i) => {
+    if (p.enter === undefined) p.enter = "popIn";
+    p.delay = 4 + 4 * i;
+    delete p.hero;
+  });
+  const smallProps = (xs: number[], y: number, size: number) =>
+    rest.forEach((p, i) => Object.assign(p, { x: xs[i % xs.length], y, size }));
+
+  switch (comp) {
+    case "heroObjectCloseup":
+      if (!hero) return false;
+      setHero(hero, 540, 0.52, 0.55);
+      if (speaker) placeSmall([speaker], [0.12], 0.6);
+      placeSmall(others, [0.76], 0.56);
+      others.forEach((c) => (c.flip = true));
+      smallProps([0.76, 0.2], 0.45, 100);
+      return true;
+    case "characterCloseup": {
+      if (!speaker) return false;
+      // Waist/knee crop (V2): the frame's bottom edge cuts the legs on purpose.
+      const scale = 2.15;
+      Object.assign(speaker, { x: 0.4, scale, y: yForHeadTop(speaker, scale, HUD.stageTop + 0.025), flip: false });
+      placeSmall(others, [0.76], 0.6);
+      others.forEach((c) => (c.flip = true));
+      props.forEach((p, i) => Object.assign(p, { x: 0.74, y: 0.47 + 0.1 * i, size: 120, placement: "floating" }));
+      return true;
+    }
+    case "overTheShoulder": {
+      if (chars.length < 2 || !speaker) return false;
+      const fg = others[0];
+      const scale = 1.65;
+      Object.assign(fg, { x: 0.06, scale, y: yForHeadTop(fg, scale, HUD.stageTop + 0.05), flip: false, faceless: true });
+      Object.assign(speaker, { x: 0.64, scale: 0.8, flip: true });
+      delete speaker.y;
+      placeSmall(others.slice(1), [0.78], 0.6);
+      props.forEach((p, i) => {
+        Object.assign(p, { x: 0.44, y: 0.5 + 0.08 * i, size: 140 });
+        if (p.placement === "grounded") p.placement = "floating";
+      });
+      return true;
+    }
+    case "wideEstablishing":
+      placeSmall(chars, chars.map((_, i) => 0.28 + 0.18 * i), 0.52);
+      if (chars.length >= 2) chars[chars.length - 1].flip = true;
+      props.forEach((p, i) => Object.assign(p, { x: 0.62 - 0.14 * i, y: 0.56, size: 150 }));
+      return true;
+    case "splitCompare":
+      if (props.length < 2) return false;
+      Object.assign(props[0], { x: 0.235, y: 0.56, size: 200 });
+      Object.assign(props[1], { x: 0.645, y: 0.56, size: 200 });
+      props.slice(2).forEach((p) => Object.assign(p, { x: 0.645, y: 0.46, size: 90 }));
+      if (speaker) placeSmall([speaker], [0.44], 0.6);
+      placeSmall(others, [0.16, 0.72], 0.55);
+      return true;
+    case "diagramBoard":
+      if (!hero) return false;
+      setHero(hero, 430, 0.53, 0.555);
+      hero.placement = "floating";
+      if (speaker) placeSmall([speaker], [0.11], 0.62);
+      placeSmall(others, [0.25], 0.55);
+      smallProps([0.72], 0.47, 90);
+      return true;
+    case "archivalReveal":
+      if (!(sc.images ?? []).length) return false;
+      for (const img of sc.images) {
+        if (img.x !== undefined) continue;
+        Object.assign(img, { x: 0.43, y: 0.53, width: 640, rotation: -1.5 });
+      }
+      sc.camera = "static"; // the photo itself drifts (Ken Burns)
+      if (speaker) placeSmall([speaker], [0.13], 0.6);
+      placeSmall(others, others.length > 1 ? [0.73, 0.82] : [0.8], others.length > 1 ? 0.42 : 0.5);
+      others.forEach((c) => (c.flip = true));
+      props.forEach((p, i) => Object.assign(p, { x: 0.76, y: 0.47 + 0.08 * i, size: 90 }));
+      return true;
+    case "walkAndTalk": {
+      if (!speaker) return false;
+      placeSmall([speaker], [0.2], 0.95);
+      placeSmall(others, [0.72], 0.9);
+      others.forEach((c) => (c.flip = true));
+      props.forEach((p, i) => Object.assign(p, { x: 0.46 + 0.1 * i, y: 0.5, size: 150 }));
+      const walks = (sc.actions ?? []).some((a: Obj) => a.do === "walkTo" && a.who === speaker.id);
+      if (!walks && dur > 1600) {
+        sc.actions = [
+          { atMs: 250, do: "walkTo", who: speaker.id, x: others.length ? 0.48 : 0.58, durMs: Math.max(900, dur - 900) },
+          ...(sc.actions ?? []),
+        ];
+      }
+      return true;
+    }
+    case "hook":
+    case "loopEnd": {
+      if (!hero || !speaker) return false;
+      setHero(hero, 500, 0.6, 0.54);
+      // V14 loop: the hero is already on screen at frame 0 (and at the end) so the cut back is seamless.
+      hero.enter = "none";
+      hero.delay = 0;
+      const scale = 1.4;
+      Object.assign(speaker, { x: 0.16, scale, y: yForHeadTop(speaker, scale, HUD.stageTop + 0.07), flip: false });
+      placeSmall(others, [0.78], 0.55);
+      smallProps([0.78], 0.45, 100);
+      return true;
+    }
+    default:
+      return false; // presenter / twoShot / crowd / timelineStrip use the generic seed
   }
 };
 
@@ -147,7 +299,7 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
     chars.forEach((c, i) => {
       if (i === 0 && chars.length === 1 && overlapCost(sc) === 0) return;
       const base = pref.get(c)!;
-      const xs = range(base.x, [0, -0.03, 0.03, -0.06, 0.06, -0.1, -0.14]).filter((x) => x >= 0.1 && x <= 0.78);
+      const xs = range(base.x, [0, -0.03, 0.03, -0.06, 0.06, -0.1, -0.14]).filter((x) => (x >= 0.1 && x <= 0.78) || x === base.x);
       const scales = [1, 0.92, 0.84, 0.76].map((f) => r3(base.scale * f));
       const candidates: Candidate[] = [];
       for (const scale of scales) for (const x of xs) candidates.push(() => Object.assign(c, { x, scale }));
@@ -157,9 +309,9 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
     for (const p of props) {
       const place = propPlacement(p);
       const base = pref.get(p)!;
-      const xs = range(base.x, [0, -0.04, 0.04, -0.08, 0.08, -0.12, 0.12]).filter((x) => x >= 0.12 && x <= 0.74);
+      const xs = range(base.x, [0, -0.04, 0.04, -0.08, 0.08, -0.12, 0.12]).filter((x) => (x >= 0.12 && x <= 0.74) || x === base.x);
       const ys = place === "grounded" ? [base.y] : range(base.y, [0, 0.03, 0.06, 0.09, -0.03, 0.12]).filter((y) => y >= HUD.stageTop && y <= 0.7);
-      const minSize = HERO_DIAGRAMS.has(p.name) || WIDE_PROPS.has(p.name) ? 0.85 : 0.65;
+      const minSize = p.hero ? 0.7 : HERO_DIAGRAMS.has(p.name) || WIDE_PROPS.has(p.name) ? 0.85 : 0.65;
       const sizes = [1, 0.9, 0.8, 0.7, 0.6].filter((f) => f >= minSize).map((f) => Math.round(base.size * f));
       const candidates: Candidate[] = [];
       for (const size of sizes) for (const y of ys) for (const x of xs) candidates.push(() => Object.assign(p, { x, y, size }));
@@ -169,9 +321,11 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>) => {
     for (const img of images) {
       const base = pref.get(img)!;
       const candidates: Candidate[] = [];
-      for (const width of [base.width, base.width - 40, base.width - 80, base.width - 120, base.width - 150]) {
-        for (const y of [0.5, 0.54, 0.46, 0.44, 0.58, 0.42]) {
-          for (const x of [0.5, 0.56, 0.6, 0.44, 0.64, 0.38]) candidates.push(() => Object.assign(img, { x, y, width }));
+      const big = base.width >= 600;
+      const widths = big ? [base.width, base.width - 60, base.width - 120, base.width - 180, base.width - 240] : [base.width, base.width - 40, base.width - 80, base.width - 120, base.width - 150];
+      for (const width of widths) {
+        for (const y of [base.y, 0.5, 0.54, 0.46, 0.44, 0.58, 0.42]) {
+          for (const x of [base.x, 0.5, 0.56, 0.6, 0.44, 0.64, 0.38]) candidates.push(() => Object.assign(img, { x, y, width }));
         }
       }
       pick(candidates, snapshot(img), cost);
@@ -219,13 +373,23 @@ export const layoutScene = (sc: Obj): string[] => {
   const groundedPresent = props.some((p) => propPlacement(p) === "grounded");
   const original = structuredClone(sc);
 
-  let shot: string = sc.shot ?? "wide";
+  let shot: string = sc.composition && FRAMED.has(sc.composition) ? "wide" : sc.shot ?? "wide";
   let best: { remaining: number; state: Obj } | null = null;
   for (;;) {
     const trial = structuredClone(original);
     trial.shot = shot;
-    seedCharacters(trial.characters ?? [], groundedPresent);
-    seedProps(trial.props ?? [], (trial.characters ?? []).length, shot !== "wide");
+    if (!seedComposition(trial)) {
+      seedCharacters(trial.characters ?? [], groundedPresent);
+      seedProps(trial.props ?? [], (trial.characters ?? []).length, shot !== "wide");
+      if (trial.composition && !["presenter", "twoShot", "crowd", "timelineStrip"].includes(trial.composition)) {
+        notes.push(`${sc.id}: composition ${trial.composition} needs more than this scene has; generic layout used`);
+        delete trial.composition;
+      }
+      // V2: medium-weight framings get bigger figures than the old one-size seed.
+      const grow = trial.composition === "presenter" ? 1.12 : trial.composition === "twoShot" ? 1.06 : 1;
+      for (const c of trial.characters ?? []) c.scale = r3((c.scale ?? 1) * grow);
+      if (trial.composition === "timelineStrip") for (const p of trial.props ?? []) if (propPlacement(p) !== "grounded") p.y = Math.max(p.y, 0.56);
+    }
     for (const img of trial.images ?? []) {
       // Seed images low and wide on the stage; the refiner nudges them.
       img.x ??= 0.5;
@@ -242,9 +406,10 @@ export const layoutScene = (sc: Obj): string[] => {
   }
   for (const k of Object.keys(sc)) delete sc[k];
   Object.assign(sc, best!.state);
-  if ((original.shot ?? "wide") !== sc.shot) notes.push(`${sc.id}: shot ${original.shot ?? "wide"} → ${sc.shot} (zoomed framing collided)`);
+  const framed = original.composition && FRAMED.has(original.composition);
+  if ((original.shot ?? "wide") !== sc.shot && !framed) notes.push(`${sc.id}: shot ${original.shot ?? "wide"} → ${sc.shot} (zoomed framing collided)`);
   if (best!.remaining > 0) {
     for (const issue of lintScene(sc as never)) notes.push(`${sc.id}: unresolved: ${issue.message} by ${issue.px} px`);
   }
-  return notes;
+  return [...new Set(notes)];
 };

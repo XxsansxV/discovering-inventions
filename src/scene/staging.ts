@@ -13,6 +13,7 @@ import type { PoseName, PropState } from "../catalog.ts";
 import { HEIGHT_FACTOR, resolveFigure, type FigureFields, type FigureLook } from "../figures.ts";
 import { PROP_META, type Pt } from "../props/meta.ts";
 import { GROUND_PX, H, propCenter, W } from "../layout/stage.ts";
+import { expandGag } from "./gags.ts";
 
 /* ------------------------------------------------------------------ */
 /* Input shapes (structural, so script.json scenes and engine scratch  */
@@ -21,7 +22,11 @@ import { GROUND_PX, H, propCenter, W } from "../layout/stage.ts";
 
 export type StageAction = {
   atMs: number;
-  do: "pose" | "walkTo" | "pickUp" | "handTo" | "putDown" | "ride" | "state" | "move";
+  do: "pose" | "walkTo" | "pickUp" | "handTo" | "putDown" | "ride" | "state" | "move" | "lookAt" | "shake";
+  /** lookAt: "camera", a character id, or "prop:<ref>". */
+  target?: string;
+  /** shake amplitude in px. */
+  amp?: number;
   who?: string;
   to?: string;
   prop?: string | number;
@@ -56,6 +61,7 @@ export type StageProp = {
   placement?: "grounded" | "floating" | "held";
   state?: PropState;
   flip?: boolean;
+  hero?: boolean;
 };
 
 export type StageScene = {
@@ -66,6 +72,8 @@ export type StageScene = {
   characters?: StageCharacter[];
   props?: StageProp[];
   actions?: StageAction[];
+  /** Catalog gag (src/scene/gags.ts) expands into extra actions. */
+  gag?: unknown;
 };
 
 /* ------------------------------------------------------------------ */
@@ -93,6 +101,11 @@ export type CharacterStage = {
   /** IK targets in world px when riding (hands on the bar, feet on pedals/ground). */
   handTarget?: Pt;
   footTargets?: { near: Pt; far: Pt };
+  /** Where the eyes go: the camera, or a world-px point (overrides automatic gaze). */
+  lookAt?: "camera" | Pt;
+  lookStartMs?: number;
+  /** Gag vibration offset in px. */
+  shake?: Pt;
 };
 
 export type PropStage = {
@@ -111,6 +124,8 @@ export type PropStage = {
   /** During a hand-over: previous holder and progress 0..1. */
   handoff?: { from: string; t: number };
   rider?: string;
+  /** Gag vibration offset in px. */
+  shake?: Pt;
 };
 
 /* ------------------------------------------------------------------ */
@@ -187,7 +202,23 @@ export type Staging = {
 export const stageScene = (scene: StageScene): Staging => {
   const chars = scene.characters ?? [];
   const props = scene.props ?? [];
-  const actions = [...(scene.actions ?? [])].sort((a, b) => a.atMs - b.atMs);
+  const actions = [...(scene.actions ?? []), ...expandGag(scene).actions].sort((a, b) => a.atMs - b.atMs);
+  const shakeAt = (match: (a: StageAction) => boolean, ms: number): Pt | undefined => {
+    let x = 0;
+    let y = 0;
+    for (const a of actions) {
+      if (a.do !== "shake" || !match(a)) continue;
+      const dur = a.durMs ?? 600;
+      const u = (ms - a.atMs) / dur;
+      if (u < 0 || u > 1) continue;
+      const env = Math.min(1, u * 6, (1 - u) * 6);
+      const amp = a.amp ?? 5;
+      const s = ms / 1000;
+      x += amp * 0.35 * Math.sin(2 * Math.PI * 6.3 * s) * env;
+      y += amp * Math.sin(2 * Math.PI * 9 * s) * env;
+    }
+    return x || y ? { x, y } : undefined;
+  };
   const meta = (i: number) => PROP_META[props[i]?.name as keyof typeof PROP_META];
   const looks = chars.map((c) => resolveFigure(c));
   const scales = chars.map((c, i) => (c.scale ?? 1) * HEIGHT_FACTOR[looks[i].height]);
@@ -292,6 +323,7 @@ export const stageScene = (scene: StageScene): Staging => {
       }
       if (st.handoff && st.handoff.t >= 1) st.handoff = undefined;
     }
+    st.shake = shakeAt((a) => a.prop !== undefined && findProp(props, a.prop) === index, ms);
     return st;
   };
 
@@ -306,6 +338,8 @@ export const stageScene = (scene: StageScene): Staging => {
     let x = c.x;
     let flip = Boolean(c.flip);
     let gaitPx: number | undefined;
+    let lookTarget: string | undefined;
+    let lookStartMs = 0;
 
     for (const a of actions) {
       if (a.atMs > ms) break;
@@ -350,6 +384,9 @@ export const stageScene = (scene: StageScene): Staging => {
         fromPose = pose;
         pose = "ride";
         poseStartMs = a.atMs;
+      } else if (a.do === "lookAt") {
+        lookTarget = a.target;
+        lookStartMs = a.atMs;
       }
     }
 
@@ -376,6 +413,22 @@ export const stageScene = (scene: StageScene): Staging => {
     }
     if (st.holding.length && pose !== "walk") st.pose = holdPose(st.pose, props[st.holding[0]].name);
     if (tether && tether.puller === c.id && st.pose === "carry") st.pose = "pull";
+
+    st.shake = shakeAt((a) => a.who === c.id, ms);
+    if (lookTarget) st.lookStartMs = lookStartMs;
+    if (lookTarget === "camera") st.lookAt = "camera";
+    else if (lookTarget?.startsWith("prop:")) {
+      const ref = lookTarget.slice(5);
+      const pi = findProp(props, /^\d+$/.test(ref) ? Number(ref) : ref);
+      if (pi >= 0) {
+        const ps = propAt(pi, ms);
+        const box = propCenter({ ...props[pi], x: ps.x, y: ps.y, placement: ps.placement });
+        st.lookAt = { x: box.centerX, y: box.centerY };
+      }
+    } else if (lookTarget) {
+      const other = chars.find((o) => o.id === lookTarget);
+      if (other) st.lookAt = { x: other.x * W, y: ((other.y ?? GROUND_PX / H) - 0.24 * (other.scale ?? 1)) * H };
+    }
 
     // Riding: pelvis on the saddle, hands on the bar, feet on pedals or kicking the ground.
     if (st.riding !== undefined) {
