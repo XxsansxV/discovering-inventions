@@ -167,7 +167,7 @@
         {
           "name": "airplane",
           "enter": "slideUp",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "hero": true,
           "size": 346,
@@ -425,7 +425,7 @@
         {
           "name": "wrightFlyer",
           "enter": "popIn",
-          "color": "teal",
+          "color": "amber",
           "delay": 4,
           "x": 0.34,
           "y": 0.47,
@@ -611,7 +611,7 @@
         {
           "name": "airplane",
           "enter": "slideUp",
-          "color": "teal",
+          "color": "coral",
           "delay": 4,
           "hero": true,
           "size": 346,
@@ -733,7 +733,7 @@
         {
           "name": "airplane",
           "enter": "slideUp",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -779,7 +779,7 @@
         {
           "name": "airplane",
           "enter": "popIn",
-          "color": "teal",
+          "color": "coral",
           "delay": 4,
           "x": 0.74,
           "y": 0.44,

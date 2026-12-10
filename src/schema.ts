@@ -298,6 +298,11 @@ export const DraftSchema = z.strictObject({
   music: z.strictObject({ mood: z.enum(MUSIC_MOODS) }).optional(),
   facts: z.array(z.string()).min(1),
   newAssets: z.array(DraftNewAssetSchema).optional(),
+  /**
+   * Object colour registry (W14): one colour per prop for the whole episode, so the hero object
+   * never changes colour between cuts. Props not listed keep the first colour they are given.
+   */
+  colors: z.record(z.string(), z.enum(ACCENT_NAMES)).optional(),
   scenes: z.array(DraftSceneSchema).min(1),
 });
 
@@ -360,6 +365,8 @@ export const OverridesSchema = z.strictObject({
       year: z.number().int().optional(),
       facts: z.array(z.string()).optional(),
       music: z.strictObject({ track: z.string().regex(/^[a-z]+-\d{2}$/, "track like curious-01") }).optional(),
+      /** Merged over the draft's object colour registry. */
+      colors: z.record(z.string(), z.enum(ACCENT_NAMES)).optional(),
       captionsOffsetMs: z.number().optional(),
       tailSec: z.number().min(0).optional(),
     })
@@ -689,6 +696,10 @@ export const auditDraft = (
   const known = new Set<string>(PROP_NAMES);
   for (const a of draft.newAssets ?? []) {
     if (known.has(a.name)) push("warning", "newAssets", `"${a.name}" already exists in the catalog`);
+  }
+  const used = new Set(draft.scenes.flatMap((s) => (s.props ?? []).map((p) => p.name)));
+  for (const name of Object.keys(draft.colors ?? {})) {
+    if (!used.has(name)) push("warning", `colors.${name}`, `"${name}" is not used by any scene`);
   }
 
   const corpus = [...draft.facts, ...draft.scenes.map((s) => s.narration)].join(" \n ");

@@ -104,7 +104,7 @@
         {
           "name": "fork",
           "enter": "slideUp",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -206,7 +206,7 @@
         {
           "name": "fork",
           "enter": "drawIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -330,7 +330,7 @@
         {
           "name": "fork",
           "enter": "popIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -387,7 +387,7 @@
         {
           "name": "fork",
           "enter": "slideUp",
-          "color": "teal",
+          "color": "coral",
           "delay": 4,
           "hero": true,
           "size": 403,
@@ -444,7 +444,7 @@
         {
           "name": "fork",
           "enter": "popIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
@@ -553,7 +553,7 @@
         {
           "name": "fork",
           "enter": "slideUp",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "hero": true,
           "size": 403,
@@ -645,7 +645,7 @@
         {
           "name": "fork",
           "enter": "popIn",
-          "color": "amber",
+          "color": "coral",
           "placement": "held",
           "delay": 4,
           "size": 150,

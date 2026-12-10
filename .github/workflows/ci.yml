@@ -44,6 +44,8 @@ jobs:
         run: npm run convert -- --all --check
       - name: EPISODES.md is current
         run: npm run episodes -- --check
+      - name: REFERENCE.md is current
+        run: npm run reference -- --check
 
       - name: Audit shared episodes (assets, credits, captions)
         run: |

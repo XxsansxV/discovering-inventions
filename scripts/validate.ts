@@ -83,13 +83,34 @@ export const validateFolder = (dir: string): Record<string, Issue[]> => {
   return results;
 };
 
+/**
+ * Paste-ready reply for ChatGPT when its draft fails (W14). Built from the raw draft (overrides
+ * are our own fixes, not ChatGPT's) and written in the prompt's language.
+ */
+export const draftFixMessage = (id: string, issues: Issue[]): string | undefined => {
+  const errors = issues.filter((i) => i.level === "error");
+  if (errors.length === 0) return undefined;
+  const warnings = issues.filter((i) => i.level === "warning");
+  const line = (i: Issue) => `- ${i.path === "(root)" ? "" : `${i.path}: `}${i.message}`;
+  return [
+    `Draft "${id}" ditolak validator. Perbaiki hanya bagian ini, jangan ubah narasi yang sudah`,
+    `benar, lalu kirim ulang DRAFT SCRIPT lengkap (satu blok JSON). Pakai hanya nilai dari KATALOG;`,
+    `prop di luar katalog wajib didaftarkan di "newAssets".`,
+    "",
+    "WAJIB DIPERBAIKI:",
+    ...errors.map(line),
+    ...(warnings.length ? ["", "SEBAIKNYA DIPERBAIKI:", ...warnings.map(line)] : []),
+  ].join("\n");
+};
+
 const main = () => {
   const argv = process.argv.slice(2);
   const strict = argv.includes("--strict");
+  const wantMessage = argv.includes("--message");
   const ids = argv.filter((a) => !a.startsWith("--"));
   const all = argv.includes("--all");
   if (!all && ids.length === 0) {
-    console.error("Usage: npm run validate -- <video-id> [...] | --all [--strict]");
+    console.error("Usage: npm run validate -- <video-id> [...] | --all [--strict] [--message]");
     process.exit(2);
   }
   const dirs = all
@@ -120,6 +141,13 @@ const main = () => {
         const level = i.level === "error" || strict ? "ERROR" : "WARN ";
         console.log(`    [${level}] ${file} ${i.path}: ${i.message}`);
       }
+    }
+    const draftPath = path.join(dir, "draft.json");
+    if (wantMessage && fs.existsSync(draftPath)) {
+      const { data, error } = readJson(draftPath);
+      const raw: Issue[] = error ? [{ level: "error", path: "(file)", message: error }] : auditDraft(data, { folderId: path.basename(dir) });
+      const msg = draftFixMessage(path.basename(dir), raw);
+      if (msg) console.log(`\n----- message for ChatGPT (paste as-is) -----\n${msg}\n---------------------------------------------\n`);
     }
   }
   console.log(`\n${dirs.length} folder(s) · ${errorCount} error(s) · ${warningCount} warning(s)`);

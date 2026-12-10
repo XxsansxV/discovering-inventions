@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DraftSchema, OverridesSchema, ScriptSchema, type Draft, type Overrides } from "../src/schema.ts";
 import { matchingBlocks } from "../scripts/lib/difflib.ts";
-import { alignWords, convertDraft, wordOnsets, type CaptionToken } from "../scripts/lib/convert.ts";
+import { alignWords, applyColorRegistry, convertDraft, wordOnsets, type CaptionToken } from "../scripts/lib/convert.ts";
 import { lintScene } from "../src/layout/lint.ts";
 import { HUD } from "../src/layout/stage.ts";
 import { effectiveDraft } from "../scripts/lib/overrides.ts";
@@ -218,3 +218,27 @@ for (const id of BATCH) {
     assert.deepEqual(convertDraft(structuredClone(input)).script, first); // deterministic
   });
 }
+
+test("object colour registry: one colour per prop per episode (W14)", () => {
+  const src = {
+    colors: { fork: "teal" },
+    scenes: [
+      { props: [{ name: "umbrella", color: "coral" }, { name: "fork", color: "amber" }] },
+      { props: [{ name: "umbrella", color: "amber" }, { name: "gear" }] },
+      { props: [{ name: "umbrella" }, { name: "fork" }] },
+    ],
+  };
+  const notes = applyColorRegistry(src);
+  const colors = src.scenes.flatMap((s) => s.props.map((p) => `${p.name}:${p.color}`));
+  assert.deepEqual(colors, ["umbrella:coral", "fork:teal", "umbrella:coral", "gear:amber", "umbrella:coral", "fork:teal"]);
+  assert.equal("colors" in src, false, "registry is not copied into script.json");
+  assert.equal(notes.length, 2);
+  for (const id of episodeIds().filter((i) => fs.existsSync(`public/videos/${i}/draft.json`))) {
+    const script = JSON.parse(fs.readFileSync(`public/videos/${id}/script.json`, "utf8"));
+    const seen = new Map<string, string>();
+    for (const sc of script.scenes) for (const p of sc.props ?? []) {
+      assert.equal(seen.get(p.name) ?? p.color, p.color, `${id} ${sc.id} ${p.name}`);
+      seen.set(p.name, p.color);
+    }
+  }
+});

@@ -104,7 +104,7 @@
         {
           "name": "umbrella",
           "enter": "slideUp",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -206,7 +206,7 @@
         {
           "name": "umbrella",
           "enter": "drawIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -265,7 +265,7 @@
         {
           "name": "umbrella",
           "enter": "popIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -367,7 +367,7 @@
         {
           "name": "umbrella",
           "enter": "popIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.62,
           "y": 0.54,
@@ -434,7 +434,7 @@
         {
           "name": "umbrella",
           "enter": "slideUp",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
@@ -492,7 +492,7 @@
         {
           "name": "umbrella",
           "enter": "popIn",
-          "color": "teal",
+          "color": "coral",
           "delay": 4,
           "x": 0.45,
           "y": 0.54,

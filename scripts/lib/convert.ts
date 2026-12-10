@@ -240,6 +240,32 @@ const IMAGE_DEFAULTS = { treatment: "duotone-torn", rotation: -2 };
 
 const NEXT_CAMERA: Record<string, string> = { pushIn: "pullOut", pullOut: "pushIn", pan: "pushIn", static: "pan" };
 
+/**
+ * Object colour registry (W14): every prop keeps one colour for the whole episode. The registry
+ * (`colors` in the draft, merged with overrides.script.colors) wins; otherwise a prop keeps the
+ * first colour it is given (amber, the renderer default, when it never gets one).
+ */
+export const applyColorRegistry = (src: Obj): string[] => {
+  const registry: Record<string, string> = { ...((src.colors as Record<string, string>) ?? {}) };
+  const fixed: string[] = [];
+  const changed = new Set<string>();
+  for (const sc of src.scenes as Obj[]) {
+    for (const p of (sc.props ?? []) as Obj[]) {
+      const name = String(p.name);
+      if (!(name in registry)) {
+        registry[name] = typeof p.color === "string" ? p.color : "amber";
+        fixed.push(name);
+      }
+      if ((p.color ?? "amber") !== registry[name]) changed.add(name);
+      p.color = registry[name];
+    }
+  }
+  delete src.colors;
+  return [...changed].map(
+    (name) => `colour: ${name} is ${registry[name]} in every scene (${fixed.includes(name) ? "first use" : "colors registry"}; the draft varied it)`,
+  );
+};
+
 export const convertDraft = (input: ConvertInput): { script: Script; report: ConvertReport } => {
   const { draft, overrides, captions, durationMs, folderId, musicTrack } = input;
   const notes: string[] = [];
@@ -249,13 +275,15 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
   for (const key of ["title", "year", "facts"] as const) {
     if (scriptPatch[key] !== undefined) src[key] = structuredClone(scriptPatch[key]);
   }
+  if (scriptPatch.colors) src.colors = { ...((src.colors as Obj) ?? {}), ...scriptPatch.colors };
   const patched = Object.keys(patches);
   if (patched.length > 0) notes.push(`overrides.json patches ${patched.length} scene(s): ${patched.join(", ")}`);
   if (draft.id !== folderId) notes.push(`id: draft says "${draft.id}", using folder name "${folderId}"`);
 
   // 1. Content overrides, character sanity, images.
+  for (const sc of src.scenes as Obj[]) notes.push(...patchScene(sc, patches[sc.id], "content"));
+  notes.push(...applyColorRegistry(src));
   for (const sc of src.scenes as Obj[]) {
-    notes.push(...patchScene(sc, patches[sc.id], "content"));
     const props = (sc.props ?? []) as Obj[];
     const isTethered = props.some((p) => PROP_META[p.name as keyof typeof PROP_META]?.tether);
     const claimed = new Set((sc.characters as Obj[]).map((c) => c.holds).filter((h) => h !== undefined));

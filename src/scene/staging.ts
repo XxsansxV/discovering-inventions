@@ -9,7 +9,7 @@
  * Pure and deterministic: the renderer, the layout lint and the layout engine all call this, so
  * what the lint measures is what gets drawn.
  */
-import type { PoseName, PropState } from "../catalog.ts";
+import type { ActionKind, PoseName, PropState } from "../catalog.ts";
 import { HEIGHT_FACTOR, resolveFigure, type FigureFields, type FigureLook } from "../figures.ts";
 import { PROP_META, type Pt } from "../props/meta.ts";
 import { GROUND_PX, H, propCenter, W } from "../layout/stage.ts";
@@ -19,6 +19,20 @@ import { expandGag } from "./gags.ts";
 /* Input shapes (structural, so script.json scenes and engine scratch  */
 /* copies both fit)                                                    */
 /* ------------------------------------------------------------------ */
+
+/** What each beat does and the fields it reads (REFERENCE.md is generated from this). */
+export const ACTION_LABELS: Record<ActionKind, string> = {
+  pose: "`who` switches to `pose` (and optional `face`)",
+  walkTo: "`who` walks to `x` (gait follows the distance, feet do not slide)",
+  pickUp: "`who` takes `prop` into the hand(s) (prop must be holdable)",
+  handTo: "`who` passes what it holds to `to`, along an arc",
+  putDown: "`who` puts its held prop on the ground",
+  ride: "`who` hops onto `prop` (rideable), then travels to `toX` with turning wheels",
+  state: "`prop` changes to `state` (one of the prop's states)",
+  move: "`prop` moves to `x`/`y` over `durMs` (a plane flies)",
+  lookAt: "`who` looks at `target`: \"camera\", a character id or \"prop:<ref>\"",
+  shake: "`who` or `prop` shakes for `durMs` at `amp` px",
+};
 
 export type StageAction = {
   atMs: number;

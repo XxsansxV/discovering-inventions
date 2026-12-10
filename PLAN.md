@@ -4,12 +4,12 @@ Goal for month one: **build a loyal Indonesian audience**, not monetize yet. Eve
 
 ## 1. Assumptions (change any of these and the plan adjusts)
 
-- **Language:** **Indonesian exclusively (`"lang": "id"`)**, general Indonesian audience. All narration, word-by-word captions, on-screen text, callouts, era stamps (`SM`), and platform captions are in natural Bahasa Indonesia. *(Production metadata/hints in drafts and code enums stay in English.)*
+- **Language:** Indonesian, for a general Indonesian audience: narration, captions, on-screen text and platform captions in natural Bahasa Indonesia.
 - **Upload cadence:** **5 uploads per week** (~20 videos in Month 1, e.g. Mon–Fri, 1 video/day on weekdays).
-- **Format:** vertical 9:16, `1080×1920`, `30 fps`, H.264 (`yuv420p`), **35–50 seconds** per video (**85–105 spoken Indonesian words**; ~2.2 words/s).
+- **Format:** vertical 9:16, **35–50 seconds** per video (**85–105 spoken words**, about 2.2 words/s).
 - **Platforms:** same clean master goes natively to TikTok, Instagram Reels, and YouTube Shorts (one account per platform, same handle everywhere).
-- **Production setup:** two-person team + AI coding agents + Remotion (shared Git repo with `EPISODES.md` handoff, GitHub Actions CI, self-hosted offline fonts, local Whisper `large-v3-turbo` Indonesian DTW transcription, and auto-conversion from any dropped voice format `.wav`/`.m4a`/`.opus`/`.mp3`/etc. to `voice.wav`).
-- **Characters:** stickmen (default, including the glasses-wearing Host) and flat vector characters only for recognizable historical figures. No object-only motion graphics.
+- **Production setup:** two people plus AI agents, one shared Git repo. How a video is made: [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md); what it must look like: [AGENTS.md](./AGENTS.md).
+- **Characters:** stickmen for everyone, with the amber-glasses host in every video and distinct silhouettes for historical figures. No object-only motion graphics.
 
 ## 2. Cadence & Variety (5 Uploads / Week)
 
@@ -17,7 +17,7 @@ Posting **5 videos/week** (~20/month) gives enough volume to test hooks and them
 
 - **Consistency beats spam:** aim for a steady weekday rhythm (e.g., Mon–Fri) instead of dumping multiple uploads back-to-back where videos cannibalize each other.
 - **Post in Indonesian peak windows (WIB):** test lunch (`12:00–13:00 WIB`) and evening (`18:30–21:00 WIB`) slots during Weeks 1–2, then lock into the best-performing window in Weeks 3–4.
-- **Make every video visibly distinct:** vary the hook angle, visual gag (max 1 per video), era background (10 reusable sets), shot framing (`wide`/`medium`/`closeup`), and background music track (rotate the 9 tracks in `public/music/` via `EPISODES.md` so no two consecutive uploads repeat a track). Never reuse the same script skeleton word-for-word.
+- **Make every video visibly distinct:** vary the hook angle, visual gag (max 1 per video), era background, framing, and music (the tools rotate the nine tracks so no two consecutive uploads share one). Never reuse the same script skeleton word-for-word.
 
 ## 3. Video Structure (Every Video)
 
@@ -27,29 +27,25 @@ Posting **5 videos/week** (~20/month) gives enough volume to test hooks and them
 | 3–12 s | Setup | Who needed this, and what everyday problem did they face? |
 | 12–30 s | Story | Failed attempts, the breakthrough, one funny character/prop reaction beat. |
 | 30–42 s | Twist / impact | The surprising twist, or how it reshaped modern life. |
-| Last 3 s | **Loop line** | Final sentence flows smoothly back into the hook so viewers rewatch (use optional `"tailSec": 0.15` for tight loops). |
+| Last 3 s | **Loop line** | Final sentence flows back into the hook and the last image matches the first, so viewers rewatch. |
 
-Rules: a visual change at least every 3 seconds, burned-in Indonesian word-by-word captions, at most one visual gag per video, and a `YearStamp` (`SM` for BCE) whenever the story is historical.
+Rules: a visual change at least every 3 seconds, burned-in word-by-word captions, at most one visual gag per video, and a year stamp whenever the story is historical.
 
 ## 4. Script Prompt (Bahasa Indonesia)
 
-Use the canonical ChatGPT scriptwriting prompt in **[CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md)** (paste it into a new ChatGPT chat or Project, request one video per message; its `KATALOG` block is synced directly from the repo via `npm run catalog`).
+Use the canonical ChatGPT scriptwriting prompt in **[CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md)** (paste it into a new ChatGPT chat or Project and request one video per message).
 
 **Fact-check rule:** AI models misattribute inventions and repeat popular myths. Verify every `VERIFY`-flagged fact — plus all names, dates, and numbers — against a second reliable source before recording. Wrong facts are the fastest way to lose credibility (and get called out in comments).
 
-## 5. Weekly Batch Workflow (Built for 5 Videos/Week + Team Handoff)
+## 5. Weekly Rhythm (5 Videos/Week, Two People)
 
-1. **Plan & claim (once or twice a week):** pick the week's 5 topics from Section 9, claim them in [EPISODES.md](./EPISODES.md) with owner and next unused music track, generate & fact-check the Indonesian scripts.
-2. **Record voiceovers in a mini-batch (2–5 at once):** record in the same room/mic distance for consistent tone. Any format works (`.wav`, `.m4a`, `.opus`, `.ogg`, `.mp3`, etc.) — drop the audio into `public/videos/<video-id>/` (gitignored, share raw recordings via your team Drive if handing off).
-3. **Hand to the production agent (on a short-lived branch):**
-   - `npm run transcribe -- <video-id>` (auto-converts non-WAV audio to `voice.wav`, transcribes in Indonesian with Whisper `large-v3-turbo` + DTW `timestampMs`, and diffs against `script.json` narration; use `--align-script` for safe isolated ASR typo fixes if needed).
-   - Build any missing reusable props in `src/props/` (check `Kit-Props` first to avoid duplicates) and author `script.json` (`"lang": "id"`, exact Indonesian script fidelity) + `credits.json`.
-   - Run `npm run lint` and `npm run produce -- <video-id> --qa` to validate scripts/credits/loudness and inspect the single-image QA storyboard (`out/<id>/<slug>-qa.png` with safe-zone overlays).
-   - Once every tile passes, render locally with `npm run produce -- <video-id> --render` (`-14 LUFS`, `-1.5 dBTP` limiter, offline via generic `Video` composition — see [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md)).
-4. **Review (~2 min/video):** watch each render at full speed on a phone using the QC checklist below. Merge the episode branch (`script.json`, `captions.json`, `credits.json`, small `assets/`, `EPISODES.md`, any new reusable props) to `main` — GitHub Actions CI automatically verifies lint & validation.
-5. **Post (Mon–Fri):** upload the clean master natively to TikTok, Instagram Reels, and YouTube Shorts (no cross-platform watermarks) with a concise Indonesian caption + 3–5 relevant hashtags.
+1. **Plan (once or twice a week):** pick the week's five topics from Section 9, get the drafts from ChatGPT, fact-check them, and claim them (owner in `EPISODES.notes.json`).
+2. **Record in a mini-batch (2–5 at once):** same room, same mic distance, for a consistent tone. Any audio format works.
+3. **Produce:** the agent runs the pipeline in [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md) on a short branch: transcribe, convert, QA filmstrip, render.
+4. **Review (~2 min/video):** watch each render at full speed on a phone (checklist below), then merge; CI re-checks everything.
+5. **Post (Mon–Fri):** upload the clean master natively to TikTok, Reels and Shorts (no cross-platform watermarks), with a short Indonesian caption, 3–5 hashtags, and the credits from `<id>-credits.txt`.
 
-**QC checklist:** hook lands in 3 seconds (staggered headline + underline + host reaction + hero prop); era-accurate backgrounds and varied `shot` framing; zero character shaking/tremor, feet planted via Foot-Lock Leg IK, and crafting `build` hands touching workstations via Arm IK; physical props grounded on `LAYOUT.groundY` at hero scale and interactive scenes physically connected (ropes tethered to live hands & prop rings, carried items seated in hands); Indonesian captions sit cleanly below character torsos, match the script faithfully, and lock tightly to speech via Whisper DTW `timestampMs` (clearing cleanly during pauses, zero bleed across cuts); nothing sits in platform UI safe zones (bottom 20%, right 15%, top 10%); voice is clear (`-14 LUFS`, no `0.0 dBFS` clipping via `--normalize`) over ducked rotating music and event-synced micro-SFX; facts match the verified list; image/music licenses logged; ends cleanly on the loop line.
+**Viewer checklist:** the hook lands in 3 seconds; the story is clear without sound and with it; nothing hides under the platform UI; captions match the voice; the voice is clear over the music; facts match the verified list; it loops cleanly.
 
 ## 6. Month-One Timeline (4 Weeks · 20 Videos @ 5/Week)
 
@@ -71,20 +67,22 @@ Check briefly each upload day (5 minutes), decide every weekend. Rules of thumb,
 
 ## 8. Risks to Manage
 
-- **Copyright:** use only images and music with verified commercial-reuse licenses (public domain / CC0 first: Wikimedia Commons, Library of Congress, Smithsonian Open Access, NASA, Pixabay; CC-BY with attribution). Log every image in `credits.json` and every shared track in `public/music/licenses.md`.
-- **Repetition flags:** vary hooks, era backgrounds, visual gags, and rotating music tracks (never repeat a track consecutively in `EPISODES.md`).
+- **Copyright:** only images and music with verified commercial-reuse licences (public domain / CC0 first, CC BY with attribution), every one credited. Images with an unclear author or date get a human check before use.
+- **Repetition flags:** vary hooks, era backgrounds, visual gags and music.
 - **Consistency / buffer:** at 5/week across two teammates, keep a **3–5 video buffer** scripted/voiced ahead so travel, sick days, or busy weeks never break the schedule.
-- **Audio consistency across mics:** every render normalises the voice (`-14 LUFS`, `-1.5 dBTP` limiter, on a cached mix) so episodes recorded on different days or mics sound equally punchy on phone speakers.
-- **Accuracy & Indonesian quality:** follow the fact-check rule and review `caption-diff` warnings so historical names and Indonesian phrasing are never mangled on screen.
+- **Audio consistency across mics:** every render normalises the voice to the same loudness, so episodes recorded on different days or mics sound alike on phone speakers.
+- **Accuracy & Indonesian quality:** follow the fact-check rule and read the transcriber's caption report, so names and phrasing are never mangled on screen.
 
 ## 9. Month-One Launch Slate & Topic Backlog
 
 ### Month-One Launch Slate (20 Videos · 5/Week)
 
+Which topics are made, and their status: [EPISODES.md](./EPISODES.md).
+
 | Week | Theme | 5 Videos |
 |---|---|---|
-| **Week 1** | Benda sehari-hari | roda *(done: `d01-v02-roda`)*, resleting/zipper *(done: `d01-v03-zipper`)*, klip kertas *(done `d03-v01-paperclip`)*, peniti *(done `d04-v01-peniti`)*, kancing |
-| **Week 2** | Penemuan tak sengaja | microwave *(done)*, penisilin, Post-it, Velcro, keripik kentang |
+| **Week 1** | Benda sehari-hari | roda, resleting/zipper, klip kertas, peniti, kancing |
+| **Week 2** | Penemuan tak sengaja | microwave, penisilin, Post-it, Velcro, keripik kentang |
 | **Week 3** | Ide yang dulu diremehkan | payung, garpu, sepeda, pesawat terbang, rem pengaman lift |
 | **Week 4** | Penemuan kuno & pemenang | kertas, mesin cetak, kompas, jam mekanik, *1 permintaan penonton / kompilasi terbaik* |
 
@@ -94,7 +92,7 @@ Pull 5 topics per week into [EPISODES.md](./EPISODES.md) as you scale:
 
 | Theme | Topics |
 |---|---|
-| **Benda sehari-hari** | gunting *(done : `d02-v01-gunting`)*, sikat gigi *(doing : `d02-v02-sikatgigi`)*, kacamata, lensa kontak, celana jeans, mesin jahit, pisau cukur aman, sepatu kets |
+| **Benda sehari-hari** | gunting, sikat gigi, kacamata, lensa kontak, celana jeans, mesin jahit, pisau cukur aman, sepatu kets |
 | **Penemuan tak sengaja** | Teflon, pemanis buatan (sakarin), es loli (popsicle), Kevlar, Play-Doh, kaca pengaman |
 | **Cahaya & energi** | bola lampu, baterai, generator listrik, panel surya, lensa Fresnel, motor listrik, jaringan listrik |
 | **Tulisan & informasi** | pensil, pulpen ballpoint, mesin ketik, alfabet, buku (kodeks), aksara paku (cuneiform), Braille |

@@ -162,7 +162,7 @@
         {
           "name": "draisine",
           "enter": "popIn",
-          "color": "amber",
+          "color": "teal",
           "delay": 4,
           "size": 240,
           "x": 0.45,
@@ -294,7 +294,7 @@
         {
           "name": "draisine",
           "enter": "popIn",
-          "color": "coral",
+          "color": "teal",
           "delay": 4,
           "size": 240,
           "x": 0.45,
@@ -358,7 +358,7 @@
         {
           "name": "draisine",
           "enter": "slideUp",
-          "color": "amber",
+          "color": "teal",
           "delay": 4,
           "size": 240,
           "x": 0.45,
@@ -414,7 +414,7 @@
         {
           "name": "bicycle",
           "enter": "drawIn",
-          "color": "teal",
+          "color": "coral",
           "delay": 4,
           "x": 0.62,
           "y": 0.56,
@@ -547,7 +547,7 @@
         {
           "name": "bicycle",
           "enter": "popIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "size": 240,
           "x": 0.45,
@@ -665,7 +665,7 @@
         {
           "name": "bicycle",
           "enter": "drawIn",
-          "color": "teal",
+          "color": "coral",
           "delay": 4,
           "hero": true,
           "size": 351,
@@ -790,7 +790,7 @@
         {
           "name": "bicycle",
           "enter": "slideUp",
-          "color": "teal",
+          "color": "coral",
           "delay": 4,
           "size": 240,
           "x": 0.45,
@@ -843,7 +843,7 @@
         {
           "name": "bicycle",
           "enter": "popIn",
-          "color": "amber",
+          "color": "coral",
           "delay": 4,
           "hero": true,
           "size": 351,
@@ -900,7 +900,7 @@
         {
           "name": "draisine",
           "enter": "popIn",
-          "color": "coral",
+          "color": "teal",
           "delay": 8,
           "x": 0.78,
           "y": 0.45,

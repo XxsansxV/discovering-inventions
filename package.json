@@ -43,6 +43,7 @@
     "image:fetch": "node scripts/image-fetch.ts",
     "doctor": "node scripts/doctor.mjs",
     "catalog": "node scripts/chatgpt-catalog.mjs",
+    "reference": "node scripts/reference.ts",
     "props:measure": "node scripts/props-measure.ts",
     "episodes": "node scripts/episodes.ts",
     "test": "node --test tests/*.test.ts"

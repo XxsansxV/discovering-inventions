@@ -6,6 +6,27 @@
 import type { CompositionName } from "../catalog.ts";
 import { GROUND_PX, H, HUD, SAFE, W, type Rect } from "./stage.ts";
 
+/**
+ * One line per composition (REFERENCE.md is generated from this). When a composition's needs are
+ * not met the layout engine falls back to the generic layout.
+ */
+export const COMPOSITION_LABELS: Record<CompositionName, string> = {
+  presenter: "generic layout, figures 12 % larger",
+  twoShot: "generic layout for 2–3 characters, figures 6 % larger",
+  overTheShoulder: "needs 2 characters: a big faceless one at the left edge, the speaker smaller facing it",
+  heroObjectCloseup: "needs a prop: hero very large (up to 600 px), characters small at the side",
+  characterCloseup: "one character large and cropped at the knees, for big reactions",
+  wideEstablishing: "small figures in a wide set, the first visit to a background",
+  splitCompare: "needs 2 props: two panels with captions (`panels`), one prop each (before / after)",
+  diagramBoard: "needs a prop: hero on a blueprint board, callouts appear as numbered steps (`callouts[].atMs`)",
+  crowd: "generic layout in front of a faceless background crowd",
+  walkAndTalk: "the speaker walks toward the listener during the scene (adds a walkTo beat)",
+  timelineStrip: "generic layout plus a year strip, for jumps in time",
+  archivalReveal: "needs an image: photo at ~60 % of the frame width, small host beside it, static camera with Ken Burns drift",
+  hook: "first scene: host large at the left, hero prop large and on screen from frame 0",
+  loopEnd: "last scene: the hook's hero returns and the host settles into the hook pose",
+};
+
 /** Characters drawn larger than this are framed as closeups: cropped by the bottom/left edge on purpose. */
 export const CROP_SCALE = 1.3;
 

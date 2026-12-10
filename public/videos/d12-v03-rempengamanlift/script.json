@@ -103,7 +103,7 @@
         {
           "name": "elevatorPlatform",
           "enter": "slideUp",
-          "color": "teal",
+          "color": "amber",
           "delay": 4,
           "hero": true,
           "size": 346,
@@ -148,7 +148,7 @@
         {
           "name": "elevatorPlatform",
           "enter": "popIn",
-          "color": "coral",
+          "color": "amber",
           "delay": 4,
           "size": 223,
           "x": 0.6,
@@ -324,7 +324,7 @@
         {
           "name": "elevatorPlatform",
           "enter": "slideUp",
-          "color": "coral",
+          "color": "amber",
           "delay": 4,
           "size": 240,
           "x": 0.6,
@@ -333,7 +333,7 @@
         {
           "name": "safetyBrake",
           "enter": "popIn",
-          "color": "amber",
+          "color": "teal",
           "delay": 8,
           "x": 0.62,
           "y": 0.5,
@@ -455,7 +455,7 @@
         {
           "name": "elevatorPlatform",
           "enter": "slideUp",
-          "color": "teal",
+          "color": "amber",
           "delay": 4,
           "hero": true,
           "size": 346,
@@ -582,7 +582,7 @@
         {
           "name": "elevatorPlatform",
           "enter": "slideUp",
-          "color": "coral",
+          "color": "amber",
           "delay": 4,
           "size": 240,
           "x": 0.45,
@@ -591,7 +591,7 @@
         {
           "name": "safetyBrake",
           "enter": "popIn",
-          "color": "amber",
+          "color": "teal",
           "delay": 8,
           "x": 0.45,
           "y": 0.5,
@@ -637,7 +637,7 @@
         {
           "name": "elevatorPlatform",
           "enter": "slideUp",
-          "color": "teal",
+          "color": "amber",
           "delay": 4,
           "hero": true,
           "size": 346,
@@ -726,7 +726,7 @@
         {
           "name": "safetyBrake",
           "enter": "popIn",
-          "color": "coral",
+          "color": "teal",
           "delay": 4,
           "hero": true,
           "size": 303,
@@ -784,7 +784,7 @@
         {
           "name": "safetyBrake",
           "enter": "popIn",
-          "color": "amber",
+          "color": "teal",
           "delay": 8,
           "x": 0.78,
           "y": 0.45,

@@ -5,7 +5,7 @@
 - Paste the full prompt block below into a **new ChatGPT chat or Project** (as system/project instructions or the opening message).
 - Request **one video per message** and give its episode id (e.g. *"Tulis naskah tentang penemuan peniti. id: d13-v01-peniti"*). The id must be the real folder name; placeholder ids like `dXX-vYY-slug` fail validation.
 - **Verify every `VERIFY`-flagged fact** (and double-check all names, dates, and attributions) against a second reliable source before recording the voiceover.
-- Save the DRAFT SCRIPT JSON block **verbatim** as `public/videos/<id>/draft.json` and the narration as `narration.txt`, then run `npm run validate -- <id>`. If it fails, ask ChatGPT to fix the draft (do not hand-edit `draft.json`).
+- Save the DRAFT SCRIPT JSON block **verbatim** as `public/videos/<id>/draft.json` and the narration as `narration.txt`, then run `npm run validate -- <id> --message`. If it fails, paste the printed "message for ChatGPT" block back into the same chat and save the corrected draft (do not hand-edit `draft.json`). Repeat until it passes.
 - Hand the validated draft + voice recording to the production agent — see **Converting a ChatGPT draft into `script.json`** in [PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md).
 - The `KATALOG` section below is auto-generated from the TypeScript code. Never edit it by hand — run `npm run catalog` after adding, renaming, or removing any reusable asset.
 
@@ -72,9 +72,12 @@ ATURAN ADEGAN
   - perkiraan, bila fakta menyebut "sekitar 2000 SM": { "circa": -2000 }
 - Hanya pakai nilai yang tertulis di KATALOG (pose, face, background, dll.). Nilai lain
   (mis. pose "open" atau "determined") ditolak oleh validator.
-- Gunakan prop dari katalog. Kalau penemuan utamanya belum ada propnya, tulis di ASET BARU
-  (maks. 2 per video). Jangan mengarang nama prop di dalam JSON selain yang ada di katalog
-  atau yang kamu daftarkan di ASET BARU.
+- Gunakan prop dari katalog. Kalau penemuan utamanya belum ada propnya, WAJIB tulis di
+  "newAssets" (maks. 2 per video). Setiap nama prop di JSON harus ada di katalog atau di
+  "newAssets"; selain itu draft ditolak.
+- Warna benda tetap sepanjang video: tulis sekali di "colors" (mis. { "umbrella": "coral" })
+  untuk prop utama, dan jangan beri "color" berbeda pada prop yang sama di adegan lain.
+  "accent" adegan boleh berganti; warna benda tidak.
 - Tokoh nyata yang ada di daftar "figure" ditulis dengan "figure" (mis. { "id": "otis",
   "figure": "otis" }) supaya siluetnya khas. Tokoh lain boleh memakai hair, facialHair,
   build, height, outfit, dan accessories sesuai zaman dan peran; jangan buat dua tokoh dalam
@@ -168,6 +171,7 @@ FORMAT OUTPUT (persis, untuk tiap video)
      "music": { "mood": "curious" },
      "facts": ["fakta 1 (Indonesia)", "..."],
      "newAssets": [ { "name": "camelCaseName", "description": "(English) one-line look" } ],
+     "colors": { "buttonBoot": "amber" },
      "scenes": [
        {
          "id": "s1",
@@ -180,7 +184,7 @@ FORMAT OUTPUT (persis, untuk tiap video)
            { "type": "stickman", "id": "judson", "figure": "judson", "pose": "point",
              "holds": "patentDoc" }
          ],
-         "props": [ { "name": "buttonBoot", "enter": "popIn", "color": "amber" },
+         "props": [ { "name": "buttonBoot", "enter": "popIn" },
                     { "name": "patentDoc" } ],
          "speaker": "host",
          "actions": [ { "at": "word:memperkenalkan", "do": "pose", "who": "judson",
@@ -197,8 +201,8 @@ FORMAT OUTPUT (persis, untuk tiap video)
        }
      ]
    }
-   Bagian "images", "callouts", "actions", "speaker", dan "newAssets" boleh dihilangkan bila
-   tidak ada.
+   Bagian "images", "callouts", "actions", "speaker", "colors", dan "newAssets" boleh
+   dihilangkan bila tidak ada.
 5. ASET BARU (jika ada): prop yang belum ada di katalog, ditulis di "newAssets" dalam JSON
    (nama camelCase + deskripsi visual satu baris, English).
 ```

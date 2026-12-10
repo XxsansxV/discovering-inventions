@@ -4,11 +4,11 @@ globs: "**/*"
 alwaysApply: true
 ---
 
-Before editing any file or producing a video, read `AGENTS.md`, `PRODUCTION_GUIDE.md`, `CHATGPT_PROMPT.md`, and `EPISODES.md` in the repository root.
+Before editing any file or producing a video, read `AGENTS.md` (identity and hard rules), `PRODUCTION_GUIDE.md` (workflow) and `REFERENCE.md` (generated list of what the engine supports) in the repository root.
 
 Key invariants:
-- Channel language is Indonesian (`"lang": "id"`) with exact script fidelity (never translate, rephrase, or auto-fix script text).
-- Keep all episode files in `public/videos/<video-id>/` (never create `src/videos/` or register episodes in `src/Root.tsx`).
-- Never commit `voice.wav`, `out/`, `brand-kit/`, or `.whisper-cpp/`.
-- Whenever adding, renaming, or removing any prop, background, pose, face, accessory, FX, or transition, run `npm run catalog` and commit the updated `CHATGPT_PROMPT.md`.
-- Run `npm run lint`, `npm run catalog -- --check`, and `npm run produce -- <video-id> --qa` and visually inspect the QA storyboard before rendering final MP4s.
+- The channel is Indonesian, with exact script fidelity: never translate, rephrase or auto-fix script text.
+- Episode files live in `public/videos/<id>/`; never register episodes in `src/Root.tsx`.
+- Generated files are never hand-edited: `script.json` (when a `draft.json` exists), `captions.json`, `EPISODES.md`, `REFERENCE.md`, the KATALOG block in `CHATGPT_PROMPT.md`.
+- After changing the catalog, run `npm run catalog` and `npm run reference` and commit the results.
+- Never commit voice recordings, `.cache/`, `out/`, `brand-kit/` or `.whisper-cpp/`.

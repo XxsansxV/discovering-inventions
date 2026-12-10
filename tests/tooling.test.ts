@@ -59,3 +59,14 @@ test("music credits come from licenses.md", () => {
   assert.ok(c, "curious-01 listed in licenses.md");
   assert.match(JSON.stringify(c), /Kevin MacLeod|CC/);
 });
+
+test("validate --message: paste-ready ChatGPT reply only when the draft has errors", async () => {
+  const { draftFixMessage } = await import("../scripts/validate.ts");
+  assert.equal(draftFixMessage("d01-v01-x", [{ level: "warning", path: "x", message: "y" }]), undefined);
+  const msg = draftFixMessage("d01-v01-x", [
+    { level: "error", path: "scenes[s2].props[spoon]", message: 'unknown prop "spoon" (or declare it in newAssets)' },
+    { level: "warning", path: "colors.fork", message: '"fork" is not used by any scene' },
+  ])!;
+  assert.match(msg, /WAJIB DIPERBAIKI:\n- scenes\[s2\]\.props\[spoon\]: unknown prop "spoon"/);
+  assert.match(msg, /SEBAIKNYA DIPERBAIKI:\n- colors\.fork/);
+});
