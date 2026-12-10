@@ -11,7 +11,12 @@ export type BackgroundProps = {
   accent?: ColorName;
   /** -1..1 horizontal/depth parallax factor driven by scene camera move. */
   parallax?: number;
+  /** Rain hides the sun on outdoor sets. */
+  weather?: Weather;
 };
+
+/** Sets open to the sky: rain falls here; indoors it only greys the light. */
+const OUTDOOR = new Set<BackgroundName>(["street", "field", "sea", "ancient", "space"]);
 
 const softAccent = (accent: ColorName): string => {
   if (accent === "teal") return TONES.tealSoft;
@@ -106,15 +111,15 @@ const Workshop: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 })
         <g transform={`translate(${parallax * 14} 0)`}>
           {/* Diagonal flat sunbeam */}
           <polygon
-            points="710,270 995,270 610,1358 250,1358"
+            points="710,740 995,740 610,1358 250,1358"
             fill={tint}
             opacity={0.34}
           />
           {/* Floating gentle dust motes inside the sunbeam */}
           {[
-            { bx: 680, by: 560, r: 4.5, ph: 0 },
-            { bx: 560, by: 760, r: 3.5, ph: 1.7 },
-            { bx: 750, by: 680, r: 3, ph: 3.1 },
+            { bx: 680, by: 880, r: 4.5, ph: 0 },
+            { bx: 560, by: 1010, r: 3.5, ph: 1.7 },
+            { bx: 750, by: 960, r: 3, ph: 3.1 },
             { bx: 480, by: 940, r: 4, ph: 4.4 },
           ].map((m, i) => (
             <circle
@@ -127,7 +132,8 @@ const Workshop: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 })
             />
           ))}
 
-          {/* Window frame */}
+          {/* Window frame (below the text band) */}
+          <g transform="translate(0 456)">
           <rect
             x={710}
             y={270}
@@ -138,25 +144,27 @@ const Workshop: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 })
             stroke={TONES.inkSoft}
             strokeWidth={4}
           />
-          <circle cx={878} cy={365} r={46} fill={accentColor} opacity={0.85} />
+          <circle cx={878} cy={365} r={40} fill={tint} />
           <line x1={710} y1={425} x2={995} y2={425} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.45} />
           <line x1={852} y1={270} x2={852} y2={580} stroke={TONES.inkSoft} strokeWidth={3} opacity={0.45} />
           <rect x={696} y={580} width={313} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          </g>
         </g>
 
         {/* Midground pegboard & shelf (soft ink so foreground characters pop) */}
         <g transform={`translate(${parallax * 18} 0)`}>
+          <g transform="translate(0 450)">
           <rect
             x={64}
             y={310}
             width={365}
-            height={420}
+            height={300}
             rx={12}
             fill={TONES.paperWarm}
             stroke={TONES.inkSoft}
             strokeWidth={3.5}
           />
-          {Array.from({ length: 7 }, (_, row) =>
+          {Array.from({ length: 5 }, (_, row) =>
             Array.from({ length: 7 }, (_, col) => (
               <circle
                 key={`${row}-${col}`}
@@ -178,15 +186,17 @@ const Workshop: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 })
             <path d="M 320 368 L 320 472" fill="none" />
             <path d="M 320 368 L 352 380 L 352 400 L 320 388 Z" />
           </g>
+          </g>
 
-          {/* Wall shelf & craft jars */}
-          <rect x={668} y={726} width={332} height={14} rx={6} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          {/* Craft jars on the window sill */}
+          <g transform="translate(20 324)">
           <rect x={704} y={668} width={50} height={58} rx={6} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
           <rect x={708} y={692} width={42} height={30} rx={3} fill={accentColor} opacity={0.55} />
           <rect x={782} y={644} width={44} height={82} rx={7} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
           <rect x={786} y={684} width={36} height={38} rx={4} fill={COLORS.teal} opacity={0.45} />
           <circle cx={886} cy={692} r={30} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
           <path d="M 886 672 L 886 692 L 900 698" fill="none" stroke={TONES.inkSoft} strokeWidth={3} strokeLinecap="round" />
+          </g>
 
           {/* Recessed side worktable on far left (never cuts across center stage!) */}
           <rect x={44} y={1204} width={250} height={22} rx={6} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3.5} />
@@ -214,7 +224,7 @@ const Workshop: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 })
   );
 };
 
-const Street: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
+const Street: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0, weather = "clear" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -249,7 +259,7 @@ const Street: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) =>
 
         {/* Far clouds + distant pale silhouette skyline */}
         <g transform={`translate(${parallax * 10} 0)`}>
-          <circle cx={855} cy={270} r={74} fill={TONES.amberSoft} />
+          {weather !== "rain" && <circle cx={880} cy={150} r={64} fill={TONES.amberSoft} />}
           <Cloud x={215 + Math.sin(t * 0.18) * 14} y={295} scale={1.0} opacity={0.85} />
           <Cloud x={685 + Math.sin(t * 0.14 + 2) * 16} y={210} scale={0.78} opacity={0.7} />
 
@@ -319,7 +329,7 @@ const Street: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) =>
   );
 };
 
-const Field: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
+const Field: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0, weather = "clear" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -331,8 +341,8 @@ const Field: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) =>
       <Svg>
         {/* Far sky, warm sun with flat halo, drifting clouds & gliding birds */}
         <g transform={`translate(${parallax * 10} 0)`}>
-          <circle cx={845} cy={295} r={116} fill={tint} opacity={0.55} />
-          <circle cx={845} cy={295} r={76} fill={accentColor} opacity={0.9} />
+          {weather !== "rain" && <circle cx={870} cy={140} r={98} fill={tint} opacity={0.55} />}
+          {weather !== "rain" && <circle cx={870} cy={140} r={64} fill={accentColor} opacity={0.9} />}
           <Cloud x={210 + Math.sin(t * 0.16) * 16} y={275} scale={0.95} opacity={0.85} />
           <Cloud x={630 + Math.sin(t * 0.12 + 1.2) * 12} y={425} scale={0.64} opacity={0.68} />
 
@@ -416,7 +426,7 @@ const Field: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) =>
   );
 };
 
-const Sea: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
+const Sea: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0, weather = "clear" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -427,8 +437,8 @@ const Sea: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
       <Svg>
         {/* Far sky & sun */}
         <g transform={`translate(${parallax * 10} 0)`}>
-          <circle cx={825} cy={275} r={104} fill={TONES.amberSoft} opacity={0.6} />
-          <circle cx={825} cy={275} r={70} fill={COLORS.amber} opacity={0.9} />
+          {weather !== "rain" && <circle cx={870} cy={140} r={98} fill={TONES.amberSoft} opacity={0.6} />}
+          {weather !== "rain" && <circle cx={870} cy={140} r={64} fill={COLORS.amber} opacity={0.9} />}
           <Cloud x={225 + Math.sin(t * 0.15) * 14} y={260} scale={0.92} opacity={0.85} />
           <Cloud x={640 + Math.sin(t * 0.11 + 1) * 12} y={395} scale={0.62} opacity={0.68} />
         </g>
@@ -517,7 +527,8 @@ const Lab: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
 
         {/* Soft muted chalkboard + bubbling glassware shelf */}
         <g transform={`translate(${parallax * 16} 0)`}>
-          <rect x={68} y={295} width={540} height={350} rx={12} fill={TONES.nightMid} stroke={TONES.inkSoft} strokeWidth={5} />
+          <g transform="translate(0 455)">
+          <rect x={68} y={295} width={540} height={300} rx={12} fill={TONES.nightMid} stroke={TONES.inkSoft} strokeWidth={5} />
           <g stroke={COLORS.paper} strokeWidth={3} fill="none" opacity={0.62} strokeLinecap="round">
             <path d="M 106 355 L 222 355" />
             <path d="M 106 392 L 188 392" />
@@ -527,9 +538,11 @@ const Lab: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
             <circle cx={466} cy={395} r={34} />
             <ellipse cx={466} cy={395} rx={52} ry={16} transform="rotate(-24 466 395)" />
           </g>
-          <rect x={64} y={642} width={548} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={64} y={592} width={548} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          </g>
 
           {/* Shelf & flasks with rising bubbles */}
+          <g transform="translate(0 330)">
           <rect x={672} y={736} width={332} height={14} rx={5} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
           <g stroke={TONES.inkSoft} strokeWidth={3.5} fill={TONES.paperLight} strokeLinejoin="round">
             <path d="M 716 736 L 716 686 L 736 686 L 748 654 L 760 686 L 780 686 L 780 736 Z" />
@@ -541,6 +554,7 @@ const Lab: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) => {
           {/* Gentle animated bubbles above flask */}
           <circle cx={748 + Math.sin(t * 2) * 3} cy={642 - ((t * 24) % 34)} r={4} fill={accentColor} opacity={0.55} />
           <circle cx={756} cy={630 - ((t * 18 + 14) % 34)} r={3} fill={accentColor} opacity={0.45} />
+          </g>
 
           {/* Recessed side lab cabinet (far right, clear of stage center) */}
           <rect x={765} y={1208} width={250} height={22} rx={6} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3.5} />
@@ -605,7 +619,7 @@ const Space: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) =>
           ))}
 
           {/* Ringed planet */}
-          <g transform={`translate(820 ${460 + Math.sin(t * 0.45) * 6})`}>
+          <g transform={`translate(830 ${960 + Math.sin(t * 0.45) * 6}) scale(0.8)`}>
             <circle r={126} fill={accentColor} />
             <circle cx={-38} cy={-26} r={18} fill={COLORS.night} opacity={0.16} />
             <circle cx={28} cy={42} r={24} fill={COLORS.night} opacity={0.14} />
@@ -669,6 +683,7 @@ const Home: React.FC<BackgroundProps> = ({ accent = "coral", parallax = 0 }) => 
         {/* Midground window, curtains, framed art, cozy sofa & floor lamp */}
         <g transform={`translate(${parallax * 16} 0)`}>
           {/* Window with soft curtains */}
+          <g transform="translate(0 470)">
           <rect x={694} y={272} width={290} height={310} rx={8} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={4} />
           <circle cx={840} cy={360} r={42} fill={COLORS.amber} opacity={0.85} />
           <line x1={694} y1={430} x2={984} y2={430} stroke={TONES.inkFaint} strokeWidth={3} />
@@ -688,11 +703,14 @@ const Home: React.FC<BackgroundProps> = ({ accent = "coral", parallax = 0 }) => 
             strokeWidth={3}
           />
           <line x1={666} y1={260} x2={1012} y2={260} stroke={TONES.inkSoft} strokeWidth={6} strokeLinecap="round" />
+          </g>
 
           {/* Framed picture */}
+          <g transform="translate(0 450)">
           <rect x={140} y={320} width={230} height={175} rx={6} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={5} />
           <path d="M 156 476 L 216 404 L 260 448 L 306 394 L 354 476 Z" fill={TONES.paperWarm} stroke={TONES.inkFaint} strokeWidth={3} />
           <circle cx={198} cy={374} r={16} fill={COLORS.amber} opacity={0.8} />
+          </g>
 
           {/* Cozy sofa tucked lower-left behind stage */}
           <g opacity={0.88}>
@@ -728,7 +746,7 @@ const Home: React.FC<BackgroundProps> = ({ accent = "coral", parallax = 0 }) => 
   );
 };
 
-const Ancient: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
+const Ancient: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0, weather = "clear" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -743,8 +761,8 @@ const Ancient: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) 
 
         {/* Far plane: sun, drifting clouds, stepped ziggurat silhouette & desert dunes */}
         <g transform={`translate(${parallax * 10} 0)`}>
-          <circle cx={835} cy={290} r={118} fill={TONES.amberSoft} opacity={0.62} />
-          <circle cx={835} cy={290} r={74} fill={COLORS.amber} opacity={0.88} />
+          {weather !== "rain" && <circle cx={870} cy={140} r={98} fill={TONES.amberSoft} opacity={0.62} />}
+          {weather !== "rain" && <circle cx={870} cy={140} r={64} fill={COLORS.amber} opacity={0.88} />}
           <Cloud x={210 + Math.sin(t * 0.14) * 14} y={270} scale={0.9} opacity={0.78} />
           <Cloud x={615 + Math.sin(t * 0.11 + 1.8) * 12} y={405} scale={0.6} opacity={0.62} />
 
@@ -898,13 +916,13 @@ const Industrial: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 
         <g transform={`translate(${parallax * 18} 0)`}>
           {/* Diagonal flat light shaft from arched factory window */}
           <polygon
-            points="670,350 985,350 560,1358 190,1358"
+            points="670,770 985,770 560,1358 190,1358"
             fill={tint}
             opacity={0.28}
           />
 
-          {/* Large arched industrial multi-pane window on right */}
-          <g>
+          {/* Large arched industrial multi-pane window on right (below the text band) */}
+          <g transform="translate(0 420)">
             <path
               d="M 672 410 A 156 146 0 0 1 984 410 L 984 748 L 672 748 Z"
               fill={TONES.paperLight}
@@ -948,8 +966,8 @@ const Industrial: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 
             ))}
           </g>
 
-          {/* Slowly rotating background machinery gears tucked upper-left */}
-          <g transform={`translate(210 470) rotate(${gearRot})`} opacity={0.48}>
+          {/* Slowly rotating background machinery gears, left wall below the text band */}
+          <g transform={`translate(210 900) rotate(${gearRot})`} opacity={0.48}>
             <circle r={88} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={4} />
             <circle r={42} fill={COLORS.paper} stroke={TONES.inkSoft} strokeWidth={3.5} />
             {Array.from({ length: 8 }, (_, i) => (
@@ -969,7 +987,7 @@ const Industrial: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 
             <line x1={-82} y1={0} x2={82} y2={0} stroke={TONES.inkSoft} strokeWidth={4} />
             <line x1={0} y1={-82} x2={0} y2={82} stroke={TONES.inkSoft} strokeWidth={4} />
           </g>
-          <g transform={`translate(342 560) rotate(${-gearRot * 1.45})`} opacity={0.45}>
+          <g transform={`translate(342 990) rotate(${-gearRot * 1.45})`} opacity={0.45}>
             <circle r={54} fill={tint} stroke={TONES.inkSoft} strokeWidth={3.5} />
             <circle r={22} fill={COLORS.paper} stroke={TONES.inkSoft} strokeWidth={3} />
             {Array.from({ length: 6 }, (_, i) => (
@@ -1044,6 +1062,7 @@ const Office: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) =>
 
         {/* Mid plane: corkboard with pinned notes, slatted blind window, filing cabinet & desk lamp */}
         <g transform={`translate(${parallax * 18} 0)`}>
+          <g transform="translate(0 440)">
           {/* Framed corkboard on upper-left */}
           <rect
             x={68}
@@ -1127,6 +1146,7 @@ const Office: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) =>
               strokeWidth={3}
               strokeLinecap="round"
             />
+          </g>
           </g>
 
           {/* Recessed filing cabinet + banker desk lamp tucked on far right */}
@@ -1239,7 +1259,7 @@ const ExhibitionHall: React.FC<BackgroundProps> = ({ accent = "amber", parallax 
 
         <InteriorStage parallax={parallax} wallTint={TONES.paperWarm} />
 
-        {/* Near plane: display stands with exhibits, a hanging banner */}
+        {/* Near plane: display stands with exhibits */}
         <g transform={`translate(${parallax * 24} 0)`}>
           <rect x={30} y={1220} width={190} height={138} rx={6} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
           <path d="M 70 1220 L 70 1176 L 180 1176 L 180 1220" fill="none" stroke={TONES.inkSoft} strokeWidth={3.5} />
@@ -1247,12 +1267,6 @@ const ExhibitionHall: React.FC<BackgroundProps> = ({ accent = "amber", parallax 
           <rect x={862} y={1240} width={190} height={118} rx={6} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
           <rect x={900} y={1196} width={56} height={44} rx={4} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
           <rect x={966} y={1210} width={44} height={30} rx={4} fill={accentColor} opacity={0.7} stroke={TONES.inkSoft} strokeWidth={3} />
-        </g>
-        <g transform={`translate(${parallax * 30} 0) rotate(${Math.sin(t * 0.8) * 0.8} 540 600)`}>
-          <line x1={430} y1={600} x2={430} y2={650} stroke={TONES.inkSoft} strokeWidth={3} />
-          <line x1={650} y1={600} x2={650} y2={650} stroke={TONES.inkSoft} strokeWidth={3} />
-          <path d="M 410 650 L 670 650 L 670 720 L 540 744 L 410 720 Z" fill={accentColor} opacity={0.78} stroke={TONES.inkSoft} strokeWidth={3.5} strokeLinejoin="round" />
-          <circle cx={540} cy={690} r={14} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
         </g>
       </Svg>
     </AbsoluteFill>
@@ -1303,7 +1317,7 @@ export const Background: React.FC<
   return (
     <AbsoluteFill>
       <AbsoluteFill style={mirrored ? { transform: "scaleX(-1)" } : undefined}>
-        <Component accent={accent} parallax={mirrored ? -parallax : parallax} />
+        <Component accent={accent} parallax={mirrored ? -parallax : parallax} weather={weather} />
       </AbsoluteFill>
       {time === "dusk" && (
         <>
@@ -1314,7 +1328,7 @@ export const Background: React.FC<
       {weather === "rain" && (
         <>
           <AbsoluteFill style={{ backgroundColor: "#8A9096", mixBlendMode: "multiply", opacity: 0.16 }} />
-          <Rain />
+          {OUTDOOR.has(name as BackgroundName) && <Rain />}
         </>
       )}
     </AbsoluteFill>

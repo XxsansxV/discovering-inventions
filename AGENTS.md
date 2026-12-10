@@ -7,7 +7,7 @@ Read in this order:
 2. **[PRODUCTION_GUIDE.md](./PRODUCTION_GUIDE.md):** the workflow, as commands.
 3. **[REFERENCE.md](./REFERENCE.md):** generated from the code. It lists every background, pose, prop, capability, composition, gag, field and command that exists. If it is not there, it is not implemented.
 
-Other docs: [CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md) (the scriptwriting prompt), [EPISODES.md](./EPISODES.md) (generated episode list), [PLAN.md](./PLAN.md) (channel strategy), [REFACTOR_NOTES.md](./REFACTOR_NOTES.md) (the refactor plan; not rules), `docs/history/` (old reviews).
+Other docs: [CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md) (the scriptwriting prompt), [EPISODES.md](./EPISODES.md) (generated episode list), [PLAN.md](./PLAN.md) (channel strategy), `docs/history/` (finished plans: the refactor brief `REFACTOR_NOTES.md`, old reviews).
 
 Do not change the visual identity, the theme or the character spec unless the human asks.
 

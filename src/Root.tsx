@@ -2,7 +2,7 @@ import { Composition } from "remotion";
 import { calculateVideoMetadata, VideoComposition } from "./VideoComposition";
 import { FiguresSheet } from "./kit/FiguresSheet";
 import { AccessoriesSheet } from "./kit/AccessoriesSheet";
-import { BackgroundsSheet } from "./kit/BackgroundsSheet";
+import { BackgroundLooksSheet, BackgroundsSheet } from "./kit/BackgroundsSheet";
 import { CalloutSheet, CaptionSheet, YearStampSheet } from "./kit/ComponentsSheets";
 import { ContactSheet } from "./kit/ContactSheet";
 import { FXSheet } from "./kit/FXSheet";
@@ -78,6 +78,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Kit-Backgrounds"
         component={BackgroundsSheet}
+        durationInFrames={1}
+        {...SHEET}
+      />
+      <Composition
+        id="Kit-BackgroundLooks"
+        component={BackgroundLooksSheet}
         durationInFrames={1}
         {...SHEET}
       />

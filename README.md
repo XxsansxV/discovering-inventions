@@ -13,7 +13,7 @@ A data-driven Remotion pipeline that turns a ChatGPT draft and a voice recording
 | [EPISODES.md](./EPISODES.md) | **Generated** episode list: status, music, owner. Hand-entered data lives in `EPISODES.notes.json`. |
 | [PLAN.md](./PLAN.md) | Channel strategy: cadence, structure, metrics, topic backlog. |
 | [public/music/licenses.md](./public/music/licenses.md) | Music, sound-effect and font licences. |
-| [REFACTOR_NOTES.md](./REFACTOR_NOTES.md) | The refactor brief: problems W1–W19 / V1–V17 and the phased plan (phases 1–7 done, the visual identity pass open). Code comments cite its ids. |
+| [docs/history/REFACTOR_NOTES.md](./docs/history/REFACTOR_NOTES.md) | The finished refactor brief: problems W1–W19 / V1–V17 and the eight-phase plan (all done). Code comments cite its ids. |
 | [docs/history/](./docs/history/) | Finished planning documents (the first design review). |
 
 `CLAUDE.md`, `.github/copilot-instructions.md` and `.cursor/rules/channel.mdc` point coding agents at these docs.

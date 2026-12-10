@@ -1,5 +1,7 @@
 import React from "react";
 import { Background, BACKGROUND_NAMES } from "../components/Backgrounds";
+import type { TimeOfDay, Weather } from "../catalog";
+import { HUD } from "../layout/stage";
 import { COLORS, FONTS } from "../theme";
 import { Sheet } from "./Sheet";
 
@@ -21,149 +23,84 @@ const PANEL_W = 228;
 const PANEL_H = 405;
 const SCALE = PANEL_W / 1080;
 
-export const BackgroundsSheet: React.FC = () => {
-  return (
-    <Sheet
-      title="BACKGROUND SETS"
-      subtitle="10 reusable 3-plane parallax SVG sets · 1080×1920 · muted tonal ink"
+type Look = { variant?: number; time?: TimeOfDay; weather?: Weather };
+
+/** One set at panel size, with the text band (year stamp to stage top) dashed in. */
+const Panel: React.FC<{ name: string; label: string; x: number; y: number; look?: Look }> = ({ name, label, x, y, look }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: x,
+      top: y,
+      width: PANEL_W,
+      height: PANEL_H,
+      border: `4px solid ${COLORS.ink}`,
+      borderRadius: 16,
+      overflow: "hidden",
+      backgroundColor: COLORS.paper,
+      boxShadow: "0px 8px 12px rgba(43,43,51,0.15)",
+    }}
+  >
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${SCALE})`, transformOrigin: "top left" }}>
+      <Background name={name} {...look} />
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 4,
+        right: 4,
+        top: PANEL_H * 0.1,
+        height: PANEL_H * (HUD.stageTop - 0.1),
+        border: `2px dashed ${COLORS.coral}`,
+        borderRadius: 6,
+        opacity: 0.7,
+      }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        left: 10,
+        bottom: 10,
+        backgroundColor: COLORS.paper,
+        border: `3px solid ${COLORS.ink}`,
+        borderRadius: 10,
+        padding: "4px 10px 5px",
+        fontFamily: FONTS.display,
+        fontWeight: 800,
+        fontSize: 16,
+        color: COLORS.ink,
+      }}
     >
-      {BACKGROUND_NAMES.map((name, index) => {
-        const col = index % 4;
-        const row = Math.floor(index / 4);
-        const x = 52 + col * 248;
-        const y = 215 + row * 442;
-        return (
-          <div
-            key={name}
-            style={{
-              position: "absolute",
-              left: x,
-              top: y,
-              width: PANEL_W,
-              height: PANEL_H,
-              border: `4px solid ${COLORS.ink}`,
-              borderRadius: 16,
-              overflow: "hidden",
-              backgroundColor: COLORS.paper,
-              boxShadow: "0px 8px 12px rgba(43,43,51,0.15)",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                left: 0,
-                top: 0,
-                width: 1080,
-                height: 1920,
-                transform: `scale(${SCALE})`,
-                transformOrigin: "top left",
-              }}
-            >
-              <Background name={name} />
-            </div>
-            <div
-              style={{
-                position: "absolute",
-                left: 10,
-                top: 10,
-                backgroundColor: COLORS.paper,
-                border: `3px solid ${COLORS.ink}`,
-                borderRadius: 10,
-                padding: "4px 10px 5px",
-                fontFamily: FONTS.display,
-                fontWeight: 800,
-                fontSize: 16,
-                color: COLORS.ink,
-              }}
-            >
-              {LABELS[name]}
-            </div>
-          </div>
-        );
-      })}
+      {label}
+    </div>
+  </div>
+);
 
-      <div
-        style={{
-          position: "absolute",
-          left: 52 + 2 * 248,
-          top: 215 + 2 * 442,
-          width: PANEL_W,
-          height: PANEL_H,
-          border: `3px dashed rgba(43,43,51,0.25)`,
-          borderRadius: 16,
-          padding: 20,
-          boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            fontFamily: FONTS.display,
-            fontWeight: 800,
-            fontSize: 24,
-            lineHeight: 1.15,
-            color: COLORS.ink,
-          }}
-        >
-          Add a set once.
-        </div>
-        <div
-          style={{
-            marginTop: 10,
-            fontFamily: FONTS.body,
-            fontSize: 15,
-            lineHeight: 1.45,
-            color: COLORS.ink,
-            opacity: 0.65,
-          }}
-        >
-          Every set is a reusable component in <code>components/Backgrounds</code>. New
-          videos pick a set by name in <code>script.json</code>.
-        </div>
-      </div>
+const cell = (index: number) => ({ x: 52 + (index % 4) * 248, y: 215 + Math.floor(index / 4) * 442 });
 
-      <div
-        style={{
-          position: "absolute",
-          left: 52 + 3 * 248,
-          top: 215 + 2 * 442,
-          width: PANEL_W,
-          height: PANEL_H,
-          border: `3px dashed rgba(43,43,51,0.25)`,
-          borderRadius: 16,
-          padding: 20,
-          boxSizing: "border-box",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            fontFamily: FONTS.display,
-            fontWeight: 800,
-            fontSize: 24,
-            lineHeight: 1.15,
-            color: COLORS.ink,
-          }}
-        >
-          Space is the only night set.
-        </div>
-        <div
-          style={{
-            marginTop: 10,
-            fontFamily: FONTS.body,
-            fontSize: 15,
-            lineHeight: 1.45,
-            color: COLORS.ink,
-            opacity: 0.65,
-          }}
-        >
-          Characters and key text automatically switch to paper on a night background.
-        </div>
-      </div>
+export const BackgroundsSheet: React.FC = () => (
+  <Sheet title="BACKGROUND SETS" subtitle={`${BACKGROUND_NAMES.length} sets · dashed: the text band (year stamp, headline, captions) keeps quiet`}>
+    {BACKGROUND_NAMES.map((name, index) => (
+      <Panel key={name} name={name} label={LABELS[name]} {...cell(index)} />
+    ))}
+  </Sheet>
+);
+
+/** V7 looks: the mirrored revisit, dusk and rain on three sets. */
+export const BackgroundLooksSheet: React.FC = () => {
+  const looks: Array<[string, Look]> = [
+    ["day", {}],
+    ["mirrored", { variant: 1 }],
+    ["dusk", { time: "dusk" }],
+    ["rain", { weather: "rain" }],
+  ];
+  return (
+    <Sheet title="BACKGROUND LOOKS" subtitle="variant (mirrored on a revisit) · time: dusk · weather: rain">
+      {["street", "field", "industrial"].flatMap((name, row) =>
+        looks.map(([label, look], col) => (
+          <Panel key={`${name}-${label}`} name={name} label={`${LABELS[name]} · ${label}`} {...cell(row * 4 + col)} look={look} />
+        )),
+      )}
     </Sheet>
   );
 };
