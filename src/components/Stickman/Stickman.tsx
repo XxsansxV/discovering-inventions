@@ -213,7 +213,12 @@ export type StickmanRigProps = {
   footTargetsPx?: { near: { x: number; y: number }; far: { x: number; y: number } };
 };
 
-type RigProps = StickmanRigProps & { frame: number; fps: number };
+type RigProps = StickmanRigProps & {
+  frame: number;
+  fps: number;
+  /** V15: eyes and mouth grow on a small figure so its expression stays readable. */
+  featureScale?: number;
+};
 
 const solveStickmanSkeleton = ({
   pose = "idle",
@@ -698,6 +703,7 @@ const Rig: React.FC<RigProps> = (rigProps) => {
     facialHair = "none",
     build = "regular",
     outfit = "none",
+    featureScale = 1,
   } = rigProps;
 
   const {
@@ -820,6 +826,7 @@ const Rig: React.FC<RigProps> = (rigProps) => {
           <FacialHairBack facialHair={facialHair} lineColor={color} faceColor={faceColor} sway={sway} />
           <circle cx={0} cy={0} r={HEAD_RADIUS} fill={color} />
           {!faceless && (
+            <g transform={featureScale > 1 ? `scale(${featureScale.toFixed(3)})` : undefined}>
             <Face
               face={face}
               blink={blink}
@@ -830,6 +837,7 @@ const Rig: React.FC<RigProps> = (rigProps) => {
               talkPulse={talkPulse}
               browLift={browLift}
             />
+            </g>
           )}
           {!faceless && <HairFront hair={hair} lineColor={color} faceColor={faceColor} sway={sway} />}
           {!faceless && (
@@ -891,6 +899,7 @@ export const Stickman: React.FC<StickmanProps> = ({
           screenX={curX}
           screenY={y}
           rigScale={s}
+          featureScale={Math.max(1, Math.min(1.25, 1 + (0.95 - scale) * 0.9))}
           stageWidth={width}
           stageHeight={height}
           flip={flip}

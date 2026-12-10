@@ -6,7 +6,8 @@
  * Reports the worst overlap per pair in px. Used by `npm run validate`, `produce`,
  * the converter report, and as the cost function of the layout engine.
  */
-import type { CompositionName, PoseName } from "../catalog.ts";
+import { sceneCamera, type CameraScene } from "./camera.ts";
+import type { CameraMove, CompositionName, PoseName } from "../catalog.ts";
 import { CROP_SCALE, SEQUENTIAL_IMAGES, splitCaptionBoxes, timelineStripBox } from "./compositions.ts";
 import { PROP_META, propDisplaySize } from "../props/meta.ts";
 import { actionEndMs, stageScene, type StageScene } from "../scene/staging.ts";
@@ -16,8 +17,6 @@ import {
   rect,
   calloutLabelBox,
   calloutLabelCenter,
-  cameraAt,
-  cameraFocusX,
   characterBox,
   H,
   HUD,
@@ -28,6 +27,7 @@ import {
   projectRect,
   propBox,
   propPlacement,
+  CHAPTER_CARD_MS,
   SAFE,
   W,
   type Rect,
@@ -37,12 +37,15 @@ export type LayoutIssue = { sceneId: string; a: string; b: string; px: number; m
 
 type SceneLike = StageScene & {
   id: string;
-  camera?: "pushIn" | "pullOut" | "pan" | "static";
+  camera?: CameraMove;
   shot?: "wide" | "medium" | "closeup";
   characters?: Array<StageScene["characters"] extends Array<infer C> | undefined ? C & { accessories?: readonly string[] } : never>;
   images?: Array<{ file: string; x: number; y: number; width?: number; caption?: string }>;
-  callouts?: Array<{ text: string; targetX: number; targetY: number; labelX?: number; labelY?: number }>;
+  callouts?: Array<{ text: string; targetX: number; targetY: number; labelX?: number; labelY?: number; atMs?: number }>;
   composition?: CompositionName;
+  beat?: string;
+  text?: readonly string[];
+  yearStamp?: unknown;
   panels?: readonly [string, string];
 };
 
@@ -58,11 +61,12 @@ type Item = LintItem;
 export type LintOptions = {
   /** Sample these scene-relative times instead of the default set. */
   times?: number[];
+  /** The episode's first scene (stronger opening punch). */
+  isHook?: boolean;
   /** Receives every box the lint checks at each sample (QA `--boxes` overlay). */
   onItems?: (ms: number, items: LintItem[]) => void;
 };
 
-const easeInOutQuad = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
 const TALL_HAIR = new Set(["bun", "periwig", "curly", "long"]);
 
 export const lintScene = (scene: SceneLike, opts: LintOptions = {}): LayoutIssue[] => {
@@ -74,10 +78,25 @@ export const lintScene = (scene: SceneLike, opts: LintOptions = {}): LayoutIssue
     if (!prev || prev.px < px) worst.set(key, { sceneId: scene.id, a, b, px: Math.round(px), message });
   };
 
+  // V8 readability: captions plus at most one more text layer. A chapter card (converted scenes)
+  // and a callout must not be on screen together.
+  const hasCard = scene.beat !== undefined && scene.beat !== "hook" && (Boolean(scene.text?.length) || Boolean(scene.yearStamp));
+  if (hasCard) {
+    const early = (scene.callouts ?? []).find((c) => (c.atMs ?? 0) < CHAPTER_CARD_MS);
+    if (early) {
+      worst.set(`card|${early.text}`, {
+        sceneId: scene.id,
+        a: "chapter card",
+        b: `callout "${early.text}"`,
+        px: 0,
+        message: `${scene.id}: callout "${early.text}" appears while the chapter card is up (three text layers); start it at ≥ ${CHAPTER_CARD_MS} ms or drop the headline`,
+      });
+    }
+  }
+
   const chars = scene.characters ?? [];
   const allProps = scene.props ?? [];
   const lead = pickLead(chars);
-  const focus = cameraFocusX(lead, allProps[0]);
   const shot = scene.shot ?? "wide";
   const staging = stageScene(scene);
   const durMs = Math.max(1, (scene.endMs ?? 0) - (scene.startMs ?? 0));
@@ -90,8 +109,7 @@ export const lintScene = (scene: SceneLike, opts: LintOptions = {}): LayoutIssue
   }
 
   for (const ms of opts.times ?? [...times].sort((x, y) => x - y)) {
-    const progress = ms / durMs;
-    const cam = cameraAt(scene.camera ?? "pushIn", shot, easeInOutQuad(progress), focus);
+    const cam = sceneCamera(scene as CameraScene, ms, staging, opts.isHook);
     const cs = chars.map((_, i) => staging.characterAt(i, ms));
     const ps = allProps.map((_, i) => staging.propAt(i, ms));
     const placed = cs.map((st, i) => ({
@@ -158,7 +176,7 @@ export const lintScene = (scene: SceneLike, opts: LintOptions = {}): LayoutIssue
     // Characters walking/riding in from off-screen are only checked once they have arrived.
     const entering = new Set(cs.filter((st, i) => st.x !== chars[i].x && (st.x < 0.03 || st.x > 0.85)).map((st) => st.id));
     for (const it of world) {
-      const at = ` (${shot}, ${Math.round(progress * 100)}% through)`;
+      const at = ` (${shot}, ${Math.round((ms / durMs) * 100)}% through)`;
       report(it.label, "HUD band", HUD.stageTop * H - it.box.y0, `${it.label} rises into the caption/headline band${at}`);
       // Closeup characters are cropped by the frame edge on purpose (V2); their heads are still checked.
       if (!cropped.has(it.label)) report(it.label, "bottom safe zone", it.box.y1 - SAFE.bottom, `${it.label} enters the bottom 20% platform UI${at}`);

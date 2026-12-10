@@ -43,7 +43,9 @@ Do not change the visual identity, the theme or the character spec unless the hu
 - Arrows and headline underlines draw themselves (`evolvePath`). This is the channel's signature.
 - Characters snap into a pose, hold with slow breathing, and hit one accent beat on a spoken word. No per-frame jitter, no fast continuous wobble. The one allowed vibration is the `bumpyRide` gag.
 - Mostly hard cuts on the voice's beat. Wipe transitions only for big topic changes, never the same one twice in a row.
-- A gentle camera move per scene (`pushIn`, `pullOut`, `pan`, `static`), alternated between scenes.
+- Every camera move has a reason (prototype 2026-12-10, pending sign-off): `trackWith` follows what moves, `tiltUp` rises over a tall subject, `snapZoom` lands on the breakthrough word, `whipTo` turns to a new speaker. Otherwise a gentle `pushIn` / `pullOut` / `static`, alternated. The hook keeps its push-in so the loop matches.
+- **Chapters** (prototype): the converter groups scenes into story beats (hook, setup, problem, attempt, breakthrough, impact, loop). One accent and one mood grade (cool, warning wash, spotlight, full) per chapter. The headline and year stamp form one chapter card on the chapter's first scene and leave after 1.9 s; on screen at once: captions plus one more text layer (card or callout).
+- FX show what happens: trails behind moving things, impact strokes where a mechanism makes contact, a click on state changes. No decorative sparkle.
 
 ## 4. Characters
 

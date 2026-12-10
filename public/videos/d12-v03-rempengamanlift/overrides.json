@@ -2,7 +2,9 @@
   "notes": [
     "Converted from the 2026-12-10 batch converter.",
     "Draft stamps 1852; facts say 1850-an. The Otis demonstration image was dropped (licence could not be verified).",
-    "Phase 4: s7 the pawls engage on 'kehilangan'; s9 the demo rope is cut on 'pameran' and the platform is caught."
+    "Phase 4: s7 the pawls engage on 'kehilangan'; s9 the demo rope is cut on 'pameran' and the platform is caught.",
+    "Item 8 prototype: decorative sparkle removed (s5, s10, s14); the breakthrough chapter's spotlight mood replaces it.",
+    "Item 8 prototype: s8–s10 (the 1854 New York demonstration) use the exhibitionHall landmark."
   ],
   "script": {
     "id": "d12-v03-rempengamanlift"
@@ -24,10 +26,7 @@
     "s5": {
       "yearStamp": {
         "decade": 1850
-      },
-      "fx": [
-        "sparkle"
-      ]
+      }
     },
     "s7": {
       "transitionOut": "slide",
@@ -48,7 +47,8 @@
     "s8": {
       "fx": [
         "impactBurst"
-      ]
+      ],
+      "background": "exhibitionHall"
     },
     "s9": {
       "images": [],
@@ -59,18 +59,13 @@
           "prop": "elevatorPlatform",
           "state": "cut"
         }
-      ]
+      ],
+      "background": "exhibitionHall"
     },
     "s10": {
-      "fx": [
-        "sparkle"
-      ],
-      "transitionOut": "iris"
+      "transitionOut": "iris",
+      "background": "exhibitionHall"
     },
-    "s14": {
-      "fx": [
-        "sparkle"
-      ]
-    }
+    "s14": {}
   }
 }

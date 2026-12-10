@@ -74,6 +74,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "hook",
+      "beat": "hook",
+      "mood": "full",
       "startMs": 0,
       "endMs": 3820
     },
@@ -81,7 +83,7 @@
       "id": "s2",
       "narration": "Dulu, pakaian lebih sering diikat,",
       "background": "ancient",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -133,6 +135,8 @@
       "transitionOut": "cut",
       "gag": "The host struggles to keep an oversized piece of cloth wrapped around himself.",
       "composition": "wideEstablishing",
+      "beat": "problem",
+      "mood": "cool",
       "startMs": 3820,
       "endMs": 6060
     },
@@ -140,7 +144,7 @@
       "id": "s2b",
       "narration": "disematkan, atau dijepit menggunakan peniti.",
       "background": "ancient",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -180,9 +184,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Sebelum Ada Kancing"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
@@ -190,6 +191,8 @@
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
+      "beat": "problem",
+      "mood": "cool",
       "startMs": 6060,
       "endMs": 9000
     },
@@ -197,7 +200,7 @@
       "id": "s3",
       "narration": "Kancing sebenarnya sudah dikenal sejak ribuan tahun lalu,",
       "background": "ancient",
-      "accent": "teal",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -207,7 +210,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.12,
+          "x": 0.15,
           "scale": 0.6,
           "fromPose": "shrug"
         },
@@ -219,8 +222,8 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.76,
-          "scale": 0.56,
+          "x": 0.73,
+          "scale": 0.47,
           "flip": true
         }
       ],
@@ -232,8 +235,8 @@
           "delay": 4,
           "hero": true,
           "size": 415,
-          "x": 0.48,
-          "y": 0.55
+          "x": 0.52,
+          "y": 0.52
         }
       ],
       "text": [
@@ -241,14 +244,14 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pushIn",
+      "camera": "snapZoom",
+      "cameraAtMs": 442,
       "shot": "wide",
-      "fx": [
-        "sparkle"
-      ],
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "breakthrough",
+      "mood": "spotlight",
       "startMs": 9000,
       "endMs": 12000
     },
@@ -256,7 +259,7 @@
       "id": "s4",
       "narration": "tetapi awalnya lebih banyak berfungsi sebagai hiasan.",
       "background": "ancient",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -311,6 +314,7 @@
         {
           "text": "HIASAN",
           "color": "amber",
+          "atMs": 2050,
           "targetX": 0.44,
           "targetY": 0.54,
           "labelX": 0.48,
@@ -318,14 +322,13 @@
         }
       ],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "closeup",
-      "fx": [
-        "sparkle"
-      ],
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 12000,
       "endMs": 14960
     },
@@ -333,7 +336,7 @@
       "id": "s5",
       "narration": "Di Lembah Indus, sekitar tahun dua ribu SM,",
       "background": "ancient",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -389,6 +392,8 @@
       "transitionOut": "paperTear",
       "gag": null,
       "composition": "overTheShoulder",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 14960,
       "endMs": 18240
     },
@@ -435,9 +440,6 @@
           "placement": "floating"
         }
       ],
-      "text": [
-        "Kancing dari Kerang"
-      ],
       "callouts": [
         {
           "text": "KERANG",
@@ -460,12 +462,11 @@
       "yearStamp": null,
       "camera": "pushIn",
       "shot": "wide",
-      "fx": [
-        "sparkle"
-      ],
       "transitionOut": "cut",
       "gag": null,
       "composition": "diagramBoard",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 18240,
       "endMs": 22140
     },
@@ -473,7 +474,7 @@
       "id": "s7",
       "narration": "Perubahan besar datang ketika kancing mulai dipasangkan",
       "background": "workshop",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -483,7 +484,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.12,
+          "x": 0.15,
           "scale": 0.6,
           "fromPose": "point"
         },
@@ -521,9 +522,6 @@
           "size": 100
         }
       ],
-      "text": [
-        "Perubahan Besar"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -534,6 +532,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 22140,
       "endMs": 24680
     },
@@ -541,7 +541,7 @@
       "id": "s8",
       "narration": "dengan lubang kancing.",
       "background": "workshop",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -589,9 +589,6 @@
           "size": 91
         }
       ],
-      "text": [
-        "Kancing Bertemu Lubang"
-      ],
       "callouts": [
         {
           "text": "LUBANG KANCING",
@@ -605,12 +602,11 @@
       "yearStamp": null,
       "camera": "pushIn",
       "shot": "closeup",
-      "fx": [
-        "sparkle"
-      ],
       "transitionOut": "slide",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 24680,
       "endMs": 26240
     },
@@ -618,7 +614,7 @@
       "id": "s9",
       "narration": "Di Eropa abad pertengahan, kombinasi ini membuat pakaian",
       "background": "workshop",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -667,9 +663,6 @@
           "size": 100
         }
       ],
-      "text": [
-        "Eropa Abad Pertengahan"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pullOut",
@@ -680,6 +673,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 26240,
       "endMs": 29320
     },
@@ -734,19 +729,16 @@
           "size": 140
         }
       ],
-      "text": [
-        "Lebih Rapat dan Pas"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
       "shot": "medium",
-      "fx": [
-        "sparkle"
-      ],
       "transitionOut": "inkSwipe",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
+      "variant": 1,
       "startMs": 29320,
       "endMs": 31980
     },
@@ -754,7 +746,7 @@
       "id": "s11",
       "narration": "Jadi, benda kecil ini bukan sekadar hiasan.",
       "background": "office",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -781,9 +773,6 @@
           "size": 150
         }
       ],
-      "text": [
-        "Bukan Sekadar Hiasan"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
@@ -792,6 +781,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "wideEstablishing",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 31980,
       "endMs": 34440
     },
@@ -799,7 +790,7 @@
       "id": "s12",
       "narration": "Ia mengubah cara manusia berpakaian!",
       "background": "home",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -849,16 +840,10 @@
           "size": 100
         }
       ],
-      "text": [
-        "Mengubah Cara Berpakaian"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pullOut",
       "shot": "wide",
-      "fx": [
-        "sparkle"
-      ],
       "transitionOut": "cut",
       "gag": null,
       "actions": [
@@ -871,6 +856,8 @@
         }
       ],
       "composition": "loopEnd",
+      "beat": "loop",
+      "mood": "full",
       "startMs": 34440,
       "endMs": 36736
     }

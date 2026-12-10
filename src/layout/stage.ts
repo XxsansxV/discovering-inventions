@@ -63,6 +63,12 @@ export const HUD = {
   stageTop: 0.39,
 } as const;
 
+/**
+ * Chapter card (V8): headline + year stamp shown at the start of a chapter, gone after this long,
+ * so callouts can follow without three text layers at once. The hook's headline stays.
+ */
+export const CHAPTER_CARD_MS = 1900;
+
 /** Horizontal padding used by KeyText and Caption rows. */
 export const HUD_PAD_LEFT = Math.round(W * LAYOUT.safe.left) + 18;
 export const HUD_PAD_RIGHT = Math.round(W * LAYOUT.safe.right) + 16;
@@ -312,7 +318,7 @@ export const SHOT_SCALE: Record<ShotName, number> = { wide: 1, medium: 1.15, clo
 /** Transform origin Y per shot, chosen so zoomed shots keep feet above the bottom safe zone. */
 export const SHOT_ORIGIN_Y: Record<ShotName, number> = { wide: 0.56, medium: 0.56, closeup: 0.57 };
 
-export type Camera = { scale: number; originX: number; originY: number; translateX: number };
+export type Camera = { scale: number; originX: number; originY: number; translateX: number; translateY: number };
 
 /**
  * Camera state at `progress` (0..1 through the scene). `focusXFrac` is the framing target
@@ -336,17 +342,17 @@ export const cameraAt = (
     scale *= 1.04;
     translatePct = -panAmp + panAmp * 2 * progress;
   }
-  return { scale, originX: originXFrac * W, originY: SHOT_ORIGIN_Y[shot] * H, translateX: (translatePct / 100) * W };
+  return { scale, originX: originXFrac * W, originY: SHOT_ORIGIN_Y[shot] * H, translateX: (translatePct / 100) * W, translateY: 0 };
 };
 
 export const cameraCss = (cam: Camera) => ({
-  transform: `translateX(${((cam.translateX / W) * 100).toFixed(3)}%) scale(${cam.scale.toFixed(4)})`,
+  transform: `translate(${((cam.translateX / W) * 100).toFixed(3)}%, ${((cam.translateY / H) * 100).toFixed(3)}%) scale(${cam.scale.toFixed(4)})`,
   transformOrigin: `${((cam.originX / W) * 100).toFixed(1)}% ${((cam.originY / H) * 100).toFixed(1)}%`,
 });
 
 export const projectPoint = (cam: Camera, pt: { x: number; y: number }) => ({
   x: cam.originX + cam.translateX + (pt.x - cam.originX) * cam.scale,
-  y: cam.originY + (pt.y - cam.originY) * cam.scale,
+  y: cam.originY + cam.translateY + (pt.y - cam.originY) * cam.scale,
 });
 
 export const projectRect = (cam: Camera, r: Rect): Rect => {

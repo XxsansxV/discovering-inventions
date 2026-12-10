@@ -17,17 +17,21 @@
       "rendered": true,
       "notes": "Uses scissors & springScissors props; review voice-vs-script mismatches (draft s6 absent in voice, 3 Whisper small typos)"
     },
-    "d03-v01-paperclip": {
-      "rendered": true,
-      "notes": "Adds paperClip prop; voice differs from original draft, so narration/text/callouts rewritten to match the recording (user-approved); voice peaks at 0 dBFS (not fixed)"
-    },
     "d02-v02-sikatgigi": {
       "rendered": true,
       "notes": "Adds toothbrush prop; normalized voice (-18.3 to -14.1 LUFS); draft s10 absent in voiceover; review 2 Whisper mismatches (\"selera\" vs \"sudah ada\", \"ke-15\" vs \"kelima belas\")"
     },
+    "d03-v01-paperclip": {
+      "rendered": true,
+      "notes": "Adds paperClip prop; voice differs from original draft, so narration/text/callouts rewritten to match the recording (user-approved); voice peaks at 0 dBFS (not fixed)"
+    },
     "d04-v01-peniti": {
       "rendered": true,
       "notes": "Adds safetyPin prop & 1849 US Patent 6,281 drawing; voice peaks near clipping (-0.1 dBFS, not modified); 1 Whisper numeric diff (\"400\" vs \"empat ratus\")"
+    },
+    "d05-v01-kancing": {
+      "rendered": true,
+      "notes": "Adds button prop; s2 split (>5 s); voice -17.7 LUFS; 2 ASR typos aligned + captions fixed (\"satupun\" -> \"satu pun\", \"sebelum asahi\" -> \"sebelum Masehi\"); voice says \"2000 sebelum Masehi\" vs script \"dua ribu SM\" (same meaning)"
     },
     "d05-v02-microwave": {
       "rendered": true,
@@ -50,10 +54,6 @@
       "rendered": true,
       "notes": "Adds potato, potatoChip, knife props; 14-scene draft timed from DTW captions; 4 ASR typos aligned (94/94 match); voice -16.9 LUFS, peaks 0.0 dBFS (flagged)"
     },
-    "d05-v01-kancing": {
-      "rendered": true,
-      "notes": "Adds button prop; s2 split (>5 s); voice -17.7 LUFS; 2 ASR typos aligned + captions fixed (\"satupun\" -> \"satu pun\", \"sebelum asahi\" -> \"sebelum Masehi\"); voice says \"2000 sebelum Masehi\" vs script \"dua ribu SM\" (same meaning)"
-    },
     "d11-v01-payung": {
       "rendered": true,
       "notes": "Adds umbrella prop; draft pose \"open\" -> point; voice -17.7 LUFS, peaks 0.0 dBFS (flagged); 1 ASR typo aligned (84/84 match)"
@@ -71,7 +71,7 @@
       "notes": "Adds airplane, wrightFlyer props + 1903 Daniels first-flight photo (PD, LOC); draft pose \"determined\" -> point; 2 ASR typos aligned (91/91 match); voice -17.4 LUFS, peaks 0.0 dBFS (flagged)"
     },
     "d12-v03-rempengamanlift": {
-      "rendered": true,
+      "rendered": "2026-12-10",
       "notes": "Adds elevatorPlatform, safetyBrake props; s4/s5 yearStamp 1852 -> 1850 (facts say \"1850-an\"); Otis 1854 image dropped (signed modern painting, PD status unclear); voice says \"tersebut\" vs script \"itu\" (s5, captions keep voice); 1 ASR typo aligned; voice -17.7 LUFS, peaks -0.1 dBFS (flagged)"
     }
   }

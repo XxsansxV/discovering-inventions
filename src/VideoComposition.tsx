@@ -35,6 +35,7 @@ import {
 import {
   Stickman,
   computeStickmanScreenHands,
+  STICKMAN_HEIGHT,
   type FaceName,
   type LookTarget,
   type StickmanProps,
@@ -60,7 +61,11 @@ import {
   type VideoProps,
 } from "./script";
 import { CARD_SHADOW, COLORS, FONTS, LAYOUT, SPRINGS, TONES, type ColorName } from "./theme";
-import { cameraAt, cameraCss, cameraFocusX, HUD, keyTextTopFrac, pickLead, projectPoint } from "./layout/stage";
+import { cameraCss, HUD, keyTextTopFrac, pickLead, projectPoint } from "./layout/stage";
+import { cameraParallax, sceneCamera, whipSpeed } from "./layout/camera";
+import { ChapterCard } from "./components/ChapterCard/ChapterCard";
+import { MoodGrade, moodFilter } from "./components/Mood/Mood";
+import { ActionFx, WhipStreaks, type Burst, type Trail } from "./components/FX/ActionFx";
 
 export const useCaptions = (script: Script, skip = false): CaptionToken[] | null => {
   const [captions, setCaptions] = useState<CaptionToken[] | null>(null);
@@ -358,7 +363,6 @@ const SceneRenderer: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const onNight = scene.background === "space";
-  const camera = scene.camera ?? "pushIn";
   const yearStamp = resolveYearStamp(scene.yearStamp);
   const hasYearStamp = yearStamp !== null;
   const isHook = sceneIndex === 0;
@@ -367,25 +371,6 @@ const SceneRenderer: React.FC<{
     [script],
   );
   const accent: ColorName = scene.accent ?? "amber";
-
-  const cameraProgress = interpolate(frame, [0, Math.max(1, sceneFrames)], [0, 1], {
-    easing: Easing.inOut(Easing.quad),
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  // Subtle 8-frame micro-settle punch on hook & big reveal cuts (impactBurst / eureka)
-  const hasRevealPunch =
-    isHook || (scene.fx?.includes("impactBurst") ?? false) || (scene.fx?.includes("eureka") ?? false);
-  const punchSpring = hasRevealPunch
-    ? spring({
-        frame,
-        fps,
-        config: SPRINGS.snappy,
-        durationInFrames: 9,
-      })
-    : 1;
-  const punchScale = hasRevealPunch ? 1 + (1 - Math.min(1, Math.max(0, punchSpring))) * 0.025 : 1;
 
   // Outgoing scene parallax push-back during slide / whipWipe / paperTear / inkSwipe
   const outHold = transitionDuration(outgoingTransition);
@@ -459,26 +444,10 @@ const SceneRenderer: React.FC<{
     ),
   );
 
-  // Editorial shot framing + camera move in world space (src/layout/stage.ts, shared with the layout lint).
-  const shot = scene.shot ?? "wide";
-  const cam = cameraAt(
-    camera,
-    shot,
-    cameraProgress,
-    cameraFocusX(leadChar, sceneProps[0] ? { ...sceneProps[0] } : undefined),
-    punchScale,
-  );
+  // Camera (src/layout/camera.ts, shared with the layout lint): shot framing, the move, the punch.
+  const cam = sceneCamera(scene, sceneMs, staging, isHook);
   const cameraStyle = cameraCss(cam);
-
-  // Parallax driver (-1..1) fed to 3-plane backgrounds
-  const parallax =
-    camera === "pan"
-      ? -1 + 2 * cameraProgress
-      : camera === "pushIn"
-        ? -0.35 + 0.7 * cameraProgress
-        : camera === "pullOut"
-          ? 0.35 - 0.7 * cameraProgress
-          : 0;
+  const parallax = cameraParallax(scene, cam, sceneMs);
 
   // Speaking pulse goes to the speaker; everyone else gets gaze and a reaction beat (W7).
   const globalTimeMs = sceneStartMs + (frame / fps) * 1000;
@@ -598,6 +567,49 @@ const SceneRenderer: React.FC<{
   const characterX = leadChar?.x ?? 0.5;
   const characterY = leadChar?.y ?? LAYOUT.groundY;
 
+  const useChapterCard = scene.beat !== undefined && !isHook;
+
+  // V17: trails behind what moves, impacts where drawings make contact, clicks on state changes.
+  const trails: Trail[] = [];
+  const bursts: Burst[] = [];
+  const pastMs = Math.max(0, sceneMs - 100);
+  sceneChars.forEach((c, i) => {
+    if (c.faceless) return;
+    const now = charStages[i];
+    const before = staging.characterAt(i, pastMs);
+    const vx = (now.x - before.x) * LAYOUT.width;
+    const vy = (now.y - before.y) * LAYOUT.height;
+    if (Math.hypot(vx, vy) < 4) return;
+    const h = STICKMAN_HEIGHT * now.scale;
+    trails.push({ x: now.x * LAYOUT.width, y: now.y * LAYOUT.height - h * 0.45, vx, vy, size: h * 0.5, ink: onNight ? COLORS.paper : COLORS.ink });
+  });
+  sceneProps.forEach((p, i) => {
+    const m = metaOf(i);
+    if (!m || m.tether) return;
+    const now = propStages[i];
+    const before = staging.propAt(i, pastMs);
+    const box = propBoxes[i];
+    const vx = (now.x - before.x) * LAYOUT.width;
+    const vy = (now.y - before.y) * LAYOUT.height;
+    if (!now.holder && !now.rider && Math.hypot(vx, vy) >= 4) {
+      trails.push({ x: box.centerX, y: box.centerY, vx, vy, size: box.displaySize, ink: onNight ? COLORS.paper : COLORS.ink });
+    }
+    if (now.stateStartMs === undefined || now.state === undefined) return;
+    const age = frame - toSceneFrame(now.stateStartMs);
+    bursts.push({ x: box.centerX, y: box.centerY - box.displaySize * 0.42, age, size: box.displaySize * 0.3, kind: "click", color: COLORS[accent] });
+    const contact = m.contacts?.[now.state as keyof typeof m.contacts];
+    if (contact) {
+      bursts.push({
+        x: box.centerX + (contact.at.x - 0.5) * box.displaySize,
+        y: box.centerY + (contact.at.y - 0.5) * box.displaySize,
+        age: age - contact.frame,
+        size: box.displaySize,
+        kind: "impact",
+        color: COLORS[accent],
+      });
+    }
+  });
+
   const hasEureka = scene.fx?.includes("eureka") ?? false;
   const eurekaMaskP = hasEureka
     ? interpolate(frame, [0, 5, 26], [0, 1, 0], {
@@ -621,7 +633,17 @@ const SceneRenderer: React.FC<{
               overflow: "hidden",
             }}
           >
-          <Background name={scene.background} accent={accent} parallax={parallax} />
+          <AbsoluteFill style={{ filter: moodFilter(scene.mood) }}>
+            <Background
+              name={scene.background}
+              accent={accent}
+              parallax={parallax}
+              variant={scene.variant}
+              time={scene.time}
+              weather={scene.weather}
+            />
+          </AbsoluteFill>
+          <MoodGrade mood={scene.mood} focalX={focalX} focalY={focalY} id={scene.id} />
           <CompositionWorld composition={scene.composition} seed={sceneIndex * 13 + 5} night={onNight} />
 
           {/* Pure flat-vector Night spotlight cutout behind characters/props on Eureka beats */}
@@ -797,7 +819,9 @@ const SceneRenderer: React.FC<{
             characterX={characterX}
             characterY={characterY}
           />
+          <ActionFx trails={trails} bursts={bursts} width={LAYOUT.width} height={LAYOUT.height} />
           </AbsoluteFill>
+          <WhipStreaks speed={whipSpeed(scene, sceneMs)} width={LAYOUT.width} height={LAYOUT.height} seed={sceneIndex} />
 
           {/* HUD SPACE: locked safely inside top/left/right UI margins (immune to camera zoom) */}
           {/* Callouts: the arrow tip follows the world-space target through the camera; the label stays in screen space. */}
@@ -819,11 +843,22 @@ const SceneRenderer: React.FC<{
             years={timelineYears}
             currentYear={yearStamp?.year ?? previousYear ?? undefined}
           />
-          {yearStamp && (
+          {/* Chapter card (V8): converted scenes carry a beat; headline + year as one transient card. */}
+          {useChapterCard && (scene.text?.length || yearStamp) ? (
+            <ChapterCard
+              lines={scene.text ?? []}
+              accent={accent}
+              year={yearStamp ? { year: yearStamp.year, kind: yearStamp.kind, from: previousYear } : undefined}
+              lang={script.lang}
+              onNight={onNight}
+              sceneFrames={sceneFrames}
+            />
+          ) : null}
+          {!useChapterCard && yearStamp && (
             <YearStamp year={yearStamp.year} kind={yearStamp.kind} from={previousYear} lang={script.lang} />
           )}
 
-          {scene.text && scene.text.length > 0 && (
+          {!useChapterCard && scene.text && scene.text.length > 0 && (
             <KeyText
               lines={scene.text}
               onNight={onNight}
@@ -946,6 +981,36 @@ const SfxLayer: React.FC<{ script: Script }> = ({ script }) => {
             {hasDragGag && sceneFrames > 24 && (
               <Sequence from={startFrame + 18} durationInFrames={14}>
                 <Audio src={staticFile("music/sfx-scrape.wav")} volume={0.14} />
+              </Sequence>
+            )}
+            {/* V17 / V13: mechanism clicks and contacts, whip pans, snap zooms. */}
+            {(scene.actions ?? []).flatMap((a, k) => {
+              if (a.do !== "state" || a.prop === undefined || !a.state) return [];
+              const prop = typeof a.prop === "number" ? scene.props?.[a.prop] : scene.props?.find((p) => p.name === String(a.prop).split("#")[0]);
+              const meta = prop ? PROP_META[prop.name as PropName] : undefined;
+              const contact = meta?.contacts?.[a.state as keyof NonNullable<typeof meta.contacts>];
+              const at = startFrame + msToFrames(a.atMs, fps);
+              return [
+                <Sequence key={`click-${k}`} from={at} durationInFrames={10}>
+                  <Audio src={staticFile("music/sfx-tick.wav")} volume={0.16} />
+                </Sequence>,
+                ...(contact
+                  ? [
+                      <Sequence key={`contact-${k}`} from={at + contact.frame} durationInFrames={10}>
+                        <Audio src={staticFile("music/sfx-thud.wav")} volume={0.2} />
+                      </Sequence>,
+                    ]
+                  : []),
+              ];
+            })}
+            {scene.camera === "whipTo" && (
+              <Sequence from={startFrame + msToFrames(scene.cameraAtMs ?? 0, fps)} durationInFrames={12}>
+                <Audio src={staticFile("music/sfx-whoosh.wav")} volume={0.16} />
+              </Sequence>
+            )}
+            {scene.camera === "snapZoom" && (
+              <Sequence from={startFrame + msToFrames(scene.cameraAtMs ?? 0, fps)} durationInFrames={8}>
+                <Audio src={staticFile("music/sfx-pop.wav")} volume={0.14} />
               </Sequence>
             )}
             {hasDragGag && sceneFrames >= 74 && (

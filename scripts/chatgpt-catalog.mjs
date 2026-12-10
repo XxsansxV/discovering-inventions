@@ -69,7 +69,9 @@ function buildCatalogBlock() {
     ...accessoriesRaw.filter((a) => a !== "glasses"),
   ];
 
-  const bgItems = backgrounds.map((b) => (b === "space" ? "space (malam)" : b));
+  const bgItems = backgrounds.map((b) =>
+    b === "space" ? "space (malam)" : b === "exhibitionHall" ? "exhibitionHall (pameran besi-kaca 1850-an)" : b,
+  );
   const transitionItems = transitions.map((t) => (t === "cut" ? "cut (default)" : t));
 
   const moodHints = {
@@ -90,7 +92,10 @@ function buildCatalogBlock() {
     formatLine("camera", cameras),
     formatLine("shot", shots),
     formatLine("transitionOut", transitionItems),
-    formatLine("fx", fx),
+    formatLine("fx", fx.filter((f) => f !== "sparkle")),
+    formatLine("beat (opsional)", [...C.STORY_BEATS]),
+    formatLine("time", [...C.TIMES_OF_DAY]),
+    formatLine("weather", [...C.WEATHERS]),
     formatLine("music mood", moodItems),
     formatLine("figure (tokoh)", [...C.FIGURE_PRESETS]),
     formatLine("hair", [...C.HAIR_STYLES]),

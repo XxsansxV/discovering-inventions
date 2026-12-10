@@ -17,6 +17,8 @@ type Obj = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 const SMALL_ACCENTS = new Set(["questionMark", "lightbulb", "gear", "book", "speechBubble"]);
 /** Props whose art is wide and flat, so they need the full display cap to read. */
+/** Camera moves that travel far enough to need their own collision check (V13). */
+const MOVING_CAMERAS = new Set(["tiltUp", "trackWith", "snapZoom", "whipTo"]);
 const WIDE_PROPS = new Set(["wrightFlyer", "airplane", "bicycle", "draisine"]);
 /** Diagram heroes that should never shrink to accent size. */
 const HERO_DIAGRAMS = new Set(["safetyBrake"]);
@@ -401,11 +403,16 @@ export const layoutScene = (sc: Obj): string[] => {
   const groundedPresent = props.some((p) => propPlacement(p) === "grounded");
   const original = structuredClone(sc);
 
-  let shot: string = sc.composition && FRAMED.has(sc.composition) ? "wide" : sc.shot ?? "wide";
+  const startShot: string = sc.composition && FRAMED.has(sc.composition) ? "wide" : sc.shot ?? "wide";
   let best: { remaining: number; state: Obj } | null = null;
+  // A motivated camera move (V13) that cannot be made collision-free falls back to a still camera.
+  const cameras: (string | undefined)[] = MOVING_CAMERAS.has(sc.camera) ? [sc.camera, "static"] : [sc.camera];
+  for (const camera of cameras) {
+  let shot = startShot;
   for (;;) {
     const trial = structuredClone(original);
     trial.shot = shot;
+    if (camera !== undefined) trial.camera = camera;
     if (!seedComposition(trial)) {
       seedCharacters(trial.characters ?? [], groundedPresent);
       seedProps(trial.props ?? [], (trial.characters ?? []).length, shot !== "wide");
@@ -432,8 +439,11 @@ export const layoutScene = (sc: Obj): string[] => {
     if (remaining === 0 || !WIDER[shot]) break;
     shot = WIDER[shot]!;
   }
+  if (best!.remaining === 0) break;
+  }
   for (const k of Object.keys(sc)) delete sc[k];
   Object.assign(sc, best!.state);
+  if (original.camera !== sc.camera) notes.push(`${sc.id}: camera ${original.camera} → ${sc.camera} (the move collided)`);
   const framed = original.composition && FRAMED.has(original.composition);
   if ((original.shot ?? "wide") !== sc.shot && !framed) notes.push(`${sc.id}: shot ${original.shot ?? "wide"} → ${sc.shot} (zoomed framing collided)`);
   if (best!.remaining > 0) {

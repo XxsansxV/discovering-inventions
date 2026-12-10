@@ -23,7 +23,7 @@
       "id": "s1",
       "narration": "Tahukah kamu, sepeda pertama bahkan belum punya pedal?",
       "background": "street",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -64,6 +64,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "hook",
+      "beat": "hook",
+      "mood": "full",
       "startMs": 0,
       "endMs": 4520
     },
@@ -122,6 +124,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 4520,
       "endMs": 8360
     },
@@ -129,7 +133,7 @@
       "id": "s3",
       "narration": "memperkenalkan Laufmaschine, kendaraan beroda dua",
       "background": "street",
-      "accent": "teal",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -169,11 +173,8 @@
           "y": 0.56
         }
       ],
-      "text": [
-        "Laufmaschine"
-      ],
       "callouts": [],
-      "yearStamp": 1817,
+      "yearStamp": null,
       "camera": "pushIn",
       "shot": "medium",
       "fx": [
@@ -182,6 +183,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 8360,
       "endMs": 11760
     },
@@ -189,7 +192,7 @@
       "id": "s4",
       "narration": "yang digerakkan dengan mendorong kaki ke tanah.",
       "background": "field",
-      "accent": "coral",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -210,7 +213,7 @@
           "face": "determined",
           "accessories": [],
           "x": 0.64,
-          "scale": 0.926,
+          "scale": 0.846,
           "flip": true
         }
       ],
@@ -225,9 +228,6 @@
           "y": 0.56
         }
       ],
-      "text": [
-        "Dorong Dengan Kaki"
-      ],
       "callouts": [
         {
           "text": "TANPA PEDAL",
@@ -239,7 +239,7 @@
         }
       ],
       "yearStamp": null,
-      "camera": "pan",
+      "camera": "trackWith",
       "shot": "wide",
       "fx": [
         "dust"
@@ -256,6 +256,8 @@
         }
       ],
       "composition": "twoShot",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 11760,
       "endMs": 14460
     },
@@ -263,7 +265,7 @@
       "id": "s5",
       "narration": "Pengendara harus menjaga keseimbangan sambil meluncur,",
       "background": "field",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -320,6 +322,8 @@
         }
       ],
       "composition": "twoShot",
+      "beat": "problem",
+      "mood": "cool",
       "startMs": 14460,
       "endMs": 17460
     },
@@ -337,7 +341,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.15,
+          "x": 0.18,
           "scale": 1.007,
           "fromPose": "look-up"
         },
@@ -361,16 +365,13 @@
           "color": "teal",
           "delay": 4,
           "size": 240,
-          "x": 0.45,
+          "x": 0.53,
           "y": 0.56
         }
       ],
-      "text": [
-        "Berjalan, Tapi Meluncur"
-      ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "trackWith",
       "shot": "wide",
       "fx": [
         "speedLines"
@@ -388,6 +389,9 @@
         }
       ],
       "composition": "twoShot",
+      "beat": "problem",
+      "mood": "cool",
+      "variant": 1,
       "startMs": 17460,
       "endMs": 19920
     },
@@ -437,6 +441,7 @@
         {
           "text": "PEDAL",
           "color": "amber",
+          "atMs": 2050,
           "targetX": 0.62,
           "targetY": 0.664,
           "labelX": 0.56,
@@ -452,6 +457,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "wideEstablishing",
+      "beat": "attempt",
+      "mood": "warning",
       "startMs": 19920,
       "endMs": 22700
     },
@@ -459,7 +466,7 @@
       "id": "s8",
       "narration": "pada roda depan. Desain ini berkembang",
       "background": "workshop",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -498,9 +505,6 @@
           "y": 0.55
         }
       ],
-      "text": [
-        "Pedal Di Roda Depan"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -509,6 +513,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "attempt",
+      "mood": "warning",
       "startMs": 22700,
       "endMs": 25120
     },
@@ -550,17 +556,14 @@
           "color": "coral",
           "delay": 4,
           "size": 240,
-          "x": 0.45,
+          "x": 0.53,
           "y": 0.56
         }
       ],
-      "text": [
-        "Julukan Boneshaker"
-      ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pushIn",
-      "shot": "medium",
+      "camera": "trackWith",
+      "shot": "wide",
       "fx": [
         "dust"
       ],
@@ -580,6 +583,8 @@
         }
       ],
       "composition": "twoShot",
+      "beat": "attempt",
+      "mood": "warning",
       "startMs": 25120,
       "endMs": 27980
     },
@@ -587,7 +592,7 @@
       "id": "s10",
       "narration": "karena perjalanannya terasa berguncang. Pada 1880-an,",
       "background": "street",
-      "accent": "teal",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -620,12 +625,14 @@
       "yearStamp": {
         "decade": 1880
       },
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "wide",
       "fx": [],
       "transitionOut": "whipWipe",
       "gag": null,
       "composition": "presenter",
+      "beat": "attempt",
+      "mood": "warning",
       "startMs": 27980,
       "endMs": 32840
     },
@@ -655,7 +662,7 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.76,
+          "x": 0.73,
           "scale": 0.56,
           "flip": true,
           "fromPose": "build"
@@ -669,7 +676,7 @@
           "delay": 4,
           "hero": true,
           "size": 351,
-          "x": 0.48,
+          "x": 0.44,
           "y": 0.55
         },
         {
@@ -677,33 +684,32 @@
           "enter": "popIn",
           "color": "amber",
           "delay": 8,
-          "x": 0.76,
+          "x": 0.72,
           "y": 0.45,
-          "size": 100
+          "size": 93
         }
-      ],
-      "text": [
-        "Rantai Penggerak"
       ],
       "callouts": [
         {
           "text": "RANTAI",
           "color": "amber",
-          "targetX": 0.48,
+          "targetX": 0.44,
           "targetY": 0.569,
-          "labelX": 0.24,
+          "labelX": 0.2,
           "labelY": 0.41
         }
       ],
-      "yearStamp": {
-        "decade": 1880
-      },
-      "camera": "pushIn",
+      "yearStamp": null,
+      "camera": "snapZoom",
+      "cameraAtMs": 998,
       "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "breakthrough",
+      "mood": "spotlight",
+      "variant": 1,
       "startMs": 32840,
       "endMs": 34960
     },
@@ -742,7 +748,7 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "wide",
       "fx": [
         "sparkle"
@@ -750,6 +756,9 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "presenter",
+      "beat": "impact",
+      "mood": "full",
+      "variant": 1,
       "startMs": 34960,
       "endMs": 37980
     },
@@ -757,7 +766,7 @@
       "id": "s13",
       "narration": "Sepeda pun menjadi lebih praktis dan menyebar luas.",
       "background": "street",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -767,7 +776,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.21,
           "scale": 1.007,
           "fromPose": "celebrate"
         },
@@ -793,16 +802,13 @@
           "color": "coral",
           "delay": 4,
           "size": 240,
-          "x": 0.45,
+          "x": 0.57,
           "y": 0.56
         }
       ],
-      "text": [
-        "Makin Populer"
-      ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pan",
+      "camera": "trackWith",
       "shot": "wide",
       "fx": [],
       "transitionOut": "iris",
@@ -817,6 +823,9 @@
         }
       ],
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
+      "variant": 1,
       "startMs": 37980,
       "endMs": 41020
     },
@@ -824,7 +833,7 @@
       "id": "s14",
       "narration": "Jadi, kendaraan yang kita kayuh sekarang",
       "background": "street",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -851,9 +860,6 @@
           "y": 0.55
         }
       ],
-      "text": [
-        "Sepeda Masa Kini"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
@@ -862,6 +868,9 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "impact",
+      "mood": "full",
+      "variant": 1,
       "startMs": 41020,
       "endMs": 43080
     },
@@ -869,7 +878,7 @@
       "id": "s15",
       "narration": "berawal dari dorongan kaki!",
       "background": "field",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -907,9 +916,6 @@
           "size": 93
         }
       ],
-      "text": [
-        "Dari Dorongan Kaki"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pullOut",
@@ -927,6 +933,9 @@
         }
       ],
       "composition": "loopEnd",
+      "beat": "loop",
+      "mood": "full",
+      "variant": 1,
       "startMs": 43080,
       "endMs": 45333
     }

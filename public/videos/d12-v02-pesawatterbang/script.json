@@ -24,7 +24,7 @@
       "id": "s1",
       "narration": "Bagaimana manusia akhirnya bisa terbang seperti burung?",
       "background": "space",
-      "accent": "teal",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -75,6 +75,8 @@
         }
       ],
       "composition": "hook",
+      "beat": "hook",
+      "mood": "full",
       "startMs": 0,
       "endMs": 3800
     },
@@ -129,6 +131,8 @@
       "transitionOut": "paperTear",
       "gag": null,
       "composition": "wideEstablishing",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 3800,
       "endMs": 7060
     },
@@ -136,7 +140,7 @@
       "id": "s3",
       "narration": "Banyak penemu mencoba membuat mesin terbang,",
       "background": "workshop",
-      "accent": "teal",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -175,9 +179,6 @@
           "y": 0.55
         }
       ],
-      "text": [
-        "Mencoba Terbang"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -186,6 +187,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 7060,
       "endMs": 9320
     },
@@ -193,7 +196,7 @@
       "id": "s4",
       "narration": "tetapi menjaga keseimbangan dan menghasilkan daya angkat",
       "background": "workshop",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -239,6 +242,7 @@
         {
           "text": "DAYA ANGKAT",
           "color": "amber",
+          "atMs": 2050,
           "targetX": 0.45,
           "targetY": 0.498,
           "labelX": 0.2,
@@ -254,6 +258,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "problem",
+      "mood": "cool",
       "startMs": 9320,
       "endMs": 12160
     },
@@ -295,7 +301,8 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pushIn",
+      "camera": "snapZoom",
+      "cameraAtMs": 1422,
       "shot": "wide",
       "fx": [
         "eureka"
@@ -303,6 +310,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "characterCloseup",
+      "beat": "breakthrough",
+      "mood": "spotlight",
       "startMs": 12160,
       "endMs": 14740
     },
@@ -366,12 +375,14 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 14740,
       "endMs": 16680
     },
@@ -379,7 +390,7 @@
       "id": "s7",
       "narration": "Pada 17 Desember 1903, mereka berhasil",
       "background": "field",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -437,12 +448,14 @@
       ],
       "callouts": [],
       "yearStamp": 1903,
-      "camera": "pushIn",
+      "camera": "pullOut",
       "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 16680,
       "endMs": 19900
     },
@@ -450,7 +463,7 @@
       "id": "s8",
       "narration": "menerbangkan Flyer di Kitty Hawk, Amerika Serikat.",
       "background": "field",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -505,17 +518,16 @@
           "width": 640
         }
       ],
-      "text": [
-        "Kitty Hawk, Amerika Serikat"
-      ],
       "callouts": [],
-      "yearStamp": 1903,
+      "yearStamp": null,
       "camera": "static",
       "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
       "composition": "archivalReveal",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 19900,
       "endMs": 23000
     },
@@ -534,7 +546,7 @@
             "glasses"
           ],
           "x": 0.22,
-          "scale": 1.007,
+          "scale": 0.926,
           "fromPose": "look-up"
         },
         {
@@ -546,7 +558,7 @@
             "cap"
           ],
           "figure": "orville",
-          "x": 0.65,
+          "x": 0.68,
           "scale": 0.846,
           "flip": true,
           "fromPose": "point"
@@ -560,15 +572,12 @@
           "delay": 4,
           "x": 0.45,
           "y": 0.54,
-          "size": 209
+          "size": 232
         }
       ],
-      "text": [
-        "Tonggak Sejarah"
-      ],
       "callouts": [],
-      "yearStamp": 1903,
-      "camera": "pushIn",
+      "yearStamp": null,
+      "camera": "trackWith",
       "shot": "medium",
       "fx": [
         "sparkle"
@@ -585,6 +594,8 @@
         }
       ],
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 23000,
       "endMs": 25940
     },
@@ -592,7 +603,7 @@
       "id": "s10",
       "narration": "dalam sejarah penerbangan bermesin yang dikendalikan pilot.",
       "background": "field",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -619,9 +630,6 @@
           "y": 0.55
         }
       ],
-      "text": [
-        "Penerbangan Bermesin"
-      ],
       "callouts": [
         {
           "text": "KENDALI PILOT",
@@ -633,7 +641,7 @@
         }
       ],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "wide",
       "fx": [
         "speedLines"
@@ -641,6 +649,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 25940,
       "endMs": 29680
     },
@@ -648,7 +658,7 @@
       "id": "s11",
       "narration": "Setelahnya, desain pesawat terus berkembang, menjadi lebih kuat,",
       "background": "industrial",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -686,9 +696,6 @@
           "size": 150
         }
       ],
-      "text": [
-        "Desain Terus Berkembang"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -697,6 +704,8 @@
       "transitionOut": "slide",
       "gag": null,
       "composition": "wideEstablishing",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 29680,
       "endMs": 33160
     },
@@ -740,9 +749,6 @@
           "size": 290
         }
       ],
-      "text": [
-        "Mengangkut Banyak Orang"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pullOut",
@@ -751,6 +757,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 33160,
       "endMs": 35900
     },
@@ -758,7 +766,7 @@
       "id": "s13",
       "narration": "Kini, perjalanan lintas benua yang dahulu terasa mustahil",
       "background": "field",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -787,9 +795,6 @@
           "placement": "floating"
         }
       ],
-      "text": [
-        "Lintas Benua"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -800,6 +805,9 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "characterCloseup",
+      "beat": "impact",
+      "mood": "full",
+      "variant": 1,
       "startMs": 35900,
       "endMs": 39300
     },
@@ -807,7 +815,7 @@
       "id": "s14",
       "narration": "bisa ditempuh dalam hitungan jam.",
       "background": "street",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -831,17 +839,14 @@
           "color": "coral",
           "delay": 0,
           "hero": true,
-          "size": 299,
+          "size": 321,
           "x": 0.6,
           "y": 0.54
         }
       ],
-      "text": [
-        "Dari Mimpi Menjadi Nyata"
-      ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "trackWith",
       "shot": "wide",
       "fx": [
         "sparkle"
@@ -866,6 +871,9 @@
         }
       ],
       "composition": "loopEnd",
+      "beat": "loop",
+      "mood": "full",
+      "variant": 1,
       "startMs": 39300,
       "endMs": 41173
     }

@@ -16,6 +16,10 @@ import {
   ACCESSORY_NAMES,
   BACKGROUND_NAMES,
   CAMERA_MOVES,
+  MOODS,
+  STORY_BEATS,
+  TIMES_OF_DAY,
+  WEATHERS,
   CHARACTER_COLORS,
   CHARACTER_TYPES,
   FACE_NAMES,
@@ -207,6 +211,18 @@ export const ScriptSceneSchema = z.strictObject({
   /** Character id that gets the mouth pulse (default: host). */
   speaker: z.string().optional(),
   actions: z.array(ScriptActionSchema).optional(),
+  /** snapZoom / whipTo: when the move happens (scene-relative ms). */
+  cameraAtMs: z.number().int().min(0).optional(),
+  /** Story beat (V16); chapters are runs of one beat. */
+  beat: z.enum(STORY_BEATS).optional(),
+  /** Lighting/mood grade of the scene's chapter (V16). */
+  mood: z.enum(MOODS).optional(),
+  /** Background variation (V7): 1 = the mirrored arrangement, so repeats of a set differ. */
+  variant: z.number().int().min(0).max(1).optional(),
+  /** Background time of day (V7). */
+  time: z.enum(TIMES_OF_DAY).optional(),
+  /** Background weather (V7). */
+  weather: z.enum(WEATHERS).optional(),
 });
 
 export const ScriptSchema = z.strictObject({
@@ -283,6 +299,13 @@ export const DraftSceneSchema = z.strictObject({
   actions: z.array(DraftActionSchema).optional(),
   composition: z.enum(COMPOSITION_NAMES).optional(),
   panels,
+  /** Story beat (V16): hook, setup, problem, attempt, breakthrough, impact, loop. Inferred when absent. */
+  beat: z.enum(STORY_BEATS).optional(),
+  /** snapZoom / whipTo timing: ms or "word:kata". */
+  cameraAt: z.union([z.number().int().min(0), z.string().regex(/^word:\S+$/)]).optional(),
+  /** Background time of day and weather (V7). */
+  time: z.enum(TIMES_OF_DAY).optional(),
+  weather: z.enum(WEATHERS).optional(),
 });
 
 export const DraftNewAssetSchema = z.strictObject({
@@ -339,6 +362,8 @@ export const SceneOverrideSchema = ScriptSceneSchema.omit({
 })
   .partial()
   .extend({
+    /** snapZoom / whipTo timing in draft form: ms or "word:kata". */
+    cameraAt: z.union([z.number().int().min(0), z.string().regex(/^word:\S+$/)]).optional(),
     /** Draft form: `at` may be ms or "word:kata". */
     gag: gagVariants({ at: z.union([z.number().int().min(0), z.string().regex(/^word:\S+$/)]).optional() }),
     /** Replaces the scene's callouts; draft form (text, color, `at` step anchor), placed by the layout engine. */

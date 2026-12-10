@@ -24,7 +24,7 @@
       "id": "s1",
       "narration": "Kenapa dulu garpu dianggap terlalu mewah untuk makan?",
       "background": "ancient",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -65,6 +65,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "hook",
+      "beat": "hook",
+      "mood": "full",
       "startMs": 0,
       "endMs": 4360
     },
@@ -122,6 +124,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 4360,
       "endMs": 6880
     },
@@ -129,7 +133,7 @@
       "id": "s3",
       "narration": "sejak zaman kuno, tetapi garpu makan",
       "background": "ancient",
-      "accent": "teal",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -156,9 +160,6 @@
           "y": 0.55
         }
       ],
-      "text": [
-        "Belum Langsung Populer"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
@@ -167,6 +168,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 6880,
       "endMs": 9200
     },
@@ -213,9 +216,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Yunani Dan Romawi"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -224,6 +224,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 9200,
       "endMs": 12880
     },
@@ -231,7 +233,7 @@
       "id": "s5",
       "narration": "garpu lebih sering digunakan untuk memasak atau menyajikan makanan.",
       "background": "ancient",
-      "accent": "teal",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -271,9 +273,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Untuk Memasak"
-      ],
       "callouts": [
         {
           "text": "PENYAJIAN",
@@ -291,6 +290,8 @@
       "transitionOut": "paperTear",
       "gag": null,
       "composition": "twoShot",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 12880,
       "endMs": 17020
     },
@@ -298,7 +299,7 @@
       "id": "s6",
       "narration": "Penggunaannya sebagai alat makan pribadi berkembang lebih dahulu",
       "background": "ancient",
-      "accent": "coral",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -337,9 +338,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Garpu Pribadi"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pullOut",
@@ -348,6 +346,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 17020,
       "endMs": 20360
     },
@@ -355,7 +355,7 @@
       "id": "s7",
       "narration": "di wilayah Kekaisaran Bizantium. Kemudian, garpu",
       "background": "ancient",
-      "accent": "coral",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -395,9 +395,6 @@
           "y": 0.55
         }
       ],
-      "text": [
-        "Dari Bizantium"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -406,6 +403,8 @@
       "transitionOut": "slide",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 20360,
       "endMs": 23800
     },
@@ -462,6 +461,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "wideEstablishing",
+      "beat": "problem",
+      "mood": "cool",
       "startMs": 23800,
       "endMs": 26260
     },
@@ -469,7 +470,7 @@
       "id": "s9",
       "narration": "dianggap tidak perlu dan terlalu berlebihan.",
       "background": "home",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -492,7 +493,7 @@
             "wig"
           ],
           "holds": "fork",
-          "x": 0.65,
+          "x": 0.62,
           "scale": 1.007,
           "flip": true,
           "fromPose": "think"
@@ -509,9 +510,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Dianggap Berlebihan"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
@@ -527,6 +525,8 @@
         "atMs": 78
       },
       "composition": "twoShot",
+      "beat": "problem",
+      "mood": "cool",
       "startMs": 26260,
       "endMs": 28820
     },
@@ -534,7 +534,7 @@
       "id": "s10",
       "narration": "Perlahan, kebiasaan makan berubah. Garpu akhirnya",
       "background": "home",
-      "accent": "teal",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -566,12 +566,15 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pan",
+      "camera": "snapZoom",
+      "cameraAtMs": 822,
       "shot": "wide",
       "fx": [],
       "transitionOut": "iris",
       "gag": null,
       "composition": "heroObjectCloseup",
+      "beat": "breakthrough",
+      "mood": "spotlight",
       "startMs": 28820,
       "endMs": 32300
     },
@@ -579,7 +582,7 @@
       "id": "s11",
       "narration": "menjadi perlengkapan meja makan yang umum.",
       "background": "home",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -610,7 +613,7 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "wide",
       "fx": [
         "sparkle"
@@ -618,6 +621,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "presenter",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 32300,
       "endMs": 34680
     },
@@ -653,17 +658,16 @@
           "y": 0.55
         }
       ],
-      "text": [
-        "Alat Sehari-hari"
-      ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pushIn",
+      "camera": "pullOut",
       "shot": "medium",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
       "composition": "presenter",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 34680,
       "endMs": 37200
     },
@@ -712,12 +716,9 @@
           "y": 0.54
         }
       ],
-      "text": [
-        "Simbol Kemewahan"
-      ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "wide",
       "fx": [
         "sparkle"
@@ -734,6 +735,9 @@
         }
       ],
       "composition": "loopEnd",
+      "beat": "loop",
+      "mood": "full",
+      "variant": 1,
       "startMs": 37200,
       "endMs": 39957
     }

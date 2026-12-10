@@ -20,6 +20,8 @@ export const BACKGROUND_NAMES = [
   "ancient",
   "industrial",
   "office",
+  /** Landmark: a mid-19th-century iron-and-glass exhibition hall (New York Crystal Palace, 1853). */
+  "exhibitionHall",
 ] as const;
 export type BackgroundName = (typeof BACKGROUND_NAMES)[number];
 
@@ -144,7 +146,12 @@ export type AccentName = (typeof ACCENT_NAMES)[number];
 
 export const CHARACTER_COLORS = ["ink", "paper"] as const;
 
-export const CAMERA_MOVES = ["pushIn", "pullOut", "pan", "static"] as const;
+/**
+ * Camera moves (src/layout/camera.ts). The last four are V13's motivated moves: `tiltUp` rises over
+ * a tall subject, `trackWith` follows whoever moves, `snapZoom` punches in on a word, `whipTo`
+ * whips onto the subject on a word (`cameraAtMs`).
+ */
+export const CAMERA_MOVES = ["pushIn", "pullOut", "pan", "static", "tiltUp", "trackWith", "snapZoom", "whipTo"] as const;
 export type CameraMove = (typeof CAMERA_MOVES)[number];
 
 export const SHOT_NAMES = ["wide", "medium", "closeup"] as const;
@@ -247,3 +254,19 @@ export const GAG_NAMES = [
   "faceplantRecover",
 ] as const;
 export type GagName = (typeof GAG_NAMES)[number];
+
+/* Visual identity pass (REFACTOR_NOTES item 8). */
+
+/** Story beats (V16): the converter infers them when a draft gives none; chapters are runs of one beat. */
+export const STORY_BEATS = ["hook", "setup", "problem", "attempt", "breakthrough", "impact", "loop"] as const;
+export type StoryBeat = (typeof STORY_BEATS)[number];
+
+/** Lighting/mood grade per chapter (V16): cool problem, coral warning, amber spotlight, full palette. */
+export const MOODS = ["neutral", "cool", "warning", "spotlight", "full"] as const;
+export type Mood = (typeof MOODS)[number];
+
+/** Background time of day and weather (V7). */
+export const TIMES_OF_DAY = ["day", "dusk"] as const;
+export type TimeOfDay = (typeof TIMES_OF_DAY)[number];
+export const WEATHERS = ["clear", "rain"] as const;
+export type Weather = (typeof WEATHERS)[number];

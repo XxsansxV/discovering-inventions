@@ -34,6 +34,11 @@ export type PropLayoutMeta = {
   focus?: boolean;
   /** Drawn states (first = default) driven by `state` actions. */
   states?: readonly PropState[];
+  /**
+   * Contacts the drawing animates after a state change (V17): `frame` frames after the change,
+   * something hits at `at` (viewBox fractions). The FX layer draws an impact there, the SFX layer a thud.
+   */
+  contacts?: Partial<Record<PropState, { frame: number; at: Pt }>>;
 };
 
 export type Pt = { x: number; y: number };
@@ -88,8 +93,8 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   draisine: { defaultPlacement: "grounded", heroBoost: 1.52, groundBottomFrac: 0.905, bodyHeightFrac: 0.58, rideable: { seat: { x: 0.47, y: 0.45 }, bar: { x: 0.75, y: 0.35 }, wheelR: 0.165 } },
   airplane: { defaultPlacement: "floating", heroBoost: 1.56, groundBottomFrac: 0.74, bodyHeightFrac: 0.5 },
   wrightFlyer: { defaultPlacement: "floating", heroBoost: 1.56, groundBottomFrac: 0.74, bodyHeightFrac: 0.4 },
-  elevatorPlatform: { defaultPlacement: "grounded", heroBoost: 1.56, groundBottomFrac: 0.92, bodyHeightFrac: 0.85, states: ["idle", "cut"] },
-  safetyBrake: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.86, bodyHeightFrac: 0.74, diagramHalo: true, states: ["idle", "engaged"] },
+  elevatorPlatform: { defaultPlacement: "grounded", heroBoost: 1.56, groundBottomFrac: 0.92, bodyHeightFrac: 0.85, states: ["idle", "cut"], contacts: { cut: { frame: 9, at: { x: 0.5, y: 0.8 } } } },
+  safetyBrake: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.86, bodyHeightFrac: 0.74, diagramHalo: true, states: ["idle", "engaged"], contacts: { engaged: { frame: 6, at: { x: 0.5, y: 0.52 } } } },
 };
 
 /** Largest on-screen prop size in px (see getPropDisplaySize). */

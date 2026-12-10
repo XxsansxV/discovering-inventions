@@ -9,6 +9,7 @@
 import type { Draft, Overrides, Script } from "../../src/schema.ts";
 import { FIGURE_PRESETS } from "../../src/catalog.ts";
 import { PROP_META } from "../../src/props/meta.ts";
+import { applyIdentity } from "./identity.ts";
 import { matchingBlocks } from "./difflib.ts";
 import { layoutScene } from "./layout.ts";
 import { patchScene } from "./overrides.ts";
@@ -39,7 +40,8 @@ const SHORT_SCENE_MS = 1500;
 
 const SCENE_KEY_ORDER = [
   "id", "narration", "background", "accent", "characters", "props", "images", "text", "callouts",
-  "yearStamp", "camera", "shot", "fx", "transitionOut", "gag", "speaker", "actions", "composition", "panels", "startMs", "endMs",
+  "yearStamp", "camera", "cameraAtMs", "shot", "fx", "transitionOut", "gag", "speaker", "actions", "composition", "panels",
+  "beat", "mood", "variant", "time", "weather", "startMs", "endMs",
 ];
 
 const PRESET_BY_ID = new Map<string, string>(FIGURE_PRESETS.map((f) => [f.toLowerCase(), f]));
@@ -391,6 +393,11 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
       delete sc.gag.at;
       if (abs !== undefined) sc.gag.atAbs = abs;
     }
+    if (sc.cameraAt !== undefined) {
+      const abs = resolve(sc.cameraAt, "camera");
+      delete sc.cameraAt;
+      if (abs !== undefined) sc.cameraAtAbs = abs;
+    }
   });
   const rebase = (sc: Obj) => {
     const rel = (abs: number) => Math.max(0, Math.round(abs - (sc.startMs as number)));
@@ -402,6 +409,10 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
     if (sc.gag && typeof sc.gag === "object" && sc.gag.atAbs !== undefined) {
       sc.gag.atMs = rel(sc.gag.atAbs);
       delete sc.gag.atAbs;
+    }
+    if (sc.cameraAtAbs !== undefined) {
+      sc.cameraAtMs = rel(sc.cameraAtAbs);
+      delete sc.cameraAtAbs;
     }
     if (!Array.isArray(sc.actions)) return;
     sc.actions = (sc.actions as Obj[])
@@ -456,6 +467,11 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
 
   // 4a. Stage compositions (V1): authored hints win; otherwise pick for variety.
   notes.push(...pickCompositions(scenes));
+
+  // 4b. Visual identity (item 8): chapters, accent/mood, text layers, camera, variants, fx.
+  notes.push(
+    ...applyIdentity({ scenes, patches, words: captions.map((tok, i) => ({ text: tok.text, onsetMs: onsets[i] })) }),
+  );
 
   // 4. Layout, then explicit coordinates from overrides win.
   for (const sc of scenes) {

@@ -14,6 +14,7 @@ const LABELS: Record<string, string> = {
   ancient: "Ancient",
   industrial: "Industrial",
   office: "Office",
+  exhibitionHall: "Exhibition hall",
 };
 
 const PANEL_W = 228;

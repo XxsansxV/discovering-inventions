@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, TONES, type ColorName } from "../../theme";
 
-import { BACKGROUND_NAMES, type BackgroundName } from "../../catalog";
+import { BACKGROUND_NAMES, type BackgroundName, type TimeOfDay, type Weather } from "../../catalog";
 
 export { BACKGROUND_NAMES };
 export type { BackgroundName };
@@ -1174,6 +1174,91 @@ const Office: React.FC<BackgroundProps> = ({ accent = "teal", parallax = 0 }) =>
   );
 };
 
+/**
+ * Landmark (V7): an iron-and-glass exhibition hall of the 1850s (New York Crystal Palace, 1853):
+ * arched cast-iron ribs over glazed panes, a gallery balcony, bunting and display stands.
+ */
+const ExhibitionHall: React.FC<BackgroundProps> = ({ accent = "amber", parallax = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const accentColor = COLORS[accent];
+  const tint = softAccent(accent);
+  const flags = [COLORS.coral, COLORS.amber, COLORS.teal];
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
+      <Svg>
+        {/* Far plane: glazed end wall under one great arch */}
+        <g transform={`translate(${parallax * 8} 0)`}>
+          <path d="M 70 1090 L 70 640 A 470 430 0 0 1 1010 640 L 1010 1090 Z" fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={5} />
+          <g stroke={TONES.inkFaint} strokeWidth={3} opacity={0.75}>
+            {Array.from({ length: 8 }, (_, i) => (
+              <line key={`v${i}`} x1={70 + (i + 1) * 104.4} y1={1090} x2={70 + (i + 1) * 104.4} y2={i === 0 || i === 7 ? 420 : 250} />
+            ))}
+            {[760, 880, 1000].map((y) => (
+              <line key={`h${y}`} x1={70} y1={y} x2={1010} y2={y} />
+            ))}
+          </g>
+          {/* Flat light falling through the glass */}
+          <polygon points="420,640 660,640 820,1358 260,1358" fill={tint} opacity={0.3} />
+        </g>
+
+        {/* Mid plane: gallery balcony on iron columns, bunting along its rail */}
+        <g transform={`translate(${parallax * 16} 0)`}>
+          <rect x={-40} y={930} width={1160} height={30} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <g stroke={TONES.inkSoft} strokeWidth={2.5} opacity={0.6}>
+            {Array.from({ length: 30 }, (_, i) => (
+              <line key={i} x1={-30 + i * 40} y1={890} x2={-30 + i * 40} y2={930} />
+            ))}
+          </g>
+          <line x1={-40} y1={890} x2={1120} y2={890} stroke={TONES.inkSoft} strokeWidth={4} />
+          {[60, 330, 750, 1020].map((x) => (
+            <g key={x}>
+              <rect x={x - 11} y={960} width={22} height={398} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
+              <rect x={x - 20} y={958} width={40} height={14} rx={3} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+            </g>
+          ))}
+          {/* Bunting: flat triangles, a gentle sway */}
+          {Array.from({ length: 13 }, (_, i) => {
+            const x = -10 + i * 88;
+            const sway = Math.sin(t * 1.6 + i * 0.7) * 3;
+            return (
+              <path
+                key={i}
+                d={`M ${x} 962 L ${x + 64} 962 L ${x + 32 + sway} ${1010 + Math.abs(sway)} Z`}
+                fill={flags[i % 3]}
+                stroke={TONES.inkSoft}
+                strokeWidth={2.5}
+                strokeLinejoin="round"
+                opacity={0.8}
+              />
+            );
+          })}
+        </g>
+
+        <InteriorStage parallax={parallax} wallTint={TONES.paperWarm} />
+
+        {/* Near plane: display stands with exhibits, a hanging banner */}
+        <g transform={`translate(${parallax * 24} 0)`}>
+          <rect x={30} y={1220} width={190} height={138} rx={6} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <path d="M 70 1220 L 70 1176 L 180 1176 L 180 1220" fill="none" stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <circle cx={125} cy={1160} r={18} fill={tint} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={862} y={1240} width={190} height={118} rx={6} fill={TONES.paperWarm} stroke={TONES.inkSoft} strokeWidth={3.5} />
+          <rect x={900} y={1196} width={56} height={44} rx={4} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={966} y={1210} width={44} height={30} rx={4} fill={accentColor} opacity={0.7} stroke={TONES.inkSoft} strokeWidth={3} />
+        </g>
+        <g transform={`translate(${parallax * 30} 0) rotate(${Math.sin(t * 0.8) * 0.8} 540 600)`}>
+          <line x1={430} y1={600} x2={430} y2={650} stroke={TONES.inkSoft} strokeWidth={3} />
+          <line x1={650} y1={600} x2={650} y2={650} stroke={TONES.inkSoft} strokeWidth={3} />
+          <path d="M 410 650 L 670 650 L 670 720 L 540 744 L 410 720 Z" fill={accentColor} opacity={0.78} stroke={TONES.inkSoft} strokeWidth={3.5} strokeLinejoin="round" />
+          <circle cx={540} cy={690} r={14} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={3} />
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
 const REGISTRY: Record<BackgroundName, React.FC<BackgroundProps>> = {
   workshop: Workshop,
   street: Street,
@@ -1185,15 +1270,55 @@ const REGISTRY: Record<BackgroundName, React.FC<BackgroundProps>> = {
   ancient: Ancient,
   industrial: Industrial,
   office: Office,
+  exhibitionHall: ExhibitionHall,
 };
 
-export const Background: React.FC<BackgroundProps & { name: string }> = ({
-  name,
-  accent,
-  parallax = 0,
-}) => {
+/** Falling rain (V7 weather): flat diagonal strokes, deterministic per frame. */
+const Rain: React.FC = () => {
+  const frame = useCurrentFrame();
+  const drops = Array.from({ length: 70 }, (_, i) => {
+    const r = Math.sin((i + 1) * 91.17) * 43758.5453;
+    const f = r - Math.floor(r);
+    const g = Math.sin((i + 1) * 17.31) * 9973.13;
+    const h = g - Math.floor(g);
+    const speed = 38 + 22 * h;
+    const y = ((f * 2100 + frame * speed) % 2100) - 120;
+    return { x: (i * 157.3) % 1180 - 50, y, len: 46 + 30 * h };
+  });
+  return (
+    <Svg>
+      {drops.map((d, i) => (
+        <line key={i} x1={d.x} y1={d.y} x2={d.x - d.len * 0.28} y2={d.y + d.len} stroke={TONES.inkSoft} strokeWidth={3} strokeLinecap="round" opacity={0.42} />
+      ))}
+    </Svg>
+  );
+};
+
+export const Background: React.FC<
+  BackgroundProps & { name: string; variant?: number; time?: TimeOfDay; weather?: Weather }
+> = ({ name, accent, parallax = 0, variant = 0, time = "day", weather = "clear" }) => {
   const Component = REGISTRY[name as BackgroundName] ?? Workshop;
-  return <Component accent={accent} parallax={parallax} />;
+  // Variant 1 (V7): the mirrored arrangement, so a set seen twice in an episode reads differently.
+  const mirrored = variant % 2 === 1;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={mirrored ? { transform: "scaleX(-1)" } : undefined}>
+        <Component accent={accent} parallax={mirrored ? -parallax : parallax} />
+      </AbsoluteFill>
+      {time === "dusk" && (
+        <>
+          <AbsoluteFill style={{ backgroundColor: "#E8936B", mixBlendMode: "multiply", opacity: 0.2 }} />
+          <AbsoluteFill style={{ backgroundColor: COLORS.night, mixBlendMode: "multiply", opacity: 0.08 }} />
+        </>
+      )}
+      {weather === "rain" && (
+        <>
+          <AbsoluteFill style={{ backgroundColor: "#8A9096", mixBlendMode: "multiply", opacity: 0.16 }} />
+          <Rain />
+        </>
+      )}
+    </AbsoluteFill>
+  );
 };
 
 export const BACKGROUND_COMPONENTS = REGISTRY;

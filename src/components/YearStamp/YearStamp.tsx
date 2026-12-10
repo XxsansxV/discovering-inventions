@@ -121,6 +121,8 @@ export type YearStampProps = {
   x?: number;
   y?: number;
   fontSize?: number;
+  /** Chapter-card mode (V8): just the tiles and era pill, laid out by the parent card. */
+  inline?: boolean;
 };
 
 /** A tactile split-flap year stamp that ticks into place in the top-safe area. */
@@ -132,6 +134,7 @@ export const YearStamp: React.FC<YearStampProps> = ({
   x = 0.44,
   y = 0.145,
   fontSize = 86,
+  inline = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -150,6 +153,41 @@ export const YearStamp: React.FC<YearStampProps> = ({
     .join("")
     .padStart(target.digits.length, " ")
     .split("");
+
+  if (inline) {
+    return (
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        {target.prefix && (
+          <div style={{ fontFamily: FONTS.display, fontWeight: 800, fontSize: Math.round(fontSize * 0.62), lineHeight: 1, color: COLORS.ink }}>
+            {target.prefix}
+          </div>
+        )}
+        <div style={{ display: "flex", gap: 5, fontFamily: FONTS.display, fontWeight: 800, fontSize, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+          {target.digits.map((char, index) => (
+            <FlipTile key={index} oldChar={oldDigits[index] ?? " "} newChar={char} delay={2 + (target.digits.length - 1 - index) * 2} size={fontSize} />
+          ))}
+        </div>
+        {target.suffix && (
+          <div
+            style={{
+              backgroundColor: COLORS.amber,
+              border: `3px solid ${COLORS.ink}`,
+              borderRadius: 9,
+              padding: "5px 8px 4px",
+              fontFamily: FONTS.display,
+              fontWeight: 800,
+              fontSize: Math.max(18, Math.round(fontSize * 0.34)),
+              letterSpacing: 0.8,
+              lineHeight: 1,
+              color: COLORS.ink,
+            }}
+          >
+            {target.suffix}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div

@@ -24,7 +24,7 @@
       "id": "s1",
       "narration": "Siapa sangka, payung awalnya bukan untuk melawan hujan?",
       "background": "ancient",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -65,6 +65,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "hook",
+      "beat": "hook",
+      "mood": "full",
       "startMs": 0,
       "endMs": 4520
     },
@@ -122,6 +124,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "setup",
+      "mood": "neutral",
       "startMs": 4520,
       "endMs": 7740
     },
@@ -129,7 +133,7 @@
       "id": "s3",
       "narration": "untuk melindungi diri dari terik matahari.",
       "background": "field",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -166,6 +170,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "wideEstablishing",
+      "beat": "problem",
+      "mood": "cool",
       "startMs": 7740,
       "endMs": 10180
     },
@@ -213,9 +219,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Tiga Peradaban Kuno"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -224,6 +227,9 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "problem",
+      "mood": "cool",
+      "variant": 1,
       "startMs": 10180,
       "endMs": 12780
     },
@@ -231,7 +237,7 @@
       "id": "s5",
       "narration": "payung juga menjadi simbol status dan kekuasaan.",
       "background": "ancient",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -272,9 +278,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Simbol Kekuasaan"
-      ],
       "callouts": [
         {
           "text": "STATUS SOSIAL",
@@ -294,6 +297,9 @@
       "transitionOut": "paperTear",
       "gag": null,
       "composition": "twoShot",
+      "beat": "problem",
+      "mood": "cool",
+      "variant": 1,
       "startMs": 12780,
       "endMs": 15740
     },
@@ -301,7 +307,7 @@
       "id": "s6",
       "narration": "Bentuknya perlahan berkembang, termasuk penggunaan bahan",
       "background": "workshop",
-      "accent": "teal",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -340,6 +346,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "wideEstablishing",
+      "beat": "attempt",
+      "mood": "warning",
       "startMs": 15740,
       "endMs": 18580
     },
@@ -347,7 +355,7 @@
       "id": "s7",
       "narration": "yang lebih ringan dan mudah dilipat.",
       "background": "workshop",
-      "accent": "teal",
+      "accent": "amber",
       "characters": [
         {
           "type": "stickman",
@@ -359,7 +367,7 @@
           ],
           "holds": "umbrella",
           "x": 0.3,
-          "scale": 1.03,
+          "scale": 0.941,
           "fromPose": "build"
         }
       ],
@@ -379,8 +387,8 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pushIn",
-      "shot": "closeup",
+      "camera": "tiltUp",
+      "shot": "wide",
       "fx": [
         "sparkle"
       ],
@@ -395,6 +403,8 @@
         }
       ],
       "composition": "presenter",
+      "beat": "breakthrough",
+      "mood": "spotlight",
       "startMs": 18580,
       "endMs": 21340
     },
@@ -402,7 +412,7 @@
       "id": "s8",
       "narration": "Di Eropa, payung awalnya lebih sering digunakan",
       "background": "street",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -446,12 +456,14 @@
       ],
       "callouts": [],
       "yearStamp": null,
-      "camera": "pullOut",
+      "camera": "pushIn",
       "shot": "wide",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 21340,
       "endMs": 23760
     },
@@ -459,7 +471,7 @@
       "id": "s9",
       "narration": "oleh perempuan sebagai pelindung dari hujan maupun matahari.",
       "background": "street",
-      "accent": "coral",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -499,9 +511,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Melindungi Dari Cuaca"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pan",
@@ -510,6 +519,8 @@
       "transitionOut": "cut",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 23760,
       "endMs": 27240
     },
@@ -556,9 +567,6 @@
           "size": 175
         }
       ],
-      "text": [
-        "Benda Sehari-hari"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pullOut",
@@ -567,6 +575,8 @@
       "transitionOut": "iris",
       "gag": null,
       "composition": "twoShot",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 27240,
       "endMs": 31600
     },
@@ -574,7 +584,7 @@
       "id": "s11",
       "narration": "Jadi, benda yang sekarang kita buka saat hujan",
       "background": "home",
-      "accent": "amber",
+      "accent": "teal",
       "characters": [
         {
           "type": "stickman",
@@ -602,9 +612,6 @@
           "size": 150
         }
       ],
-      "text": [
-        "Saat Hujan Tiba"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pushIn",
@@ -621,6 +628,8 @@
         }
       ],
       "composition": "wideEstablishing",
+      "beat": "impact",
+      "mood": "full",
       "startMs": 31600,
       "endMs": 33840
     },
@@ -628,7 +637,7 @@
       "id": "s12",
       "narration": "ternyata punya sejarah panjang di bawah matahari!",
       "background": "field",
-      "accent": "amber",
+      "accent": "coral",
       "characters": [
         {
           "type": "stickman",
@@ -658,9 +667,6 @@
           "y": 0.54
         }
       ],
-      "text": [
-        "Sejarah Di Bawah Matahari"
-      ],
       "callouts": [],
       "yearStamp": null,
       "camera": "pullOut",
@@ -672,6 +678,9 @@
         "atMs": 1777
       },
       "composition": "loopEnd",
+      "beat": "loop",
+      "mood": "full",
+      "variant": 1,
       "startMs": 33840,
       "endMs": 36821
     }

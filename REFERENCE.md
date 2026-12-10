@@ -9,13 +9,13 @@ Everything listed here is implemented; anything not listed is not. Rules and ide
 - 1080×1920, 30 fps, H.264 `yuv420p`. Duration = voice length + tail (0.5 s default, `tailSec`).
 - Platform safe zones: top 10 %, bottom 20 %, right 15 %, left 3 %.
 - HUD bands (fractions of height, `src/layout/stage.ts`): year stamp centred at 0.145; headline top 0.15 (0.19 under a year stamp); caption slot top 0.322; stage from 0.39 to 0.8. Ground line 0.735.
-- Shot zoom: `wide` 1×, `medium` 1.15×, `closeup` 1.28×. Camera moves: `pushIn`, `pullOut`, `pan`, `static`.
+- Shot zoom: `wide` 1×, `medium` 1.15×, `closeup` 1.28×. Camera moves: `pushIn`, `pullOut`, `pan`, `static`, `tiltUp`, `trackWith`, `snapZoom`, `whipTo`.
 - Colours: `paper` #F6EFE3, `ink` #2B2B33, `amber` #F2A93B, `teal` #2A9D8F, `coral` #E76F51, `night` #1F2A44. Scene accents: `amber`, `teal`, `coral`.
 - Strokes (px): character 8, prop 5, detail 3, outline 4, background 3.5. Springs: `soft`, `snappy`, `bouncy` (no others).
 
 ## 2. Catalog
 
-- **background:** `workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`, `ancient`, `industrial`, `office`
+- **background:** `workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`, `ancient`, `industrial`, `office`, `exhibitionHall`
 - **pose:** `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull`, `build`, `look-up`, `sit`, `hold`, `ride`
 - **face:** `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka`
 - **accessory:** `topHat`, `bowler`, `goggles`, `labCoat`, `cap`, `crown`, `toolbelt`, `scarf`, `glasses`, `wig`, `apron`, `flatCap`, `aviatorCap`, `bonnet` (`glasses` = the host)
@@ -207,7 +207,7 @@ Scene:
 | `text` |  | string[] |  |
 | `callouts` |  | { text, color, at }[] |  |
 | `yearStamp` |  | number \| { decade } \| { circa } \| null |  |
-| `camera` |  | `pushIn` \| `pullOut` \| `pan` \| `static` |  |
+| `camera` |  | `pushIn` \| `pullOut` \| `pan` \| `static` \| `tiltUp` \| `trackWith` \| `snapZoom` \| `whipTo` |  |
 | `shot` |  | `wide` \| `medium` \| `closeup` |  |
 | `fx` |  | fx (§ catalog)[] |  |
 | `transitionOut` |  | transition (§ catalog) |  |
@@ -216,6 +216,10 @@ Scene:
 | `actions` |  | action (§ Actions)[] |  |
 | `composition` |  | composition (§ catalog) |  |
 | `panels` |  | [string, string] |  |
+| `beat` |  | `hook` \| `setup` \| `problem` \| `attempt` \| `breakthrough` \| `impact` \| `loop` | Story beat (V16): hook, setup, problem, attempt, breakthrough, impact, loop. Inferred when absent. |
+| `cameraAt` |  | number \| string | snapZoom / whipTo timing: ms or "word:kata". |
+| `time` |  | `day` \| `dusk` | Background time of day and weather (V7). |
+| `weather` |  | `clear` \| `rain` |  |
 
 Character (draft and script share these, the script adds coordinates):
 
@@ -299,7 +303,7 @@ Scene:
 | `images` |  | { file, treatment, x, y, width, rotation, caption }[] |  |
 | `text` |  | string[] |  |
 | `yearStamp` |  | number \| { decade } \| { circa } \| null |  |
-| `camera` |  | `pushIn` \| `pullOut` \| `pan` \| `static` |  |
+| `camera` |  | `pushIn` \| `pullOut` \| `pan` \| `static` \| `tiltUp` \| `trackWith` \| `snapZoom` \| `whipTo` |  |
 | `shot` |  | `wide` \| `medium` \| `closeup` |  |
 | `fx` |  | fx (§ catalog)[] |  |
 | `transitionOut` |  | transition (§ catalog) |  |
@@ -309,6 +313,12 @@ Scene:
 | `panels` |  | [string, string] |  |
 | `speaker` |  | string | Character id that gets the mouth pulse (default: host). |
 | `actions` |  | action (§ Actions)[] |  |
+| `cameraAtMs` |  | number | snapZoom / whipTo: when the move happens (scene-relative ms). |
+| `beat` |  | `hook` \| `setup` \| `problem` \| `attempt` \| `breakthrough` \| `impact` \| `loop` | Story beat (V16); chapters are runs of one beat. |
+| `mood` |  | `neutral` \| `cool` \| `warning` \| `spotlight` \| `full` | Lighting/mood grade of the scene's chapter (V16). |
+| `variant` |  | number | Background variation (V7): 1 = the mirrored arrangement, so repeats of a set differ. |
+| `time` |  | `day` \| `dusk` | Background time of day (V7). |
+| `weather` |  | `clear` \| `rain` | Background weather (V7). |
 
 ## 4. Commands (`package.json`)
 

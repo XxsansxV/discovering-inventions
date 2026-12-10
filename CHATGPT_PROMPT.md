@@ -63,8 +63,18 @@ ATURAN ADEGAN
   menjelaskan bagian benda atau istilah penting.
 - Pilih background sesuai zaman: ancient (zaman kuno), industrial (abad 18 sampai awal
   20), office (benda modern di meja), lab (kimia/sains), sea, space, dll.
-- Variasikan shot dan camera antar adegan. Transisi selain "cut" hanya untuk pergantian
-  topik besar, dan tidak boleh dua kali berturut-turut.
+- Variasikan shot antar adegan. "camera" boleh dikosongkan: converter memilih gerakan yang
+  punya alasan (trackWith mengikuti yang bergerak, tiltUp untuk benda tinggi, snapZoom di
+  momen penemuan, whipTo saat pembicara berganti). Kalau menulis snapZoom atau whipTo,
+  tambahkan "cameraAt": "word:<kata>" untuk saat gerakannya. Transisi selain "cut" hanya
+  untuk pergantian topik besar, dan tidak boleh dua kali berturut-turut.
+- "text" (judul) hanya muncul di awal babak cerita; converter menghapus judul di adegan
+  lain, jadi tulis judul terutama di adegan pertama tiap babak. "beat" (opsional) menandai
+  babak: hook, setup, problem, attempt, breakthrough, impact, loop; biasanya converter
+  menebaknya sendiri.
+- Tempat bersejarah yang terkenal punya background sendiri (mis. exhibitionHall untuk
+  pameran besar 1850-an). "time": "dusk" dan "weather": "rain" boleh dipakai bila narasi
+  menyebut senja atau hujan.
 - yearStamp diisi pada adegan yang berlatar tahun tertentu, selain itu null. Tahunnya
   harus tertulis di DAFTAR FAKTA atau narasi. Tiga bentuk:
   - tahun pasti: 1893 (SM ditulis negatif: -3500)
@@ -114,7 +124,7 @@ ATURAN ADEGAN
 KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
 <!-- CATALOG:START -->
 - background: workshop, street, field, sea, lab, space (malam), home, ancient, industrial,
-  office
+  office, exhibitionHall (pameran besi-kaca 1850-an)
 - pose: idle, walk, run, point, think, shrug, surprised, celebrate, fail, carry, pull,
   build, look-up, sit, hold, ride
 - face: neutral, happy, surprised, worried, thinking, smug, determined, eureka
@@ -129,10 +139,13 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
   airplane, wrightFlyer, elevatorPlatform, safetyBrake
 - enter (prop): popIn, slideUp, drawIn, none
 - accent / color: amber, teal, coral
-- camera: pushIn, pullOut, pan, static
+- camera: pushIn, pullOut, pan, static, tiltUp, trackWith, snapZoom, whipTo
 - shot: wide, medium, closeup
 - transitionOut: cut (default), slide, whipWipe, paperTear, iris, inkSwipe
-- fx: impactBurst, sparkle, dust, speedLines, eureka
+- fx: impactBurst, dust, speedLines, eureka
+- beat (opsional): hook, setup, problem, attempt, breakthrough, impact, loop
+- time: day, dusk
+- weather: clear, rain
 - music mood: curious (pembuka/penasaran), tension (masalah/kegagalan), warm (penyelesaian)
 - figure (tokoh): wilbur, orville, otis, drais, fleming, florey, spencer, fry, silver,
   mestral, crum, walterHunt, judson, sundback, ancientRuler, ancientCommoner,
