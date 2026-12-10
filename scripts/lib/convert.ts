@@ -98,6 +98,7 @@ const settleActions = (sc: Obj, done: Obj[]) => {
 const STANDING = new Set(["idle", "point", "think", "shrug", "look-up", "surprised", "hold"]);
 
 const isTrueDiagram = (name: string) => Boolean(PROP_META[name as keyof typeof PROP_META]?.diagramHalo);
+const isTether = (p: Obj) => Boolean(PROP_META[p.name as keyof typeof PROP_META]?.tether);
 const heroOf = (sc: Obj): Obj | undefined =>
   ((sc.props ?? []) as Obj[]).find((p) => !PROP_META[p.name as keyof typeof PROP_META]?.tether);
 
@@ -106,11 +107,24 @@ const heroOf = (sc: Obj): Obj | undefined =>
  * photos get a reveal, explained mechanisms a diagram board, new eras an establishing wide; the
  * rest alternate so no named composition repeats back to back.
  */
+/** Narration cues for the cue-driven compositions (V1): a contrast, people at large. */
+const CONTRAST = /\b(tetapi|tapi|sedangkan|dibanding(?:kan)?|daripada|berbeda dengan|versus|vs)\b|\bdulu\b.*\bsekarang\b/i;
+const PUBLIC = /\b(masyarakat|orang-orang|banyak orang|publik|penonton|warga|khalayak|pengunjung)\b/i;
+const stampOf = (sc: Obj) => (sc.yearStamp === null || sc.yearStamp === undefined ? undefined : JSON.stringify(sc.yearStamp));
+
 export const pickCompositions = (scenes: Obj[]): string[] => {
   const notes: string[] = [];
   const hookHero = heroOf(scenes[0]);
   const history: string[] = [];
+  const years = new Set(scenes.map(stampOf).filter(Boolean));
+  const yearNums = scenes.map((s) => s.yearStamp).filter((y) => y !== null && y !== undefined).map((y) => (typeof y === "number" ? y : Number(y.year ?? y.decade ?? y.circa)));
+  // A strip only for a real journey through time: three years, or a span of at least 20.
+  const timeline = years.size >= 3 || (yearNums.length > 0 && Math.max(...yearNums) - Math.min(...yearNums) >= 20);
+  let lastStamp: string | undefined;
   scenes.forEach((sc, i) => {
+    const stamp = stampOf(sc);
+    const yearJump = timeline && stamp !== undefined && lastStamp !== undefined && stamp !== lastStamp;
+    lastStamp = stamp ?? lastStamp;
     const authored = sc.composition as string | undefined;
     const chars = (sc.characters ?? []) as Obj[];
     const hero = heroOf(sc);
@@ -140,7 +154,14 @@ export const pickCompositions = (scenes: Obj[]): string[] => {
       else {
         if ((sc.images ?? []).length > 0) options.push("archivalReveal");
         if (hero && ((sc.callouts ?? []).length >= 2 || isTrueDiagram(hero.name))) options.push("diagramBoard");
+        const distinctProps = new Set(((sc.props ?? []) as Obj[]).filter((p) => !isTether(p)).map((p) => p.name));
+        const narration = String(sc.narration ?? "");
+        // The contrast must sit inside the scene ("bambu kuat, tetapi berat"), not open it as a continuation.
+        const contrast = CONTRAST.test(narration.split(/\s+/).slice(2).join(" "));
+        if (distinctProps.size >= 2 && visible.length <= 2 && !heldHero && contrast) options.push("splitCompare");
         if (newEra && visible.length <= 2) options.push("wideEstablishing");
+        if (yearJump) options.push("timelineStrip");
+        if (PUBLIC.test(narration) && visible.length <= 2) options.push("crowd");
         if (excited) options.push("characterCloseup");
         if (hero && !heldHero && visible.length <= 2) options.push("heroObjectCloseup");
         const holding = chars.some((c) => c.holds !== undefined);

@@ -10,18 +10,20 @@
  */
 import { lintScene } from "../../src/layout/lint.ts";
 import { PROP_META } from "../../src/props/meta.ts";
+import { propAspect, propSizeForExtent, propTargetExtent } from "../../src/props/sizing.ts";
 import { H, HUD, W, calloutLabelSize, poseExtent, propCenter, propPlacement } from "../../src/layout/stage.ts";
-import { pickSpeaker } from "../../src/scene/staging.ts";
+import { pickSpeaker, stageScene } from "../../src/scene/staging.ts";
 
 type Obj = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-const SMALL_ACCENTS = new Set(["questionMark", "lightbulb", "gear", "book", "speechBubble"]);
-/** Props whose art is wide and flat, so they need the full display cap to read. */
 /** Camera moves that travel far enough to need their own collision check (V13). */
 const MOVING_CAMERAS = new Set(["tiltUp", "trackWith", "snapZoom", "whipTo"]);
-const WIDE_PROPS = new Set(["wrightFlyer", "airplane", "bicycle", "draisine"]);
-/** Diagram heroes that should never shrink to accent size. */
-const HERO_DIAGRAMS = new Set(["safetyBrake"]);
+/** Wide, flat art (aircraft, bicycles) reads by its width and keeps more of its size (W18). */
+const isWide = (p: Obj) => propAspect(p.name) >= 1.5;
+/** Diagram heroes never shrink to accent size. */
+const isDiagram = (p: Obj) => Boolean(PROP_META[p.name as keyof typeof PROP_META]?.diagramHalo);
+/** Raw size whose drawn art spans `px` on screen (measured bounds, W18). */
+const ext = (p: Obj, px: number) => propSizeForExtent(p.name, px);
 
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 const OVERLAP_WEIGHT = 10;
@@ -49,30 +51,30 @@ const seedProps = (props: Obj[], nChars: number, zoom: boolean) => {
   const groundedPresent = props.some((p) => propPlacement(p) === "grounded");
   props.forEach((p, i) => {
     const place = propPlacement(p);
-    const small = SMALL_ACCENTS.has(p.name);
+    // Size from real-world size and measured art (W18); the first prop leads, the rest are 0.8.
+    const secondary = i > 0 || (place === "floating" && groundedPresent);
+    const size = ext(p, propTargetExtent(p.name, place, secondary));
     if (place === "grounded") {
-      Object.assign(p, { size: 240, x: nChars === 1 ? (zoom ? 0.6 : 0.62) : 0.45, y: 0.56 });
+      Object.assign(p, { size, x: nChars === 1 ? (zoom ? 0.6 : 0.62) : 0.45, y: 0.56 });
     } else if (place === "held") {
-      Object.assign(p, { size: 150, x: 0.4, y: 0.55 });
+      Object.assign(p, { size, x: 0.4, y: 0.55 });
     } else if (groundedPresent) {
-      Object.assign(p, { x: nChars === 1 ? 0.68 : 0.45, y: 0.5, size: 115 });
+      Object.assign(p, { x: nChars === 1 ? 0.68 : 0.45, y: 0.5, size });
     } else if (nChars === 1) {
-      Object.assign(p, small ? { x: 0.66, y: 0.5, size: 130 } : { x: 0.62, y: 0.54, size: 185 });
+      Object.assign(p, { x: 0.62, y: 0.54, size });
     } else if (nChars === 2) {
-      Object.assign(p, { x: 0.45, y: 0.54, size: small ? 130 : 175 });
+      Object.assign(p, { x: 0.45, y: 0.54, size });
     } else {
-      Object.assign(p, { x: 0.42, y: 0.5, size: small ? 120 : 170 });
+      Object.assign(p, { x: 0.42, y: 0.5, size });
     }
-    if (WIDE_PROPS.has(p.name) && place === "floating") p.size = 290; // wide art needs width to read (W18)
-    if (HERO_DIAGRAMS.has(p.name)) p.size = Math.max(p.size, 200);
     if (zoom) p.x = Math.min(p.x, 0.62);
     if (p.enter === undefined) p.enter = "popIn";
     p.delay = 4 + 4 * i;
   });
   const floats = props.filter((p) => propPlacement(p) === "floating");
   if (floats.length >= 2 && !groundedPresent) {
-    Object.assign(floats[0], nChars === 1 ? { x: 0.56, y: 0.56, size: 175 } : { x: 0.44, y: 0.56, size: 165 });
-    Object.assign(floats[1], nChars === 1 ? { x: 0.66, y: 0.46, size: 145 } : { x: 0.56, y: 0.46, size: 140 });
+    Object.assign(floats[0], nChars === 1 ? { x: 0.56, y: 0.56 } : { x: 0.44, y: 0.56 });
+    Object.assign(floats[1], nChars === 1 ? { x: 0.66, y: 0.46 } : { x: 0.56, y: 0.46 });
   }
 };
 
@@ -84,10 +86,12 @@ const FRAMED = new Set([
   "diagramBoard", "archivalReveal", "splitCompare", "wideEstablishing",
 ]);
 
-const isTether = (p: Obj) => Boolean(PROP_META[p.name as keyof typeof PROP_META]?.tether);
-const heroBoost = (p: Obj) => PROP_META[p.name as keyof typeof PROP_META]?.heroBoost ?? 1.3;
-/** Raw `size` that renders at `px` on screen. */
-const sizeFor = (p: Obj, px: number) => Math.round(px / heroBoost(p));
+/**
+ * Ropes that staging connects to a puller in the scene being laid out. A rope nobody pulls is an
+ * ordinary prop (e.g. hemp fibre on a papermaker's bench) and is placed like one.
+ */
+let activeTethers = new Set<string>();
+const isTether = (p: Obj) => activeTethers.has(p.name);
 
 /** Ground `y` that puts a (scaled) character's head top at `topFrac` of the frame. */
 const yForHeadTop = (c: Obj, scale: number, topFrac: number) => {
@@ -101,9 +105,10 @@ const placeSmall = (chars: Obj[], xs: number[], scale: number) =>
     delete c.y;
   });
 
+/** Make `p` the composition's hero with its art spanning `px` on screen. */
 const setHero = (p: Obj | undefined, px: number, x: number, y: number) => {
   if (!p) return;
-  Object.assign(p, { hero: true, size: sizeFor(p, px), x, y });
+  Object.assign(p, { hero: true, size: ext(p, px), x, y });
 };
 
 /**
@@ -125,17 +130,17 @@ const seedComposition = (sc: Obj): boolean => {
     p.delay = 4 + 4 * i;
     delete p.hero;
   });
-  const smallProps = (xs: number[], y: number, size: number) =>
-    rest.forEach((p, i) => Object.assign(p, { x: xs[i % xs.length], y, size }));
+  const smallProps = (xs: number[], y: number, px: number) =>
+    rest.forEach((p, i) => Object.assign(p, { x: xs[i % xs.length], y, size: ext(p, px) }));
 
   switch (comp) {
     case "heroObjectCloseup":
       if (!hero) return false;
-      setHero(hero, 540, 0.52, 0.55);
+      setHero(hero, 440, 0.52, 0.55);
       if (speaker) placeSmall([speaker], [0.12], 0.6);
       placeSmall(others, [0.76], 0.56);
       others.forEach((c) => (c.flip = true));
-      smallProps([0.76, 0.2], 0.45, 100);
+      smallProps([0.76, 0.2], 0.45, 150);
       return true;
     case "characterCloseup": {
       if (!speaker) return false;
@@ -144,7 +149,7 @@ const seedComposition = (sc: Obj): boolean => {
       Object.assign(speaker, { x: 0.4, scale, y: yForHeadTop(speaker, scale, HUD.stageTop + 0.025), flip: false });
       placeSmall(others, [0.76], 0.6);
       others.forEach((c) => (c.flip = true));
-      props.forEach((p, i) => Object.assign(p, { x: 0.74, y: 0.47 + 0.1 * i, size: 120, placement: "floating" }));
+      props.forEach((p, i) => Object.assign(p, { x: 0.74, y: 0.47 + 0.1 * i, size: ext(p, 170), placement: "floating" }));
       return true;
     }
     case "overTheShoulder": {
@@ -156,7 +161,7 @@ const seedComposition = (sc: Obj): boolean => {
       delete speaker.y;
       placeSmall(others.slice(1), [0.78], 0.6);
       props.forEach((p, i) => {
-        Object.assign(p, { x: 0.44, y: 0.5 + 0.08 * i, size: 140 });
+        Object.assign(p, { x: 0.44, y: 0.5 + 0.08 * i, size: ext(p, i === 0 ? 220 : 170) });
         if (p.placement === "grounded") p.placement = "floating";
       });
       return true;
@@ -164,23 +169,24 @@ const seedComposition = (sc: Obj): boolean => {
     case "wideEstablishing":
       placeSmall(chars, chars.map((_, i) => 0.28 + 0.18 * i), 0.52);
       if (chars.length >= 2) chars[chars.length - 1].flip = true;
-      props.forEach((p, i) => Object.assign(p, { x: 0.62 - 0.14 * i, y: 0.56, size: 150 }));
+      // Establishing: true scale at a distance (characters at 0.52).
+      props.forEach((p, i) => Object.assign(p, { x: 0.62 - 0.14 * i, y: 0.56, size: ext(p, Math.max(130, propTargetExtent(p.name, propPlacement(p), i > 0) * 0.6)) }));
       return true;
     case "splitCompare":
       if (props.length < 2) return false;
-      Object.assign(props[0], { x: 0.235, y: 0.56, size: 200 });
-      Object.assign(props[1], { x: 0.645, y: 0.56, size: 200 });
-      props.slice(2).forEach((p) => Object.assign(p, { x: 0.645, y: 0.46, size: 90 }));
+      Object.assign(props[0], { x: 0.235, y: 0.56, size: ext(props[0], 250) });
+      Object.assign(props[1], { x: 0.645, y: 0.56, size: ext(props[1], 250) });
+      props.slice(2).forEach((p) => Object.assign(p, { x: 0.645, y: 0.46, size: ext(p, 120) }));
       if (speaker) placeSmall([speaker], [0.44], 0.6);
       placeSmall(others, [0.16, 0.72], 0.55);
       return true;
     case "diagramBoard":
       if (!hero) return false;
-      setHero(hero, 430, 0.53, 0.555);
+      setHero(hero, 360, 0.53, 0.555);
       hero.placement = "floating";
       if (speaker) placeSmall([speaker], [0.11], 0.62);
       placeSmall(others, [0.25], 0.55);
-      smallProps([0.72], 0.47, 90);
+      smallProps([0.72], 0.47, 130);
       return true;
     case "archivalReveal":
       if (!(sc.images ?? []).length) return false;
@@ -192,14 +198,14 @@ const seedComposition = (sc: Obj): boolean => {
       if (speaker) placeSmall([speaker], [0.13], 0.6);
       placeSmall(others, others.length > 1 ? [0.73, 0.82] : [0.8], others.length > 1 ? 0.42 : 0.5);
       others.forEach((c) => (c.flip = true));
-      props.forEach((p, i) => Object.assign(p, { x: 0.76, y: 0.47 + 0.08 * i, size: 90 }));
+      props.forEach((p, i) => Object.assign(p, { x: 0.76, y: 0.47 + 0.08 * i, size: ext(p, 130) }));
       return true;
     case "walkAndTalk": {
       if (!speaker) return false;
       placeSmall([speaker], [0.2], 0.95);
       placeSmall(others, [0.72], 0.9);
       others.forEach((c) => (c.flip = true));
-      props.forEach((p, i) => Object.assign(p, { x: 0.46 + 0.1 * i, y: 0.5, size: 150 }));
+      props.forEach((p, i) => Object.assign(p, { x: 0.46 + 0.1 * i, y: 0.5, size: ext(p, i === 0 ? 200 : 160) }));
       const walks = (sc.actions ?? []).some((a: Obj) => a.do === "walkTo" && a.who === speaker.id);
       if (!walks && dur > 1600) {
         sc.actions = [
@@ -212,14 +218,14 @@ const seedComposition = (sc: Obj): boolean => {
     case "hook":
     case "loopEnd": {
       if (!hero || !speaker) return false;
-      setHero(hero, 500, 0.6, 0.54);
+      setHero(hero, 440, 0.6, 0.54);
       // V14 loop: the hero is already on screen at frame 0 (and at the end) so the cut back is seamless.
       hero.enter = "none";
       hero.delay = 0;
       const scale = 1.4;
       Object.assign(speaker, { x: 0.16, scale, y: yForHeadTop(speaker, scale, HUD.stageTop + 0.07), flip: false });
       placeSmall(others, [0.78], 0.55);
-      smallProps([0.78], 0.45, 100);
+      smallProps([0.78], 0.45, 150);
       return true;
     }
     default:
@@ -229,7 +235,7 @@ const seedComposition = (sc: Obj): boolean => {
 
 /** Callout arrow target: the hero prop's upper body, in world fractions. */
 const calloutTarget = (sc: Obj, k: number, count: number) => {
-  const hero = (sc.props ?? []).find((p: Obj) => !PROP_META[p.name as keyof typeof PROP_META]?.tether);
+  const hero = (sc.props ?? []).find((p: Obj) => !isTether(p));
   let tx = 0.5;
   let ty = 0.55;
   if (hero) {
@@ -268,7 +274,7 @@ const overlapCost = (sc: Obj) => lintScene(sc as never).reduce((s, i) => s + i.p
 
 const refine = (sc: Obj, pinnedImages: ReadonlySet<number>, propsFirst = false) => {
   const chars: Obj[] = sc.characters ?? [];
-  const props: Obj[] = (sc.props ?? []).filter((p: Obj) => !PROP_META[p.name as keyof typeof PROP_META]?.tether);
+  const props: Obj[] = (sc.props ?? []).filter((p: Obj) => !isTether(p));
   const images: Obj[] = (sc.images ?? []).filter((_: Obj, i: number) => !pinnedImages.has(i));
   const callouts: Obj[] = sc.callouts ?? [];
   const pref = new Map<Obj, Obj>();
@@ -306,7 +312,7 @@ const refine = (sc: Obj, pinnedImages: ReadonlySet<number>, propsFirst = false) 
       const xs = range(base.x, [0, -0.04, 0.04, -0.08, 0.08, -0.12, 0.12]).filter((x) => (x >= 0.12 && x <= 0.74) || x === base.x);
       const ys = place === "grounded" ? [base.y] : range(base.y, [0, 0.03, 0.06, 0.09, -0.03, 0.12]).filter((y) => y >= HUD.stageTop && y <= 0.7);
       // Wide art starts big (W18) and may give some of it back before a person has to shrink.
-      const minSize = p.hero ? 0.7 : HERO_DIAGRAMS.has(p.name) ? 0.85 : WIDE_PROPS.has(p.name) ? 0.72 : 0.65;
+      const minSize = p.hero ? 0.7 : isDiagram(p) ? 0.85 : isWide(p) ? 0.72 : 0.65;
       const sizes = [1, 0.93, 0.86, 0.8, 0.72, 0.65, 0.6].filter((f) => f >= minSize).map((f) => Math.round(base.size * f));
       const candidates: Candidate[] = [];
       for (const size of sizes) for (const y of ys) for (const x of xs) candidates.push(() => Object.assign(p, { x, y, size }));
@@ -396,6 +402,8 @@ const WIDER: Record<string, string | undefined> = { closeup: "medium", medium: "
 export const layoutScene = (sc: Obj): string[] => {
   const notes: string[] = [];
   const props: Obj[] = sc.props ?? [];
+  const tether = stageScene(sc).tether;
+  activeTethers = new Set(tether ? [props[tether.rope]?.name] : []);
   // Images that already carry coordinates (from overrides.json) stay where they are.
   const pinnedImages = new Set<number>(
     (sc.images ?? []).flatMap((img: Obj, i: number) => (img.x !== undefined ? [i] : [])),

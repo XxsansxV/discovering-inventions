@@ -127,7 +127,17 @@ export const sceneCamera = (scene: CameraScene, ms: number, staging: Staging, is
     case "static":
       break;
   }
-  return { scale, originX: originXFrac * W, originY: SHOT_ORIGIN_Y[shot] * H, translateX: tx, translateY: ty };
+  // Never show the edge of the set. Moves whose point is travel (trackWith, whipTo) zoom in just
+  // enough to cover their translation; every other move is clamped to the overscan it has.
+  const ox = originXFrac * W;
+  const oy = SHOT_ORIGIN_Y[shot] * H;
+  if (move === "trackWith" || move === "whipTo") {
+    const room = tx > 0 ? ox : W - ox;
+    scale = Math.max(scale, 1 + Math.abs(tx) / Math.max(1, room) + 0.004);
+  }
+  tx = Math.max(-(W - ox) * (scale - 1), Math.min(ox * (scale - 1), tx));
+  ty = Math.max(-(H - oy) * (scale - 1), Math.min(oy * (scale - 1), ty));
+  return { scale, originX: ox, originY: oy, translateX: tx, translateY: ty };
 };
 
 /** Background parallax (-1..1) that goes with the camera at `ms`. */

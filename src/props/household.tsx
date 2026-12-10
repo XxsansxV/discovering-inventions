@@ -6,8 +6,19 @@ import { DiagramHalo, mkStroke, stateMix, type DrawingProps } from "./shared";
  * Four-hole sew-through clothing button with a raised rim, thread cross-stitch
  * and a flat paper highlight arc (flat 2D editorial craft, 200x200 viewBox).
  */
-export const Button: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) => {
+export const Button: React.FC<DrawingProps> = ({ accent, sw, time, showHalo, state, stateAge }) => {
   const s = mkStroke(sw);
+  // States: "sewn" (default, stitched) and "loose" (no thread). Changing loose → sewn makes a
+  // needle draw the cross-stitch, one stitch after the other.
+  const sewing = state === "sewn" ? Math.max(0, Math.min(1, (stateAge ?? 99) / 26)) : state === "loose" ? 0 : 1;
+  const stitch1 = Math.min(1, sewing * 2);
+  const stitch2 = Math.max(0, sewing * 2 - 1);
+  const needleAt =
+    sewing > 0 && sewing < 1
+      ? stitch2 > 0
+        ? { x: 116 - 32 * stitch2, y: 84 + 32 * stitch2 }
+        : { x: 84 + 32 * stitch1, y: 84 + 32 * stitch1 }
+      : undefined;
   // Calm slow turn (~0.35 Hz), never a jitter.
   const turn = Math.sin(time * 2.2) * 3;
 
@@ -28,14 +39,14 @@ export const Button: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) =
         <circle cx={100} cy={100} r={46} fill="none" stroke={COLORS.ink} strokeWidth={sw * 0.7} opacity={0.75} />
         <circle cx={100} cy={100} r={42} fill={TONES.paperLight} opacity={0.22} stroke="none" />
 
-        {/* Thread cross-stitch through the four holes */}
+        {/* Thread cross-stitch through the four holes (drawn stitch by stitch when sewing) */}
         <g stroke={COLORS.ink} strokeWidth={sw * 0.95} strokeLinecap="round" opacity={0.85}>
-          <path d="M 84 84 L 116 116" fill="none" />
-          <path d="M 116 84 L 84 116" fill="none" />
+          {stitch1 > 0 && <path d={`M 84 84 L ${84 + 32 * stitch1} ${84 + 32 * stitch1}`} fill="none" />}
+          {stitch2 > 0 && <path d={`M 116 84 L ${116 - 32 * stitch2} ${84 + 32 * stitch2}`} fill="none" />}
         </g>
         <g stroke={TONES.paperLight} strokeWidth={sw * 0.42} strokeLinecap="round" opacity={0.9}>
-          <path d="M 86 86 L 114 114" fill="none" />
-          <path d="M 114 86 L 86 114" fill="none" />
+          {stitch1 > 0.06 && <path d={`M 86 86 L ${84 + 30 * stitch1} ${84 + 30 * stitch1}`} fill="none" />}
+          {stitch2 > 0.06 && <path d={`M 114 86 L ${116 - 30 * stitch2} ${84 + 30 * stitch2}`} fill="none" />}
         </g>
 
         {/* Four sewing holes */}
@@ -47,6 +58,15 @@ export const Button: React.FC<DrawingProps> = ({ accent, sw, time, showHalo }) =
         ].map(([cx, cy]) => (
           <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={8} fill={TONES.paperDeep} {...s} strokeWidth={sw * 0.75} />
         ))}
+
+        {/* Needle with its trailing thread while sewing */}
+        {needleAt && (
+          <g transform={`translate(${needleAt.x} ${needleAt.y}) rotate(-35)`}>
+            <path d="M 0 0 Q 24 -30 44 -62" fill="none" stroke={COLORS.ink} strokeWidth={sw * 0.5} strokeLinecap="round" />
+            <path d="M -3 -2 L 34 -50 L 38 -46 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.55} />
+            <ellipse cx={33} cy={-46} rx={2.5} ry={4} fill={COLORS.ink} />
+          </g>
+        )}
 
         {/* Paper highlight arc */}
         <path

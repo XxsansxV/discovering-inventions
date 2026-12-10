@@ -70,7 +70,7 @@ function buildCatalogBlock() {
   ];
 
   const bgItems = backgrounds.map((b) =>
-    b === "space" ? "space (malam)" : b === "exhibitionHall" ? "exhibitionHall (pameran besi-kaca 1850-an)" : b,
+    b === "space" ? "space (malam)" : b === "exhibitionHall" ? "exhibitionHall (pameran besi-kaca 1850-an)" : b === "hanCourt" ? "hanCourt (istana Tiongkok kuno)" : b,
   );
   const transitionItems = transitions.map((t) => (t === "cut" ? "cut (default)" : t));
 

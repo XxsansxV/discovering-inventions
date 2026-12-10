@@ -71,7 +71,7 @@ Do not change the visual identity, the theme or the character spec unless the hu
 ## 7. Hard rules
 
 - **Never invent facts.** Text, year stamps and labels come from the draft's facts and narration. If a fact looks wrong, flag it.
-- **Never hand-edit generated files:** `script.json` (when a `draft.json` exists), `captions.json`, `EPISODES.md`, `REFERENCE.md`, the KATALOG block in `CHATGPT_PROMPT.md`, `src/props/bounds.json`. Fixes go in `overrides.json`, `EPISODES.notes.json`, or the code that generates them.
+- **Never hand-edit generated files:** `script.json` (when a `draft.json` exists), `captions.json`, `EPISODES.md`, `REFERENCE.md`, the KATALOG block in `CHATGPT_PROMPT.md`, `src/props/bounds.ts`. Fixes go in `overrides.json`, `EPISODES.notes.json`, or the code that generates them.
 - Never use an asset whose licence you cannot verify.
 - Never put important content inside the platform UI zones, and never ship text that is unreadable on a phone.
 - Never change `theme.ts`, the stickman spec or the palette on your own.

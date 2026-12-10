@@ -105,7 +105,7 @@ ATURAN ADEGAN
   { "at": "word:terkejut", "do": "pose", "who": "host", "pose": "surprised", "face": "surprised" }.
   Pakai actions untuk memperlihatkan cara kerja benda (membuka, menyalakan, mengunci,
   dinaiki), bukan sekadar hiasan. "state" awal sebuah prop boleh ditulis di prop-nya.
-- "gag" (opsional, maks. 2 per video): pilih SATU dari katalog "gag.type", bukan teks
+- "gag" (opsional, maks. 1 per video): pilih SATU dari katalog "gag.type", bukan teks
   bebas: { "type": "doubleTake", "who": "host", "prop": "lightbulb", "at": "word:<kata>" }.
   doubleTake (menoleh, berpaling, menoleh lagi kaget), slowTurnToCamera (pelan menatap
   penonton), propMalfunction (benda bergetar lalu gagal), squintSuspicious (memicingkan
@@ -124,7 +124,7 @@ ATURAN ADEGAN
 KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
 <!-- CATALOG:START -->
 - background: workshop, street, field, sea, lab, space (malam), home, ancient, industrial,
-  office, exhibitionHall (pameran besi-kaca 1850-an)
+  office, exhibitionHall (pameran besi-kaca 1850-an), hanCourt (istana Tiongkok kuno)
 - pose: idle, walk, run, point, think, shrug, surprised, celebrate, fail, carry, pull,
   build, look-up, sit, hold, ride
 - face: neutral, happy, surprised, worried, thinking, smug, determined, eureka
@@ -136,7 +136,8 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
   patentDoc, scissors, springScissors, paperClip, toothbrush, safetyPin, microwave,
   magnetron, petriDish, fungus, bacteria, pillBottle, burdockBurr, fabricLoop,
   hookLoopFastener, potato, potatoChip, knife, button, umbrella, fork, bicycle, draisine,
-  airplane, wrightFlyer, elevatorPlatform, safetyBrake
+  airplane, wrightFlyer, elevatorPlatform, safetyBrake, clayTablet, papyrusScroll,
+  bambooSlips, paperSheet
 - enter (prop): popIn, slideUp, drawIn, none
 - accent / color: amber, teal, coral
 - camera: pushIn, pullOut, pan, static, tiltUp, trackWith, snapZoom, whipTo
@@ -158,10 +159,11 @@ KATALOG (hanya nilai ini yang valid; disinkronkan dari repo)
 - outfit: none, frockCoat, vest, dress, robe, overalls, flightJacket
 - holds (prop bisa dipegang): wheel, solidWheel, lightbulb, crate, clayPot, stickyNote,
   hammer, book, magnifyingGlass, jacket, patentDoc, scissors, springScissors, toothbrush,
-  petriDish, pillBottle, potato, potatoChip, button, umbrella, fork
+  petriDish, pillBottle, potato, potatoChip, button, umbrella, fork, clayTablet,
+  papyrusScroll, bambooSlips, paperSheet
 - rides (prop bisa dinaiki): bicycle, draisine
-- state (prop: nilai): lightbulb: on/off, umbrella: open/closed, elevatorPlatform: idle/cut,
-  safetyBrake: idle/engaged
+- state (prop: nilai): lightbulb: on/off, jacket: zipped/open/buttoned, button: sewn/loose,
+  umbrella: open/closed, elevatorPlatform: idle/cut, safetyBrake: idle/engaged
 - actions.do: pose, walkTo, pickUp, handTo, putDown, ride, state, move, lookAt, shake
 - composition: presenter, twoShot, overTheShoulder, heroObjectCloseup, characterCloseup,
   wideEstablishing, splitCompare, diagramBoard, crowd, walkAndTalk, timelineStrip,

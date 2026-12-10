@@ -15,7 +15,7 @@ Everything listed here is implemented; anything not listed is not. Rules and ide
 
 ## 2. Catalog
 
-- **background:** `workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`, `ancient`, `industrial`, `office`, `exhibitionHall`
+- **background:** `workshop`, `street`, `field`, `sea`, `lab`, `space`, `home`, `ancient`, `industrial`, `office`, `exhibitionHall`, `hanCourt`
 - **pose:** `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull`, `build`, `look-up`, `sit`, `hold`, `ride`
 - **face:** `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka`
 - **accessory:** `topHat`, `bowler`, `goggles`, `labCoat`, `cap`, `crown`, `toolbelt`, `scarf`, `glasses`, `wig`, `apron`, `flatCap`, `aviatorCap`, `bonnet` (`glasses` = the host)
@@ -61,10 +61,10 @@ Art height is measured from the drawing (`npm run props:measure`). Display size 
 |---|---|---|---|---|---|
 | `wheel` | floating | 1.32 | hold (2 hands) |  | 81 % |
 | `solidWheel` | floating | 1.38 | hold (2 hands) |  | 81 % |
-| `pottersWheel` | grounded | 1.48 | workstation |  | 84.5 % |
+| `pottersWheel` | grounded | 1.48 | workstation |  | 85 % |
 | `clayLump` | grounded | 1.36 | workstation |  | 79.5 % |
 | `sack` | grounded | 1.22 | pullable, shudders on gag |  | 79 % |
-| `rope` | floating | 1 | tether |  | 8 % |
+| `rope` | floating | 1 | tether |  | 9 % |
 | `woodenCart` | grounded | 1.54 |  |  | 69 % |
 | `spokedCart` | grounded | 1.56 |  |  | 68 % |
 | `axle` | floating | 1.38 | halo |  | 75 % |
@@ -78,15 +78,15 @@ Art height is measured from the drawing (`npm run props:measure`). Display size 
 | `book` | floating | 1.12 | hold (2 hands) |  | 57 % |
 | `speechBubble` | floating | 1.1 |  |  | 73 % |
 | `boulder` | grounded | 1.38 | pullable |  | 73 % |
-| `magnifyingGlass` | floating | 1.16 | hold |  | 79.5 % |
+| `magnifyingGlass` | floating | 1.16 | hold |  | 80 % |
 | `zipper` | floating | 1.44 |  |  | 82 % |
 | `claspLocker` | floating | 1.38 | shudders on gag |  | 76 % |
 | `buttonBoot` | grounded | 1.36 |  |  | 82 % |
-| `jacket` | floating | 1.34 | hold (2 hands) |  | 80.5 % |
-| `patentDoc` | floating | 1.24 | hold (2 hands) |  | 81.5 % |
+| `jacket` | floating | 1.34 | hold (2 hands) | zipped / open / buttoned | 81 % |
+| `patentDoc` | floating | 1.24 | hold (2 hands) |  | 82 % |
 | `scissors` | floating | 1.42 | hold |  | 48 % |
 | `springScissors` | floating | 1.42 | hold |  | 47 % |
-| `paperClip` | floating | 1.44 |  |  | 69.5 % |
+| `paperClip` | floating | 1.44 |  |  | 70 % |
 | `toothbrush` | floating | 1.42 | hold |  | 55 % |
 | `safetyPin` | floating | 1.44 |  |  | 53.5 % |
 | `microwave` | grounded | 1.46 |  |  | 65.5 % |
@@ -96,20 +96,24 @@ Art height is measured from the drawing (`npm run props:measure`). Display size 
 | `bacteria` | floating | 1.26 | halo |  | 46.5 % |
 | `pillBottle` | floating | 1.34 | hold |  | 72 % |
 | `burdockBurr` | floating | 1.38 | halo |  | 70 % |
-| `fabricLoop` | floating | 1.32 | halo |  | 39.5 % |
+| `fabricLoop` | floating | 1.32 | halo |  | 40 % |
 | `hookLoopFastener` | floating | 1.44 | halo |  | 63 % |
 | `potato` | floating | 1.26 | hold |  | 67.5 % |
 | `potatoChip` | floating | 1.34 | hold |  | 71 % |
 | `knife` | floating | 1.3 |  |  | 48.5 % |
-| `button` | floating | 1.3 | hold |  | 69 % |
-| `umbrella` | floating | 1.42 | hold | open / closed | 91 % |
-| `fork` | floating | 1.34 | hold |  | 74.5 % |
-| `bicycle` | grounded | 1.54 | ride (pedals) |  | 55.5 % |
-| `draisine` | grounded | 1.52 | ride |  | 59.5 % |
+| `button` | floating | 1.3 | hold | sewn / loose | 69 % |
+| `umbrella` | floating | 1.42 | hold | open / closed | 91.5 % |
+| `fork` | floating | 1.34 | hold |  | 75 % |
+| `bicycle` | grounded | 1.54 | ride (pedals) |  | 56 % |
+| `draisine` | grounded | 1.52 | ride |  | 60 % |
 | `airplane` | floating | 1.56 |  |  | 54.5 % |
-| `wrightFlyer` | floating | 1.56 |  |  | 38.5 % |
+| `wrightFlyer` | floating | 1.56 |  |  | 39 % |
 | `elevatorPlatform` | grounded | 1.56 |  | idle / cut | 87.5 % |
 | `safetyBrake` | floating | 1.42 | halo | idle / engaged | 74 % |
+| `clayTablet` | floating | 1.3 | hold (2 hands) |  | 80.5 % |
+| `papyrusScroll` | floating | 1.3 | hold (2 hands) |  | 59 % |
+| `bambooSlips` | floating | 1.3 | hold (2 hands) |  | 80 % |
+| `paperSheet` | floating | 1.3 | hold (2 hands) |  | 76.5 % |
 
 ### Actions (`actions[].do`, `src/scene/staging.ts`)
 

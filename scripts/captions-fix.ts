@@ -17,7 +17,7 @@ import { appendCaptionLog } from "./lib/caption-log.mjs";
 const argv = process.argv.slice(2);
 const nthIdx = argv.indexOf("--nth");
 const nth = nthIdx >= 0 ? Number(argv[nthIdx + 1]) : 1;
-const [id, from, to] = argv.filter((_, i) => i !== nthIdx && i !== nthIdx + 1);
+const [id, from, to] = nthIdx >= 0 ? argv.filter((_, i) => i !== nthIdx && i !== nthIdx + 1) : argv;
 if (!id || !from || to === undefined) {
   console.error('Usage: npm run captions:fix -- <id> "<from>" "<to>" [--nth N]');
   process.exit(1);

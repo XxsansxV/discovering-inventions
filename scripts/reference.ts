@@ -5,7 +5,7 @@
  *   npm run reference            # write REFERENCE.md
  *   npm run reference -- --check # fail when REFERENCE.md is stale (CI)
  *
- * Sources: src/catalog.ts, src/schema.ts (field types + JSDoc), src/props/meta.ts + bounds.json,
+ * Sources: src/catalog.ts, src/schema.ts (field types + JSDoc), src/props/meta.ts + bounds.ts,
  * src/figures.ts, src/scene/{staging,gags}.ts, src/layout/{stage,compositions}.ts, src/theme.ts,
  * public/music/licenses.md, package.json.
  */
@@ -17,6 +17,7 @@ import { PROP_META, PROP_DISPLAY_CAP } from "../src/props/meta.ts";
 import { FIGURES } from "../src/figures.ts";
 import { ACTION_LABELS } from "../src/scene/staging.ts";
 import { GAG_LABELS } from "../src/scene/gags.ts";
+import { PROP_BOUNDS } from "../src/props/bounds.ts";
 import { COMPOSITION_LABELS } from "../src/layout/compositions.ts";
 import { HUD, SHOT_SCALE } from "../src/layout/stage.ts";
 import { COLORS, LAYOUT, SPRINGS, STROKES } from "../src/theme.ts";
@@ -25,9 +26,7 @@ import { musicCredit } from "./lib/episodes.ts";
 const ROOT = path.join(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "REFERENCE.md");
 const SCHEMA_SRC = fs.readFileSync(path.join(ROOT, "src", "schema.ts"), "utf8");
-const BOUNDS: Record<string, [number, number, number, number]> = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "src", "props", "bounds.json"), "utf8"),
-);
+const BOUNDS = PROP_BOUNDS;
 
 /* ---------------- zod → readable type ---------------- */
 

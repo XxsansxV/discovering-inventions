@@ -1,4 +1,5 @@
 import React from "react";
+import { propStrokeWidth } from "./sizing";
 import { evolvePath } from "@remotion/paths";
 import { getRemotionEnvironment, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { comedicTugCurve } from "../components/Stickman";
@@ -14,6 +15,7 @@ import {
   SpeechBubble,
   StickyNote,
 } from "./editorial";
+import { BambooSlips, ClayTablet, PaperSheet, PapyrusScroll } from "./writing";
 import { Knife, Potato, PotatoChip } from "./food";
 import { Button, Fork, Umbrella } from "./household";
 import { ElevatorPlatform, SafetyBrake } from "./machines";
@@ -67,6 +69,10 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   buttonBoot: ButtonBoot,
   jacket: Jacket,
   patentDoc: PatentDoc,
+  clayTablet: ClayTablet,
+  papyrusScroll: PapyrusScroll,
+  bambooSlips: BambooSlips,
+  paperSheet: PaperSheet,
   scissors: Scissors,
   springScissors: SpringScissors,
   paperClip: PaperClip,
@@ -391,7 +397,7 @@ export const Prop: React.FC<PropProps> = ({
   const tug = shudder ? comedicTugCurve(time) : 0;
   const gagTilt = shudder ? -Math.max(0, (tug - 0.45) / 0.55) * 1.4 : 0;
 
-  const normalizedSw = Math.max(3.4, Math.min(6.2, (5.2 / displaySize) * 200));
+  const normalizedSw = propStrokeWidth(displaySize);
 
   return (
     <div
@@ -440,7 +446,7 @@ export const PropPreview: React.FC<{
   const Drawing = DRAWINGS[name];
   const meta = PROP_META[name];
   if (!Drawing) return null;
-  const normalizedSw = Math.max(3.6, Math.min(6.0, (4.8 / size) * 200));
+  const normalizedSw = propStrokeWidth(size);
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" style={{ overflow: "visible" }}>
       <Drawing

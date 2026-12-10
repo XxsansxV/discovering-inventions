@@ -135,7 +135,7 @@ export const lintScene = (scene: SceneLike, opts: LintOptions = {}): LayoutIssue
     const propItems: Item[] = [];
     allProps.forEach((p, i) => {
       const meta = PROP_META[p.name as keyof typeof PROP_META];
-      if (meta?.tether) return;
+      if (meta?.tether && staging.tether?.rope === i) return; // drawn between the puller's hands
       const st = ps[i];
       const holder = st.holder ? chars.findIndex((c) => c.id === st.holder) : -1;
       if (holder >= 0 && meta?.holdable) {

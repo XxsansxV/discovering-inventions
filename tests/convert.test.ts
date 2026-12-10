@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { propSizeForExtent, propTargetExtent } from "../src/props/sizing.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -129,7 +130,8 @@ test("overrides: keyed patches change content before layout, coordinates win aft
   const s = convert(draft, tokens(words, 500), overrides).script.scenes[0];
   assert.equal(s.characters?.[0].pose, "celebrate");
   assert.equal(s.characters?.[0].x, 0.4); // explicit coordinate beats the 0.30 default
-  assert.equal(s.props?.[0].size, 240); // grounded layout applied because placement changed first
+  // Grounded layout applied because placement changed first: true-scale grounded seed (W18).
+  assert.equal(s.props?.[0].size, propSizeForExtent("gear", propTargetExtent("gear", "grounded")));
   assert.deepEqual(s.fx, ["sparkle"]);
 });
 

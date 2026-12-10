@@ -39,6 +39,7 @@ const BG_LABELS: Record<string, string> = {
   industrial: "Industrial",
   office: "Office",
   exhibitionHall: "Exhibition hall",
+  hanCourt: "Han court",
 };
 
 const SectionTitle: React.FC<{ title: string; count: string; top: number }> = ({

@@ -11,16 +11,14 @@
  *   real trails from the renderer).
  * Anything set explicitly in overrides.json wins.
  */
-import fs from "node:fs";
-import path from "node:path";
+import { PROP_BOUNDS } from "../../src/props/bounds.ts";
+import { PROP_META } from "../../src/props/meta.ts";
 import { CHAPTER_CARD_MS } from "../../src/layout/stage.ts";
 import type { Mood, StoryBeat } from "../../src/catalog.ts";
 
 type Obj = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-const BOUNDS: Record<string, [number, number, number, number]> = JSON.parse(
-  fs.readFileSync(path.join(import.meta.dirname, "..", "..", "src", "props", "bounds.json"), "utf8"),
-);
+const BOUNDS = PROP_BOUNDS;
 
 /** Chapter look per story beat (V16). The loop matches the hook so the replay is seamless. */
 export const BEAT_STYLE: Record<StoryBeat, { accent: "amber" | "teal" | "coral"; mood: Mood }> = {
@@ -56,14 +54,21 @@ export const inferBeats = (scenes: Obj[]): StoryBeat[] => {
   if (breakAt < 0) breakAt = Math.max(1, Math.min(n - 2, Math.round(n * 0.55)));
   while (breakAt > 1 && isHalf(breakAt)) breakAt--;
   let phase: StoryBeat = "setup";
+  let sticky = false;
   let lastStamp: string | undefined;
   scenes.forEach((sc, i) => {
     const authored = sc.beat as StoryBeat | undefined;
     const half = i > 0 && String(sc.id) === `${scenes[i - 1].id}b`;
+    // An authored beat carries on until a new year, a happy/celebrate cue or the last scene.
+    const carry = sticky && i < n - 1 && !(stampKey(sc) && stampKey(sc) !== lastStamp) && !isImpact(sc);
+    if (!authored && !half && !carry) sticky = false;
     if (authored) {
       phase = authored;
+      sticky = authored !== "hook" && authored !== "loop";
     } else if (half) {
       // A split half continues its sentence: same beat as its first half.
+    } else if (carry) {
+      // keep the authored beat
     } else if (i === 0) {
       phase = "hook";
     } else if (i === n - 1 && n > 1) {
@@ -136,12 +141,8 @@ export const applyIdentity = ({ scenes, patches, words }: IdentityInput): string
   const delayed: string[] = [];
   chapters.forEach((ch) => {
     const members = ch.ids.map((id) => scenes.find((s) => s.id === id)!);
-    const head = members[0];
-    // A chapter whose first scene has no headline borrows the first one in the chapter.
-    if (!head.text?.length && ch.beat !== "loop") {
-      const donor = members.find((m) => m.text?.length && !patchOf(m).text);
-      if (donor) head.text = donor.text;
-    }
+    // A chapter start without a headline stays without one: a later scene's headline describes
+    // that later scene, not this one (the year stamp alone still makes a card).
     members.forEach((m, k) => {
       const patch = patchOf(m);
       const keep = k === 0 && ch.beat !== "loop";
@@ -249,11 +250,13 @@ export const applyIdentity = ({ scenes, patches, words }: IdentityInput): string
   return notes;
 };
 
-/** A hero tall enough for a tilt: measured art taller than wide and filling the viewBox. */
+/** A hero tall enough for a tilt: tall in real life (≥ 1.2 m) and drawn taller than wide. */
 const isTall = (sc: Obj): boolean => {
   const hero = ((sc.props ?? []) as Obj[])[0];
   const b = hero && BOUNDS[hero.name];
-  return Boolean(b && b[3] - b[1] >= 0.8 && (b[3] - b[1]) / (b[2] - b[0]) >= 1.05);
+  if (!hero) return false;
+  const cm = PROP_META[hero.name as keyof typeof PROP_META]?.worldCm ?? 0;
+  return Boolean(b && cm >= 120 && b[3] - b[1] >= 0.8 && (b[3] - b[1]) / (b[2] - b[0]) >= 1.05);
 };
 
 /** The scene's accent moment: its first beat, else the longest word in its middle stretch. */

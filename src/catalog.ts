@@ -22,6 +22,8 @@ export const BACKGROUND_NAMES = [
   "office",
   /** Landmark: a mid-19th-century iron-and-glass exhibition hall (New York Crystal Palace, 1853). */
   "exhibitionHall",
+  /** Landmark: a Han-dynasty palace courtyard (China, ~200 SM – 220 M): tiled roofs, red columns, moon gate. */
+  "hanCourt",
 ] as const;
 export type BackgroundName = (typeof BACKGROUND_NAMES)[number];
 
@@ -127,6 +129,10 @@ export const PROP_NAMES = [
   "wrightFlyer",
   "elevatorPlatform",
   "safetyBrake",
+  "clayTablet",
+  "papyrusScroll",
+  "bambooSlips",
+  "paperSheet",
 ] as const;
 export type PropName = (typeof PROP_NAMES)[number];
 
@@ -221,7 +227,7 @@ export const ACTION_KINDS = ["pose", "walkTo", "pickUp", "handTo", "putDown", "r
 export type ActionKind = (typeof ACTION_KINDS)[number];
 
 /** Prop states (REFACTOR_NOTES V5); each prop lists the ones it draws in src/props/meta.ts. */
-export const PROP_STATES = ["open", "closed", "on", "off", "idle", "engaged", "cut"] as const;
+export const PROP_STATES = ["open", "closed", "on", "off", "idle", "engaged", "cut", "loose", "sewn", "zipped", "buttoned"] as const;
 export type PropState = (typeof PROP_STATES)[number];
 
 /** Named stage compositions (REFACTOR_NOTES V1, V2, V11, V12, V14); see src/layout/compositions.ts. */

@@ -16,7 +16,7 @@ export type BackgroundProps = {
 };
 
 /** Sets open to the sky: rain falls here; indoors it only greys the light. */
-const OUTDOOR = new Set<BackgroundName>(["street", "field", "sea", "ancient", "space"]);
+const OUTDOOR = new Set<BackgroundName>(["street", "field", "sea", "ancient", "space", "hanCourt"]);
 
 const softAccent = (accent: ColorName): string => {
   if (accent === "teal") return TONES.tealSoft;
@@ -1273,6 +1273,94 @@ const ExhibitionHall: React.FC<BackgroundProps> = ({ accent = "amber", parallax 
   );
 };
 
+/**
+ * Landmark (V7): a Han-dynasty palace courtyard. Pale sky over a sweeping tiled roof line (kept
+ * above the stage but low-contrast in the text band), red lacquer columns, a round moon gate,
+ * hanging lanterns and a stone-paved court.
+ */
+const HanCourt: React.FC<BackgroundProps> = ({ accent = "coral", parallax = 0, weather = "clear" }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const accentColor = COLORS[accent];
+  const lacquer = COLORS.coral;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
+      <Svg>
+        <rect x={0} y={0} width={1080} height={1358} fill={TONES.paperLight} opacity={0.5} />
+        {weather !== "rain" && <circle cx={880} cy={150} r={64} fill={TONES.amberSoft} />}
+
+        {/* Far plane: distant mountains and a pagoda silhouette, pure tone */}
+        <g transform={`translate(${parallax * 8} 0)`} fill={TONES.paperWarm}>
+          <path d="M -40 900 L 150 700 L 300 820 L 470 640 L 640 830 L 820 700 L 1120 900 Z" opacity={0.75} />
+          <g opacity={0.9}>
+            <rect x={850} y={660} width={50} height={220} />
+            {[0, 1, 2].map((i) => (
+              <path key={i} d={`M ${820 - i * 4} ${700 + i * 70} L ${930 + i * 4} ${700 + i * 70} L 905 ${680 + i * 70} L 845 ${680 + i * 70} Z`} />
+            ))}
+          </g>
+        </g>
+
+        {/* Mid plane: courtyard wall with a moon gate, pavilion roof and red columns */}
+        <g transform={`translate(${parallax * 18} 0)`}>
+          <rect x={-60} y={930} width={1200} height={428} fill={TONES.paperWarm} stroke={TONES.inkFaint} strokeWidth={3.5} />
+          {/* Wall coping tiles */}
+          <rect x={-60} y={910} width={1200} height={26} rx={6} fill={TONES.inkMuted} opacity={0.55} />
+          {/* Moon gate */}
+          <circle cx={540} cy={1150} r={150} fill={TONES.paperLight} stroke={TONES.inkSoft} strokeWidth={4.5} />
+          <rect x={360} y={1290} width={360} height={70} fill={TONES.paperWarm} />
+          <line x1={390} y1={1290} x2={690} y2={1290} stroke={TONES.inkSoft} strokeWidth={4} />
+          <path d="M 470 1250 Q 540 1180 610 1250" fill="none" stroke={TONES.inkFaint} strokeWidth={3} />
+          {/* Pavilion on the left: sweeping roof, two red columns */}
+          <g>
+            <path d="M -40 812 Q 150 840 330 790 L 300 850 L -20 850 Z" fill={TONES.inkSoft} opacity={0.82} />
+            <path d="M -40 812 Q 150 840 330 790" fill="none" stroke={TONES.inkSoft} strokeWidth={5} strokeLinecap="round" />
+            <g stroke={TONES.paperDeep} strokeWidth={3} opacity={0.5}>
+              {Array.from({ length: 9 }, (_, i) => (
+                <line key={i} x1={-10 + i * 36} y1={822} x2={-6 + i * 36} y2={848} />
+              ))}
+            </g>
+            <rect x={20} y={850} width={26} height={508} fill={lacquer} opacity={0.8} stroke={TONES.inkSoft} strokeWidth={3} />
+            <rect x={250} y={850} width={26} height={508} fill={lacquer} opacity={0.8} stroke={TONES.inkSoft} strokeWidth={3} />
+            <rect x={10} y={850} width={276} height={22} fill={TONES.paperDeep} stroke={TONES.inkSoft} strokeWidth={3} />
+          </g>
+          {/* Right: a red column pair and a tiled eave */}
+          <path d="M 760 842 Q 930 870 1120 830 L 1120 880 L 780 880 Z" fill={TONES.inkSoft} opacity={0.82} />
+          <rect x={820} y={880} width={26} height={478} fill={lacquer} opacity={0.8} stroke={TONES.inkSoft} strokeWidth={3} />
+          <rect x={1020} y={880} width={26} height={478} fill={lacquer} opacity={0.8} stroke={TONES.inkSoft} strokeWidth={3} />
+        </g>
+
+        {/* Hanging lanterns under the eaves, a gentle sway */}
+        {[
+          { x: 150, y: 872, ph: 0 },
+          { x: 930, y: 900, ph: 1.4 },
+        ].map((l, i) => (
+          <g key={i} transform={`translate(${parallax * 24} 0) rotate(${Math.sin(t * 0.9 + l.ph) * 3} ${l.x} ${l.y})`}>
+            <line x1={l.x} y1={l.y} x2={l.x} y2={l.y + 40} stroke={TONES.inkSoft} strokeWidth={3} />
+            <ellipse cx={l.x} cy={l.y + 74} rx={30} ry={36} fill={accentColor} opacity={0.85} stroke={TONES.inkSoft} strokeWidth={3} />
+            <rect x={l.x - 16} y={l.y + 36} width={32} height={8} rx={2} fill={TONES.inkSoft} />
+            <rect x={l.x - 16} y={l.y + 104} width={32} height={8} rx={2} fill={TONES.inkSoft} />
+            <line x1={l.x} y1={l.y + 112} x2={l.x} y2={l.y + 134} stroke={accentColor} strokeWidth={4} strokeLinecap="round" />
+          </g>
+        ))}
+
+        {/* Near plane: stone-paved court aligned with groundY = 0.735 */}
+        <g transform={`translate(${parallax * 30} 0)`}>
+          <rect x={-120} y={1358} width={1320} height={600} fill={TONES.paperDeep} opacity={0.6} />
+          <line x1={-120} y1={1358} x2={1200} y2={1358} stroke={TONES.inkSoft} strokeWidth={4} opacity={0.65} />
+          {Array.from({ length: 4 }, (_, r) => (
+            <line key={`r${r}`} x1={-120} y1={1420 + r * 90} x2={1200} y2={1420 + r * 90} stroke={TONES.inkFaint} strokeWidth={2.5} opacity={0.5} />
+          ))}
+          {Array.from({ length: 9 }, (_, i) => (
+            <path key={i} d={`M ${i * 150 - 60} 1358 L ${i * 165 - 160} 1940`} stroke={TONES.inkFaint} strokeWidth={2.5} opacity={0.45} />
+          ))}
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
 const REGISTRY: Record<BackgroundName, React.FC<BackgroundProps>> = {
   workshop: Workshop,
   street: Street,
@@ -1285,6 +1373,7 @@ const REGISTRY: Record<BackgroundName, React.FC<BackgroundProps>> = {
   industrial: Industrial,
   office: Office,
   exhibitionHall: ExhibitionHall,
+  hanCourt: HanCourt,
 };
 
 /** Falling rain (V7 weather): flat diagonal strokes, deterministic per frame. */

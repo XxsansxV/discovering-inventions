@@ -7,6 +7,7 @@
  *
  * Coordinates: px in the 1080×1920 frame unless named `*Frac`.
  */
+import { propBounds } from "../props/sizing.ts";
 import { PROP_META, propDisplaySize } from "../props/meta.ts";
 import { POSES } from "../components/Stickman/poses.ts";
 import { LAYOUT } from "../theme.ts";
@@ -195,16 +196,19 @@ export const propCenter = (p: PropLike, stackOffsetPx = 0) => {
 };
 
 /** Visible body box of a prop in world px (before the camera). */
-export const propBox = (p: PropLike): Rect => {
+export const propBox = (p: PropLike & { flip?: boolean }): Rect => {
   const meta = PROP_META[p.name as keyof typeof PROP_META];
-  const { centerX, centerY, displaySize, placement } = propCenter(p);
-  const bodyH = displaySize * (meta?.bodyHeightFrac ?? 0.7);
-  const bodyW = displaySize * 0.82;
+  const { centerX, centerY, displaySize: d, placement } = propCenter(p);
+  // The measured art (W18), mirrored when the prop is flipped; grounded art sits on its ground line.
+  const [bx0, by0, bx1, by1] = propBounds(p.name);
+  const [l, r] = p.flip ? [1 - bx1, 1 - bx0] : [bx0, bx1];
+  const x0 = centerX + (l - 0.5) * d;
+  const x1 = centerX + (r - 0.5) * d;
   if (placement === "grounded" && meta) {
-    const bottom = centerY + (meta.groundBottomFrac - 0.5) * displaySize;
-    return { x0: centerX - bodyW / 2, y0: bottom - bodyH, x1: centerX + bodyW / 2, y1: bottom };
+    const bottom = centerY + (meta.groundBottomFrac - 0.5) * d;
+    return { x0, y0: bottom - (meta.groundBottomFrac - by0) * d, x1, y1: bottom };
   }
-  return rect(centerX, centerY, bodyW, bodyH);
+  return { x0, y0: centerY + (by0 - 0.5) * d, x1, y1: centerY + (by1 - 0.5) * d };
 };
 
 /* ------------------------------------------------------------------ */

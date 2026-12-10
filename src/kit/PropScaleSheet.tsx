@@ -3,6 +3,7 @@
  * the host at scale 1, inside a real 1080×1920 frame. Shows at a glance which props read too small
  * or too big against a person, and how the display cap and heroBoost treat each drawing.
  */
+import { propSizeForExtent, propTargetExtent } from "../props/sizing";
 import React from "react";
 import { AbsoluteFill, CalculateMetadataFunction, Sequence } from "remotion";
 import { Background } from "../components/Backgrounds";
@@ -20,13 +21,9 @@ const PAD = 40;
 const HEADER = 110;
 const LABEL = 44;
 
-/** The engine's default seed size (scripts/lib/layout.ts) for a lone prop beside the host. */
-const seedSize = (name: (typeof PROP_NAMES)[number]) => {
-  const m = PROP_META[name];
-  if (m.defaultPlacement === "grounded") return 240;
-  if (["wrightFlyer", "airplane", "bicycle", "draisine"].includes(name)) return 290;
-  return ["questionMark", "lightbulb", "gear", "book", "speechBubble"].includes(name) ? 130 : 185;
-};
+/** The engine's seed size for a lone prop beside the host (src/props/sizing.ts, W18). */
+const seedSize = (name: (typeof PROP_NAMES)[number]) =>
+  propSizeForExtent(name, propTargetExtent(name, PROP_META[name].defaultPlacement));
 
 const rows = Math.ceil(PROP_NAMES.length / COLS);
 export const calculatePropScaleMetadata: CalculateMetadataFunction<Record<string, unknown>> = async () => ({
@@ -42,7 +39,7 @@ export const PropScaleSheet: React.FC = () => (
       KIT · PROPS AT LAYOUT SCALE
     </div>
     <div style={{ position: "absolute", left: PAD, top: 78, fontFamily: FONTS.body, fontWeight: 600, fontSize: 18, color: TONES.inkSoft }}>
-      Each prop at its default seed size beside the host (scale 1) · label: seed size → on-screen px (cap 480) · placement
+      Each prop at its seed size beside the host (scale 1): true scale when grounded, readable when floating · label: seed size → on-screen px (cap 480) · placement
     </div>
     {PROP_NAMES.map((name, i) => {
       const size = seedSize(name);

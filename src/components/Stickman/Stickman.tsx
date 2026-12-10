@@ -1,4 +1,5 @@
 import React from "react";
+import { GAIT_SINK, gaitFoot, STRIDE_UNITS } from "./gait.ts";
 import { Easing, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, LAYOUT, MOTION, SPRINGS, STROKES } from "../../theme";
 import { BodyAccessories, BehindHeadAccessory, HeadAccessories, type AccessoryName } from "./accessories";
@@ -20,8 +21,6 @@ const SHIN = 95;
 const HEAD_OFFSET = 53;
 const HIP_OFFSET = 9;
 const FOOT_LENGTH = 22;
-/** Rig units per full walk cycle (shared with src/scene/staging.ts). */
-const STRIDE_UNITS = 260;
 
 const deg = (d: number) => (d * Math.PI) / 180;
 const vec = (angle: number) => ({ x: Math.sin(deg(angle)), y: Math.cos(deg(angle)) });
@@ -415,7 +414,18 @@ const solveStickmanSkeleton = ({
     }
   }
 
-  if (animate && p.cycle) {
+  // A walk that travels plants its feet (V-motion: no sliding): each foot is locked to the floor
+  // for half the cycle, moving back exactly as fast as the body moves forward, then IK swings it.
+  const plantedWalk = animate && p.cycle === "walk" && gaitPx !== undefined;
+  const gaitCycles = plantedWalk ? gaitPx / (STRIDE_UNITS * rigScale) : 0;
+  if (plantedWalk) {
+    const theta = gaitCycles * Math.PI * 2;
+    const arm = Math.cos(theta) * 16;
+    p.armFar = [p.armFar[0] - arm, p.armFar[1] - arm * 0.6];
+    p.armNear = [p.armNear[0] + arm, p.armNear[1] + arm * 0.6];
+    // Lower a little so the stride is reachable; rise over each planted foot.
+    p.pelvis = [p.pelvis[0], p.pelvis[1] + GAIT_SINK - Math.abs(Math.sin(theta)) * 4];
+  } else if (animate && p.cycle) {
     const isRun = p.cycle === "run";
     const amp = isRun ? 30 : 20;
     const freq = isRun ? 2.25 : 1.7;
@@ -500,7 +510,10 @@ const solveStickmanSkeleton = ({
   let farLeg: { hip: { x: number; y: number }; knee: { x: number; y: number }; ankle: { x: number; y: number } };
   let nearLeg: { hip: { x: number; y: number }; knee: { x: number; y: number }; ankle: { x: number; y: number } };
 
-  if (useFootLockIK) {
+  if (plantedWalk) {
+    farLeg = solveLegIK(farHip, gaitFoot(gaitCycles, pelvis.x - HIP_OFFSET), -1);
+    nearLeg = solveLegIK(nearHip, gaitFoot(gaitCycles + 0.5, pelvis.x + HIP_OFFSET), -1);
+  } else if (useFootLockIK) {
     const tAnchor = Math.min(1, Math.max(0, progress));
     const farFootX = stanceFootX(fromDef, -1) * (1 - tAnchor) + stanceFootX(toDef, -1) * tAnchor;
     const nearFootX = stanceFootX(fromDef, 1) * (1 - tAnchor) + stanceFootX(toDef, 1) * tAnchor;

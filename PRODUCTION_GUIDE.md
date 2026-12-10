@@ -50,13 +50,13 @@ Add yourself as `owner` of the episode in `EPISODES.notes.json`, then `npm run e
 
 ### Step 3: build new props (only if the draft lists `newAssets`)
 
-1. Add the name to `PROP_NAMES` in `src/catalog.ts`, its data and capabilities to `src/props/meta.ts`, and the drawing to a module in `src/props/` (standard: AGENTS.md §5).
+1. Add the name to `PROP_NAMES` in `src/catalog.ts`, its data and capabilities to `src/props/meta.ts`, and the drawing to a module in `src/props/` (standard: AGENTS.md §5). `worldCm` (the object's longest real dimension in cm; 0 for symbols) is required: the layout sizes every prop from it, so a button is drawn smaller than a bicycle without per-prop tuning. Changeable looks go in `states` (the first is the default).
 2. Run:
 
 ```bash
 npm run catalog          # updates the prompt's KATALOG block
 npm run reference        # updates REFERENCE.md
-npm run props:measure    # measures the drawing, reports wrong groundBottomFrac / bodyHeightFrac
+npm run props:measure    # measures the drawing into src/props/bounds.ts, reports wrong groundBottomFrac / bodyHeightFrac
 npx remotion studio      # look at Kit-Props and Kit-PropScale (prop beside the host)
 ```
 

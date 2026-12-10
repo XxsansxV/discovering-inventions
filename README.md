@@ -44,7 +44,7 @@ Local only (gitignored): voice recordings in any format, `public/videos/**/.cach
 - `src/catalog.ts`: every allowed value. `src/schema.ts`: zod schemas for draft, overrides and script, plus the audits.
 - `src/VideoComposition.tsx`: the generic `Video` composition, driven by `script.json`.
 - `src/components/`: Stickman rig and silhouettes, backgrounds, captions, year stamp, callouts, image frame, FX, transitions, composition furniture.
-- `src/props/`: prop drawings (`200×200`), `meta.ts` (layout data and capabilities), `bounds.json` (measured art).
+- `src/props/`: prop drawings (`200×200`), `meta.ts` (layout data, capabilities and real-world size `worldCm`), `bounds.ts` (measured art), `sizing.ts` (real size → on-screen size).
 - `src/scene/`: staging (holds, rides, beat timeline, prop states) and gags. `src/layout/`: shared stage geometry, compositions, collision and readability lint.
 - `src/kit/`: QA sheets (`Kit-ContactSheet`, `Kit-Props`, `Kit-PropScale`, `Kit-Figures`, `Video-QASheet`, …).
 - `scripts/`: the CLI tools (`convert`, `validate`, `transcribe`, `produce`, `image-fetch`, `episodes`, `reference`, `props-measure`, …); shared logic in `scripts/lib/`.

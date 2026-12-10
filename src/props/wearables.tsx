@@ -1,7 +1,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { COLORS, TONES } from "../theme";
-import { DiagramHalo, mkStroke, type DrawingProps } from "./shared";
+import { DiagramHalo, mkStroke, type DrawingProps, stateMix } from "./shared";
 
 /** Interlocking-teeth modern zipper with animated slider zipping smoothly closed. */
 export const Zipper: React.FC<DrawingProps> = ({ accent, sw, localFrame, showHalo }) => {
@@ -225,43 +225,54 @@ export const ButtonBoot: React.FC<DrawingProps> = ({ accent, sw }) => {
   );
 };
 
-/** Flat-2D everyday jacket with prominent front zipper track & pull tab. */
-export const Jacket: React.FC<DrawingProps> = ({ accent, sw, time }) => {
+/**
+ * Flat-2D everyday jacket. "zipped" (default): front zipper track & pull tab. "open" / "buttoned":
+ * a button-front coat whose fronts close and whose three buttons land in their holes.
+ */
+export const Jacket: React.FC<DrawingProps> = ({ accent, sw, time, state, fromState, stateT }) => {
   const s = mkStroke(sw);
   const bob = Math.sin(time * 2.0) * 3.5;
+  const buttonFront = state === "open" || state === "buttoned";
+  const closed = buttonFront ? stateMix("buttoned", state, fromState, stateT ?? 1, 0) : 1;
+  const gap = 26 * (1 - Math.min(1, closed));
+  const buttonYs = [80, 108, 136];
   return (
     <g transform={`translate(0 ${bob})`}>
       <ellipse cx={100} cy={184} rx={56} ry={9} fill={COLORS.ink} opacity={0.12} />
-      <path
-        d="M 54 48 L 22 106 L 44 120 L 62 84 Z"
-        fill={accent}
-        {...s}
-      />
-      <path
-        d="M 146 48 L 178 106 L 156 120 L 138 84 Z"
-        fill={accent}
-        {...s}
-      />
-      <path
-        d="M 54 48 L 80 34 L 120 34 L 146 48 L 142 164 L 58 164 Z"
-        fill={accent}
-        {...s}
-      />
-      <rect x={64} y={54} width={72} height={102} rx={6} fill={TONES.paperLight} opacity={0.22} />
-      <path d="M 80 34 L 100 58 L 72 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
-      <path d="M 120 34 L 100 58 L 128 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
-      <rect x={58} y={154} width={84} height={14} rx={4} fill={COLORS.ink} />
-      <line x1={100} y1={56} x2={100} y2={164} stroke={COLORS.ink} strokeWidth={sw * 1.3} />
-      <line
-        x1={100}
-        y1={58}
-        x2={100}
-        y2={156}
-        stroke={TONES.paperLight}
-        strokeWidth={sw * 0.7}
-        strokeDasharray="6 6"
-      />
-      <rect x={95} y={64} width={10} height={15} rx={3} fill={COLORS.amber} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+      <path d="M 54 48 L 22 106 L 44 120 L 62 84 Z" fill={accent} {...s} />
+      <path d="M 146 48 L 178 106 L 156 120 L 138 84 Z" fill={accent} {...s} />
+      {buttonFront ? (
+        <>
+          {/* Shirt showing between the open fronts */}
+          <rect x={86} y={44} width={28} height={118} fill={TONES.paperLight} {...s} strokeWidth={sw * 0.6} />
+          {/* Right front (buttonholes along its edge), then the left front with the buttons on top */}
+          <path d={`M 100 34 L 120 34 L 146 48 L 142 164 L ${96 + gap / 2} 164 L ${96 + gap / 2} 58 Z`} fill={accent} {...s} />
+          {buttonYs.map((y) => (
+            <rect key={`h${y}`} x={98 + gap / 2} y={y - 3} width={12} height={6} rx={3} fill={COLORS.ink} opacity={0.75} />
+          ))}
+          <path d={`M 54 48 L 80 34 L 100 34 L ${104 - gap / 2} 58 L ${104 - gap / 2} 164 L 58 164 Z`} fill={accent} {...s} />
+          {buttonYs.map((y) => (
+            <g key={`b${y}`} transform={`translate(${104 - gap / 2} ${y})`}>
+              <circle r={7.5} fill={TONES.paperLight} {...s} strokeWidth={sw * 0.6} />
+              <path d="M -2.5 -2.5 L 2.5 2.5 M 2.5 -2.5 L -2.5 2.5" stroke={COLORS.ink} strokeWidth={sw * 0.35} strokeLinecap="round" />
+            </g>
+          ))}
+          <path d="M 80 34 L 100 58 L 72 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
+          <path d="M 120 34 L 100 58 L 128 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
+          <rect x={58} y={154} width={84} height={14} rx={4} fill={COLORS.ink} />
+        </>
+      ) : (
+        <>
+          <path d="M 54 48 L 80 34 L 120 34 L 146 48 L 142 164 L 58 164 Z" fill={accent} {...s} />
+          <rect x={64} y={54} width={72} height={102} rx={6} fill={TONES.paperLight} opacity={0.22} />
+          <path d="M 80 34 L 100 58 L 72 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
+          <path d="M 120 34 L 100 58 L 128 56 Z" fill={TONES.paperLight} {...s} strokeWidth={sw * 0.8} />
+          <rect x={58} y={154} width={84} height={14} rx={4} fill={COLORS.ink} />
+          <line x1={100} y1={56} x2={100} y2={164} stroke={COLORS.ink} strokeWidth={sw * 1.3} />
+          <line x1={100} y1={58} x2={100} y2={156} stroke={TONES.paperLight} strokeWidth={sw * 0.7} strokeDasharray="6 6" />
+          <rect x={95} y={64} width={10} height={15} rx={3} fill={COLORS.amber} stroke={COLORS.ink} strokeWidth={sw * 0.65} />
+        </>
+      )}
       <path d="M 68 122 L 84 128 M 132 122 L 116 128" fill="none" stroke={COLORS.ink} strokeWidth={sw * 0.85} strokeLinecap="round" />
     </g>
   );
