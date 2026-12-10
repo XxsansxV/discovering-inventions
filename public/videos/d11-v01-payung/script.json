@@ -43,8 +43,8 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 185,
           "delay": 4
         }
@@ -78,7 +78,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.19,
           "scale": 0.95,
           "fromPose": "surprised"
         },
@@ -101,7 +101,7 @@
           "enter": "slideUp",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -143,8 +143,8 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 185,
           "delay": 4
         }
@@ -176,7 +176,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.19,
           "scale": 0.95,
           "fromPose": "look-up"
         },
@@ -199,7 +199,7 @@
           "enter": "drawIn",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -243,7 +243,7 @@
           "accessories": [
             "crown"
           ],
-          "x": 0.68,
+          "x": 0.65,
           "scale": 0.95,
           "flip": true,
           "fromPose": "idle"
@@ -255,7 +255,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -268,9 +268,9 @@
           "text": "STATUS SOSIAL",
           "color": "amber",
           "targetX": 0.45,
-          "targetY": 0.477,
-          "labelX": 0.43,
-          "labelY": 0.32
+          "targetY": 0.517,
+          "labelX": 0.2,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
@@ -308,8 +308,8 @@
           "name": "umbrella",
           "enter": "slideUp",
           "color": "coral",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 185,
           "delay": 4
         }
@@ -353,8 +353,8 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 185,
           "delay": 4
         }
@@ -411,7 +411,7 @@
           "enter": "slideUp",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -443,7 +443,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.19,
           "scale": 0.95,
           "fromPose": "walk"
         },
@@ -467,7 +467,7 @@
           "enter": "popIn",
           "color": "teal",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -522,7 +522,7 @@
           "enter": "slideUp",
           "color": "coral",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -564,8 +564,8 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 185,
           "delay": 4
         }
@@ -607,8 +607,8 @@
           "name": "umbrella",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 185,
           "delay": 4
         }

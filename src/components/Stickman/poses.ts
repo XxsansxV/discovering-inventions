@@ -48,7 +48,7 @@ export type Pose = {
   activity: PoseActivity;
 };
 
-import { POSE_NAMES, type PoseName } from "../../catalog";
+import { POSE_NAMES, type PoseName } from "../../catalog.ts";
 
 export { POSE_NAMES };
 export type { PoseName };

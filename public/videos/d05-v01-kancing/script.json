@@ -43,8 +43,8 @@
           "name": "jacket",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.54,
-          "y": 0.5,
+          "x": 0.56,
+          "y": 0.56,
           "size": 175,
           "delay": 4
         },
@@ -52,8 +52,8 @@
           "name": "button",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.64,
-          "y": 0.36,
+          "x": 0.66,
+          "y": 0.46,
           "size": 145,
           "delay": 8
         }
@@ -110,7 +110,7 @@
           "enter": "slideUp",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -157,7 +157,7 @@
             "scarf"
           ],
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 0.874,
           "flip": true,
           "fromPose": "build"
         }
@@ -168,7 +168,7 @@
           "enter": "none",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -223,7 +223,7 @@
           "enter": "popIn",
           "color": "teal",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -257,7 +257,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.19,
           "scale": 0.95,
           "fromPose": "look-up"
         },
@@ -269,8 +269,8 @@
           "accessories": [
             "crown"
           ],
-          "x": 0.68,
-          "scale": 0.95,
+          "x": 0.62,
+          "scale": 0.798,
           "flip": true
         }
       ],
@@ -280,7 +280,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.44,
-          "y": 0.52,
+          "y": 0.56,
           "size": 165,
           "delay": 4
         },
@@ -288,9 +288,9 @@
           "name": "jacket",
           "enter": "none",
           "color": "teal",
-          "x": 0.56,
-          "y": 0.38,
-          "size": 140,
+          "x": 0.48,
+          "y": 0.49,
+          "size": 126,
           "delay": 8
         }
       ],
@@ -302,14 +302,14 @@
           "text": "HIASAN",
           "color": "amber",
           "targetX": 0.44,
-          "targetY": 0.5,
-          "labelX": 0.42,
-          "labelY": 0.32
+          "targetY": 0.54,
+          "labelX": 0.2,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
       "camera": "pullOut",
-      "shot": "medium",
+      "shot": "closeup",
       "fx": [
         "sparkle"
       ],
@@ -355,7 +355,7 @@
           "enter": "popIn",
           "color": "coral",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 130,
           "delay": 4
         }
@@ -391,7 +391,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.19,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -403,8 +403,8 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.68,
-          "scale": 0.95,
+          "x": 0.65,
+          "scale": 0.722,
           "flip": true
         }
       ],
@@ -414,7 +414,7 @@
           "enter": "drawIn",
           "color": "teal",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 175,
           "delay": 4
         }
@@ -427,22 +427,22 @@
           "text": "KERANG",
           "color": "amber",
           "targetX": 0.42,
-          "targetY": 0.479,
-          "labelX": 0.26,
-          "labelY": 0.32
+          "targetY": 0.519,
+          "labelX": 0.48,
+          "labelY": 0.41
         },
         {
           "text": "LUBANG JAHIT",
           "color": "teal",
           "targetX": 0.48,
-          "targetY": 0.539,
-          "labelX": 0.52,
-          "labelY": 0.37
+          "targetY": 0.579,
+          "labelX": 0.2,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "closeup",
       "fx": [
         "sparkle"
       ],
@@ -478,7 +478,7 @@
             "apron"
           ],
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 0.874,
           "flip": true
         }
       ],
@@ -488,7 +488,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.44,
-          "y": 0.52,
+          "y": 0.56,
           "size": 165,
           "delay": 4
         },
@@ -497,7 +497,7 @@
           "enter": "none",
           "color": "teal",
           "x": 0.56,
-          "y": 0.38,
+          "y": 0.46,
           "size": 140,
           "delay": 8
         }
@@ -531,7 +531,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.19,
           "scale": 0.95,
           "fromPose": "look-up"
         },
@@ -543,8 +543,8 @@
           "accessories": [
             "apron"
           ],
-          "x": 0.68,
-          "scale": 0.95,
+          "x": 0.65,
+          "scale": 0.798,
           "flip": true,
           "fromPose": "build"
         }
@@ -555,7 +555,7 @@
           "enter": "popIn",
           "color": "coral",
           "x": 0.44,
-          "y": 0.52,
+          "y": 0.56,
           "size": 165,
           "delay": 4
         },
@@ -563,8 +563,8 @@
           "name": "jacket",
           "enter": "none",
           "color": "amber",
-          "x": 0.56,
-          "y": 0.38,
+          "x": 0.6,
+          "y": 0.49,
           "size": 140,
           "delay": 8
         }
@@ -577,14 +577,14 @@
           "text": "LUBANG KANCING",
           "color": "coral",
           "targetX": 0.44,
-          "targetY": 0.5,
-          "labelX": 0.42,
-          "labelY": 0.32
+          "targetY": 0.54,
+          "labelX": 0.2,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "closeup",
       "fx": [
         "sparkle"
       ],
@@ -630,7 +630,7 @@
           "enter": "slideUp",
           "color": "amber",
           "x": 0.44,
-          "y": 0.52,
+          "y": 0.56,
           "size": 165,
           "delay": 4
         },
@@ -639,7 +639,7 @@
           "enter": "popIn",
           "color": "teal",
           "x": 0.56,
-          "y": 0.38,
+          "y": 0.46,
           "size": 140,
           "delay": 8
         }
@@ -696,7 +696,7 @@
           "enter": "popIn",
           "color": "teal",
           "x": 0.44,
-          "y": 0.52,
+          "y": 0.56,
           "size": 165,
           "delay": 4
         },
@@ -705,7 +705,7 @@
           "enter": "none",
           "color": "amber",
           "x": 0.56,
-          "y": 0.38,
+          "y": 0.46,
           "size": 140,
           "delay": 8
         }
@@ -749,8 +749,8 @@
           "name": "button",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 185,
           "delay": 4
         }
@@ -806,7 +806,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.44,
-          "y": 0.52,
+          "y": 0.56,
           "size": 165,
           "delay": 4
         },
@@ -815,7 +815,7 @@
           "enter": "popIn",
           "color": "teal",
           "x": 0.56,
-          "y": 0.38,
+          "y": 0.46,
           "size": 140,
           "delay": 8
         }

@@ -19,6 +19,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { auditDraft, auditScript, OverridesSchema, zodIssues, type Issue, type Overrides } from "../src/schema.ts";
 import { effectiveDraft } from "./lib/overrides.ts";
+import { layoutIssues } from "../src/layout/lint.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VIDEOS_DIR = path.join(REPO_ROOT, "public", "videos");
@@ -63,9 +64,14 @@ export const validateFolder = (dir: string): Record<string, Issue[]> => {
   const scriptPath = path.join(dir, "script.json");
   if (fs.existsSync(scriptPath)) {
     const { data, error } = readJson(scriptPath);
-    results["script.json"] = error
-      ? [{ level: "error", path: "(file)", message: error }]
-      : auditScript(data, { folderId }).issues;
+    if (error) results["script.json"] = [{ level: "error", path: "(file)", message: error }];
+    else {
+      const audit = auditScript(data, { folderId }).issues;
+      // Layout collisions: errors for generated scripts (the engine guarantees none), warnings for legacy ones.
+      const generated = fs.existsSync(path.join(dir, "draft.json"));
+      const layout = audit.some((i) => i.level === "error") ? [] : layoutIssues(data, generated ? "error" : "warning");
+      results["script.json"] = [...audit, ...layout];
+    }
   }
 
   if (Object.keys(results).length === 0) {

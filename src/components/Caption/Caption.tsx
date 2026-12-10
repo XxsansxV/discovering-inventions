@@ -230,7 +230,7 @@ export const Caption: React.FC<CaptionProps> = ({
           boxShadow: CARD_SHADOW,
           border: `4px solid ${COLORS.ink}`,
           transform: `scale(${pageScale})`,
-          transformOrigin: "center bottom",
+          transformOrigin: y !== undefined ? "center top" : "center bottom",
         }}
       >
         {page.tokens.map((token, index) => {

@@ -56,7 +56,7 @@ Align scene cuts to sentence/clause breaks from `captions.json` (each scene **2�
 | **Stickman Poses (14)** | `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull`, `build`, `look-up`, `sit` |
 | **Stickman Faces (8)** | `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka` |
 | **Accessories (11)** | `glasses` *(Host)*, `topHat`, `bowler`, `goggles`, `labCoat`, `cap`, `crown`, `toolbelt`, `scarf`, `wig`, `apron` |
-| **Props** | See `PROP_NAMES` in `src/catalog.ts` (or the KATALOG block in `CHATGPT_PROMPT.md`). Placement metadata lives in `PROP_META` in `src/props/index.tsx`. |
+| **Props** | See `PROP_NAMES` in `src/catalog.ts` (or the KATALOG block in `CHATGPT_PROMPT.md`). Placement metadata lives in `PROP_META` in `src/props/meta.ts`. |
 | **Transitions (6)** | `cut` *(default)*, `slide`, `whipWipe`, `paperTear`, `iris`, `inkSwipe` *(never repeat a non-cut transition twice in a row)* |
 | **FX (5)** | `impactBurst`, `sparkle`, `dust`, `speedLines`, `eureka` |
 | **Shot Framing** | `"wide"` *(default, 1.0×)*, `"medium"` *(1.15×)*, `"closeup"` *(1.28×)* |
@@ -72,7 +72,8 @@ This runs in a single command (100% offline using self-hosted `public/fonts/`):
 - Validates `script.json` against the schema (catalog values, field names, id = folder, year-stamp evidence) plus rules (durations, gaps/overlaps, word counts, ≥80% character time, transition repeats, gag count, asset existence, DTW `timestampMs` presence).
 - Audits `credits.json` and `public/music/licenses.md`.
 - Audits `voice.wav` via `ffmpeg` (duration, integrated LUFS, peak clipping, silences > 1.5 s). Add `--normalize` if loudness is outside `-18..-11 LUFS` (applies non-destructive 80 Hz high-pass + `-14 LUFS`, backing up `voice.raw.wav` without altering pitch or timing).
-- Renders `out/<YYYY-MM-DD>/<slug>-qa.png` with Hook, every scene midpoint, End frame, and **dashed coral UI safe-zone guides** (top 10%, right 15%, bottom 20%).
+- Runs the layout lint (overlaps between characters, props, images and callout labels; anything rising into the caption/headline band; safe-zone breaches), sampled at the start, middle and end of every scene with the real camera.
+- Renders `out/<YYYY-MM-DD>/<slug>-qa.png` with Hook, every scene midpoint, End frame, **dashed coral UI safe-zone guides** (top 10%, right 15%, bottom 20%) and the **teal caption slot / stage-top line**.
 
 ### Step 4 — Inspect the QA Storyboard & Fix Layout Before Rendering MP4
 Open `out/<YYYY-MM-DD>/<slug>-qa.png` and check every tile against the QA Gate in Section 3 below. Fix any overlap, safe-zone graze, or floating prop in `script.json` and re-run `--qa` until every tile is clean.
@@ -96,6 +97,7 @@ Outputs `out/<YYYY-MM-DD>/<slug>.mp4` (`1080×1920`, `30 fps`, H.264, `yuv420p`)
   - Direct `"pose": "carry"` without a rope seats held items (`solidWheel`, `wheel`, or any prop with `"placement": "held"`) directly into the character's animated hands.
 
 ### Props, Backgrounds & Composition
+- **Layout is generated:** `npm run convert` seeds positions from the rules below and then searches for the arrangement with zero lint overlaps (it may slide or slightly shrink characters, move/shrink props and images, place callout labels, and widen a zoomed shot as a last resort; every such change is listed in `convert-report.md`). The rules below describe what it optimises for; for a legacy `script.json` they are still the manual checklist.
 - **No levitating physical objects:** Floor objects that default to `"floating"` (such as `clayPot`) MUST include `"placement": "grounded"` when placed beside a character on the floor so they sit on `LAYOUT.groundY` with a ground contact shadow.
 - **Match historical eras:** Use `ancient` for antiquity (e.g. Mesopotamia, chariots, early tools), `industrial` for 18th–early 20th c. factories/machinery, `office` for modern desk inventions, `lab` for chemistry/science, `sea` for maritime, `space` for astronomy/rockets.
 - **Safe-zone framing on zoomed shots (`"shot": "medium"` / `"closeup"`):** World space zooms `1.15×–1.28×` around the focal subject (HUD stays locked in safe zones). Keep hero props within `x: 0.20–0.66` on `medium`/`closeup` scenes so zoomed objects never drift past the right 15% safe margin.

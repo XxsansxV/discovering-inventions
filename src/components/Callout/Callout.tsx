@@ -1,14 +1,14 @@
 import React, { useMemo } from "react";
 import { evolvePath } from "@remotion/paths";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { CARD_SHADOW, COLORS, FONTS, LAYOUT, SPRINGS, TONES, type ColorName } from "../../theme";
+import { CARD_SHADOW, COLORS, FONTS, SPRINGS, TONES, type ColorName } from "../../theme";
+import { calloutFontSize, calloutLabelCenter } from "../../layout/stage";
 
 export type CalloutProps = {
   text: string;
-  /** Arrow target, as frame fractions. */
-  targetX: number;
-  targetY: number;
-  /** Label center, as frame fractions. Defaults to a sensible offset from the target. */
+  /** Arrow target in screen px (the composition projects the world-space target through the camera). */
+  target: { x: number; y: number };
+  /** Label centre in screen space, as frame fractions (clamped into the stage band). */
   labelX?: number;
   labelY?: number;
   color?: ColorName;
@@ -19,8 +19,7 @@ export type CalloutProps = {
 /** A tactile editorial label + hand-drawn arrow that draws itself toward a target via evolvePath. */
 export const Callout: React.FC<CalloutProps> = ({
   text,
-  targetX,
-  targetY,
+  target,
   labelX,
   labelY,
   color = "coral",
@@ -31,25 +30,15 @@ export const Callout: React.FC<CalloutProps> = ({
   const { fps, width, height } = useVideoConfig();
 
   const trimmedText = text.trim();
-  const effectiveFontSize =
-    trimmedText.length > 16
-      ? Math.max(32, Math.min(fontSize, Math.round((fontSize * 16) / trimmedText.length)))
-      : fontSize;
-  const maxCardWidth = 420;
-  const estCardWidth = Math.min(maxCardWidth, Math.round(trimmedText.length * effectiveFontSize * 0.62) + 58);
-  const leftSafePx = width * LAYOUT.safe.left + 16;
-  const rightSafePx = width * (1 - LAYOUT.safe.right) - 16;
-  const minLx = (leftSafePx + estCardWidth / 2) / width;
-  const maxLx = Math.max(minLx, (rightSafePx - estCardWidth / 2) / width);
+  const effectiveFontSize = calloutFontSize(trimmedText, fontSize);
+  const label = calloutLabelCenter(trimmedText, target, labelX, labelY);
+  const lx = label.x / width;
+  const ly = label.y / height;
 
-  const rawLx = labelX ?? (targetX < 0.5 ? targetX + 0.28 : targetX - 0.28);
-  const lx = Math.min(Math.min(0.68, maxLx), Math.max(Math.max(0.22, minLx), rawLx));
-  const ly = Math.min(0.6, Math.max(0.18, labelY ?? targetY - 0.16));
-
-  const startX = lx * width;
-  const startY = ly * height;
-  const endX = targetX * width;
-  const endY = targetY * height;
+  const startX = label.x;
+  const startY = label.y;
+  const endX = target.x;
+  const endY = target.y;
 
   const { path, headPath } = useMemo(() => {
     const bend = 0.16;
@@ -166,7 +155,7 @@ export const Callout: React.FC<CalloutProps> = ({
             fontSize: effectiveFontSize,
             lineHeight: 1.12,
             color: COLORS.ink,
-            maxWidth: maxCardWidth,
+            maxWidth: 420,
             textAlign: "center",
             whiteSpace: trimmedText.length > 18 ? "normal" : "nowrap",
             textWrap: "balance",

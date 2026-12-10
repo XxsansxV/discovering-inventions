@@ -90,7 +90,7 @@
           "accessories": [
             "cap"
           ],
-          "x": 0.72,
+          "x": 0.7,
           "scale": 0.95,
           "flip": true
         }
@@ -134,7 +134,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1,
+          "scale": 0.92,
           "fromPose": "think"
         }
       ],
@@ -199,7 +199,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 130,
           "delay": 4
         }
@@ -233,7 +233,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.19,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -245,8 +245,8 @@
           "accessories": [
             "topHat"
           ],
-          "x": 0.68,
-          "scale": 0.95,
+          "x": 0.71,
+          "scale": 0.874,
           "flip": true,
           "fromPose": "think"
         }
@@ -257,8 +257,8 @@
           "enter": "drawIn",
           "color": "teal",
           "x": 0.45,
-          "y": 0.5,
-          "size": 210,
+          "y": 0.54,
+          "size": 200,
           "delay": 4
         }
       ],
@@ -270,9 +270,9 @@
           "text": "SAFETY BRAKE",
           "color": "amber",
           "targetX": 0.45,
-          "targetY": 0.472,
-          "labelX": 0.43,
-          "labelY": 0.37
+          "targetY": 0.513,
+          "labelX": 0.2,
+          "labelY": 0.41
         }
       ],
       "yearStamp": {
@@ -302,7 +302,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.3,
           "scale": 1,
           "fromPose": "point"
         }
@@ -321,8 +321,8 @@
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.44,
-          "y": 0.4,
+          "x": 0.62,
+          "y": 0.5,
           "size": 200,
           "delay": 8
         }
@@ -355,7 +355,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1,
+          "scale": 0.92,
           "fromPose": "point"
         }
       ],
@@ -364,9 +364,9 @@
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "teal",
-          "x": 0.58,
-          "y": 0.46,
-          "size": 230,
+          "x": 0.62,
+          "y": 0.54,
+          "size": 200,
           "delay": 4
         }
       ],
@@ -377,15 +377,15 @@
         {
           "text": "REL PEMANDU",
           "color": "amber",
-          "targetX": 0.58,
-          "targetY": 0.429,
-          "labelX": 0.56,
-          "labelY": 0.32
+          "targetX": 0.62,
+          "targetY": 0.513,
+          "labelX": 0.28,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "closeup",
       "fx": [],
       "transitionOut": "slide",
       "gag": null,
@@ -406,7 +406,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.15,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -418,7 +418,7 @@
           "accessories": [
             "topHat"
           ],
-          "x": 0.72,
+          "x": 0.7,
           "scale": 0.95,
           "flip": true,
           "fromPose": "build"
@@ -476,7 +476,7 @@
           "accessories": [
             "bowler"
           ],
-          "x": 0.72,
+          "x": 0.67,
           "scale": 0.95,
           "flip": true
         }
@@ -531,7 +531,7 @@
           "accessories": [
             "bowler"
           ],
-          "x": 0.72,
+          "x": 0.7,
           "scale": 0.95,
           "flip": true,
           "fromPose": "surprised"
@@ -552,8 +552,8 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.45,
-          "y": 0.4,
-          "size": 180,
+          "y": 0.5,
+          "size": 200,
           "delay": 8
         }
       ],
@@ -682,9 +682,9 @@
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.58,
-          "y": 0.46,
-          "size": 230,
+          "x": 0.62,
+          "y": 0.54,
+          "size": 200,
           "delay": 4
         }
       ],
@@ -715,7 +715,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.3,
           "scale": 1,
           "fromPose": "think"
         }
@@ -734,8 +734,8 @@
           "name": "safetyBrake",
           "enter": "popIn",
           "color": "amber",
-          "x": 0.44,
-          "y": 0.4,
+          "x": 0.68,
+          "y": 0.5,
           "size": 200,
           "delay": 8
         }

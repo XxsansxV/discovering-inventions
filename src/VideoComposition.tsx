@@ -55,6 +55,7 @@ import {
   type VideoProps,
 } from "./script";
 import { CARD_SHADOW, COLORS, FONTS, LAYOUT, SPRINGS, TONES, type ColorName } from "./theme";
+import { cameraAt, cameraCss, cameraFocusX, HUD, keyTextTopFrac, projectPoint } from "./layout/stage";
 
 export const useCaptions = (script: Script, skip = false): CaptionToken[] | null => {
   const [captions, setCaptions] = useState<CaptionToken[] | null>(null);
@@ -232,7 +233,7 @@ const KeyText: React.FC<{
       <div
         style={{
           position: "absolute",
-          top: height * (hasYearStamp ? 0.215 : 0.118),
+          top: height * keyTextTopFrac(hasYearStamp),
           left: 0,
           width: "100%",
           boxSizing: "border-box",
@@ -445,33 +446,16 @@ const SceneRenderer: React.FC<{
     ),
   );
 
-  // Editorial shot framing ("wide" | "medium" | "closeup") in world space (HUD stays locked in safe zones!)
+  // Editorial shot framing + camera move in world space (src/layout/stage.ts, shared with the layout lint).
   const shot = scene.shot ?? "wide";
-  const shotScale = shot === "closeup" ? 1.28 : shot === "medium" ? 1.15 : 1.0;
-  const panAmp = shot === "wide" ? 1.5 : 1.1;
-  const shotOriginX =
-    shot === "wide"
-      ? 50
-      : Math.max(
-          34,
-          Math.min(
-            66,
-            (leadChar && propBoxes[0]
-              ? (leadChar.x * 0.62 + (propBoxes[0].centerX / LAYOUT.width) * 0.38)
-              : (leadChar?.x ?? 0.5)) * 100,
-          ),
-        );
-  const shotOriginY = shot === "closeup" ? 50 : shot === "medium" ? 54 : 56;
-
-  // Smooth world-space camera move composed with editorial shot scale
-  const cameraTransform =
-    camera === "pushIn"
-      ? `scale(${(shotScale * (1 + 0.06 * cameraProgress) * punchScale).toFixed(4)})`
-      : camera === "pullOut"
-        ? `scale(${(shotScale * (1.06 - 0.06 * cameraProgress) * punchScale).toFixed(4)})`
-        : camera === "pan"
-          ? `translateX(${(-panAmp + panAmp * 2 * cameraProgress).toFixed(3)}%) scale(${(shotScale * 1.04 * punchScale).toFixed(4)})`
-          : `scale(${(shotScale * punchScale).toFixed(4)})`;
+  const cam = cameraAt(
+    camera,
+    shot,
+    cameraProgress,
+    cameraFocusX(leadChar, sceneProps[0] ? { ...sceneProps[0] } : undefined),
+    punchScale,
+  );
+  const cameraStyle = cameraCss(cam);
 
   // Parallax driver (-1..1) fed to 3-plane backgrounds
   const parallax =
@@ -613,8 +597,8 @@ const SceneRenderer: React.FC<{
           {/* WORLD SPACE: parallax backgrounds, archival photos, props, characters, world FX */}
           <AbsoluteFill
             style={{
-              transform: cameraTransform,
-              transformOrigin: `${shotOriginX.toFixed(1)}% ${shotOriginY}%`,
+              transform: cameraStyle.transform,
+              transformOrigin: cameraStyle.transformOrigin,
               overflow: "hidden",
             }}
           >
@@ -776,18 +760,6 @@ const SceneRenderer: React.FC<{
             );
           })}
 
-          {scene.callouts?.map((callout, index) => (
-            <Callout
-              key={`${callout.text}-${index}`}
-              text={callout.text}
-              targetX={callout.targetX}
-              targetY={callout.targetY}
-              labelX={callout.labelX}
-              labelY={callout.labelY}
-              color={callout.color}
-            />
-          ))}
-
           <FXLayer
             items={scene.fx ?? []}
             eurekaBackdrop={false}
@@ -799,6 +771,17 @@ const SceneRenderer: React.FC<{
           </AbsoluteFill>
 
           {/* HUD SPACE: locked safely inside top/left/right UI margins (immune to camera zoom) */}
+          {/* Callouts: the arrow tip follows the world-space target through the camera; the label stays in screen space. */}
+          {scene.callouts?.map((callout, index) => (
+            <Callout
+              key={`${callout.text}-${index}`}
+              text={callout.text}
+              target={projectPoint(cam, { x: callout.targetX * LAYOUT.width, y: callout.targetY * LAYOUT.height })}
+              labelX={callout.labelX}
+              labelY={callout.labelY}
+              color={callout.color}
+            />
+          ))}
           {yearStamp && (
             <YearStamp year={yearStamp.year} kind={yearStamp.kind} from={previousYear} lang={script.lang} />
           )}
@@ -1020,7 +1003,7 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
       })}
 
       {captions && (
-        <Caption captions={captions} offsetMs={script.captionsOffsetMs ?? 0} />
+        <Caption captions={captions} offsetMs={script.captionsOffsetMs ?? 0} y={HUD.captionTop} />
       )}
 
       {!mute && script.voiceFile && (

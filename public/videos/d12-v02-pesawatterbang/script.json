@@ -43,8 +43,8 @@
           "name": "airplane",
           "enter": "popIn",
           "color": "coral",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -99,7 +99,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 130,
           "delay": 4
         }
@@ -131,7 +131,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.16,
           "scale": 0.95,
           "fromPose": "think"
         },
@@ -143,7 +143,7 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.68,
+          "x": 0.74,
           "scale": 0.95,
           "flip": true
         }
@@ -154,7 +154,7 @@
           "enter": "slideUp",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -198,7 +198,7 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.5,
+          "x": 0.47,
           "scale": 0.95,
           "flip": true,
           "fromPose": "build"
@@ -210,7 +210,7 @@
           "enter": "popIn",
           "color": "coral",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -223,9 +223,9 @@
           "text": "DAYA ANGKAT",
           "color": "amber",
           "targetX": 0.45,
-          "targetY": 0.465,
-          "labelX": 0.43,
-          "labelY": 0.32
+          "targetY": 0.505,
+          "labelX": 0.2,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
@@ -264,7 +264,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.62,
-          "y": 0.34,
+          "y": 0.5,
           "size": 130,
           "delay": 4
         }
@@ -298,7 +298,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.16,
+          "x": 0.13,
           "scale": 0.88,
           "fromPose": "surprised"
         },
@@ -311,7 +311,7 @@
             "cap"
           ],
           "x": 0.42,
-          "scale": 0.88
+          "scale": 0.669
         },
         {
           "type": "stickman",
@@ -332,7 +332,7 @@
           "enter": "slideUp",
           "color": "amber",
           "x": 0.42,
-          "y": 0.38,
+          "y": 0.5,
           "size": 240,
           "delay": 4
         }
@@ -364,7 +364,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.16,
+          "x": 0.13,
           "scale": 0.88,
           "fromPose": "point"
         },
@@ -377,7 +377,7 @@
             "cap"
           ],
           "x": 0.42,
-          "scale": 0.88,
+          "scale": 0.669,
           "fromPose": "idle"
         },
         {
@@ -388,7 +388,7 @@
           "accessories": [
             "cap"
           ],
-          "x": 0.66,
+          "x": 0.72,
           "scale": 0.88,
           "flip": true,
           "fromPose": "idle"
@@ -400,7 +400,7 @@
           "enter": "popIn",
           "color": "teal",
           "x": 0.42,
-          "y": 0.38,
+          "y": 0.5,
           "size": 240,
           "delay": 4
         }
@@ -444,8 +444,8 @@
           "accessories": [
             "cap"
           ],
-          "x": 0.42,
-          "scale": 0.88,
+          "x": 0.28,
+          "scale": 0.669,
           "fromPose": "point"
         },
         {
@@ -456,8 +456,8 @@
           "accessories": [
             "cap"
           ],
-          "x": 0.66,
-          "scale": 0.88,
+          "x": 0.72,
+          "scale": 0.669,
           "flip": true,
           "fromPose": "point"
         }
@@ -466,12 +466,12 @@
       "images": [
         {
           "treatment": "duotone-torn",
-          "x": 0.5,
-          "y": 0.38,
-          "width": 380,
           "rotation": -2,
           "caption": "Penerbangan pertama Wright bersaudara, 1903",
-          "file": "assets/wright-first-flight-1903.jpg"
+          "file": "assets/wright-first-flight-1903.jpg",
+          "x": 0.5,
+          "y": 0.54,
+          "width": 230
         }
       ],
       "text": [
@@ -514,7 +514,7 @@
             "cap"
           ],
           "x": 0.68,
-          "scale": 0.95,
+          "scale": 0.722,
           "flip": true,
           "fromPose": "point"
         }
@@ -525,7 +525,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -569,8 +569,8 @@
           "name": "airplane",
           "enter": "slideUp",
           "color": "teal",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -582,10 +582,10 @@
         {
           "text": "KENDALI PILOT",
           "color": "amber",
-          "targetX": 0.6,
-          "targetY": 0.425,
-          "labelX": 0.56,
-          "labelY": 0.32
+          "targetX": 0.62,
+          "targetY": 0.505,
+          "labelX": 0.24,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
@@ -613,7 +613,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.22,
+          "x": 0.16,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -625,7 +625,7 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.68,
+          "x": 0.74,
           "scale": 0.95,
           "flip": true
         }
@@ -636,7 +636,7 @@
           "enter": "drawIn",
           "color": "coral",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -689,7 +689,7 @@
           "enter": "slideUp",
           "color": "amber",
           "x": 0.45,
-          "y": 0.5,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -731,8 +731,8 @@
           "name": "airplane",
           "enter": "popIn",
           "color": "teal",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }
@@ -776,8 +776,8 @@
           "name": "airplane",
           "enter": "slideUp",
           "color": "coral",
-          "x": 0.6,
-          "y": 0.46,
+          "x": 0.62,
+          "y": 0.54,
           "size": 240,
           "delay": 4
         }

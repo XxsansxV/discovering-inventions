@@ -77,7 +77,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.15,
           "scale": 0.95,
           "fromPose": "surprised"
         },
@@ -89,7 +89,7 @@
           "accessories": [
             "topHat"
           ],
-          "x": 0.72,
+          "x": 0.7,
           "scale": 0.95,
           "flip": true
         }
@@ -132,7 +132,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.15,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -144,8 +144,8 @@
           "accessories": [
             "topHat"
           ],
-          "x": 0.72,
-          "scale": 0.95,
+          "x": 0.67,
+          "scale": 0.798,
           "flip": true,
           "fromPose": "idle"
         }
@@ -200,7 +200,7 @@
           "pose": "walk",
           "face": "determined",
           "accessories": [],
-          "x": 0.72,
+          "x": 0.7,
           "scale": 0.95,
           "flip": true
         }
@@ -225,8 +225,8 @@
           "color": "amber",
           "targetX": 0.45,
           "targetY": 0.624,
-          "labelX": 0.43,
-          "labelY": 0.32
+          "labelX": 0.32,
+          "labelY": 0.41
         }
       ],
       "yearStamp": null,
@@ -264,8 +264,8 @@
           "pose": "surprised",
           "face": "worried",
           "accessories": [],
-          "x": 0.72,
-          "scale": 0.95,
+          "x": 0.64,
+          "scale": 0.722,
           "flip": true,
           "fromPose": "walk"
         }
@@ -308,7 +308,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.15,
           "scale": 0.95,
           "fromPose": "look-up"
         },
@@ -318,8 +318,8 @@
           "pose": "run",
           "face": "determined",
           "accessories": [],
-          "x": 0.72,
-          "scale": 0.95,
+          "x": 0.7,
+          "scale": 0.722,
           "flip": true,
           "fromPose": "surprised"
         }
@@ -365,7 +365,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1,
+          "scale": 0.76,
           "fromPose": "point"
         }
       ],
@@ -384,7 +384,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.62,
-          "y": 0.45,
+          "y": 0.5,
           "size": 115,
           "delay": 8
         }
@@ -398,15 +398,15 @@
           "color": "amber",
           "targetX": 0.6,
           "targetY": 0.621,
-          "labelX": 0.56,
-          "labelY": 0.37
+          "labelX": 0.6,
+          "labelY": 0.41
         }
       ],
       "yearStamp": {
         "decade": 1860
       },
       "camera": "pushIn",
-      "shot": "medium",
+      "shot": "closeup",
       "fx": [],
       "transitionOut": "cut",
       "gag": null,
@@ -427,7 +427,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.15,
           "scale": 0.95,
           "fromPose": "build"
         },
@@ -439,8 +439,8 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.72,
-          "scale": 0.95,
+          "x": 0.7,
+          "scale": 0.722,
           "flip": true
         }
       ],
@@ -482,7 +482,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.24,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -492,8 +492,8 @@
           "pose": "surprised",
           "face": "worried",
           "accessories": [],
-          "x": 0.72,
-          "scale": 0.95,
+          "x": 0.64,
+          "scale": 0.722,
           "flip": true,
           "fromPose": "run"
         }
@@ -583,7 +583,7 @@
           "accessories": [
             "glasses"
           ],
-          "x": 0.18,
+          "x": 0.15,
           "scale": 0.95,
           "fromPose": "point"
         },
@@ -595,8 +595,8 @@
           "accessories": [
             "toolbelt"
           ],
-          "x": 0.72,
-          "scale": 0.95,
+          "x": 0.7,
+          "scale": 0.722,
           "flip": true,
           "fromPose": "build"
         }
@@ -616,7 +616,7 @@
           "enter": "popIn",
           "color": "amber",
           "x": 0.45,
-          "y": 0.45,
+          "y": 0.5,
           "size": 115,
           "delay": 8
         }
@@ -630,8 +630,8 @@
           "color": "amber",
           "targetX": 0.45,
           "targetY": 0.621,
-          "labelX": 0.43,
-          "labelY": 0.37
+          "labelX": 0.4,
+          "labelY": 0.41
         }
       ],
       "yearStamp": {
@@ -716,7 +716,7 @@
           "accessories": [
             "cap"
           ],
-          "x": 0.72,
+          "x": 0.7,
           "scale": 0.95,
           "flip": true,
           "fromPose": "surprised"

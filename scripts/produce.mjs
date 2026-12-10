@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { compareCaptionsToScript, formatMismatchLines } from "./caption-diff.mjs";
 import { ensureVoiceWav } from "./audio-utils.mjs";
 import { auditScript as schemaAuditScript } from "../src/schema.ts";
+import { layoutIssues } from "../src/layout/lint.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -120,6 +121,13 @@ function auditScript(script, { requireVoice = false, folderId } = {}) {
     (issue.level === "error" ? errors : warnings).push(`${issue.path}: ${issue.message}`);
   }
   const { totalMs, charPct } = audit;
+  // Collision / safe-zone lint (src/layout/lint.ts): errors when script.json is generated from a draft.
+  if (errors.length === 0 && folderId) {
+    const generated = fs.existsSync(path.join(PUBLIC_DIR, "videos", folderId, "draft.json"));
+    for (const issue of layoutIssues(script, generated ? "error" : "warning")) {
+      (issue.level === "error" ? errors : warnings).push(`${issue.path}: ${issue.message}`);
+    }
+  }
   if (errors.length > 0 || !Array.isArray(script.scenes)) {
     return { errors, warnings, totalMs, charPct };
   }

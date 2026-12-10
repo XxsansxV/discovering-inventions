@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { auditDraft, auditScript, DraftSchema, OverridesSchema, zodIssues, type Overrides } from "../src/schema.ts";
 import { convertDraft, renderReport, type CaptionToken } from "./lib/convert.ts";
 import { effectiveDraft } from "./lib/overrides.ts";
+import { layoutIssues } from "../src/layout/lint.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VIDEOS_DIR = path.join(REPO_ROOT, "public", "videos");
@@ -124,6 +125,7 @@ export const convertFolder = (dir: string, opts: { check: boolean; durationMs?: 
 
   const { script, report } = convertDraft({ folderId, draft, overrides, captions, durationMs, musicTrack: track });
   const audit = auditScript(script, { folderId });
+  audit.issues.push(...layoutIssues(script, "error"));
   const auditLines = audit.issues.map((i) => `${i.level === "error" ? "ERROR" : "warning"}: ${i.path}: ${i.message}`);
   // The report stays environment-independent (no duration source) so --check works without voice.wav.
   const reportText = renderReport(folderId, musicNote, report, auditLines);

@@ -7,6 +7,7 @@ import {
 import { useCaptions, VideoComposition } from "../VideoComposition";
 import { msToFrames, validateScript, type Script, type VideoProps } from "../script";
 import { COLORS, FONTS, LAYOUT, TONES } from "../theme";
+import { captionSlot, HUD } from "../layout/stage";
 
 export type VideoQASheetProps = VideoProps & {
   showSafeZones?: boolean;
@@ -141,7 +142,7 @@ export const VideoQASheet: React.FC<VideoQASheetProps> = ({
             }}
           >
             {script.title} · {script.scenes.length} scenes · {(totalFrames / fps).toFixed(1)}s
-            {showSafeZones ? " · dashed coral = UI safe zones (top 10%, right 15%, bottom 20%)" : ""}
+            {showSafeZones ? " · dashed coral = UI safe zones (top 10%, right 15%, bottom 20%) · teal = caption slot / stage top" : ""}
           </div>
         </div>
 
@@ -236,6 +237,27 @@ export const VideoQASheet: React.FC<VideoQASheetProps> = ({
                       height: "20%",
                       borderTop: "1.5px dashed rgba(231,111,81,0.65)",
                       backgroundColor: "rgba(231,111,81,0.06)",
+                    }}
+                  />
+                  {/* Reserved caption slot + stage top (src/layout/stage.ts) */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: `${(captionSlot().x0 / LAYOUT.width) * 100}%`,
+                      right: `${100 - (captionSlot().x1 / LAYOUT.width) * 100}%`,
+                      top: `${(captionSlot().y0 / LAYOUT.height) * 100}%`,
+                      height: `${((captionSlot().y1 - captionSlot().y0) / LAYOUT.height) * 100}%`,
+                      border: "1.5px dashed rgba(42,157,143,0.7)",
+                      backgroundColor: "rgba(42,157,143,0.05)",
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      right: 0,
+                      top: `${HUD.stageTop * 100}%`,
+                      borderTop: "1.5px dotted rgba(42,157,143,0.6)",
                     }}
                   />
                   {/* Right 15% */}

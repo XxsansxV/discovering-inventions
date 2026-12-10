@@ -25,9 +25,10 @@ Read this whole file before doing anything (and consult [PRODUCTION_GUIDE.md](./
 - Resolution **1080x1920** (9:16), **30 fps**, H.264 MP4, `yuv420p`.
 - Length 35-50 s, determined by the voiceover file. Use `calculateMetadata` to set duration from the audio length plus 0.5 s tail. Never hardcode durations.
 - Safe zones for platform UI: keep all essential content and captions **out of the bottom 20%, right 15% and top 10%** of the frame.
-  - Default stage ground line sits at `LAYOUT.groundY = 0.735` so characters stand cleanly in center-lower stage and connect naturally with props (`y ≈ 0.44–0.58`).
-  - Captions anchor cleanly above the bottom 20% UI zone (`bottom: 21.2%`, occupying roughly `71–79%` down the frame) so they NEVER slice across character torsos, faces, or gestures.
-  - HUD elements (`YearStamp`, `KeyText`, `Caption`) render outside the camera transform wrapper so typography never drifts into safe zones.
+  - The frame is split into fixed bands, defined once in `src/layout/stage.ts` (`HUD`) and shared by the renderer, the layout engine and the lint: top 10% platform UI → `YearStamp` (centred at 14.5%) → `KeyText` headline (top at 11.8%, or 19% under a year stamp, max 2 lines) → **caption slot at 32.2%** → stage from 39% down to the bottom 20% platform UI.
+  - Captions live in the upper caption slot (decided 2026-12-10), so the stage below keeps feet, grounded props and contact shadows fully visible. Ground line: `LAYOUT.groundY = 0.735`.
+  - HUD elements (`YearStamp`, `KeyText`, `Caption`, callout labels) render outside the camera transform. Callouts are split: the arrow tip follows a world-space target through the camera; the label is laid out in screen space inside the stage band.
+  - Coordinates are produced by the layout engine (`npm run convert`), not by hand. `npm run validate` / `produce` run the collision + safe-zone lint (`src/layout/lint.ts`) at the start, middle and end of each scene: errors for generated scripts, warnings for legacy ones.
 - Useful Remotion packages: `@remotion/transitions`, `@remotion/paths` (`evolvePath`, `getLength`), `@remotion/captions`, `@remotion/media-utils`, `@remotion/shapes`, `@remotion/noise`, `@remotion/install-whisper-cpp` (transcription). Install what you need; keep versions aligned.
 - Use `spring()` and `interpolate()` for all motion. No CSS transitions or CSS animations (they don't render deterministically).
 
@@ -248,7 +249,7 @@ If the script has a scene breakdown but missing fields, make sensible choices fo
    - Physical props grounded solidly on `LAYOUT.groundY` with contact shadows (never levitating in mid-air), and hero invention props scaled prominently enough to read effortlessly on a phone.
    - Active physical interactions actually connected (ropes tethered from live animated hands to prop anchor rings; carried objects seated in hands; crafting `build` hands reaching grounded workstations via Arm IK).
    - Era-accurate backgrounds receding cleanly behind foreground ink, varied `shot` framing where appropriate, and deliberate `Callout` arrows with zero overlaps.
-   - No overlapping elements, no text clipping, nothing inside UI safe zones (bottom 20%, right 15%, top 10%), captions cleanly below character torsos with zero bleed across cuts.
+   - No overlapping elements, no text clipping, nothing inside UI safe zones (bottom 20%, right 15%, top 10%), nothing from the stage inside the teal caption slot, zero caption bleed across cuts.
    Fix any issues, then render the full video.
 6. Render to `out/<YYYY-MM-DD>/<NN>-<slug>.mp4` via `npm run produce -- <video-id> --render` (uses the generic `Video` composition with `h264` + `yuv420p`, 100% offline). Watch the rendered MP4 for motion & audio QA. When processing a batch, run videos in parallel within the machine's limits.
 7. Write a short report per video (3-6 lines): duration, anything you changed or assumed, any asset-license doubts, any audio problems, anything the human should double-check.

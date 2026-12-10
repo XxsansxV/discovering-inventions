@@ -67,10 +67,9 @@ export const CalloutSheet: React.FC = () => (
       />
       <Callout
         text="WEAK GLUE"
-        targetX={0.76}
-        targetY={0.52}
+        target={{ x: 0.76 * 1080, y: 0.52 * 1920 }}
         labelX={0.33}
-        labelY={0.35}
+        labelY={0.45}
         color="coral"
         delay={0}
       />

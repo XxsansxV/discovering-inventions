@@ -6,10 +6,9 @@
  * DTW-anchored scene boundaries, >5 s scene splitting, and rule-based layout.
  * Every automatic decision is recorded in the returned report.
  */
-import { LAYOUT } from "../../src/theme.ts";
-import { PROP_DISPLAY_CAP, PROP_META } from "../../src/props/meta.ts";
 import type { Draft, Overrides, Script } from "../../src/schema.ts";
 import { matchingBlocks } from "./difflib.ts";
+import { layoutScene } from "./layout.ts";
 import { patchScene } from "./overrides.ts";
 
 type Obj = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -33,11 +32,8 @@ export type ConvertReport = {
   alignment: { matched: number; total: number };
 };
 
-/** Small floating props drawn as accents rather than heroes. */
-const SMALL_ACCENTS = new Set(["questionMark", "lightbulb", "gear", "book", "speechBubble"]);
 const MAX_SCENE_MS = 5000;
 const SHORT_SCENE_MS = 1500;
-const STAGE_HEIGHT = 1920;
 
 const SCENE_KEY_ORDER = [
   "id", "narration", "background", "accent", "characters", "props", "images", "text", "callouts",
@@ -70,7 +66,6 @@ const roundHalfEven = (x: number) => {
   return Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r;
 };
 const r10 = (x: number) => roundHalfEven(x / 10) * 10;
-const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
 /** Map each script word to a caption token index (unmatched words follow the previous match). */
 export const alignWords = (scriptWords: string[], captionWords: string[]): { map: number[]; matched: number } => {
@@ -89,135 +84,10 @@ export const alignWords = (scriptWords: string[], captionWords: string[]): { map
   return { map: filled, matched };
 };
 
-/* ---------------------------- layout ---------------------------- */
-
-const placementOf = (p: Obj): string => p.placement ?? PROP_META[p.name as keyof typeof PROP_META].defaultPlacement;
-
-const propCenter = (p: Obj): { y: number; disp: number } => {
-  const meta = PROP_META[p.name as keyof typeof PROP_META];
-  const disp = Math.min(PROP_DISPLAY_CAP, p.size * meta.heroBoost);
-  if (placementOf(p) === "grounded") {
-    return { y: LAYOUT.groundY - ((meta.groundBottomFrac - 0.5) * disp) / STAGE_HEIGHT, disp };
-  }
-  return { y: p.y, disp };
-};
-
-export const layoutScene = (sc: Obj): void => {
-  const chars: Obj[] = sc.characters ?? [];
-  const props: Obj[] = sc.props ?? [];
-  const n = chars.length;
-  const zoom = sc.shot === "medium" || sc.shot === "closeup";
-  const groundedPresent = props.some((p) => placementOf(p) === "grounded");
-
-  // Characters
-  let xs: number[];
-  let scale: number;
-  if (n === 1) [xs, scale] = [[0.3], 1.0];
-  else if (n === 2) [xs, scale] = [groundedPresent ? [0.18, 0.72] : [0.22, 0.68], 0.95];
-  else [xs, scale] = [[0.16, 0.42, 0.66].slice(0, n), 0.88];
-  chars.forEach((c, i) => {
-    if (i >= xs.length) return;
-    c.x = xs[i];
-    c.scale = scale;
-    delete c.y;
-  });
-  if (n >= 2) chars[n - 1].flip = true;
-  for (const c of chars.slice(1)) {
-    // A sprawled fail pose must stay out of the right safe zone.
-    if (c.pose === "fail") c.x = Math.min(c.x, 0.5);
-  }
-
-  // Props
-  props.forEach((p, i) => {
-    const place = placementOf(p);
-    const small = SMALL_ACCENTS.has(p.name);
-    if (place === "grounded") {
-      p.size = 240;
-      p.x = n === 1 ? (zoom ? 0.6 : 0.62) : 0.45;
-      p.y = 0.56;
-    } else if (place === "held") {
-      p.size = 150;
-      p.x = 0.4;
-      p.y = 0.5;
-    } else {
-      if (n === 1) {
-        p.x = small ? 0.66 : 0.6;
-        p.y = small ? 0.34 : 0.46;
-        p.size = small ? 130 : 185;
-      } else if (n === 2) {
-        p.x = 0.45;
-        p.y = 0.5;
-        p.size = small ? 130 : 175;
-      } else {
-        p.x = 0.42;
-        p.y = 0.38;
-        p.size = small ? 120 : 190;
-      }
-      if (groundedPresent) {
-        // Floating accent above the grounded hero.
-        p.y = 0.45;
-        p.x = n === 1 ? 0.68 : 0.45;
-        p.size = 115;
-      }
-    }
-    // Wide, flat aircraft art uses the full display cap.
-    if ((p.name === "wrightFlyer" || p.name === "airplane") && place === "floating") p.size = 240;
-    if (zoom) p.x = Math.min(p.x, 0.62);
-    if (p.enter === undefined) p.enter = "popIn";
-    p.delay = 4 + 4 * i;
-  });
-  const floats = props.filter((p) => placementOf(p) === "floating");
-  if (floats.length >= 2 && !groundedPresent) {
-    if (n === 1) {
-      Object.assign(floats[0], { x: 0.54, y: 0.5, size: 175 });
-      Object.assign(floats[1], { x: 0.64, y: 0.36, size: 145 });
-    } else {
-      Object.assign(floats[0], { x: 0.44, y: 0.52, size: 165 });
-      Object.assign(floats[1], { x: 0.56, y: 0.38, size: 140 });
-    }
-  }
-  // safetyBrake is a hero diagram: never shrink it to an accent icon.
-  for (const p of props) {
-    if (p.name !== "safetyBrake") continue;
-    if (groundedPresent && n === 1) {
-      chars[0].x = 0.22;
-      Object.assign(p, { x: 0.44, y: 0.4, size: 200 });
-    } else if (groundedPresent) Object.assign(p, { x: 0.45, y: 0.4, size: 180 });
-    else if (n === 1) Object.assign(p, { x: 0.58, y: 0.46, size: 230 });
-    else p.size = 210;
-  }
-
-  // Callouts (coordinates already present, e.g. from overrides, are kept).
-  const cos: Obj[] = sc.callouts ?? [];
-  if (cos.length > 0 && sc.shot === "closeup") sc.shot = "medium"; // callouts zoom with world space
-  if (cos.length > 0) {
-    const hero = props[0];
-    let tx = 0.5;
-    let ty = 0.45;
-    let disp = 200;
-    if (hero) {
-      ({ y: ty, disp } = propCenter(hero));
-      tx = hero.x;
-    }
-    const labelY = sc.yearStamp ? 0.37 : 0.32;
-    cos.forEach((c, k) => {
-      if (c.targetX !== undefined) return;
-      c.targetX = r3(tx + (cos.length === 1 ? 0 : k === 0 ? -0.03 : 0.03));
-      c.targetY = r3(ty - (disp / STAGE_HEIGHT) * 0.18 + 0.06 * k);
-      if (cos.length === 1) c.labelX = r3(Math.min(0.56, Math.max(0.3, tx - 0.02)));
-      else {
-        c.labelX = k === 0 ? 0.26 : 0.52;
-        c.labelY = labelY + 0.05 * k;
-      }
-      if (c.labelY === undefined) c.labelY = labelY;
-      if (c.color === undefined) c.color = "amber";
-    });
-  }
-};
-
 /* ---------------------------- images ---------------------------- */
 
-const IMAGE_DEFAULTS = { treatment: "duotone-torn", x: 0.5, y: 0.38, width: 380, rotation: -2 };
+/** Look defaults for resolved draft images; the layout engine places them (x, y, width). */
+const IMAGE_DEFAULTS = { treatment: "duotone-torn", rotation: -2 };
 
 /* ---------------------------- convert ---------------------------- */
 
@@ -329,7 +199,7 @@ export const convertDraft = (input: ConvertInput): { script: Script; report: Con
 
   // 4. Layout, then explicit coordinates from overrides win.
   for (const sc of scenes) {
-    layoutScene(sc);
+    notes.push(...layoutScene(sc));
     const baseId = sc.id.endsWith("b") && !patches[sc.id] ? sc.id.slice(0, -1) : sc.id;
     patchScene(sc, patches[baseId], "layout");
     if (sc.id.endsWith("b") && patches[sc.id]) {

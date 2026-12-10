@@ -5,7 +5,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DraftSchema, OverridesSchema, ScriptSchema, type Draft, type Overrides } from "../src/schema.ts";
 import { matchingBlocks } from "../scripts/lib/difflib.ts";
-import { alignWords, convertDraft, layoutScene, wordOnsets, type CaptionToken } from "../scripts/lib/convert.ts";
+import { alignWords, convertDraft, wordOnsets, type CaptionToken } from "../scripts/lib/convert.ts";
+import { lintScene } from "../src/layout/lint.ts";
+import { HUD } from "../src/layout/stage.ts";
 import { effectiveDraft } from "../scripts/lib/overrides.ts";
 import { pickTrack, readMusicLedger } from "../scripts/convert.ts";
 
@@ -100,26 +102,14 @@ test("scene boundaries come from the first word's onset; long scenes split near 
   assert.ok(ScriptSchema.safeParse(script).success);
 });
 
-test("callouts force closeup → medium and target the hero prop", () => {
+test("callouts: arrow targets the hero prop, label sits in the stage band, nothing collides", () => {
   const words = "a b c d".split(" ");
   const { script } = convert(draftFor([{ id: "s1", narration: words.join(" ") }]), tokens(words, 500));
   const s = script.scenes[0];
-  assert.equal(s.shot, "medium");
-  assert.equal(s.callouts?.[0].targetX, s.props?.[0].x);
-  assert.equal(s.callouts?.[0].labelY, 0.32);
-});
-
-test("layout: two characters face each other; a non-lead fail pose stays left of the safe zone", () => {
-  const sc: Record<string, any> = { // eslint-disable-line @typescript-eslint/no-explicit-any
-    characters: [{ id: "host", pose: "point" }, { id: "rival", pose: "fail" }],
-    props: [{ name: "crate" }],
-    callouts: [],
-  };
-  layoutScene(sc);
-  assert.equal(sc.characters[0].x, 0.18);
-  assert.equal(sc.characters[1].x, 0.5);
-  assert.equal(sc.characters[1].flip, true);
-  assert.deepEqual([sc.props[0].x, sc.props[0].size], [0.45, 240]);
+  const c = s.callouts![0];
+  assert.ok(Math.abs(c.targetX - s.props![0].x) < 0.01);
+  assert.ok(c.labelY! >= HUD.stageTop);
+  assert.deepEqual(lintScene(s as never), []);
 });
 
 test("overrides: keyed patches change content before layout, coordinates win after it", () => {
@@ -149,9 +139,12 @@ test("draft images need a file from overrides, otherwise they are dropped with a
   assert.equal(dropped.script.scenes[0].images, undefined);
   assert.ok(dropped.report.notes.some((n) => n.includes("TODO image not resolved")));
   const resolved = convert(raw, tokens(words, 500), OverridesSchema.parse({ scenes: { s1: { images: [{ file: "assets/a.jpg" }] } } }));
-  assert.deepEqual(resolved.script.scenes[0].images?.[0], {
-    treatment: "duotone-torn", x: 0.5, y: 0.38, width: 380, rotation: -2, caption: "Foto lama", file: "assets/a.jpg",
-  });
+  const img = resolved.script.scenes[0].images![0];
+  assert.equal(img.file, "assets/a.jpg");
+  assert.equal(img.caption, "Foto lama");
+  assert.equal(img.treatment, "duotone-torn");
+  assert.ok(typeof img.x === "number" && typeof img.y === "number" && typeof img.width === "number");
+  assert.deepEqual(lintScene(resolved.script.scenes[0] as never), []);
 });
 
 test("effectiveDraft lets overrides fix a draft (id, invalid pose) without editing draft.json", () => {

@@ -42,13 +42,7 @@
       "props": [],
       "images": [
         {
-          "file": "assets/wright-first-flight-1903.jpg",
-          "treatment": "duotone-torn",
-          "x": 0.5,
-          "y": 0.38,
-          "width": 380,
-          "rotation": -2,
-          "caption": "Penerbangan pertama Wright bersaudara, 1903"
+          "file": "assets/wright-first-flight-1903.jpg"
         }
       ]
     },
