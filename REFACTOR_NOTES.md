@@ -311,12 +311,12 @@ Observed in this batch's storyboards and frames, and in the composition code.
 
 ### V9. Captions collide with the ground and characters' feet
 - **Problem:** the caption band (~71–79 %) overlaps `groundY` (73.5 %). Every grounded prop's base, wheels and contact shadow, and every character's feet, are covered in most frames. (The cause: the caption was moved up to stay above the bottom 20 % platform UI, while the stage ground stayed where it was.)
-- **Ideal fix:** pick one of:
-  - raise the stage (ground at ~66 %) so feet clear the caption; or
-  - move captions into the upper dead band (25–35 %) as a deliberate style; or
-  - make the caption a lower-third that the stage composition reserves.
-
-  Whichever is chosen, encode it in the layout slots (W4).
+- **DECIDED (owner, 2026-12-10): move captions into the upper empty band.**
+  - Captions become an upper-band element (roughly 25–35 % down the frame, between the headline/chapter card and the characters' heads). They stay clear of the top 10 % safe zone and never overlap faces.
+  - The stage keeps the lower part of the frame: characters, feet, grounded props and contact shadows must be fully visible above the bottom 20 % platform UI zone. With captions gone from the bottom, the ground line can be re-tuned for that.
+  - The layout engine (W4) reserves the caption band as a fixed HUD slot. Headline/chapter cards (V8), callout labels (W5) and floating props must never enter it.
+  - Re-check caption contrast against busier backgrounds and sky elements in that band; V7 already asks for a calm top 30 %.
+  - Update `AGENTS.md` safe-zone/caption text, `Caption.tsx`, the QA safe-zone overlay, and the collision lint together.
 
 ### V10. Prop color and identity aren't consistent across cuts
 - **Problem:** the hero object changes color between scenes because the draft picks `color` per scene: the umbrella goes red → amber → teal → amber, the fork teal → coral → amber. That reads as different objects.
@@ -354,12 +354,20 @@ Observed in this batch's storyboards and frames, and in the composition code.
   - Supporting characters differ only by a hat or accessory, so Drais, Otis, Crum and the Wright brothers are interchangeable.
   - `FlatPerson` exists but isn't in the draft catalog, so it's never used.
   - Expression range depends on 6 px paper dots on a black circle, which is hard to read at phone size when characters are small (V2).
-- **Ideal fix (options to evaluate):**
-  - (a) Keep stickmen but add silhouette-defining features for named figures: hair, beard and moustache shapes, body-width variants, period clothing shapes.
-  - (b) Promote `FlatPerson` to the standard for all named humans, with the stickman host as the only stickman.
-  - (c) Bigger heads and faces for expression readability.
+- **DECIDED (owner, 2026-12-10): keep stickmen for everyone, and give them distinct silhouettes.**
+  - The host stays the amber-glasses stickman and must remain unmistakable.
+  - Named and supporting figures get silhouette-defining modules on the stickman rig:
+    - hair shapes (bald, short, long, bun, period wigs);
+    - facial hair (full beard, moustache, sideburns, as on Otis, Drais and Fleming);
+    - body-width/torso variants (slim, broad, round) and height variants;
+    - period clothing shapes (frock coat, dress/skirt, robe/toga, apron, overalls, flight jacket);
+    - headwear beyond the current hats.
 
-  Whichever is chosen, named figures need recognisable silhouettes, and the host must stay unmistakable.
+    These are stroke-and-fill shapes attached to the existing joint groups, with the same secondary-motion springs as accessories.
+  - Add `figure` presets for recurring named people (for example `wrightBrother`, `otis`, `drais`), so drafts reference a preset instead of a hat.
+  - `FlatPerson` is **not** the path forward. Deprecate it after migrating any episode that uses it, and remove it from docs/catalog.
+  - Readability: revisit head size and face-feature scale so expressions read on a phone at medium/closeup scale (ties into V2).
+  - Add the new modules to the stickman kit sheet and to the generated catalog/prompt (W14) so drafts can request them.
 
 ### V16. Palette use is uniform; scenes lack mood shifts
 - **Problem:** `accent` rotates amber/teal/coral almost randomly per scene. Every scene is warm paper at the same brightness. Story beats (problem → failure → breakthrough) aren't reflected in colour or light.
@@ -404,8 +412,8 @@ scripts/episodes.ts  # regenerate EPISODES.md from folder state
 
 1. **Schema + validation** (W2, W13) and the **file roles** (W3). Everything else builds on these.
 2. **Converter** (W1) with the timing algorithm from Appendix A, tests (W20), and the convert report.
-3. **Layout engine + collision lint + callout split** (W4, W5, V9), plus a decision on caption placement.
-4. **Prop capabilities + all-characters-alive** (W6, W7), then **actions/beat timeline** (V3) and **prop states** (V5).
+3. **Layout engine + collision lint + callout split** (W4, W5), including moving captions into the upper band (V9, decided).
+4. **Prop capabilities + all-characters-alive** (W6, W7), then **actions/beat timeline** (V3) and **prop states** (V5). Build the stickman silhouette modules (V15, decided) alongside the rig changes.
 5. **Stage compositions** (V1, V2, V11, V12, V14) and **gag catalog** (V6).
 6. Tooling polish: produce batching and naming (W10, W11), QA filmstrip (W12), transcription (W8, W9), image fetcher (W15), derived bookkeeping (W16), loudness rule (W17), prop sizing (W18).
 7. **Docs consolidation** (W19) and **ChatGPT prompt regeneration** (W14) last, generated from the final schema.
