@@ -13,9 +13,13 @@ import {
   SpeechBubble,
   StickyNote,
 } from "./editorial";
+import { Knife, Potato, PotatoChip } from "./food";
+import { Button, Fork, Umbrella } from "./household";
+import { ElevatorPlatform, SafetyBrake } from "./machines";
 import { Bacteria, BurdockBurr, Fungus, PetriDish, PillBottle } from "./science";
 import type { DrawingProps, PropLayoutMeta, PropPlacement } from "./shared";
 import { Magnetron, Microwave, PaperClip, SafetyPin, Scissors, SpringScissors, Toothbrush } from "./tools";
+import { Airplane, Bicycle, Draisine, WrightFlyer } from "./transport";
 import { Axle, Gear, SolidWheel, SpokedCart, Wheel, WoodenCart } from "./vehicles";
 import { ButtonBoot, ClaspLocker, FabricLoop, HookLoopFastener, Jacket, Zipper } from "./wearables";
 import {
@@ -69,7 +73,19 @@ export type PropName =
   | "pillBottle"
   | "burdockBurr"
   | "fabricLoop"
-  | "hookLoopFastener";
+  | "hookLoopFastener"
+  | "potato"
+  | "potatoChip"
+  | "knife"
+  | "button"
+  | "umbrella"
+  | "fork"
+  | "bicycle"
+  | "draisine"
+  | "airplane"
+  | "wrightFlyer"
+  | "elevatorPlatform"
+  | "safetyBrake";
 
 export const PROP_NAMES: PropName[] = [
   "wheel",
@@ -111,6 +127,18 @@ export const PROP_NAMES: PropName[] = [
   "burdockBurr",
   "fabricLoop",
   "hookLoopFastener",
+  "potato",
+  "potatoChip",
+  "knife",
+  "button",
+  "umbrella",
+  "fork",
+  "bicycle",
+  "draisine",
+  "airplane",
+  "wrightFlyer",
+  "elevatorPlatform",
+  "safetyBrake",
 ];
 
 export const PROP_META: Record<PropName, PropLayoutMeta> = {
@@ -153,6 +181,18 @@ export const PROP_META: Record<PropName, PropLayoutMeta> = {
   burdockBurr: { defaultPlacement: "floating", heroBoost: 1.38, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
   fabricLoop: { defaultPlacement: "floating", heroBoost: 1.32, groundBottomFrac: 0.88, bodyHeightFrac: 0.72, diagramHalo: true },
   hookLoopFastener: { defaultPlacement: "floating", heroBoost: 1.44, groundBottomFrac: 0.9, bodyHeightFrac: 0.82, diagramHalo: true },
+  potato: { defaultPlacement: "floating", heroBoost: 1.26, groundBottomFrac: 0.84, bodyHeightFrac: 0.6 },
+  potatoChip: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.82, bodyHeightFrac: 0.62 },
+  knife: { defaultPlacement: "floating", heroBoost: 1.3, groundBottomFrac: 0.84, bodyHeightFrac: 0.44 },
+  button: { defaultPlacement: "floating", heroBoost: 1.3, groundBottomFrac: 0.84, bodyHeightFrac: 0.66, diagramHalo: true },
+  umbrella: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.93, bodyHeightFrac: 0.88 },
+  fork: { defaultPlacement: "floating", heroBoost: 1.34, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
+  bicycle: { defaultPlacement: "grounded", heroBoost: 1.54, groundBottomFrac: 0.91, bodyHeightFrac: 0.6 },
+  draisine: { defaultPlacement: "grounded", heroBoost: 1.52, groundBottomFrac: 0.905, bodyHeightFrac: 0.58 },
+  airplane: { defaultPlacement: "floating", heroBoost: 1.56, groundBottomFrac: 0.74, bodyHeightFrac: 0.5 },
+  wrightFlyer: { defaultPlacement: "floating", heroBoost: 1.56, groundBottomFrac: 0.74, bodyHeightFrac: 0.4 },
+  elevatorPlatform: { defaultPlacement: "grounded", heroBoost: 1.56, groundBottomFrac: 0.92, bodyHeightFrac: 0.85 },
+  safetyBrake: { defaultPlacement: "floating", heroBoost: 1.42, groundBottomFrac: 0.86, bodyHeightFrac: 0.74, diagramHalo: true },
 };
 
 const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
@@ -195,6 +235,18 @@ const DRAWINGS: Record<PropName, React.FC<DrawingProps>> = {
   burdockBurr: BurdockBurr,
   fabricLoop: FabricLoop,
   hookLoopFastener: HookLoopFastener,
+  potato: Potato,
+  potatoChip: PotatoChip,
+  knife: Knife,
+  button: Button,
+  umbrella: Umbrella,
+  fork: Fork,
+  bicycle: Bicycle,
+  draisine: Draisine,
+  airplane: Airplane,
+  wrightFlyer: WrightFlyer,
+  elevatorPlatform: ElevatorPlatform,
+  safetyBrake: SafetyBrake,
 };
 
 /** Helper to compute the effective rendered pixel size of a prop (clamped nicely for phone framing). */
