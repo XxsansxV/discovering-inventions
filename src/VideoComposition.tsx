@@ -48,6 +48,7 @@ import {
 import {
   msToFrames,
   resolveAssetPath,
+  resolveYearStamp,
   validateScript,
   type Script,
   type ScriptScene,
@@ -344,7 +345,8 @@ const SceneRenderer: React.FC<{
   const { fps } = useVideoConfig();
   const onNight = scene.background === "space";
   const camera = scene.camera ?? "pushIn";
-  const hasYearStamp = scene.yearStamp !== null && scene.yearStamp !== undefined;
+  const yearStamp = resolveYearStamp(scene.yearStamp);
+  const hasYearStamp = yearStamp !== null;
   const isHook = sceneIndex === 0;
   const accent: ColorName = scene.accent ?? "amber";
 
@@ -797,7 +799,9 @@ const SceneRenderer: React.FC<{
           </AbsoluteFill>
 
           {/* HUD SPACE: locked safely inside top/left/right UI margins (immune to camera zoom) */}
-          {hasYearStamp && <YearStamp year={scene.yearStamp!} from={previousYear} lang={script.lang} />}
+          {yearStamp && (
+            <YearStamp year={yearStamp.year} kind={yearStamp.kind} from={previousYear} lang={script.lang} />
+          )}
 
           {scene.text && scene.text.length > 0 && (
             <KeyText
@@ -947,8 +951,9 @@ export const VideoComposition: React.FC<VideoCompositionProps> = ({
   let lastYear: number | undefined = undefined;
   for (const scene of script.scenes) {
     previousYears.push(lastYear);
-    if (scene.yearStamp !== null && scene.yearStamp !== undefined) {
-      lastYear = scene.yearStamp;
+    const stamp = resolveYearStamp(scene.yearStamp);
+    if (stamp) {
+      lastYear = stamp.year;
     }
   }
 

@@ -2,15 +2,10 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, GRAIN, LAYOUT, SPRINGS } from "../../theme";
 
-export const FX_NAMES = [
-  "impactBurst",
-  "sparkle",
-  "dust",
-  "speedLines",
-  "eureka",
-] as const;
+import { FX_NAMES, type FXName } from "../../catalog";
 
-export type FXName = (typeof FX_NAMES)[number];
+export { FX_NAMES };
+export type { FXName };
 
 /**
  * Lightweight tiled SVG paper grain + cotton fibers (zero expensive <feTurbulence>).

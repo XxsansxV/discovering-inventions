@@ -194,6 +194,8 @@ Never ship sparse 4-shape floating icons for featured inventions. Whenever a vid
 
 ## 8. script.json format
 
+The authoritative schema is `src/schema.ts` (zod; `ScriptSchema`, `DraftSchema`, `OverridesSchema`); allowed values live in `src/catalog.ts`. File roles (`draft.json` → `overrides.json` → generated `script.json`) are described in PRODUCTION_GUIDE.md §1 "File roles & validation". Run `npm run validate -- <video-id>` after every change. `id` must equal the folder name. `yearStamp` accepts a year number, `{ "decade": 1850 }` or `{ "circa": -2000 }`, and the year must be backed by `facts`/narration.
+
 ```json
 {
   "id": "d02-v03-post-it",
@@ -237,7 +239,7 @@ If the script has a scene breakdown but missing fields, make sensible choices fo
 
 ## 9. Workflow for each video
 
-1. Place all video files in one canonical folder: `public/videos/<video-id>/` (`script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`). No `src/Root.tsx` edits or `src/videos/` duplication needed.
+1. Place all video files in one canonical folder: `public/videos/<video-id>/` (`draft.json`, `narration.txt`, optional `overrides.json`, generated `script.json`, `voice.wav`, `captions.json`, `assets/`, `credits.json`). No `src/Root.tsx` edits or `src/videos/` duplication needed.
 2. Transcribe `voice.wav` to `captions.json` via `npm run transcribe -- <video-id>` (uses Whisper language `"id"` by default, `large-v3-turbo` model, and **DTW `timestampMs` enabled**). Review all flagged caption-vs-script mismatches without silently editing script text, and align scene boundaries to sentence or clause breaks.
 3. Check that every prop, background and pose used already exists (`Kit-ContactSheet` shows all 14 poses, 8 faces + Host, and 10 backgrounds). Build missing ones as reusable components first.
 4. Find and treat images (section 7), logging credits as you go.

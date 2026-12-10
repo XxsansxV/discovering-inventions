@@ -1,3 +1,4 @@
+import type { CatalogColorName } from "./catalog";
 /**
  * Single source of truth for the channel's visual identity.
  * Do not change palette, fonts, stroke weights or spring presets per-video.
@@ -53,7 +54,7 @@ export const COLORS = {
   teal: "#2A9D8F",
   coral: "#E76F51",
   night: "#1F2A44",
-} as const;
+} as const satisfies Record<CatalogColorName, string>;
 
 export type ColorName = keyof typeof COLORS;
 

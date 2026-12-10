@@ -9,8 +9,11 @@ Step-by-step operational playbook for producing weekly short-form Indonesian vid
 Every new video is **purely data** inside a single canonical folder — **do not duplicate into `src/videos/` and do not edit `src/Root.tsx`**.
 
 ```
-public/videos/<video-id>/
-  script.json        # Scene data, props, characters, camera, shot, callouts, music
+public/videos/<video-id>/          # folder name == "id" in every JSON file
+  draft.json         # ChatGPT DRAFT SCRIPT, saved verbatim. Never edited by tools or agents.
+  narration.txt      # The narration exactly as voiced (optional title line first)
+  overrides.json     # Optional manual patches: { "script": {...}, "scenes": { "s3": {...} } }
+  script.json        # GENERATED render input (draft + timings + layout + overrides)
   voice.wav          # Provided human voiceover (never alter pitch or timing)
   captions.json      # Whisper word-level JSON WITH DTW `timestampMs`
   assets/            # Public-domain / CC0 / CC-BY archival photos (if any)
@@ -24,11 +27,20 @@ public/videos/<video-id>/
 - **Why DTW is mandatory:** `whisper.cpp`'s raw `startMs`/`endMs` (`offsets.from`/`offsets.to`) linearly smear words across trailing inter-sentence silences, causing subtitles to drift **+300–560 ms late** by the end of sentences. `Caption.tsx` and `VideoComposition.tsx` run `normalizeCaptionTimings()` automatically on `timestampMs` to lock subtitles, Stickman mouth animation, and music auto-ducking within **±20–60 ms** of real speech.
 - If a specific voiceover still needs a tiny global shift, add optional `"captionsOffsetMs": -40` (negative = earlier, positive = later) to `script.json` instead of editing component code.
 
+### File roles & validation
+
+- `draft.json` is the source of truth for story and visual choices. If it is wrong, get a corrected draft from ChatGPT instead of editing it.
+- `overrides.json` holds any manual fixes (moved props, changed poses, …) so they survive re-conversion. Arrays in a scene patch replace the whole array.
+- `script.json` is generated. Episodes produced before 2026-12-10 have no `draft.json`; their `script.json` counts as already converted.
+- `npm run validate -- <id>` (or `--all`) checks every file present against the zod schemas in `src/schema.ts`. Allowed values live in `src/catalog.ts`. Errors name the scene and field and suggest the closest valid value, e.g. `scenes[s11].characters[host].pose: invalid value "open"`.
+- Rejected: values outside the catalog, unknown fields, placeholder ids or ids that differ from the folder name, unknown props not declared in `newAssets`, year stamps not backed by `facts`/narration (in `draft.json`; a warning in legacy `script.json`), and narration that does not match `narration.txt`.
+- `yearStamp` takes an exact year (`1893`, negative = SM), `{ "decade": 1850 }` (shows "1850-AN" / "1850s") or `{ "circa": -2000 }` (shows "± 2000 SM").
+
 ### Converting a ChatGPT draft into `script.json`
 
 A ChatGPT draft produced from [CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md) supplies story, narration, facts, and visual selections, with **no timings or coordinates**. Convert it into `public/videos/<video-id>/script.json` in this order:
 
-1. **Build `ASET BARU` props first:** implement any new props listed under `ASET BARU` following the `200×200` flat-2D craft standard (Section 2), then run `npm run catalog` so `CHATGPT_PROMPT.md` stays in sync.
+1. **Build `newAssets` props first:** add each name to `PROP_NAMES` in `src/catalog.ts`, then implement any new props listed under `newAssets` following the `200×200` flat-2D craft standard (Section 2), then run `npm run catalog` so `CHATGPT_PROMPT.md` stays in sync.
 2. **Find & log archival images:** use each scene image's `"search"` hint to source a verified public-domain / CC0 / CC-BY image into `assets/`, log `{ file, sourceUrl, author, license }` in `credits.json`, and **replace `"search"` with `"file"`** in `script.json` (drop the image entry if no licensable image can be verified and mention it in your report).
 3. **Add audio & timings:** set `"voiceFile": "voice.wav"` and `"captionsFile": "captions.json"`, then populate each scene's `startMs` / `endMs` directly from `captions.json` word timestamps (never from guesswork).
 4. **Pick the music track:** map the draft's `music.mood` (`curious` / `tension` / `warm`) to a specific `public/music/<mood>-0N.mp3` file using the [EPISODES.md](./EPISODES.md) rotation rule so no two consecutive episodes repeat a track.
@@ -44,7 +56,7 @@ Align scene cuts to sentence/clause breaks from `captions.json` (each scene **2�
 | **Stickman Poses (14)** | `idle`, `walk`, `run`, `point`, `think`, `shrug`, `surprised`, `celebrate`, `fail`, `carry`, `pull`, `build`, `look-up`, `sit` |
 | **Stickman Faces (8)** | `neutral`, `happy`, `surprised`, `worried`, `thinking`, `smug`, `determined`, `eureka` |
 | **Accessories (11)** | `glasses` *(Host)*, `topHat`, `bowler`, `goggles`, `labCoat`, `cap`, `crown`, `toolbelt`, `scarf`, `wig`, `apron` |
-| **Props (25)** | *Grounded:* `woodenCart`, `spokedCart`, `pottersWheel`, `crate`, `sack`, `clayLump`, `boulder`, `buttonBoot` · *Floating/Diagram:* `lightbulb`, `questionMark`, `axle`, `gear`, `wheel`, `solidWheel`, `clayPot`, `stickyNote`, `hammer`, `book`, `speechBubble`, `magnifyingGlass`, `zipper`, `claspLocker`, `jacket`, `patentDoc` · *Coupled:* `rope` |
+| **Props** | See `PROP_NAMES` in `src/catalog.ts` (or the KATALOG block in `CHATGPT_PROMPT.md`). Placement metadata lives in `PROP_META` in `src/props/index.tsx`. |
 | **Transitions (6)** | `cut` *(default)*, `slide`, `whipWipe`, `paperTear`, `iris`, `inkSwipe` *(never repeat a non-cut transition twice in a row)* |
 | **FX (5)** | `impactBurst`, `sparkle`, `dust`, `speedLines`, `eureka` |
 | **Shot Framing** | `"wide"` *(default, 1.0×)*, `"medium"` *(1.15×)*, `"closeup"` *(1.28×)* |
@@ -57,7 +69,7 @@ npm run lint
 npm run produce -- <video-id> --qa
 ```
 This runs in a single command (100% offline using self-hosted `public/fonts/`):
-- Validates `script.json` (durations, gaps/overlaps, word counts, ≥80% character time, transition repeats, gag count, asset existence, DTW `timestampMs` presence).
+- Validates `script.json` against the schema (catalog values, field names, id = folder, year-stamp evidence) plus rules (durations, gaps/overlaps, word counts, ≥80% character time, transition repeats, gag count, asset existence, DTW `timestampMs` presence).
 - Audits `credits.json` and `public/music/licenses.md`.
 - Audits `voice.wav` via `ffmpeg` (duration, integrated LUFS, peak clipping, silences > 1.5 s). Add `--normalize` if loudness is outside `-18..-11 LUFS` (applies non-destructive 80 Hz high-pass + `-14 LUFS`, backing up `voice.raw.wav` without altering pitch or timing).
 - Renders `out/<YYYY-MM-DD>/<slug>-qa.png` with Hook, every scene midpoint, End frame, and **dashed coral UI safe-zone guides** (top 10%, right 15%, bottom 20%).

@@ -2,7 +2,9 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { COLORS, MOTION, TONES } from "../../theme";
 
-export type TransitionName = "cut" | "slide" | "whipWipe" | "paperTear" | "iris" | "inkSwipe";
+import type { TransitionName } from "../../catalog";
+
+export type { TransitionName };
 
 export const transitionDuration = (name: TransitionName): number =>
   name === "cut" ? 0 : MOTION.transitionFrames;

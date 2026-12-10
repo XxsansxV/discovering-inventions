@@ -48,21 +48,10 @@ export type Pose = {
   activity: PoseActivity;
 };
 
-export type PoseName =
-  | "idle"
-  | "walk"
-  | "run"
-  | "point"
-  | "think"
-  | "shrug"
-  | "surprised"
-  | "celebrate"
-  | "fail"
-  | "carry"
-  | "pull"
-  | "build"
-  | "look-up"
-  | "sit";
+import { POSE_NAMES, type PoseName } from "../../catalog";
+
+export { POSE_NAMES };
+export type { PoseName };
 
 export const POSES: Record<PoseName, Pose> = {
   idle: {
@@ -265,7 +254,6 @@ export const POSES: Record<PoseName, Pose> = {
   },
 };
 
-export const POSE_NAMES = Object.keys(POSES) as PoseName[];
 
 export const POSE_LABELS: Record<PoseName, string> = {
   idle: "Idle",

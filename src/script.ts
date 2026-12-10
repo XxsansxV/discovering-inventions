@@ -1,98 +1,22 @@
 import type { CaptionToken } from "./components/Caption/Caption";
-import type {
-  FlatAccessory,
-  FlatClothingStyle,
-  FlatFaceName,
-  FlatFacialHair,
-  FlatHairStyle,
-  FlatHeadShape,
-  FlatPoseName,
-} from "./components/FlatPerson";
-import type { TransitionName } from "./components/SceneTransition/SceneTransition";
-import type { AccessoryName, FaceName, PoseName } from "./components/Stickman";
-import type { ColorName } from "./theme";
+import type { ScriptLang } from "./catalog";
+import type { Script } from "./schema";
 
-export type ScriptCharacter = {
-  type: "stickman" | "flatPerson";
-  id: string;
-  pose?: PoseName;
-  fromPose?: PoseName;
-  face?: FaceName;
-  x: number;
-  y?: number;
-  scale?: number;
-  flip?: boolean;
-  accessories?: AccessoryName[];
-  color?: "ink" | "paper";
-  delay?: number;
-  faceless?: boolean;
-  /** Optional modular attributes when `type === "flatPerson"`. */
-  skinTone?: number;
-  headShape?: FlatHeadShape;
-  hair?: FlatHairStyle;
-  hairColor?: "ink" | "paper" | "amber";
-  facialHair?: FlatFacialHair;
-  clothing?: FlatClothingStyle;
-  clothingColor?: ColorName;
-  flatAccessory?: FlatAccessory;
-  flatPose?: FlatPoseName;
-  flatFace?: FlatFaceName;
-};
-
-export type ScriptProp = {
-  name: string;
-  x: number;
-  y: number;
-  size?: number;
-  rotation?: number;
-  enter?: "popIn" | "slideUp" | "drawIn" | "none";
-  delay?: number;
-  color?: ColorName;
-  /** Optional physical placement override (defaults automatically by prop category). */
-  placement?: "grounded" | "floating" | "held";
-};
-
-export type ScriptImage = {
-  file: string;
-  treatment?: "duotone-torn";
-  x: number;
-  y: number;
-  width?: number;
-  rotation?: number;
-  caption?: string;
-};
-
-export type ScriptCallout = {
-  text: string;
-  targetX: number;
-  targetY: number;
-  labelX?: number;
-  labelY?: number;
-  color?: ColorName;
-};
-
-export type ScriptScene = {
-  id: string;
-  startMs: number;
-  endMs: number;
-  narration?: string;
-  background: string;
-  accent?: ColorName;
-  characters?: ScriptCharacter[];
-  props?: ScriptProp[];
-  images?: ScriptImage[];
-  text?: string[];
-  yearStamp?: number | null;
-  camera?: "pushIn" | "pullOut" | "pan" | "static";
-  /** Optional editorial framing scale in world space (defaults to "wide" for full backward compatibility). */
-  shot?: "wide" | "medium" | "closeup";
-  fx?: string[];
-  transitionOut?: TransitionName;
-  gag?: string | null;
-  callouts?: ScriptCallout[];
-};
-
-export type ScriptLang = "id" | "en";
+/*
+ * Script types are inferred from the runtime zod schemas in ./schema.ts (single source of truth).
+ * Import them from here or from ./schema; enumerated values live in ./catalog.ts.
+ */
+export type {
+  Script,
+  ScriptCallout,
+  ScriptCharacter,
+  ScriptImage,
+  ScriptProp,
+  ScriptScene,
+  YearStampValue,
+} from "./schema";
+export { resolveYearStamp } from "./schema";
+export type { ScriptLang };
 
 export const DEFAULT_SCRIPT_LANG: ScriptLang = "id";
 
@@ -105,23 +29,6 @@ export const formatLocalizedNumber = (
   value: number,
   lang: ScriptLang = DEFAULT_SCRIPT_LANG,
 ): string => new Intl.NumberFormat(lang === "en" ? "en-US" : "id-ID").format(value);
-
-export type Script = {
-  id: string;
-  title: string;
-  /** Script & on-screen language. Optional for backward compatibility; defaults to "id" for new videos. */
-  lang?: ScriptLang;
-  year?: number;
-  voiceFile: string;
-  captionsFile?: string;
-  /** Optional global caption timing nudge in ms (negative = earlier, positive = later). */
-  captionsOffsetMs?: number;
-  /** Optional end tail duration in seconds after voice ends (defaults to 0.5; use ~0.15 for tight loops). */
-  tailSec?: number;
-  music?: { track: string; mood?: string; file?: string };
-  facts?: string[];
-  scenes: ScriptScene[];
-};
 
 export type VideoProps = {
   script: Script;

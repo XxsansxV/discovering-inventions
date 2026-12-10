@@ -1,7 +1,8 @@
 import React from "react";
 import { evolvePath } from "@remotion/paths";
-import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { getRemotionEnvironment, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { comedicTugCurve } from "../components/Stickman";
+import { PROP_NAMES, type PropName } from "../catalog";
 import { COLORS, LAYOUT, SPRINGS, type ColorName } from "../theme";
 import {
   Book,
@@ -34,112 +35,8 @@ import {
 
 export type { DrawingProps, PropLayoutMeta, PropPlacement } from "./shared";
 
-export type PropName =
-  | "wheel"
-  | "solidWheel"
-  | "pottersWheel"
-  | "clayLump"
-  | "sack"
-  | "rope"
-  | "woodenCart"
-  | "spokedCart"
-  | "axle"
-  | "lightbulb"
-  | "gear"
-  | "crate"
-  | "clayPot"
-  | "stickyNote"
-  | "questionMark"
-  | "hammer"
-  | "book"
-  | "speechBubble"
-  | "boulder"
-  | "magnifyingGlass"
-  | "zipper"
-  | "claspLocker"
-  | "buttonBoot"
-  | "jacket"
-  | "patentDoc"
-  | "scissors"
-  | "springScissors"
-  | "paperClip"
-  | "toothbrush"
-  | "safetyPin"
-  | "microwave"
-  | "magnetron"
-  | "petriDish"
-  | "fungus"
-  | "bacteria"
-  | "pillBottle"
-  | "burdockBurr"
-  | "fabricLoop"
-  | "hookLoopFastener"
-  | "potato"
-  | "potatoChip"
-  | "knife"
-  | "button"
-  | "umbrella"
-  | "fork"
-  | "bicycle"
-  | "draisine"
-  | "airplane"
-  | "wrightFlyer"
-  | "elevatorPlatform"
-  | "safetyBrake";
-
-export const PROP_NAMES: PropName[] = [
-  "wheel",
-  "solidWheel",
-  "pottersWheel",
-  "clayLump",
-  "sack",
-  "rope",
-  "woodenCart",
-  "spokedCart",
-  "axle",
-  "lightbulb",
-  "gear",
-  "crate",
-  "clayPot",
-  "stickyNote",
-  "questionMark",
-  "hammer",
-  "book",
-  "speechBubble",
-  "boulder",
-  "magnifyingGlass",
-  "zipper",
-  "claspLocker",
-  "buttonBoot",
-  "jacket",
-  "patentDoc",
-  "scissors",
-  "springScissors",
-  "paperClip",
-  "toothbrush",
-  "safetyPin",
-  "microwave",
-  "magnetron",
-  "petriDish",
-  "fungus",
-  "bacteria",
-  "pillBottle",
-  "burdockBurr",
-  "fabricLoop",
-  "hookLoopFastener",
-  "potato",
-  "potatoChip",
-  "knife",
-  "button",
-  "umbrella",
-  "fork",
-  "bicycle",
-  "draisine",
-  "airplane",
-  "wrightFlyer",
-  "elevatorPlatform",
-  "safetyBrake",
-];
+export { PROP_NAMES };
+export type { PropName };
 
 export const PROP_META: Record<PropName, PropLayoutMeta> = {
   wheel: { defaultPlacement: "floating", heroBoost: 1.32, groundBottomFrac: 0.9, bodyHeightFrac: 0.8, diagramHalo: true },
@@ -435,7 +332,31 @@ export const Prop: React.FC<PropProps> = ({
   const { fps, width, height } = useVideoConfig();
   const Drawing = DRAWINGS[name as PropName];
 
-  if (!Drawing) return null;
+  if (!Drawing) {
+    // Never fail silently: unknown props abort real renders and show a loud placeholder in Studio.
+    if (getRemotionEnvironment().isRendering) {
+      throw new Error(`Unknown prop "${name}". Add it to src/catalog.ts PROP_NAMES and src/props/, or fix script.json.`);
+    }
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: x * width,
+          top: y * height,
+          transform: "translate(-50%, -50%)",
+          padding: "12px 18px",
+          border: `5px dashed ${COLORS.coral}`,
+          backgroundColor: COLORS.paper,
+          color: COLORS.coral,
+          fontFamily: "sans-serif",
+          fontWeight: 800,
+          fontSize: 34,
+        }}
+      >
+        UNKNOWN PROP: {name}
+      </div>
+    );
+  }
 
   const meta = PROP_META[name as PropName];
   const localFrame = enter === "none" ? frame : frame - delay;

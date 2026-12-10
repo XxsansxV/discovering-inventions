@@ -32,12 +32,10 @@ console.log("\n=== Discovering Inventions — Environment Doctor ===\n");
 
 // 1. Node version
 const [major, minor] = process.versions.node.split(".").map(Number);
-const nodeOk =
-  (major === 20 && minor >= 19) ||
-  (major === 22 && minor >= 13) ||
-  major >= 24;
+// >=22.18 runs .ts files natively (type stripping), used by validate.ts / schema.ts.
+const nodeOk = (major === 22 && minor >= 18) || major >= 23;
 if (nodeOk) pass("Node.js", `v${process.versions.node}`);
-else fail("Node.js", `v${process.versions.node} (requires ^20.19 || ^22.13 || >=24)`);
+else fail("Node.js", `v${process.versions.node} (requires >=22.18 for native TypeScript)`);
 
 // 2. Dependencies installed
 if (fs.existsSync(path.join(REPO_ROOT, "node_modules", "remotion", "package.json"))) {

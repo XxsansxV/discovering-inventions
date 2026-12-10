@@ -208,7 +208,9 @@
         "Elisha Graves Otis"
       ],
       "callouts": [],
-      "yearStamp": 1850,
+      "yearStamp": {
+        "decade": 1850
+      },
       "camera": "pullOut",
       "shot": "medium",
       "fx": [],
@@ -273,7 +275,9 @@
           "labelY": 0.37
         }
       ],
-      "yearStamp": 1850,
+      "yearStamp": {
+        "decade": 1850
+      },
       "camera": "pushIn",
       "shot": "medium",
       "fx": [

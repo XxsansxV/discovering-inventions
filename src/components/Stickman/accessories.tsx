@@ -1,32 +1,10 @@
 import React from "react";
 import { COLORS, TONES } from "../../theme";
 
-export type AccessoryName =
-  | "topHat"
-  | "bowler"
-  | "goggles"
-  | "labCoat"
-  | "cap"
-  | "crown"
-  | "toolbelt"
-  | "scarf"
-  | "glasses"
-  | "wig"
-  | "apron";
+import { ACCESSORY_NAMES, type AccessoryName } from "../../catalog";
 
-export const ACCESSORY_NAMES: AccessoryName[] = [
-  "topHat",
-  "bowler",
-  "goggles",
-  "labCoat",
-  "cap",
-  "crown",
-  "toolbelt",
-  "scarf",
-  "glasses",
-  "wig",
-  "apron",
-];
+export { ACCESSORY_NAMES };
+export type { AccessoryName };
 
 export const ACCESSORY_LABELS: Record<AccessoryName, string> = {
   topHat: "Top hat",

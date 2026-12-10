@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Syncs the KATALOG block in CHATGPT_PROMPT.md directly from the TypeScript source
- * enums/arrays and public/music/ directory.
+ * Syncs the KATALOG block in CHATGPT_PROMPT.md from src/catalog.ts (the single source of
+ * every allowed enum value, also used by the zod schemas in src/schema.ts).
  *
  * Usage:
  *   npm run catalog            # regenerate KATALOG block in CHATGPT_PROMPT.md
@@ -10,149 +10,16 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import * as C from "../src/catalog.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
 const PROMPT_PATH = path.join(REPO_ROOT, "CHATGPT_PROMPT.md");
 
-const require = createRequire(path.join(REPO_ROOT, "package.json"));
-const ts = require("typescript");
-
 const START_MARKER = "<!-- CATALOG:START -->";
 const END_MARKER = "<!-- CATALOG:END -->";
-
-function parseFile(relPath) {
-  const fullPath = path.join(REPO_ROOT, relPath);
-  const src = fs.readFileSync(fullPath, "utf8");
-  return ts.createSourceFile(fullPath, src, ts.ScriptTarget.Latest, true);
-}
-
-function getStringLiteralsFromTypeNode(typeNode) {
-  if (!typeNode) return [];
-  if (ts.isUnionTypeNode(typeNode)) {
-    return typeNode.types.flatMap(getStringLiteralsFromTypeNode);
-  }
-  if (ts.isLiteralTypeNode(typeNode) && ts.isStringLiteral(typeNode.literal)) {
-    return [typeNode.literal.text];
-  }
-  if (ts.isParenthesizedTypeNode(typeNode)) {
-    return getStringLiteralsFromTypeNode(typeNode.type);
-  }
-  return [];
-}
-
-function extractStringArray(relPath, varName) {
-  const sf = parseFile(relPath);
-  let values = null;
-  const visit = (node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === varName) {
-      let init = node.initializer;
-      if (init && ts.isAsExpression(init)) init = init.expression;
-      if (init && ts.isArrayLiteralExpression(init)) {
-        values = init.elements
-          .filter((el) => ts.isStringLiteral(el))
-          .map((el) => el.text);
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
-  if (!values || values.length === 0) {
-    throw new Error(`Could not extract string array "${varName}" from ${relPath}`);
-  }
-  return values;
-}
-
-function extractTypeUnion(relPath, typeName) {
-  const sf = parseFile(relPath);
-  let values = null;
-  const visit = (node) => {
-    if (ts.isTypeAliasDeclaration(node) && node.name.text === typeName) {
-      values = getStringLiteralsFromTypeNode(node.type);
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
-  if (!values || values.length === 0) {
-    throw new Error(`Could not extract union type "${typeName}" from ${relPath}`);
-  }
-  return values;
-}
-
-function extractPropertyUnion(relPath, typeName, propName) {
-  const sf = parseFile(relPath);
-  let values = null;
-  const visit = (node) => {
-    if (ts.isTypeAliasDeclaration(node) && node.name.text === typeName && ts.isTypeLiteralNode(node.type)) {
-      for (const member of node.type.members) {
-        if (ts.isPropertySignature(member) && member.name) {
-          const name = ts.isIdentifier(member.name)
-            ? member.name.text
-            : ts.isStringLiteral(member.name)
-              ? member.name.text
-              : null;
-          if (name === propName) {
-            values = getStringLiteralsFromTypeNode(member.type);
-          }
-        }
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
-  if (!values || values.length === 0) {
-    throw new Error(`Could not extract union for "${typeName}.${propName}" from ${relPath}`);
-  }
-  return values;
-}
-
-function extractObjectKeys(relPath, varName) {
-  const sf = parseFile(relPath);
-  let keys = null;
-  const visit = (node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === varName) {
-      let init = node.initializer;
-      if (init && ts.isAsExpression(init)) init = init.expression;
-      if (init && ts.isObjectLiteralExpression(init)) {
-        keys = init.properties
-          .filter((p) => ts.isPropertyAssignment(p) && p.name)
-          .map((p) =>
-            ts.isIdentifier(p.name)
-              ? p.name.text
-              : ts.isStringLiteral(p.name)
-                ? p.name.text
-                : null,
-          )
-          .filter(Boolean);
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
-  if (!keys || keys.length === 0) {
-    throw new Error(`Could not extract object keys "${varName}" from ${relPath}`);
-  }
-  return keys;
-}
-
-function extractMusicMoods() {
-  const musicDir = path.join(REPO_ROOT, "public", "music");
-  const files = fs.existsSync(musicDir) ? fs.readdirSync(musicDir) : [];
-  const moods = new Set();
-  for (const f of files) {
-    const m = f.match(/^([a-z]+)-\d+\.mp3$/i);
-    if (m) moods.add(m[1].toLowerCase());
-  }
-  const preferredOrder = ["curious", "tension", "warm"];
-  const ordered = [
-    ...preferredOrder.filter((m) => moods.has(m)),
-    ...[...moods].filter((m) => !preferredOrder.includes(m)).sort(),
-  ];
-  return ordered;
-}
 
 /** Wrap a comma-separated list neatly to ~92 chars with 2-space continuation indent. */
 function formatLine(label, items, maxLen = 92) {
@@ -175,19 +42,25 @@ function formatLine(label, items, maxLen = 92) {
 }
 
 function buildCatalogBlock() {
-  const backgrounds = extractStringArray("src/components/Backgrounds/index.tsx", "BACKGROUND_NAMES");
-  const poses = extractTypeUnion("src/components/Stickman/poses.ts", "PoseName");
-  const faces = extractTypeUnion("src/components/Stickman/faces.tsx", "FaceName");
-  const accessoriesRaw = extractTypeUnion("src/components/Stickman/accessories.tsx", "AccessoryName");
-  const props = extractStringArray("src/props/index.tsx", "PROP_NAMES");
-  const enters = extractPropertyUnion("src/script.ts", "ScriptProp", "enter");
-  const allColors = extractObjectKeys("src/theme.ts", "COLORS");
-  const accents = allColors.filter((c) => !["paper", "ink", "night"].includes(c));
-  const cameras = extractPropertyUnion("src/script.ts", "ScriptScene", "camera");
-  const shots = extractPropertyUnion("src/script.ts", "ScriptScene", "shot");
-  const transitions = extractTypeUnion("src/components/SceneTransition/SceneTransition.tsx", "TransitionName");
-  const fx = extractStringArray("src/components/FX/index.tsx", "FX_NAMES");
-  const moods = extractMusicMoods();
+  const backgrounds = [...C.BACKGROUND_NAMES];
+  const poses = [...C.POSE_NAMES];
+  const faces = [...C.FACE_NAMES];
+  const accessoriesRaw = [...C.ACCESSORY_NAMES];
+  const props = [...C.PROP_NAMES];
+  const enters = [...C.PROP_ENTERS];
+  const accents = [...C.ACCENT_NAMES];
+  const cameras = [...C.CAMERA_MOVES];
+  const shots = [...C.SHOT_NAMES];
+  const transitions = [...C.TRANSITION_NAMES];
+  const fx = [...C.FX_NAMES];
+  const moods = [...C.MUSIC_MOODS];
+  const missingTracks = moods.filter(
+    (m) => !fs.existsSync(path.join(REPO_ROOT, "public", "music")) ||
+      !fs.readdirSync(path.join(REPO_ROOT, "public", "music")).some((f) => f.startsWith(`${m}-`)),
+  );
+  if (missingTracks.length > 0) {
+    console.warn(`Warning: no public/music/<mood>-NN.mp3 track for mood(s): ${missingTracks.join(", ")}`);
+  }
 
   // Put "glasses" first with its host-only note while preserving all AccessoryName values
   const accessories = [

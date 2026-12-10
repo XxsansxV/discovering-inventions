@@ -3,10 +3,20 @@ import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { DEFAULT_SCRIPT_LANG, type ScriptLang } from "../../script";
 import { CARD_SHADOW, COLORS, FONTS, SPRINGS, TONES } from "../../theme";
 
-const formatYear = (year: number, lang: ScriptLang = DEFAULT_SCRIPT_LANG) => {
+export type YearStampKind = "exact" | "decade" | "circa";
+
+const formatYear = (
+  year: number,
+  lang: ScriptLang = DEFAULT_SCRIPT_LANG,
+  kind: YearStampKind = "exact",
+) => {
   const digits = String(Math.abs(year)).split("");
   const eraSuffix = lang === "en" ? "BCE" : "SM";
-  return { digits, suffix: year < 0 ? eraSuffix : "" };
+  const parts: string[] = [];
+  // Decades read "1850-an" (id) / "1850s" (en); circa reads "± 2000 SM".
+  if (kind === "decade") parts.push(lang === "en" ? "s" : "-AN");
+  if (year < 0) parts.push(eraSuffix);
+  return { digits, prefix: kind === "circa" ? "±" : "", suffix: parts.join(" ") };
 };
 
 const FlipTile: React.FC<{
@@ -102,6 +112,8 @@ const FlipTile: React.FC<{
 
 export type YearStampProps = {
   year: number;
+  /** Exact year, a decade ("1850-an"), or an approximate year ("± 2000 SM"). */
+  kind?: YearStampKind;
   /** Starting year. Defaults to one year earlier on the number line. */
   from?: number;
   /** Language for era suffix ("SM" for Indonesian, "BCE" for English). Defaults to "id". */
@@ -114,6 +126,7 @@ export type YearStampProps = {
 /** A tactile split-flap year stamp that ticks into place in the top-safe area. */
 export const YearStamp: React.FC<YearStampProps> = ({
   year,
+  kind = "exact",
   from,
   lang = DEFAULT_SCRIPT_LANG,
   x = 0.44,
@@ -122,7 +135,7 @@ export const YearStamp: React.FC<YearStampProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const target = formatYear(year, lang);
+  const target = formatYear(year, lang, kind);
   const start = formatYear(from ?? year - 1, lang);
 
   const pop = spring({
@@ -161,6 +174,19 @@ export const YearStamp: React.FC<YearStampProps> = ({
           gap: 10,
         }}
       >
+        {target.prefix && (
+          <div
+            style={{
+              fontFamily: FONTS.display,
+              fontWeight: 800,
+              fontSize: Math.round(fontSize * 0.62),
+              lineHeight: 1,
+              color: COLORS.ink,
+            }}
+          >
+            {target.prefix}
+          </div>
+        )}
         <div
           style={{
             display: "flex",

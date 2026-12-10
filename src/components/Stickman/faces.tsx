@@ -3,15 +3,10 @@ import { COLORS } from "../../theme";
 
 export const HEAD_RADIUS = 46;
 
-export type FaceName =
-  | "neutral"
-  | "happy"
-  | "surprised"
-  | "worried"
-  | "thinking"
-  | "smug"
-  | "determined"
-  | "eureka";
+import { FACE_NAMES, type FaceName } from "../../catalog";
+
+export { FACE_NAMES };
+export type { FaceName };
 
 type FaceDef = {
   browFar: string;
@@ -98,7 +93,6 @@ export const FACES: Record<FaceName, FaceDef> = {
   },
 };
 
-export const FACE_NAMES = Object.keys(FACES) as FaceName[];
 
 export const FACE_LABELS: Record<FaceName, string> = {
   neutral: "Neutral",

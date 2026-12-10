@@ -34,7 +34,13 @@ jobs:
       - name: Verify CHATGPT_PROMPT.md catalog sync
         run: npm run catalog -- --check
 
-      - name: Validate all shared episodes in public/videos/
+      - name: Unit tests (schema & validator)
+        run: npm test
+
+      - name: Validate episode files against the schema (draft/overrides/script)
+        run: npm run validate -- --all
+
+      - name: Audit shared episodes (assets, credits, captions)
         run: |
           for dir in public/videos/*/; do
             id=$(basename "$dir")
@@ -42,8 +48,8 @@ jobs:
               continue
             fi
             if [ -f "${dir}script.json" ]; then
-              echo "::group::Validate $id"
-              npm run validate -- "$id"
+              echo "::group::Audit $id"
+              node scripts/produce.mjs "$id" --validate-only
               echo "::endgroup::"
             fi
           done

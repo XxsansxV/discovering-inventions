@@ -1,0 +1,498 @@
+{
+  "id": "dXX-vYY-payung",
+  "title": "Payung: Penemuan yang Melawan Hujan",
+  "lang": "id",
+  "year": -1000,
+  "music": {
+    "mood": "curious"
+  },
+  "facts": [
+    "Payung telah digunakan sejak zaman kuno, terutama sebagai pelindung dari sinar matahari.",
+    "Payung digunakan dalam peradaban Mesir, Yunani, dan Tiongkok kuno.",
+    "Di sejumlah masyarakat kuno, payung menjadi simbol status sosial dan kekuasaan.",
+    "Penggunaan payung sebagai pelindung hujan berkembang seiring perubahan bahan dan desainnya.",
+    "Di Eropa, payung pada awalnya lebih umum digunakan perempuan.",
+    "Tidak ada satu penemu payung yang diketahui secara pasti."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Siapa sangka, payung awalnya bukan untuk melawan hujan?",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Bukan Untuk Hujan?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "narration": "Sejak ribuan tahun lalu, berbagai peradaban menggunakan payung",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientUser",
+          "pose": "carry",
+          "face": "neutral",
+          "accessories": [
+            "scarf"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Ribuan Tahun Lalu"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "narration": "untuk melindungi diri dari terik matahari.",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Pelindung Matahari"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "narration": "Di Mesir, Yunani, dan Tiongkok kuno,",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "neutral",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientRuler",
+          "pose": "idle",
+          "face": "smug",
+          "accessories": [
+            "crown"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "drawIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Tiga Peradaban Kuno"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "narration": "payung juga menjadi simbol status dan kekuasaan.",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientRuler",
+          "pose": "celebrate",
+          "face": "smug",
+          "accessories": [
+            "crown"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Simbol Kekuasaan"
+      ],
+      "callouts": [
+        {
+          "text": "STATUS SOSIAL",
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "narration": "Bentuknya perlahan berkembang, termasuk penggunaan bahan",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Desain Terus Berkembang"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "narration": "yang lebih ringan dan mudah dilipat.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "pull",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Lebih Ringan, Praktis"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "narration": "Di Eropa, payung awalnya lebih sering digunakan",
+      "background": "street",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "face": "neutral",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "europeanUser",
+          "pose": "walk",
+          "face": "happy",
+          "accessories": [
+            "wig"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Payung di Eropa"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "narration": "oleh perempuan sebagai pelindung dari hujan maupun matahari.",
+      "background": "street",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "europeanUser",
+          "pose": "idle",
+          "face": "happy",
+          "accessories": [
+            "wig"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Melindungi Dari Cuaca"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "narration": "Lama-kelamaan, penggunaannya meluas hingga menjadi benda sehari-hari.",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "passerby",
+          "pose": "walk",
+          "face": "neutral",
+          "accessories": [
+            "cap"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Benda Sehari-hari"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "narration": "Jadi, benda yang sekarang kita buka saat hujan",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "open",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Saat Hujan Tiba"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "narration": "ternyata punya sejarah panjang di bawah matahari!",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "umbrella",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Sejarah Di Bawah Matahari"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": "The host opens an umbrella under the blazing sun, then looks confused when no rain appears."
+    }
+  ]
+}

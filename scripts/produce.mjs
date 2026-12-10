@@ -22,6 +22,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { compareCaptionsToScript, formatMismatchLines } from "./caption-diff.mjs";
 import { ensureVoiceWav } from "./audio-utils.mjs";
+import { auditScript as schemaAuditScript } from "../src/schema.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -109,70 +110,18 @@ function todayStr() {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-function auditScript(script, { requireVoice = false } = {}) {
+function auditScript(script, { requireVoice = false, folderId } = {}) {
   const errors = [];
   const warnings = [];
 
-  if (!script.id || !script.title) {
-    errors.push("Missing required `id` or `title`.");
+  // Schema + rule audit lives in src/schema.ts (shared with `npm run validate`).
+  const audit = schemaAuditScript(script, { folderId });
+  for (const issue of audit.issues) {
+    (issue.level === "error" ? errors : warnings).push(`${issue.path}: ${issue.message}`);
   }
-  if (script.lang !== undefined && script.lang !== "id" && script.lang !== "en") {
-    warnings.push(`Unsupported \`lang\` value "${script.lang}" (expected "id" or "en").`);
-  }
-  if (!Array.isArray(script.facts) || script.facts.length === 0) {
-    warnings.push("`facts` array is empty.");
-  }
-  if (!Array.isArray(script.scenes) || script.scenes.length === 0) {
-    errors.push("`scenes` array is empty.");
-    return { errors, warnings, totalMs: 0, charPct: 0 };
-  }
-
-  let prevEnd = -1;
-  let prevTransition = "cut";
-  let gagCount = 0;
-  let charMs = 0;
-  let totalMs = 0;
-
-  script.scenes.forEach((scene, idx) => {
-    const dur = (scene.endMs ?? 0) - (scene.startMs ?? 0);
-    totalMs += Math.max(0, dur);
-    if (scene.startMs < 0 || dur <= 0) {
-      errors.push(`Scene ${scene.id}: invalid startMs/endMs (${scene.startMs}..${scene.endMs}).`);
-    }
-    if (dur > 5000) {
-      errors.push(`Scene ${scene.id}: exceeds 5000ms limit (${dur}ms).`);
-    }
-    if (idx === 0 && scene.startMs > 1) {
-      warnings.push(`First scene ${scene.id} starts at ${scene.startMs}ms (expected 0ms).`);
-    }
-    if (prevEnd >= 0 && scene.startMs < prevEnd - 1) {
-      errors.push(`Scene ${scene.id}: overlaps previous scene.`);
-    }
-    if (prevEnd >= 0 && scene.startMs > prevEnd + 1) {
-      warnings.push(`Scene ${scene.id}: gap of ${scene.startMs - prevEnd}ms before it.`);
-    }
-    if (scene.text?.some((line) => line.trim().split(/\s+/).length > 7)) {
-      errors.push(`Scene ${scene.id}: on-screen text exceeds 7 words.`);
-    }
-    if (scene.characters && scene.characters.length > 0) {
-      charMs += Math.max(0, dur);
-    }
-    const tr = scene.transitionOut ?? "cut";
-    if (idx > 0 && tr !== "cut" && tr === prevTransition) {
-      warnings.push(`Scene ${scene.id}: repeats transition "${tr}" twice in a row.`);
-    }
-    if (scene.gag) gagCount++;
-
-    prevEnd = scene.endMs;
-    prevTransition = tr;
-  });
-
-  const charPct = totalMs > 0 ? (charMs / totalMs) * 100 : 0;
-  if (charPct < 80) {
-    errors.push(`Character screen time is ${charPct.toFixed(1)}% (minimum 80%).`);
-  }
-  if (gagCount > 1) {
-    warnings.push(`Found ${gagCount} gags (AGENTS.md recommends at most 1 visual gag per video).`);
+  const { totalMs, charPct } = audit;
+  if (errors.length > 0 || !Array.isArray(script.scenes)) {
+    return { errors, warnings, totalMs, charPct };
   }
 
   // Asset existence checks
@@ -394,7 +343,10 @@ async function main() {
     );
   }
 
-  const scriptAudit = auditScript(script, { requireVoice: args.render || args.normalize });
+  const scriptAudit = auditScript(script, {
+    requireVoice: args.render || args.normalize,
+    folderId: path.basename(videoDir),
+  });
   const creditsAudit = auditCredits(script, videoDir);
   const voicePath = voiceEnsure.voicePath ?? resolveAssetPublicPath(script.id, script.voiceFile);
   const voiceAudit = auditVoice(voicePath, args.normalize);

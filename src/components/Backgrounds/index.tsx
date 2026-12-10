@@ -2,30 +2,10 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLORS, TONES, type ColorName } from "../../theme";
 
-export type BackgroundName =
-  | "workshop"
-  | "street"
-  | "field"
-  | "sea"
-  | "lab"
-  | "space"
-  | "home"
-  | "ancient"
-  | "industrial"
-  | "office";
+import { BACKGROUND_NAMES, type BackgroundName } from "../../catalog";
 
-export const BACKGROUND_NAMES: BackgroundName[] = [
-  "workshop",
-  "street",
-  "field",
-  "sea",
-  "lab",
-  "space",
-  "home",
-  "ancient",
-  "industrial",
-  "office",
-];
+export { BACKGROUND_NAMES };
+export type { BackgroundName };
 
 export type BackgroundProps = {
   accent?: ColorName;

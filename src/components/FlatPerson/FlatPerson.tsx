@@ -12,32 +12,31 @@ import {
 } from "../../theme";
 import { RIG_SCALE } from "../Stickman/Stickman";
 
-export type FlatHeadShape = "oval" | "round" | "square";
-export type FlatHairStyle = "none" | "short" | "parted" | "curly" | "long" | "bun";
-export type FlatFacialHair = "none" | "mustache" | "beard" | "goatee";
-export type FlatClothingStyle = "coat" | "tunic" | "dress" | "suit" | "robe";
-export type FlatAccessory = "none" | "glasses" | "hat" | "scarf" | "apron";
-export type FlatPoseName = "idle" | "point" | "think" | "present" | "celebrate";
-export type FlatFaceName = "neutral" | "happy" | "surprised" | "thinking";
+import {
+  FLAT_ACCESSORIES,
+  FLAT_CLOTHING_STYLES,
+  FLAT_FACIAL_HAIR,
+  FLAT_HAIR_STYLES,
+  FLAT_HEAD_SHAPES,
+  type FlatAccessory,
+  type FlatClothingStyle,
+  type FlatFaceName,
+  type FlatFacialHair,
+  type FlatHairStyle,
+  type FlatHeadShape,
+  type FlatPoseName,
+} from "../../catalog";
 
-export const FLAT_HEAD_SHAPES: FlatHeadShape[] = ["oval", "round", "square"];
-export const FLAT_HAIR_STYLES: FlatHairStyle[] = [
-  "none",
-  "short",
-  "parted",
-  "curly",
-  "long",
-  "bun",
-];
-export const FLAT_FACIAL_HAIR: FlatFacialHair[] = ["none", "mustache", "beard", "goatee"];
-export const FLAT_CLOTHING_STYLES: FlatClothingStyle[] = [
-  "coat",
-  "tunic",
-  "dress",
-  "suit",
-  "robe",
-];
-export const FLAT_ACCESSORIES: FlatAccessory[] = ["none", "glasses", "hat", "scarf", "apron"];
+export { FLAT_ACCESSORIES, FLAT_CLOTHING_STYLES, FLAT_FACIAL_HAIR, FLAT_HAIR_STYLES, FLAT_HEAD_SHAPES };
+export type {
+  FlatAccessory,
+  FlatClothingStyle,
+  FlatFaceName,
+  FlatFacialHair,
+  FlatHairStyle,
+  FlatHeadShape,
+  FlatPoseName,
+};
 
 export type FlatPersonRigProps = {
   /** Index into theme.skinTones (0..4). */

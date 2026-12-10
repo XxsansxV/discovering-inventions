@@ -402,7 +402,9 @@
           "labelY": 0.37
         }
       ],
-      "yearStamp": 1860,
+      "yearStamp": {
+        "decade": 1860
+      },
       "camera": "pushIn",
       "shot": "medium",
       "fx": [],
@@ -556,7 +558,9 @@
         "Menuju Era Baru"
       ],
       "callouts": [],
-      "yearStamp": 1880,
+      "yearStamp": {
+        "decade": 1880
+      },
       "camera": "pullOut",
       "shot": "wide",
       "fx": [],
@@ -630,7 +634,9 @@
           "labelY": 0.37
         }
       ],
-      "yearStamp": 1880,
+      "yearStamp": {
+        "decade": 1880
+      },
       "camera": "pushIn",
       "shot": "medium",
       "fx": [],

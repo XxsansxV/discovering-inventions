@@ -410,7 +410,8 @@ scripts/episodes.ts  # regenerate EPISODES.md from folder state
 
 ## 4. Suggested order of work
 
-1. **Schema + validation** (W2, W13) and the **file roles** (W3). Everything else builds on these.
+1. ✅ **Schema + validation** (W2, W13) and the **file roles** (W3). Everything else builds on these.
+   *Done 2026-12-10:* enums in `src/catalog.ts`; zod `DraftSchema` / `ScriptSchema` / `OverridesSchema` + audits in `src/schema.ts` (script types are inferred from it); `npm run validate -- <id>|--all` (`scripts/validate.ts`); `npm test` (`tests/schema.test.ts`, with three real batch drafts as fixtures); `yearStamp` accepts `{decade}` / `{circa}`; unknown props throw at render time and draw a placeholder in Studio. Still open for phase 2: the converter that applies `overrides.json` (the schema exists, nothing consumes it yet). Legacy `script.json` year stamps without evidence are warnings, not errors (gunting, sikatgigi, kancing, kit-demo).
 2. **Converter** (W1) with the timing algorithm from Appendix A, tests (W20), and the convert report.
 3. **Layout engine + collision lint + callout split** (W4, W5), including moving captions into the upper band (V9, decided).
 4. **Prop capabilities + all-characters-alive** (W6, W7), then **actions/beat timeline** (V3) and **prop states** (V5). Build the stickman silhouette modules (V15, decided) alongside the rig changes.

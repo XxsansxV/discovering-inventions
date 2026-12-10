@@ -5,9 +5,10 @@
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": ">=22.18.0"
   },
   "private": true,
+  "type": "module",
   "dependencies": {
     "@remotion/cli": "4.0.545",
     "@remotion/install-whisper-cpp": "^4.0.545",
@@ -18,7 +19,8 @@
     "@remotion/transitions": "^4.0.545",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.545"
+    "remotion": "4.0.545",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.545",
@@ -34,10 +36,11 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "produce": "node scripts/produce.mjs",
-    "validate": "node scripts/produce.mjs --validate-only",
+    "validate": "node scripts/validate.ts",
     "transcribe": "node scripts/transcribe.mjs",
     "doctor": "node scripts/doctor.mjs",
-    "catalog": "node scripts/chatgpt-catalog.mjs"
+    "catalog": "node scripts/chatgpt-catalog.mjs",
+    "test": "node --test tests/*.test.ts"
   },
   "allowScripts": {
     "esbuild": false
