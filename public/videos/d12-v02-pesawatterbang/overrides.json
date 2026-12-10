@@ -1,0 +1,86 @@
+{
+  "notes": [
+    "Converted from the 2026-12-10 batch converter.",
+    "Draft s7 uses 'determined' (a face) as a pose; Orville points instead.",
+    "s8 swaps the prop for the 1903 first-flight photo (credits.json)."
+  ],
+  "script": {
+    "id": "d12-v02-pesawatterbang"
+  },
+  "scenes": {
+    "s1": {
+      "fx": [
+        "impactBurst"
+      ]
+    },
+    "s2": {
+      "transitionOut": "paperTear"
+    },
+    "s4": {
+      "fx": [
+        "dust"
+      ]
+    },
+    "s5": {
+      "fx": [
+        "eureka"
+      ]
+    },
+    "s7": {
+      "characters": {
+        "orville": {
+          "pose": "point"
+        }
+      }
+    },
+    "s8": {
+      "characters": {
+        "orville": {
+          "pose": "point"
+        }
+      },
+      "props": [],
+      "images": [
+        {
+          "file": "assets/wright-first-flight-1903.jpg",
+          "treatment": "duotone-torn",
+          "x": 0.5,
+          "y": 0.38,
+          "width": 380,
+          "rotation": -2,
+          "caption": "Penerbangan pertama Wright bersaudara, 1903"
+        }
+      ]
+    },
+    "s9": {
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "whipWipe"
+    },
+    "s10": {
+      "background": "field",
+      "fx": [
+        "speedLines"
+      ]
+    },
+    "s11": {
+      "transitionOut": "slide"
+    },
+    "s12": {
+      "background": "street"
+    },
+    "s13": {
+      "background": "field",
+      "fx": [
+        "speedLines"
+      ]
+    },
+    "s14": {
+      "background": "street",
+      "fx": [
+        "sparkle"
+      ]
+    }
+  }
+}

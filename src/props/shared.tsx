@@ -1,21 +1,7 @@
 import React from "react";
 import { COLORS, TONES } from "../theme";
 
-export type PropPlacement = "grounded" | "floating" | "held";
-
-export type PropLayoutMeta = {
-  defaultPlacement: "grounded" | "floating";
-  /** Hero presence multiplier so key invention props command real storytelling weight. */
-  heroBoost: number;
-  /** Fraction down the 200x200 viewBox where the prop touches the floor. */
-  groundBottomFrac: number;
-  /** Visual height fraction occupied by the prop (used when stacking grounded props). */
-  bodyHeightFrac: number;
-  /** Optional left-side iron ring anchor (in 0..1 viewBox coords) for tethered ropes. */
-  ringOffset?: { x: number; y: number };
-  /** Show a subtle flat editorial diagram circle behind floating concept props. */
-  diagramHalo?: boolean;
-};
+export type { PropLayoutMeta, PropPlacement } from "./meta";
 
 export type DrawingProps = {
   accent: string;

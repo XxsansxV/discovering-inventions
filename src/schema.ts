@@ -241,12 +241,52 @@ export type DraftScene = z.infer<typeof DraftSceneSchema>;
 /* ------------------------------------------------------------------ */
 
 /**
- * Manual patches merged over the converter output, keyed by scene id.
- * Each patch is a partial scene; arrays (characters, props, …) replace wholesale.
+ * Manual patches applied by the converter (scripts/convert.ts), keyed by scene id.
+ *
+ * - Scalar fields and plain arrays (text, fx, callouts, …) replace the converted value.
+ * - `characters` / `props` take either a full array (replaces everything, coordinates included)
+ *   or an object keyed by character id / prop name that patches just those entries, e.g.
+ *   `{ "characters": { "host": { "pose": "point" } }, "props": { "fork": { "placement": "held" } } }`.
+ *   Coordinates in a keyed patch (x, y, size, …) win over the automatic layout.
+ * - `images` resolves the draft's image `search` hints: entries map by index onto the draft
+ *   images and need at least `file`; missing layout fields get defaults. `[]` drops them.
+ * - A patch for a split half (e.g. "s4b") is applied after layout.
  */
+export const SceneOverrideSchema = ScriptSceneSchema.omit({
+  id: true,
+  startMs: true,
+  endMs: true,
+  characters: true,
+  props: true,
+  images: true,
+})
+  .partial()
+  .extend({
+    characters: z
+      .union([z.array(ScriptCharacterSchema), z.record(z.string(), ScriptCharacterSchema.omit({ id: true }).partial())])
+      .optional(),
+    props: z
+      .union([z.array(ScriptPropSchema), z.partialRecord(z.enum(PROP_NAMES), ScriptPropSchema.omit({ name: true }).partial())])
+      .optional(),
+    images: z.array(ScriptImageSchema.partial().extend({ file: z.string().min(1) })).optional(),
+  });
+export type SceneOverride = z.infer<typeof SceneOverrideSchema>;
+
 export const OverridesSchema = z.strictObject({
-  script: ScriptSchema.omit({ scenes: true }).partial().optional(),
-  scenes: z.record(z.string(), ScriptSceneSchema.omit({ id: true }).partial()).optional(),
+  /** Why these overrides exist (free text, ignored by tools). */
+  notes: z.array(z.string()).optional(),
+  script: z
+    .strictObject({
+      id: z.string().min(1).optional(),
+      title: z.string().min(1).optional(),
+      year: z.number().int().optional(),
+      facts: z.array(z.string()).optional(),
+      music: z.strictObject({ track: z.string().regex(/^[a-z]+-\d{2}$/, "track like curious-01") }).optional(),
+      captionsOffsetMs: z.number().optional(),
+      tailSec: z.number().min(0).optional(),
+    })
+    .optional(),
+  scenes: z.record(z.string(), SceneOverrideSchema).optional(),
 });
 export type Overrides = z.infer<typeof OverridesSchema>;
 
@@ -348,6 +388,31 @@ export const resolveYearStamp = (
   return { year: value.circa, kind: "circa" };
 };
 
+const ID_UNITS: Record<string, number> = {
+  satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9,
+};
+const unitRe = Object.keys(ID_UNITS).join("|");
+const SPELLED_RE = new RegExp(
+  `\\b(?:(seribu)|(${unitRe})\\s+ribu)?(?:\\s*(?:(seratus)|(${unitRe})\\s+ratus))?\\b`,
+  "gi",
+);
+
+/**
+ * Digits for spelled-out Indonesian round years ("dua ribu" → 2000, "seribu delapan ratus" → 1800),
+ * appended to the evidence corpus so narration written in words still backs a year stamp.
+ */
+export const spelledYears = (text: string): number[] => {
+  const out: number[] = [];
+  for (const m of text.matchAll(SPELLED_RE)) {
+    if (!m[0].trim()) continue;
+    const thousands = m[1] ? 1 : m[2] ? ID_UNITS[m[2].toLowerCase()] : 0;
+    const hundreds = m[3] ? 1 : m[4] ? ID_UNITS[m[4].toLowerCase()] : 0;
+    const value = thousands * 1000 + hundreds * 100;
+    if (value > 0) out.push(value);
+  }
+  return out;
+};
+
 const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 /**
@@ -362,6 +427,7 @@ const auditYearStamp = (
 ): Issue | null => {
   const ys = resolveYearStamp(value);
   if (!ys) return null;
+  corpus = `${corpus} \n ${spelledYears(corpus).join(" ")}`;
   const digits = String(Math.abs(ys.year));
   const decadeRe = new RegExp(`\\b${digits}(-an|an|s)\\b`, "i");
   const exactRe = new RegExp(`\\b${digits}\\b(?!-an|an|s)`);

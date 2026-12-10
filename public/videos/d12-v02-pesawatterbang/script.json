@@ -35,7 +35,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "props": [
@@ -254,7 +254,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "think"
         }
       ],
@@ -465,13 +465,13 @@
       "props": [],
       "images": [
         {
-          "file": "assets/wright-first-flight-1903.jpg",
           "treatment": "duotone-torn",
           "x": 0.5,
           "y": 0.38,
           "width": 380,
           "rotation": -2,
-          "caption": "Penerbangan pertama Wright bersaudara, 1903"
+          "caption": "Penerbangan pertama Wright bersaudara, 1903",
+          "file": "assets/wright-first-flight-1903.jpg"
         }
       ],
       "text": [
@@ -560,7 +560,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "celebrate"
         }
       ],
@@ -722,7 +722,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "look-up"
         }
       ],
@@ -767,7 +767,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "point"
         }
       ],

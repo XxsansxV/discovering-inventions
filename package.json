@@ -37,6 +37,7 @@
     "lint": "eslint src && tsc",
     "produce": "node scripts/produce.mjs",
     "validate": "node scripts/validate.ts",
+    "convert": "node scripts/convert.ts",
     "transcribe": "node scripts/transcribe.mjs",
     "doctor": "node scripts/doctor.mjs",
     "catalog": "node scripts/chatgpt-catalog.mjs",

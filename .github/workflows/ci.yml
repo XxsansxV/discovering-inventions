@@ -40,6 +40,9 @@ jobs:
       - name: Validate episode files against the schema (draft/overrides/script)
         run: npm run validate -- --all
 
+      - name: Generated script.json is up to date with draft/overrides/captions
+        run: npm run convert -- --all --check
+
       - name: Audit shared episodes (assets, credits, captions)
         run: |
           for dir in public/videos/*/; do

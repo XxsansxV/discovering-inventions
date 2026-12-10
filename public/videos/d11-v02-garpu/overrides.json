@@ -1,0 +1,59 @@
+{
+  "notes": [
+    "Converted from the 2026-12-10 batch converter."
+  ],
+  "script": {
+    "id": "d11-v02-garpu"
+  },
+  "scenes": {
+    "s1": {
+      "fx": [
+        "impactBurst"
+      ]
+    },
+    "s2": {
+      "characters": {
+        "ancientCook": {
+          "pose": "idle"
+        }
+      }
+    },
+    "s5": {
+      "background": "ancient",
+      "characters": {
+        "ancientCook": {
+          "pose": "idle"
+        }
+      },
+      "transitionOut": "paperTear"
+    },
+    "s7": {
+      "transitionOut": "slide"
+    },
+    "s9": {
+      "fx": [
+        "impactBurst"
+      ]
+    },
+    "s10": {
+      "transitionOut": "iris"
+    },
+    "s11": {
+      "fx": [
+        "sparkle"
+      ]
+    },
+    "s12": {
+      "props": {
+        "fork": {
+          "placement": "held"
+        }
+      }
+    },
+    "s13": {
+      "fx": [
+        "sparkle"
+      ]
+    }
+  }
+}

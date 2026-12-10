@@ -1,0 +1,71 @@
+{
+  "notes": [
+    "Converted from the 2026-12-10 batch converter.",
+    "Facts only say 1860-an / 1880-an, so those stamps are decades; draft s11 year 1885 is not in the facts."
+  ],
+  "script": {
+    "id": "d12-v01-sepeda"
+  },
+  "scenes": {
+    "s1": {
+      "fx": [
+        "impactBurst"
+      ]
+    },
+    "s3": {
+      "fx": [
+        "sparkle"
+      ]
+    },
+    "s4": {
+      "fx": [
+        "dust"
+      ]
+    },
+    "s6": {
+      "fx": [
+        "speedLines"
+      ],
+      "transitionOut": "paperTear"
+    },
+    "s7": {
+      "yearStamp": {
+        "decade": 1860
+      }
+    },
+    "s9": {
+      "characters": {
+        "rider": {
+          "pose": "surprised"
+        }
+      },
+      "fx": [
+        "dust"
+      ]
+    },
+    "s10": {
+      "transitionOut": "whipWipe",
+      "yearStamp": {
+        "decade": 1880
+      }
+    },
+    "s11": {
+      "yearStamp": {
+        "decade": 1880
+      }
+    },
+    "s12": {
+      "fx": [
+        "sparkle"
+      ]
+    },
+    "s13": {
+      "characters": {
+        "rider": {
+          "pose": "walk"
+        }
+      },
+      "transitionOut": "iris"
+    }
+  }
+}

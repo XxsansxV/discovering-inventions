@@ -1,0 +1,551 @@
+{
+  "id": "dXX-vYY-garpu",
+  "title": "Garpu: Alat Makan yang Pernah Dianggap Aneh",
+  "lang": "id",
+  "year": 1000,
+  "music": {
+    "mood": "curious"
+  },
+  "facts": [
+    "Garpu dikenal sejak zaman kuno, tetapi fungsi awalnya tidak selalu sebagai alat makan pribadi.",
+    "Di Yunani dan Romawi kuno, garpu digunakan antara lain untuk memasak dan menyajikan makanan.",
+    "Penggunaan garpu makan pribadi berkembang di Kekaisaran Bizantium.",
+    "Garpu kemudian menyebar ke Eropa Barat.",
+    "Pada awalnya, garpu dianggap tidak perlu atau berlebihan oleh sebagian masyarakat.",
+    "Penggunaan garpu sehari-hari berkembang secara bertahap."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Kenapa dulu garpu dianggap terlalu mewah untuk makan?",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Garpu Terlalu Mewah?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "narration": "Manusia sudah menggunakan alat untuk mengambil makanan",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientCook",
+          "pose": "carry",
+          "face": "neutral",
+          "accessories": [
+            "scarf"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Alat Sejak Zaman Kuno"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "narration": "sejak zaman kuno, tetapi garpu makan",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Belum Langsung Populer"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "narration": "tidak langsung populer. Di Yunani dan Romawi kuno,",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "neutral",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientCook",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "drawIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Yunani Dan Romawi"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "narration": "garpu lebih sering digunakan untuk memasak atau menyajikan makanan.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientCook",
+          "pose": "carry",
+          "face": "neutral",
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Untuk Memasak"
+      ],
+      "callouts": [
+        {
+          "text": "PENYAJIAN",
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "narration": "Penggunaannya sebagai alat makan pribadi berkembang lebih dahulu",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "neutral",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "byzantineUser",
+          "pose": "sit",
+          "face": "happy",
+          "accessories": [
+            "crown"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Garpu Pribadi"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "narration": "di wilayah Kekaisaran Bizantium. Kemudian, garpu",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "byzantineUser",
+          "pose": "point",
+          "face": "neutral",
+          "accessories": [
+            "crown"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Dari Bizantium"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "narration": "mulai dikenal di Eropa Barat, meski sempat",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "face": "neutral",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "europeanUser",
+          "pose": "think",
+          "face": "worried",
+          "accessories": [
+            "wig"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Menuju Eropa Barat"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "narration": "dianggap tidak perlu dan terlalu berlebihan.",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "face": "smug",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "europeanUser",
+          "pose": "shrug",
+          "face": "worried",
+          "accessories": [
+            "wig"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Dianggap Berlebihan"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": "The European character eyes the fork suspiciously, as if it were an unnecessarily complicated invention."
+    },
+    {
+      "id": "s10",
+      "narration": "Perlahan, kebiasaan makan berubah. Garpu akhirnya",
+      "background": "home",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Kebiasaan Berubah"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "narration": "menjadi perlengkapan meja makan yang umum.",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Kini Ada Di Mana-mana"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "narration": "Jadi, alat sederhana yang kita gunakan setiap hari",
+      "background": "home",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "carry",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Alat Sehari-hari"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s13",
+      "narration": "ternyata pernah menjadi simbol kemewahan!",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "byzantineUser",
+          "pose": "celebrate",
+          "face": "smug",
+          "accessories": [
+            "crown"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "fork",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Simbol Kemewahan"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

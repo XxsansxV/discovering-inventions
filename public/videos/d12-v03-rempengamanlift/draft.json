@@ -1,0 +1,593 @@
+{
+  "id": "dXX-vYY-rem-pengaman-lift",
+  "title": "Rem Pengaman Lift: Penemuan yang Membuat Lift Lebih Aman",
+  "lang": "id",
+  "year": 1854,
+  "music": {
+    "mood": "tension"
+  },
+  "facts": [
+    "Elisha Graves Otis mengembangkan rem pengaman lift pada awal 1850-an.",
+    "Pada 1853, Otis menjual lift pertamanya yang dilengkapi rem pengaman.",
+    "Pada 1854, Otis mendemonstrasikan sistem pengamannya di Crystal Palace Exhibition, New York.",
+    "Mekanisme awalnya dirancang untuk mencengkeram rel pemandu ketika tali pengangkat kehilangan tegangan.",
+    "Pada 1857, lift penumpang Otis dipasang di gedung E.V. Haughwout, New York.",
+    "Otis memperoleh paten untuk penemuannya pada 1861."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Bagaimana lift bisa berhenti aman jika kabelnya bermasalah?",
+      "background": "industrial",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Bagaimana Lift Berhenti?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "narration": "Dahulu, orang ragu menggunakan lift karena khawatir",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "worker",
+          "pose": "think",
+          "face": "worried",
+          "accessories": [
+            "cap"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Lift Dahulu Berisiko"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "narration": "kabinnya jatuh ketika sistem pengangkat gagal.",
+      "background": "industrial",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Masalah Keselamatan"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "narration": "Pada 1850-an, penemu Amerika, Elisha Otis,",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "otis",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "topHat"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "gear",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Elisha Graves Otis"
+      ],
+      "callouts": [],
+      "yearStamp": 1852,
+      "camera": "pullOut",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "narration": "mengembangkan rem pengaman untuk mengatasi masalah itu.",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "eureka",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "otis",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "topHat"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyBrake",
+          "enter": "drawIn",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Rem Pengaman"
+      ],
+      "callouts": [
+        {
+          "text": "SAFETY BRAKE",
+          "color": "amber"
+        }
+      ],
+      "yearStamp": 1852,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "narration": "Mekanismenya dirancang agar dapat menahan kabin",
+      "background": "industrial",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "slideUp",
+          "color": "coral"
+        },
+        {
+          "name": "safetyBrake",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Menahan Kabin"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "narration": "jika tali pengangkat kehilangan tegangan.",
+      "background": "industrial",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "determined",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyBrake",
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Pengaman Otomatis"
+      ],
+      "callouts": [
+        {
+          "text": "REL PEMANDU",
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "narration": "Pada 1854, Otis mendemonstrasikan sistem tersebut",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "otis",
+          "pose": "celebrate",
+          "face": "determined",
+          "accessories": [
+            "topHat"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Demonstrasi 1854"
+      ],
+      "callouts": [],
+      "yearStamp": 1854,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "narration": "di sebuah pameran di New York.",
+      "background": "industrial",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "spectator",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "bowler"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [
+        {
+          "search": "Elisha Otis 1854 Crystal Palace elevator safety demonstration historical illustration public domain",
+          "caption": "Demonstrasi rem pengaman lift, New York, 1854"
+        }
+      ],
+      "text": [
+        "Crystal Palace, New York"
+      ],
+      "callouts": [],
+      "yearStamp": 1854,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "narration": "Demonstrasi itu membantu meyakinkan masyarakat bahwa lift bisa dibuat lebih aman.",
+      "background": "industrial",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "spectator",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "bowler"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "slideUp",
+          "color": "coral"
+        },
+        {
+          "name": "safetyBrake",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Lift Lebih Aman"
+      ],
+      "callouts": [],
+      "yearStamp": 1854,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "narration": "Seiring berkembangnya teknologi, lift menjadi bagian penting gedung bertingkat.",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Era Gedung Bertingkat"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "narration": "Ternyata, kemajuan kota vertikal bukan hanya",
+      "background": "street",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Kota Vertikal"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s13",
+      "narration": "soal mesin yang bisa naik, tetapi juga",
+      "background": "industrial",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "safetyBrake",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Bukan Sekadar Naik"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s14",
+      "narration": "sistem yang mampu berhenti dengan aman.",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "elevatorPlatform",
+          "enter": "popIn",
+          "color": "teal"
+        },
+        {
+          "name": "safetyBrake",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Berhenti Dengan Aman"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

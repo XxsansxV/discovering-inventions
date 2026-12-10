@@ -1,0 +1,63 @@
+{
+  "notes": [
+    "Converted from the 2026-12-10 batch converter.",
+    "Draft s11 uses pose 'open', which does not exist; host points instead."
+  ],
+  "script": {
+    "id": "d11-v01-payung"
+  },
+  "scenes": {
+    "s1": {
+      "fx": [
+        "impactBurst"
+      ]
+    },
+    "s2": {
+      "characters": {
+        "ancientUser": {
+          "pose": "idle"
+        }
+      }
+    },
+    "s5": {
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "paperTear"
+    },
+    "s6": {
+      "fx": [
+        "dust"
+      ]
+    },
+    "s7": {
+      "characters": {
+        "host": {
+          "pose": "celebrate"
+        }
+      },
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "whipWipe"
+    },
+    "s10": {
+      "transitionOut": "iris"
+    },
+    "s11": {
+      "characters": {
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    "s12": {
+      "characters": {
+        "host": {
+          "pose": "shrug",
+          "face": "surprised"
+        }
+      }
+    }
+  }
+}

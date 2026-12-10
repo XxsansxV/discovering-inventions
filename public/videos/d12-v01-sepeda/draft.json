@@ -1,0 +1,641 @@
+{
+  "id": "dXX-vYY-sepeda",
+  "title": "Sepeda: Dari Mesin Berjalan Menjadi Kendaraan Populer",
+  "lang": "id",
+  "year": 1817,
+  "music": {
+    "mood": "curious"
+  },
+  "facts": [
+    "Karl von Drais memperkenalkan Laufmaschine pada 1817 di Jerman.",
+    "Laufmaschine adalah kendaraan roda dua tanpa pedal yang digerakkan dengan mendorong kaki ke tanah.",
+    "Kendaraan berpedal mulai berkembang pada 1860-an.",
+    "Velocipede awal mendapat julukan boneshaker karena perjalanan yang keras dan berguncang.",
+    "Pada 1880-an, desain sepeda dengan rantai penggerak dan roda berukuran serupa semakin mendekati bentuk modern."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Tahukah kamu, sepeda pertama bahkan belum punya pedal?",
+      "background": "street",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Sepeda Tanpa Pedal?"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "narration": "Pada 1817, bangsawan Jerman Karl von Drais",
+      "background": "street",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "drais",
+          "pose": "idle",
+          "face": "neutral",
+          "accessories": [
+            "topHat"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "draisine",
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Jerman, 1817"
+      ],
+      "callouts": [],
+      "yearStamp": 1817,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s3",
+      "narration": "memperkenalkan Laufmaschine, kendaraan beroda dua",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "drais",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "topHat"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "draisine",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Laufmaschine"
+      ],
+      "callouts": [],
+      "yearStamp": 1817,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "narration": "yang digerakkan dengan mendorong kaki ke tanah.",
+      "background": "field",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "rider",
+          "pose": "walk",
+          "face": "determined",
+          "accessories": []
+        }
+      ],
+      "props": [
+        {
+          "name": "draisine",
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Dorong Dengan Kaki"
+      ],
+      "callouts": [
+        {
+          "text": "TANPA PEDAL",
+          "color": "amber"
+        }
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "narration": "Pengendara harus menjaga keseimbangan sambil meluncur,",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "worried",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "rider",
+          "pose": "surprised",
+          "face": "worried",
+          "accessories": []
+        }
+      ],
+      "props": [
+        {
+          "name": "draisine",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Menjaga Keseimbangan"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "narration": "mirip berjalan tetapi jauh lebih cepat.",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "rider",
+          "pose": "run",
+          "face": "determined",
+          "accessories": []
+        }
+      ],
+      "props": [
+        {
+          "name": "draisine",
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Berjalan, Tapi Meluncur"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "narration": "Beberapa dekade kemudian, pedal mulai dipasang",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "drawIn",
+          "color": "teal"
+        },
+        {
+          "name": "gear",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Pedal Mulai Hadir"
+      ],
+      "callouts": [
+        {
+          "text": "PEDAL",
+          "color": "amber"
+        }
+      ],
+      "yearStamp": 1860,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "narration": "pada roda depan. Desain ini berkembang",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "toolbelt"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Pedal Di Roda Depan"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "narration": "menjadi velocipede, yang sering dijuluki boneshaker",
+      "background": "street",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "surprised",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "rider",
+          "pose": "sit",
+          "face": "worried",
+          "accessories": []
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Julukan Boneshaker"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": "The rider's entire body comically vibrates while crossing a bumpy road."
+    },
+    {
+      "id": "s10",
+      "narration": "karena perjalanannya terasa berguncang. Pada 1880-an,",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "slideUp",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Menuju Era Baru"
+      ],
+      "callouts": [],
+      "yearStamp": 1880,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "narration": "sepeda dengan rantai penggerak dan dua roda",
+      "background": "workshop",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "inventor",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "toolbelt"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "drawIn",
+          "color": "teal"
+        },
+        {
+          "name": "gear",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Rantai Penggerak"
+      ],
+      "callouts": [
+        {
+          "text": "RANTAI",
+          "color": "amber"
+        }
+      ],
+      "yearStamp": 1885,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "narration": "berukuran serupa semakin mendekati bentuk modern.",
+      "background": "street",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Bentuk Semakin Modern"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s13",
+      "narration": "Sepeda pun menjadi lebih praktis dan menyebar luas.",
+      "background": "street",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "walk",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "rider",
+          "pose": "carry",
+          "face": "happy",
+          "accessories": [
+            "cap"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "slideUp",
+          "color": "teal"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Makin Populer"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s14",
+      "narration": "Jadi, kendaraan yang kita kayuh sekarang",
+      "background": "street",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "bicycle",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Sepeda Masa Kini"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s15",
+      "narration": "berawal dari dorongan kaki!",
+      "background": "field",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "draisine",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "images": [],
+      "text": [
+        "Dari Dorongan Kaki"
+      ],
+      "callouts": [],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}

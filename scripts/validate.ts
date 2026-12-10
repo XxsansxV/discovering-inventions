@@ -8,16 +8,17 @@
  *   npm run validate -- --strict ...   # treat warnings as errors
  *
  * Per folder it checks whichever of these exist:
- *   draft.json     -> DraftSchema + draft rules (enums, real id = folder, newAssets, year evidence,
- *                     narration.txt match)
  *   overrides.json -> OverridesSchema
+ *   draft.json     -> DraftSchema + draft rules (enums, real id = folder, newAssets, year evidence,
+ *                     narration.txt match), checked with the content patches of overrides.json applied
  *   script.json    -> ScriptSchema + script rules (timings, word limits, id = folder, year evidence)
  * Exit code 1 on any error.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditDraft, auditScript, OverridesSchema, zodIssues, type Issue } from "../src/schema.ts";
+import { auditDraft, auditScript, OverridesSchema, zodIssues, type Issue, type Overrides } from "../src/schema.ts";
+import { effectiveDraft } from "./lib/overrides.ts";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VIDEOS_DIR = path.join(REPO_ROOT, "public", "videos");
@@ -34,16 +35,7 @@ export const validateFolder = (dir: string): Record<string, Issue[]> => {
   const folderId = path.basename(dir);
   const results: Record<string, Issue[]> = {};
 
-  const draftPath = path.join(dir, "draft.json");
-  if (fs.existsSync(draftPath)) {
-    const { data, error } = readJson(draftPath);
-    const narrationPath = path.join(dir, "narration.txt");
-    const narrationText = fs.existsSync(narrationPath) ? fs.readFileSync(narrationPath, "utf8") : undefined;
-    results["draft.json"] = error
-      ? [{ level: "error", path: "(file)", message: error }]
-      : auditDraft(data, { folderId, narrationText });
-  }
-
+  let overrides: Overrides | undefined;
   const overridesPath = path.join(dir, "overrides.json");
   if (fs.existsSync(overridesPath)) {
     const { data, error } = readJson(overridesPath);
@@ -51,6 +43,20 @@ export const validateFolder = (dir: string): Record<string, Issue[]> => {
     else {
       const parsed = OverridesSchema.safeParse(data);
       results["overrides.json"] = parsed.success ? [] : zodIssues(parsed.error, data);
+      if (parsed.success) overrides = parsed.data;
+    }
+  }
+
+  // The draft is checked together with the content fixes in overrides.json.
+  const draftPath = path.join(dir, "draft.json");
+  if (fs.existsSync(draftPath)) {
+    const { data, error } = readJson(draftPath);
+    const narrationPath = path.join(dir, "narration.txt");
+    const narrationText = fs.existsSync(narrationPath) ? fs.readFileSync(narrationPath, "utf8") : undefined;
+    if (error) results["draft.json"] = [{ level: "error", path: "(file)", message: error }];
+    else {
+      const { draft, issues } = effectiveDraft(data, overrides);
+      results["draft.json"] = [...issues, ...auditDraft(draft, { folderId, narrationText })];
     }
   }
 

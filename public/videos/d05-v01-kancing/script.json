@@ -35,7 +35,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "props": [
@@ -304,12 +304,12 @@
           "targetX": 0.44,
           "targetY": 0.5,
           "labelX": 0.42,
-          "labelY": 0.31
+          "labelY": 0.32
         }
       ],
       "yearStamp": null,
       "camera": "pullOut",
-      "shot": "closeup",
+      "shot": "medium",
       "fx": [
         "sparkle"
       ],
@@ -364,7 +364,9 @@
         "Lembah Indus"
       ],
       "callouts": [],
-      "yearStamp": -2000,
+      "yearStamp": {
+        "circa": -2000
+      },
       "camera": "pan",
       "shot": "wide",
       "fx": [
@@ -427,7 +429,7 @@
           "targetX": 0.42,
           "targetY": 0.479,
           "labelX": 0.26,
-          "labelY": 0.31
+          "labelY": 0.32
         },
         {
           "text": "LUBANG JAHIT",
@@ -435,12 +437,12 @@
           "targetX": 0.48,
           "targetY": 0.539,
           "labelX": 0.52,
-          "labelY": 0.36
+          "labelY": 0.37
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "medium",
       "fx": [
         "sparkle"
       ],
@@ -577,12 +579,12 @@
           "targetX": 0.44,
           "targetY": 0.5,
           "labelX": 0.42,
-          "labelY": 0.31
+          "labelY": 0.32
         }
       ],
       "yearStamp": null,
       "camera": "pushIn",
-      "shot": "closeup",
+      "shot": "medium",
       "fx": [
         "sparkle"
       ],
@@ -738,7 +740,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "celebrate"
         }
       ],

@@ -35,7 +35,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0
+          "scale": 1
         }
       ],
       "props": [
@@ -134,7 +134,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "point"
         }
       ],
@@ -271,7 +271,7 @@
           "targetX": 0.45,
           "targetY": 0.478,
           "labelX": 0.43,
-          "labelY": 0.31
+          "labelY": 0.32
         }
       ],
       "yearStamp": null,
@@ -522,7 +522,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "shrug"
         }
       ],
@@ -565,7 +565,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "point"
         }
       ],
@@ -610,7 +610,7 @@
             "glasses"
           ],
           "x": 0.3,
-          "scale": 1.0,
+          "scale": 1,
           "fromPose": "celebrate"
         }
       ],

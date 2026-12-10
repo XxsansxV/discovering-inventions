@@ -38,16 +38,16 @@ public/videos/<video-id>/          # folder name == "id" in every JSON file
 
 ### Converting a ChatGPT draft into `script.json`
 
-A ChatGPT draft produced from [CHATGPT_PROMPT.md](./CHATGPT_PROMPT.md) supplies story, narration, facts, and visual selections, with **no timings or coordinates**. Convert it into `public/videos/<video-id>/script.json` in this order:
+`script.json` is generated: never write or hand-edit it for an episode that has a `draft.json`.
 
-1. **Build `newAssets` props first:** add each name to `PROP_NAMES` in `src/catalog.ts`, then implement any new props listed under `newAssets` following the `200×200` flat-2D craft standard (Section 2), then run `npm run catalog` so `CHATGPT_PROMPT.md` stays in sync.
-2. **Find & log archival images:** use each scene image's `"search"` hint to source a verified public-domain / CC0 / CC-BY image into `assets/`, log `{ file, sourceUrl, author, license }` in `credits.json`, and **replace `"search"` with `"file"`** in `script.json` (drop the image entry if no licensable image can be verified and mention it in your report).
-3. **Add audio & timings:** set `"voiceFile": "voice.wav"` and `"captionsFile": "captions.json"`, then populate each scene's `startMs` / `endMs` directly from `captions.json` word timestamps (never from guesswork).
-4. **Pick the music track:** map the draft's `music.mood` (`curious` / `tension` / `warm`) to a specific `public/music/<mood>-0N.mp3` file using the [EPISODES.md](./EPISODES.md) rotation rule so no two consecutive episodes repeat a track.
-5. **Assign layout & safe-zone coordinates:** add `x`/`y`, `size`, `placement`, and callout coordinates (`targetX`, `targetY`, `labelX`, `labelY`) following the ground-line, Arm IK, zoomed-shot, and platform safe-zone rules in Section 2.
+1. **Validate the draft:** `npm run validate -- <video-id>`. Fix content problems by getting a corrected draft from ChatGPT, or record the correction in `overrides.json` (e.g. `"scenes": { "s11": { "characters": { "host": { "pose": "point" } } } }`).
+2. **Build `newAssets` props first:** add each name to `PROP_NAMES` in `src/catalog.ts` and its layout data to `src/props/meta.ts`, implement the drawing (`200×200` flat-2D craft standard, Section 2), then run `npm run catalog`.
+3. **Find & log archival images:** for each draft image `search` hint, source a verified public-domain / CC0 / CC-BY image into `assets/`, log `{ file, sourceUrl, author, license }` in `credits.json`, and map it in `overrides.json` → `"scenes": { "s8": { "images": [{ "file": "assets/x.jpg" }] } }` (layout defaults and the draft caption are filled in). Use `"images": []` if no licensable image can be verified, and mention it in your report.
+4. **Transcribe** (Step 1), then **convert:** `npm run convert -- <video-id>`. It aligns narration to the Whisper words, cuts scenes at DTW onsets, splits scenes over 5 s, lays out characters/props/callouts, picks the music track (`overrides.json` → `EPISODES.md` row → rotation), and writes `script.json` plus `convert-report.md` listing every automatic decision and audit issue.
+5. **Iterate in `overrides.json`, not `script.json`:** after the QA storyboard (Step 3), put every fix (pose, background, fx, transitions, coordinates via keyed `characters` / `props` patches, `"props": []` to drop props, a split half like `"s4b"`) in `overrides.json` and re-run `npm run convert`. Re-running with unchanged inputs is a no-op; CI runs `npm run convert -- --all --check` and fails if a committed `script.json` is stale.
 6. **Exact wording fidelity:** never edit, translate, or rephrase `narration`, `text`, or `callouts[].text` from the draft.
 
-### Step 2 — Write `script.json` using the Reusable Asset Catalog
+### Step 2 — Rules the converter applies (and legacy `script.json` editing)
 Align scene cuts to sentence/clause breaks from `captions.json` (each scene **2–5 s**, never > `5000 ms`, new visual change at least every 3 s, characters on screen **≥ 80%** of runtime, max **1** visual gag, max **7 words** per `text` line).
 
 | Category | Available Values |

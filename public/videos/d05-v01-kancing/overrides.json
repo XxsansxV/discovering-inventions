@@ -1,0 +1,42 @@
+{
+  "notes": [
+    "Converted from the 2026-12-10 batch converter.",
+    "Draft s5 stamps -2000; narration says 'sekitar tahun dua ribu SM', so it is a circa stamp."
+  ],
+  "script": {
+    "id": "d05-v01-kancing"
+  },
+  "scenes": {
+    "s1": {
+      "fx": [
+        "impactBurst"
+      ]
+    },
+    "s2": {
+      "characters": {
+        "host": {
+          "pose": "shrug",
+          "face": "worried"
+        }
+      }
+    },
+    "s5": {
+      "transitionOut": "paperTear",
+      "yearStamp": {
+        "circa": -2000
+      }
+    },
+    "s7": {
+      "background": "workshop"
+    },
+    "s8": {
+      "transitionOut": "slide"
+    },
+    "s9": {
+      "background": "workshop"
+    },
+    "s10": {
+      "transitionOut": "inkSwipe"
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "id": "d01-v05-button",
+  "title": "Kancing: Benda Kecil yang Mengubah Dunia Pakaian",
+  "lang": "id",
+  "year": -2000,
+  "music": {
+    "mood": "curious"
+  },
+  "facts": [
+    "Kancing telah digunakan manusia sejak ribuan tahun lalu.",
+    "Artefak kancing kerang ditemukan di Mohenjo-daro, Peradaban Lembah Indus.",
+    "Kancing awal lebih sering digunakan sebagai hiasan daripada pengikat.",
+    "Kancing fungsional dengan lubang kancing berkembang di Eropa pada abad ke-13.",
+    "Kombinasi kancing dan lubang kancing memungkinkan pakaian lebih pas di tubuh.",
+    "Perkumpulan pengrajin kancing pertama di Paris didirikan pada 1250."
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "Bayangkan memakai baju tanpa satu pun kancing!",
+      "background": "home",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "shrug",
+          "face": "surprised",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "jacket",
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "amber"
+        }
+      ],
+      "text": [
+        "Baju Tanpa Kancing?!"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "impactBurst"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s2",
+      "narration": "Dulu, pakaian lebih sering diikat, disematkan, atau dijepit menggunakan peniti.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "think",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "ancientPerson",
+          "pose": "build",
+          "face": "neutral",
+          "accessories": [
+            "scarf"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "jacket",
+          "enter": "slideUp",
+          "color": "amber"
+        }
+      ],
+      "text": [
+        "Sebelum Ada Kancing"
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [
+        "dust"
+      ],
+      "transitionOut": "cut",
+      "gag": "The host struggles to keep an oversized piece of cloth wrapped around himself."
+    },
+    {
+      "id": "s3",
+      "narration": "Kancing sebenarnya sudah dikenal sejak ribuan tahun lalu,",
+      "background": "ancient",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "eureka",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "artisan",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "text": [
+        "Ribuan Tahun Lalu"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "medium",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s4",
+      "narration": "tetapi awalnya lebih banyak berfungsi sebagai hiasan.",
+      "background": "ancient",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "noble",
+          "pose": "celebrate",
+          "face": "smug",
+          "accessories": [
+            "crown"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "jacket",
+          "enter": "none",
+          "color": "teal"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "HIASAN",
+          "color": "amber"
+        }
+      ],
+      "text": [
+        "Bukan Pengikat!"
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "closeup",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s5",
+      "narration": "Di Lembah Indus, sekitar tahun dua ribu SM,",
+      "background": "ancient",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "archaeologist",
+          "pose": "think",
+          "face": "neutral",
+          "accessories": [
+            "scarf"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "book",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": [
+        "Lembah Indus"
+      ],
+      "yearStamp": -2000,
+      "camera": "pan",
+      "shot": "wide",
+      "fx": [
+        "dust"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s6",
+      "narration": "manusia membuat kancing dari kerang dengan lubang untuk menjahitnya.",
+      "background": "workshop",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "craftsman",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "button",
+          "enter": "drawIn",
+          "color": "teal"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "KERANG",
+          "color": "amber"
+        },
+        {
+          "text": "LUBANG JAHIT",
+          "color": "teal"
+        }
+      ],
+      "text": [
+        "Kancing dari Kerang"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s7",
+      "narration": "Perubahan besar datang ketika kancing mulai dipasangkan",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "eureka",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "tailor",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "jacket",
+          "enter": "none",
+          "color": "teal"
+        }
+      ],
+      "text": [
+        "Perubahan Besar"
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [
+        "eureka"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s8",
+      "narration": "dengan lubang kancing.",
+      "background": "workshop",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "tailor",
+          "pose": "build",
+          "face": "neutral",
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "coral"
+        },
+        {
+          "name": "jacket",
+          "enter": "none",
+          "color": "amber"
+        }
+      ],
+      "callouts": [
+        {
+          "text": "LUBANG KANCING",
+          "color": "coral"
+        }
+      ],
+      "text": [
+        "Kancing Bertemu Lubang"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s9",
+      "narration": "Di Eropa abad pertengahan, kombinasi ini membuat pakaian",
+      "background": "industrial",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "look-up",
+          "face": "thinking",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "medievalTailor",
+          "pose": "build",
+          "face": "determined",
+          "accessories": [
+            "apron"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "jacket",
+          "enter": "slideUp",
+          "color": "amber"
+        },
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "text": [
+        "Eropa Abad Pertengahan"
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [
+        "dust"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s10",
+      "narration": "bisa menutup lebih rapat dan pas di tubuh.",
+      "background": "home",
+      "accent": "teal",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "person",
+          "pose": "idle",
+          "face": "happy",
+          "accessories": [
+            "scarf"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "jacket",
+          "enter": "popIn",
+          "color": "teal"
+        },
+        {
+          "name": "button",
+          "enter": "none",
+          "color": "amber"
+        }
+      ],
+      "text": [
+        "Lebih Rapat dan Pas"
+      ],
+      "yearStamp": null,
+      "camera": "pan",
+      "shot": "medium",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s11",
+      "narration": "Jadi, benda kecil ini bukan sekadar hiasan.",
+      "background": "office",
+      "accent": "coral",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "point",
+          "face": "smug",
+          "accessories": [
+            "glasses"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "coral"
+        }
+      ],
+      "text": [
+        "Bukan Sekadar Hiasan"
+      ],
+      "yearStamp": null,
+      "camera": "pushIn",
+      "shot": "closeup",
+      "fx": [],
+      "transitionOut": "cut",
+      "gag": null
+    },
+    {
+      "id": "s12",
+      "narration": "Ia mengubah cara manusia berpakaian!",
+      "background": "home",
+      "accent": "amber",
+      "characters": [
+        {
+          "type": "stickman",
+          "id": "host",
+          "pose": "celebrate",
+          "face": "happy",
+          "accessories": [
+            "glasses"
+          ]
+        },
+        {
+          "type": "stickman",
+          "id": "person",
+          "pose": "idle",
+          "face": "happy",
+          "accessories": [
+            "scarf"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "jacket",
+          "enter": "popIn",
+          "color": "amber"
+        },
+        {
+          "name": "button",
+          "enter": "popIn",
+          "color": "teal"
+        }
+      ],
+      "text": [
+        "Mengubah Cara Berpakaian"
+      ],
+      "yearStamp": null,
+      "camera": "pullOut",
+      "shot": "wide",
+      "fx": [
+        "sparkle"
+      ],
+      "transitionOut": "cut",
+      "gag": null
+    }
+  ]
+}
